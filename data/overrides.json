@@ -1,0 +1,8 @@
+{
+  "dungeons": {
+    "47": {
+      "addMonsters": [3239],
+      "why": "Chafer Draugr: main threat of the Donjon des Squelettes in the dungeon's guide, missing from the dungeon's monster list (user, 2026-11-07)"
+    }
+  }
+}
