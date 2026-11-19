@@ -196,6 +196,5 @@ Dofight is a fan-made tool, not affiliated with Ankama. Dofus, its names, images
 Games. The MIT licence covers Dofight's code and its own summaries, not the game data, names and images.
 
 - Game data and icons: Ankama (Dofus).
-- Travel data (zaaps, dungeon entrances, map positions): Ankama (Dofus).
 - Dungeon summaries: written with the help of [Dofus pour les Noobs](https://www.dofuspourlesnoobs.com); every
   summary links to its guide.
