@@ -5,7 +5,7 @@ say what changes how a fight is played. This grid is applied to every dungeon; t
 added here as rules (section "Rulings from reviews"), never only fixed in one dungeon.
 
 Source: the guide of the dungeon, checked against the
-spells of each monster in the game data. Never invent: what the guide does not support is not written.
+game data of each monster's spells. Never invent: what the guide does not support is not written.
 
 ## Output (per dungeon, `data/summaries/dungeons/<dungeonId>.json`)
 
@@ -23,7 +23,7 @@ spells of each monster in the game data. Never invent: what the guide does not s
 }
 ```
 
-- Keys of `monsters` are the game's monster ids of that dungeon. Every monster of the dungeon appears, even with
+- Keys of `monsters` are game monster ids of that dungeon. Every monster of the dungeon appears, even with
   `"tags": []`.
 - `status`: `draft` (generated) → `reviewed` (the user read it and agreed). Only the user moves a dungeon to `reviewed`.
 - Tag ids, categories, labels and parameter kinds: `data/summaries/vocabulary.json`. A tag not in the vocabulary is
@@ -54,7 +54,7 @@ le taper te soigne »).
 ## What does not earn a tag
 
 - Things every monster does (it hits, it moves, it has an area spell nobody worries about).
-- Exact damage numbers: guides and the game's base values differ. Say « gros dégâts », not « 240 ».
+- Exact damage numbers: guides and the game data's base values differ. Say « gros dégâts », not « 240 ».
 - Achievements (Hardi, Blitzkrieg, Duo...): out of scope.
 - Loot, keys, quests, access to the dungeon.
 
@@ -128,7 +128,7 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
     They are written in `data/summaries/zones/<slug>.json` (same form plus "zone") from the guide's « Expédition de
     guilde » section only; guides without that section give spell badges only.
 - 2026-11-07 (batch 2 questions): when the guide and the game data disagree on what a spell does (range, area,
-  push or pull, a spell the guide lists but the game data does not have), trust the game data. A
+  push or pull, a spell the guide lists but the game data does not have), trust the game data: it is the game data. A
   « Tue la cible » effect is `one_shot`. Effects that hit « les alliés » of a monster mean the monster's allies.
 - 2026-11-07 (expedition review): for bosses, follow the guide's description of their spells even when the game data
   lacks an effect (Maître Corbac's Carapace d'Ailes: he stops playing for 2 turns and reflects damage). Exceptions the
@@ -192,5 +192,5 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 - 2026-11-08 (owner): every summary text has its English in `data/summaries/en.json` (`text`: the whole French
   text → English; `token`: the pieces of the badge parameters derived from spells). `validate` fails on a text with
   no English: a new or changed summary gets its English in the same change. Game names (monsters, dungeons, zones,
-  spells, states, characteristics) are the **official Ankama English** (`data/snapshot/en`, the API
-  with `lang=en`), never guessed: with no official English, keep the French name.
+  spells, states, characteristics) are the **official Ankama English** from the game client (`data/snapshot/en`, the game's own
+  English texts), never guessed: with no official English, keep the French name.
