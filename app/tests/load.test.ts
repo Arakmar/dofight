@@ -48,3 +48,25 @@ it("loads data/access.json when there, and does without it", async () => {
   });
   expect(none.access).toBeUndefined();
 });
+
+it("unpacks each monster's grades, Aventure grades and scaling (snapshot/grades.json)", async () => {
+  const packed: Record<string, unknown> = {
+    ...files,
+    "snapshot/monsters.json": [{ id: 101, name: "Bouftou" }, { id: 8374, name: "Murhaine", adventure: { levelMin: 10 } }],
+    "snapshot/grades.json": {
+      "101": { g: [[30, 280, 480, 5, 4, 1, 2, 3, 4, 5]], s: [30, 280, 0, 5, 4, 1, 2, 3, 4, 5, 1.1, 1.5, 1.4, 1.3, 1.2, 1.1, 0.01] },
+      "8374": { g: [[200, 6000, 900, 6, 3, 0, 0, 0, 0, 0]], a: [[10, 46, 109, 6, 2, -1, -5, -1, 14, 5]] },
+    },
+  };
+  const s = await loadSnapshot(async (p) => {
+    if (!(p in packed)) throw new Error("404");
+    return packed[p];
+  });
+  const res = { n: 1, e: 2, f: 3, w: 4, a: 5 };
+  expect(s.monsters.get(101)?.grades).toEqual([{ level: 30, hp: 280, init: 480, ap: 5, mp: 4, res }]);
+  expect(s.monsters.get(101)?.scale).toEqual({
+    level: 30, hp: 280, initBonus: 0, ap: 5, mp: 4, res,
+    ratios: { hp: 1.1, str: 1.5, int: 1.4, cha: 1.3, agi: 1.2, wis: 1.1, power: 0.01 },
+  });
+  expect(s.monsters.get(8374)?.adventure?.grades?.[0]).toMatchObject({ level: 10, hp: 46, res: { n: -1, w: 14 } });
+});

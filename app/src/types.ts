@@ -19,6 +19,28 @@ export interface Dungeon {
   maps: DungeonMap[];
 }
 
+/** One grade of a monster, as its card shows it (data/snapshot/grades.json). */
+export interface Grade {
+  level: number;
+  hp: number;
+  init: number;
+  ap: number;
+  mp: number;
+  res: Record<Element, number>;
+}
+
+/** The game data's scaling of a monster to any level (the Songes): its reference grade and a ratio per
+ * characteristic (levels.ts songeStats). */
+export interface Scale {
+  level: number;
+  hp: number;
+  initBonus: number;
+  ap: number;
+  mp: number;
+  res: Record<Element, number>;
+  ratios: { hp: number; str: number; int: number; cha: number; agi: number; wis: number; power: number };
+}
+
 export interface Monster {
   id: number;
   name: string;
@@ -35,6 +57,10 @@ export interface Monster {
   mp: number;
   res: Record<Element, number>;
   spellIds: number[];
+  /** Every grade it is met at, in level order: the card's level slider. */
+  grades?: Grade[];
+  /** Its scaling to any level, when the game data has one. */
+  scale?: Scale;
   /** The spell it casts as the fight begins (a key in the spells, like spellIds): its states and passive effects. */
   startSpellId?: number;
   /** The states it keeps the whole fight, from that spell (Indéplaçable, Lourd…): drawn before the badges.
@@ -43,7 +69,7 @@ export interface Monster {
   /** La Source (3.8): the monster in Aventure mode, met in the open sub-areas always and in the story's dungeons
    * (its level follows the strongest character; the game keeps it as a grade of its own, with its own copies of the
    * spells). The fields above are the Avancé monster, the dungeon at level 200. */
-  adventure?: Pick<Monster, "levelMin" | "levelMax" | "hpMin" | "hpMax" | "initMin" | "initMax" | "ap" | "mp" | "res" | "spellIds">;
+  adventure?: Pick<Monster, "levelMin" | "levelMax" | "hpMin" | "hpMax" | "initMin" | "initMax" | "ap" | "mp" | "res" | "spellIds" | "grades">;
   dungeonIds: number[];
   subareas: string[];
   /** Why a creature has several entries: normal (lives somewhere), expedition, wanted (avis de recherche), summon

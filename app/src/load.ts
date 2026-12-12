@@ -1,8 +1,32 @@
 import type { Access } from "./access";
 import { areasOf, emptyPlacesOf, placesOf, type Travel } from "./travel";
-import type { Achievement, Dungeon, Mechanic, Monster, MonsterSummary, RoomSummary, Snapshot, Spell, Vocabulary } from "./types";
+import type { Achievement, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
 
 export type FetchJson = (path: string) => Promise<unknown>;
+
+/** data/snapshot/grades.json, by monster id (private/tools/client_snapshot.py split_grades): « g » its grades,
+ * « a » its Aventure grades, each [level, hp, init, ap, mp, res n e f w a]; « s » its scaling, [level, hp,
+ * initBonus, ap, mp, res n e f w a, ratios hp str int cha agi wis power]. */
+interface PackedGrades {
+  g?: number[][];
+  a?: number[][];
+  s?: number[];
+}
+
+const ELEMENT_ORDER: Element[] = ["n", "e", "f", "w", "a"];
+const res = (v: number[]) => Object.fromEntries(ELEMENT_ORDER.map((k, i) => [k, v[i]])) as Record<Element, number>;
+const grade = ([level, hp, init, ap, mp, ...r]: number[]): Grade => ({ level, hp, init, ap, mp, res: res(r) });
+
+function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
+  if (!p) return;
+  if (p.g) m.grades = p.g.map(grade);
+  if (p.a && m.adventure) m.adventure.grades = p.a.map(grade);
+  if (p.s) {
+    const [level, hp, initBonus, ap, mp, ...rest] = p.s;
+    const [hpR, str, int, cha, agi, wis, power] = rest.slice(5);
+    m.scale = { level, hp, initBonus, ap, mp, res: res(rest.slice(0, 5)), ratios: { hp: hpR, str, int, cha, agi, wis, power } } satisfies Scale;
+  }
+}
 
 /** Reads data/ (served as the app's static files) into a Snapshot. Missing summaries or icon index are fine. */
 export async function loadSnapshot(fetchJson: FetchJson): Promise<Snapshot> {
@@ -22,6 +46,8 @@ export async function loadSnapshot(fetchJson: FetchJson): Promise<Snapshot> {
     optional("snapshot/achievements.json") as Promise<Record<string, Achievement[]> | null>,
     optional("snapshot/boss-achievements.json") as Promise<Record<string, Achievement[]> | null>,
   ]);
+  const grades = (await optional("snapshot/grades.json")) as Record<string, PackedGrades> | null;
+  if (grades) for (const m of monsters) unpackGrades(m, grades[m.id]);
   return {
     dungeons: new Map(dungeons.map((d) => [d.id, d])),
     monsters: new Map(monsters.map((m) => [m.id, m])),
