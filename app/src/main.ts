@@ -1249,6 +1249,8 @@ function levelInput(e: Event, commit: boolean): void {
   const fresh = renderSpells(m, levels.get(id), v.spells, settings, iconResolver(v));
   const ids = (html: string) => [...html.matchAll(/data-spell="(\d+)"/g)].map((x) => x[1]).join(",");
   if (box && ids(box.outerHTML) !== ids(fresh)) box.outerHTML = fresh;
+  const current = levels.get(id);
+  if (commit && !slider) input.value = current?.kind === "songe" && current.level !== null ? String(current.level) : "";
   // a spell sheet pinned from this card follows its level: its effects replaced in place (the window keeps its size
   // and place); the same spell at its new level when the grade changed its spells, closed when it has none
   if (pinnedFrom?.monster === id && pinned && snap) {
@@ -1265,8 +1267,6 @@ function levelInput(e: Event, commit: boolean): void {
       void toSide({ token: ++peekToken, html, pinned: true, width: SPELL_WIDTH });
     }
   }
-  const now = levels.get(id);
-  if (commit && !slider) input.value = now?.kind === "songe" && now.level !== null ? String(now.level) : "";
 }
 $("room").addEventListener("input", (e) => levelInput(e, false));
 $("room").addEventListener("change", (e) => levelInput(e, true));

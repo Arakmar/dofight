@@ -973,7 +973,7 @@ describe("a spell's sheet at the card's level (owner, 2026-12-12)", () => {
     const sheet = dom(renderSpellSheet(fiery, everyIcon, at));
     expect(rows(sheet)[0]).toContain("132 à 153 dommages Feu · critique 166 à 187");
     expect((sheet.querySelector(".eff span[title]")?.getAttribute("title") ?? "").replace(/[  ]/g, " ")).toBe("Base : 46 à 54");
-    expect(rows(sheet)[1]).toContain(`${10 + Math.floor(10 * 320 / 100) + 3} dommages Air (critique)`);
+    expect(rows(sheet)[1]).toContain(`${10 + Math.floor(10 * 320 / 100) + 3 + 7} dommages Air (critique)`);
   });
 
   it("is today's sheet with the setting off, or opened from no card", () => {
@@ -983,5 +983,19 @@ describe("a spell's sheet at the card's level (owner, 2026-12-12)", () => {
       expect(rows(sheet)[0]).not.toContain("critique");
       expect(sheet.querySelector(".eff span[title]")).toBeNull();
     }
+  });
+});
+
+describe("critical-only lines and what they cast (review, 2026-12-12)", () => {
+  it("draws the lines a critical-only line casts under it", () => {
+    const combat = { str: 0, int: 0, cha: 0, agi: 0, power: 0, fixed: 0, heal: 0, crit: 0, flat: { n: 0, e: 0, f: 0, w: 0, a: 0 } };
+    const glyph = spell({
+      id: 1, name: "Blyphe", effects: [{ text: "10 dommages Feu", icon: 7, dispellable: false, n: [10, 10], k: "d", el: "f" }],
+      critEffects: [{ text: "Pose un glyphe (4 tours)", icon: 44, dispellable: false, then: [{ text: "20 dommages Feu", icon: 7, dispellable: false }] }],
+    });
+    const sheet = dom(renderSpellSheet(glyph, everyIcon, { combat: { combat, level: 50, flatMult: 1, finalMult: 1 }, computed: true }));
+    const texts = [...sheet.querySelectorAll(".eff")].map((r) => r.textContent ?? "");
+    expect(texts.some((t) => t.includes("20 dommages Feu"))).toBe(true);
+    expect(sheet.querySelector(".eff.sub")).not.toBeNull();
   });
 });

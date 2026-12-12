@@ -40,18 +40,21 @@ const LEAD = /^(-?)(\d+)(?:( à | to )-?(\d+))?/;
 /** A line's text at the card's level: the computed numbers in the game's words, the element named for a best or
  * worst element line, its critical numbers after it, and its base numbers for the tooltip. Today's text, untouched,
  * when the setting is off, when no level is sure, or for a line the formula does not cover. */
-export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolean): { text: string; base?: string } {
+export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolean, critical = false): { text: string; base?: string } {
   if (!computed || !at || !e.n || !e.k) return { text: e.text };
   const lead = LEAD.exec(e.text);
   if (!lead || Number(lead[2]) !== e.n[0] || (lead[4] !== undefined && Number(lead[4]) !== e.n[1])) return { text: e.text };
   const sign = lead[1];
-  const between = lead[3] ?? (/^\d+ to /.test(e.text) ? " to " : " à ");
-  const range = ([lo, hi]: [number, number], critical: boolean) => {
-    const a = computeNumber(lo, e, at, critical);
-    const b = computeNumber(hi, e, at, critical);
-    return a === b ? `${sign}${a}` : `${sign}${a}${between}${sign}${b}`;
+  // the range's word: the line's own, else the language's (a single value whose critical is a range)
+  const between = lead[3] ?? ` ${t("spell.rangeWord")} `;
+  // the sign once, before the first number, as the game writes it (« -3 à 5 dommages reçus »)
+  const range = ([lo, hi]: [number, number], crit: boolean) => {
+    const a = computeNumber(lo, e, at, crit);
+    const b = computeNumber(hi, e, at, crit);
+    return a === b ? `${sign}${a}` : `${sign}${a}${between}${b}`;
   };
   const named = e.el === "best" || e.el === "worst" ? ` (${t(`element.${elementOf(e.el, at.combat)}` as never)})` : "";
   const crit = e.crit ? ` · ${t("spell.critLine", { n: range(e.crit.n, true) })}` : "";
-  return { text: range(e.n, false) + e.text.slice(lead[0].length) + named + crit, base: t("spell.base", { n: lead[0] }) };
+  // a critical-only line is itself a critical hit: its numbers take the critical fixed damage
+  return { text: range(e.n, critical) + e.text.slice(lead[0].length) + named + crit, base: t("spell.base", { n: lead[0] }) };
 }

@@ -83,3 +83,26 @@ describe("a line's text at the card's level", () => {
     expect(r.base).toBe("Base: 46 to 54");
   });
 });
+
+describe("review fixes (2026-12-12)", () => {
+  it("writes an English critical range with « to », after a single value", () => {
+    setLang("en");
+    const r = lineText(line("11 Neutral damage", { n: [11, 11], k: "d", el: "n", crit: { n: [16, 17] } }), at, true);
+    expect(nb(r.text)).toMatch(/^\d+ Neutral damage · critical \d+ to \d+$/);
+  });
+
+  it("writes a French critical range with « à », after a single value", () => {
+    const r = lineText(line("11 dommages Neutre", { n: [11, 11], k: "d", el: "n", crit: { n: [16, 17] } }), at, true);
+    expect(nb(r.text)).toMatch(/ · critique \d+ à \d+$/);
+  });
+
+  it("adds the critical fixed damage to a critical-only line", () => {
+    const only = line("15 dommages Feu", { n: [15, 15], k: "d", el: "f" });
+    expect(lineText(only, at, true, true).text).toBe(`${15 + Math.floor(15 * 170 / 100) + 15} dommages Feu`);
+  });
+
+  it("keeps the game's single minus on a reduction range", () => {
+    const r = lineText(line("-3 à 5 dommages reçus", { n: [3, 5], k: "r" }), at, true);
+    expect(r.text).toBe(`-${3 + Math.floor(3 * 50 / 20)} à ${5 + Math.floor(5 * 50 / 20)} dommages reçus`);
+  });
+});

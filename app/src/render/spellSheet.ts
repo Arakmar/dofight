@@ -40,7 +40,7 @@ export function renderSpellSheet(
   add(sp.effects, false);
   // the lines only a critical hit has, after the others, when the numbers are computed (owner, 2026-12-12)
   const critOnly = new Set(computed ? (sp.critEffects ?? []) : []);
-  for (const e of critOnly) rows.push({ e, sub: false });
+  add([...critOnly], false); // with what they cast under them
   // effects with different zones: each row draws its own, all at one size (render/spellGrid.ts zoneThumb); a nested
   // effect's zone is never in the big drawing, so it always draws its own
   const thumbs = zonesDiffer(sp.effects);
@@ -59,7 +59,7 @@ export function renderSpellSheet(
           ? ` <small class="insight out" title="${esc(t("spell.outOfSightTip"))}">${navIcon("noSight")}${esc(t("spell.outOfSight"))}</small>`
           : "";
       // its numbers at the card's level, the base in its tooltip (damage.ts)
-      const line = lineText(e, computed ? at!.combat : null, computed);
+      const line = lineText(e, computed ? at!.combat : null, computed, critOnly.has(e));
       const base = line.base ? ` title="${esc(line.base)}"` : "";
       const only = critOnly.has(e) ? ` ${esc(t("spell.critOnly"))}` : "";
       return `<div class="eff${sub ? " sub" : ""}">${img(icon, `spell/effect/${e.icon}.webp`) || "<i></i>"}<span${base}>${when}${esc(line.text)}${only}${sight}</span>${disp}${who}${thumb}</div>`;
