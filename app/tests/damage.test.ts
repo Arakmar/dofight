@@ -45,10 +45,10 @@ describe("the damage formula", () => {
 describe("a line's text at the card's level", () => {
   const fire = line("46 à 54 dommages Feu", { n: [46, 54], k: "d", el: "f" });
 
-  it("writes the computed numbers in the game's words, the base aside", () => {
+  it("writes the computed numbers in the game's words", () => {
     const r = lineText(fire, at, true);
     expect(r.text).toBe("132 à 153 dommages Feu");
-    expect(nb(r.base!)).toBe("Base : 46 à 54");
+    expect(r).toEqual({ text: "132 à 153 dommages Feu" });
   });
 
   it("writes its critical numbers on the same line", () => {
@@ -69,7 +69,6 @@ describe("a line's text at the card's level", () => {
     const r = lineText(line("-8 dommages reçus", { n: [8, 8], k: "r", crit: { n: [10, 10] } }), at, true);
     expect(r.text).toBe("-28 dommages reçus");
     expect(r.crit).toBe("-35");
-    expect(nb(r.base!)).toBe("Base : -8");
   });
 
   it("is today's text when the setting is off, or with no level, or for a line it does not cover", () => {
@@ -84,7 +83,6 @@ describe("a line's text at the card's level", () => {
     const r = lineText(line("46 to 54 Fire damage", { n: [46, 54], k: "d", el: "f", crit: { n: [56, 64] } }), at, true);
     expect(r.text).toBe("132 to 153 Fire damage");
     expect(nb(r.crit!)).toBe("166 to 187");
-    expect(r.base).toBe("Base: 46 to 54");
   });
 });
 

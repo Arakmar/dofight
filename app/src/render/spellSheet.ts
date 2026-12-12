@@ -58,9 +58,8 @@ export function renderSpellSheet(
         : e.outOfSight // its twin needs sight, this one does not (Frappe Cardinale's second branch)
           ? ` <small class="insight out" title="${esc(t("spell.outOfSightTip"))}">${navIcon("noSight")}${esc(t("spell.outOfSight"))}</small>`
           : "";
-      // its numbers at the card's level, the base in its tooltip (damage.ts)
+      // its numbers at the card's level (damage.ts)
       const line = lineText(e, computed ? at!.combat : null, computed, critOnly.has(e));
-      const base = line.base ? ` title="${esc(line.base)}"` : "";
       // a critical hit said by the game's critical icon (owner, 2026-12-12), its word when the icons are off
       const critIcon = img(icon, "spell/critical.webp", 'alt=""');
       const critTitle = esc(t("spell.critTitle"));
@@ -68,7 +67,7 @@ export function renderSpellSheet(
         ? ` · ${critIcon ? `<span class="crit" title="${critTitle}">${critIcon}${esc(line.crit)}</span>` : esc(t("spell.critLine", { n: line.crit }))}`
         : "";
       const only = critOnly.has(e) ? (critIcon ? ` <span class="critonly" title="${critTitle}">${critIcon}</span>` : ` ${esc(t("spell.critOnly"))}`) : "";
-      return `<div class="eff${sub ? " sub" : ""}">${img(icon, `spell/effect/${e.icon}.webp`) || "<i></i>"}<span${base}>${when}${esc(line.text)}${crit}${only}${sight}</span>${disp}${who}${thumb}</div>`;
+      return `<div class="eff${sub ? " sub" : ""}">${img(icon, `spell/effect/${e.icon}.webp`) || "<i></i>"}<span>${when}${esc(line.text)}${crit}${only}${sight}</span>${disp}${who}${thumb}</div>`;
     })
     .join("");
   const limits: string[] = [];

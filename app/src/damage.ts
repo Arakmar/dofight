@@ -38,9 +38,10 @@ export function computeNumber(base: number, line: Pick<SpellEffect, "k" | "el">,
 const LEAD = /^(-?)(\d+)(?:( à | to )-?(\d+))?/;
 
 /** A line's text at the card's level: the computed numbers in the game's words, the element named for a best or
- * worst element line, its critical numbers apart, and its base numbers for the tooltip. Today's text, untouched,
+ * worst element line, and its critical numbers apart (no tooltip with the base: the setting off shows it, owner
+ * 2026-12-12). Today's text, untouched,
  * when the setting is off, when no level is sure, or for a line the formula does not cover. */
-export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolean, critical = false): { text: string; crit?: string; base?: string } {
+export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolean, critical = false): { text: string; crit?: string } {
   if (!computed || !at) return { text: e.text };
   // a line the formula does not cover, whose critical only changes its numbers (« -2 PA (1 tour) », « -4 PA »): the
   // critical's leading numbers when both lines start with theirs, else its whole line
@@ -69,6 +70,5 @@ export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolea
   return {
     text: range(e.n, critical) + e.text.slice(lead[0].length) + named,
     ...(e.crit?.n ? { crit: range(e.crit.n, true) } : {}),
-    base: t("spell.base", { n: lead[0] }),
   };
 }

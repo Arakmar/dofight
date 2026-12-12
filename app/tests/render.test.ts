@@ -981,7 +981,7 @@ describe("a spell's sheet at the card's level (owner, 2026-12-12)", () => {
   });
   const rows = (el: Element) => [...el.querySelectorAll(".eff")].map((r) => (r.textContent ?? "").replace(/[  ]/g, " "));
 
-  it("shows the numbers at the card's level, the base in the line's tooltip, the critical-only lines after", () => {
+  it("shows the numbers at the card's level, no tooltip, the critical-only lines after", () => {
     const sheet = dom(renderSpellSheet(fiery, everyIcon, at));
     expect(rows(sheet)[0]).toContain("132 à 153 dommages Feu");
     // the critical numbers after the game's critical icon, not a word (owner, 2026-12-12)
@@ -989,7 +989,8 @@ describe("a spell's sheet at the card's level (owner, 2026-12-12)", () => {
     expect(crit.querySelector("img")?.getAttribute("src")).toBe("icons/spell/critical.webp");
     expect((crit.textContent ?? "").replace(/[\u00a0\u202f]/g, " ").trim()).toBe("166 à 187");
     expect(rows(sheet)[0]).not.toContain("critique");
-    expect((sheet.querySelector(".eff span[title]")?.getAttribute("title") ?? "").replace(/[  ]/g, " ")).toBe("Base : 46 à 54");
+    // no tooltip with the base numbers (owner, 2026-12-12): the setting off shows them
+    expect(sheet.querySelector(".eff > span[title]")).toBeNull();
     expect(rows(sheet)[1]).toContain(`${10 + Math.floor(10 * 320 / 100) + 3 + 7} dommages Air`);
     expect(rows(sheet)[1]).not.toContain("(critique)");
     expect(sheet.querySelectorAll(".eff")[1].querySelector(".critonly img")?.getAttribute("src")).toBe("icons/spell/critical.webp");
