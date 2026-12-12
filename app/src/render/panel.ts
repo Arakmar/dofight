@@ -2,6 +2,7 @@ import { achievementsButton } from "../travel";
 import type { Display, Dungeon, Monster, RoomSummary, Snapshot } from "../types";
 import { frenchSpaces, t } from "../i18n";
 import { esc, escText, prose, type IconUrl } from "./html";
+import type { CardLevel } from "../levels";
 import { icon as navIcon } from "./icons";
 import { renderMechanicChips } from "./mechanic";
 import { renderMonster, renderTags, tagLabel } from "./monster";
@@ -64,6 +65,10 @@ export function renderRoom(
   achievements = false,
   /** A monster with no sub-zone and no dungeon, alone (room.ts `placeless`): its card, no header card. */
   placeless = false,
+  /** The level each card shows (levels.ts), by monster id. */
+  levelOf: (monsterId: number) => CardLevel | undefined = () => undefined,
+  /** In a Songe: the Songes level field on the cards. */
+  songe = false,
 ): string {
   const achv = achievements ? achievementsButton() : "";
   // the name and its level on one line; « Succès » (left) and the way there (right) on the next, the way there on
@@ -89,7 +94,7 @@ export function renderRoom(
   const shown = monsters.filter((m) => !hidden(m) || m.id === pinned).map((m) => (!d && m.adventure ? { ...m, ...m.adventure } : m));
   const ordered = [...shown].sort((a, b) => Number(b.boss) - Number(a.boss) || KIND_RANK[a.kind ?? "normal"] - KIND_RANK[b.kind ?? "normal"]);
   const card = (m: Monster, summon?: { of: string }, summons?: number[]) =>
-    renderMonster(m, s.spells, cardIn(s, summary, monsters, m.id), show, icon, isOpen(m.id), s.vocabulary, counts?.get(m.id), summon, summons, s.mechanics, s.bossAchievements?.get(m.id));
+    renderMonster(m, s.spells, cardIn(s, summary, monsters, m.id), show, icon, isOpen(m.id), s.vocabulary, counts?.get(m.id), summon, summons, s.mechanics, s.bossAchievements?.get(m.id), levelOf(m.id), songe);
   // a boss's key summons (« bossSummons ») come right under it, as part of its fight
   const listed = new Set(ordered.map((m) => m.id));
   const summonsOf = (m: Monster) =>

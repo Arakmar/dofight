@@ -1,5 +1,6 @@
 import { frenchSpaces, getLang, kindName, t, type Key } from "../i18n";
 import { levelRange } from "../search";
+import { cardStats, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
 import type { Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
 import { renderMechanicChips } from "./mechanic";
 import { SHOW_DEDUCTIONS } from "../report";
@@ -45,6 +46,10 @@ export function renderMonster(
   mechanics?: Map<string, Mechanic>,
   /** Its own challenge achievements (an anomaly boss: no dungeon to hold them): the « Succès » button on its card. */
   achievements?: Achievement[],
+  /** The level its stats are shown at (levels.ts); by default its top grade. */
+  at?: CardLevel,
+  /** In a Songe: the Songes level field. */
+  songe = false,
 ): string {
   const parts: string[] = [];
   const kind = summon ? t("monster.summonOf") : kindTag(m.kind ?? "normal");
@@ -68,26 +73,8 @@ export function renderMonster(
   const phaseSpan = thresholds.length
     ? `<span class="phase">${img(icon, "badges/phase.webp")}${esc(t("monster.phases"))}</span>`
     : "";
-  if (show.details) {
-    parts.push(
-      `<div class="lvl stats"><span>${m.boss ? `${t("monster.boss")} · ` : ""}${levelRange(m)}</span>` +
-        `<span>${img(icon, "hud/health.webp") || `${t("monster.hp")} `}${range(m.hpMin, m.hpMax)}</span>${phaseSpan}` +
-        `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${m.mp}</span>` +
-        // its initiative, after the MP, the game's icon (owner, 2026-12-12); its name for screen readers, no tooltip
-        `<span aria-label="${esc(t("monster.initiative"))} ${range(m.initMin, m.initMax)}">${img(icon, "hud/initiative.webp") || `${t("monster.initiative")} `}${range(m.initMin, m.initMax)}</span></div>`,
-    );
-  }
-  if (show.resistances) {
-    parts.push(
-      // no tooltip: the element's icon says it (owner, 2026-12-08); its name stays for screen readers
-      `<div class="resrow">${ELEMENTS.map(([k, file]) => {
-        const v = m.res[k] ?? 0;
-        const label = t(`element.${k}` as Key);
-        const ic = img(icon, `characteristics/resper_${file}.webp`) || `${label} `;
-        return `<span class="r${v < 0 ? " neg" : v === 0 ? " zero" : ""}" aria-label="${esc(t("monster.resistance", { element: label }))} ${v} %">${ic}${v} %</span>`;
-      }).join("")}</div>`,
-    );
-  }
+  const stats = renderStats(m, at, songe, icon, show, phaseSpan);
+  if (stats) parts.push(stats);
   // the states it keeps the whole fight (Indéplaçable, Lourd…), from the game data: a line of their own before the
   // badges, the game's icon and name, its description on hover (owner, 2026-11-27)
   if (m.states?.length) {
@@ -172,10 +159,52 @@ export function passiveSpell(m: Monster, spells: Map<number, Spell>): Spell | nu
 /** The preview shown beside the panel when a folded monster is hovered: its whole card, as it reads unfolded (its
  * numbers, resistances, badges, summary and spells; owner, 2026-11-26: the badges alone left the spells out). The
  * chevron is hidden there (styles.css `.mob.peek`). */
-export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: MonsterSummary | undefined, show: Display, icon: IconUrl, vocab: Vocabulary): string {
-  const card = renderMonster(m, spells, summary, show, icon, true, vocab);
+export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: MonsterSummary | undefined, show: Display, icon: IconUrl, vocab: Vocabulary, at?: CardLevel, songe = false): string {
+  const card = renderMonster(m, spells, summary, show, icon, true, vocab, undefined, undefined, undefined, undefined, undefined, at, songe);
   // a preview cannot be clicked (the pointer never reaches it): « + N autres sorts » comes unfolded
   return card.replace(/^<div class="mob\b/, '<div class="mob peek').replace(/<details class="spmore"/g, '<details class="spmore" open');
+}
+
+/** The card's stats at its level (the level line, HP, AP, MP, initiative) and its resistances, in one node that is
+ * redrawn in place when the level changes. A monster with two grades or more has a slider over them; in a Songe a
+ * field takes any level from 50 to 9,999 (levels.ts). With no sure level, today's ranges (owner, 2026-12-12). */
+export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolean, icon: IconUrl, show: Display, phaseSpan = ""): string {
+  const grades = m.grades ?? [];
+  const now = cardStats(m, at);
+  const parts: string[] = [];
+  if (show.details) {
+    const top = grades.length - 1;
+    const at_ = grades.findIndex((g) => g.level === now?.level);
+    const slider = grades.length > 1
+      ? `<input type="range" class="lvlslider" min="0" max="${top}" step="1" value="${at_ < 0 ? top : at_}" data-monster="${m.id}" aria-label="${esc(t("monster.levelSlider"))}">`
+      : "";
+    const songeLevel = at?.kind === "songe" ? at.level : null;
+    const level = songe
+      ? `<label class="songelvl">${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label>`
+      : now ? t("monster.level", { level: now.level }) : levelRange(m);
+    const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
+    const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
+    parts.push(
+      `<div class="lvl stats">${slider}<span>${m.boss ? `${t("monster.boss")} · ` : ""}${level}</span>` +
+        `<span>${img(icon, "hud/health.webp") || `${t("monster.hp")} `}${hp}</span>${phaseSpan}` +
+        `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${now?.ap ?? m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${now?.mp ?? m.mp}</span>` +
+        // its initiative, after the MP, the game's icon (owner, 2026-12-12); its name for screen readers, no tooltip
+        `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "hud/initiative.webp") || `${t("monster.initiative")} `}${init}</span></div>`,
+    );
+  }
+  if (show.resistances) {
+    const res = now?.res ?? m.res;
+    parts.push(
+      // no tooltip: the element's icon says it (owner, 2026-12-08); its name stays for screen readers
+      `<div class="resrow">${ELEMENTS.map(([k, file]) => {
+        const v = res[k] ?? 0;
+        const label = t(`element.${k}` as Key);
+        const ic = img(icon, `characteristics/resper_${file}.webp`) || `${label} `;
+        return `<span class="r${v < 0 ? " neg" : v === 0 ? " zero" : ""}" aria-label="${esc(t("monster.resistance", { element: label }))} ${v} %">${ic}${v} %</span>`;
+      }).join("")}</div>`,
+    );
+  }
+  return parts.length ? `<div class="lvlstats" data-monster="${m.id}">${parts.join("")}</div>` : "";
 }
 
 /** Tags from the vocabulary as badges: danger, then tip, then mechanic; unknown ids skipped; "" when none shown. */

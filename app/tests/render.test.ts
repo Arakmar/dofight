@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { phaseThresholds, renderMonster, renderPeek, renderTags } from "../src/render/monster";
+import { phaseThresholds, renderMonster, renderPeek, renderStats, renderTags } from "../src/render/monster";
+import type { CardLevel } from "../src/levels";
 import { renderRoom } from "../src/render/panel";
 import { renderTrip } from "../src/travel";
 import { renderSpellSheet } from "../src/render/spellSheet";
@@ -770,5 +771,81 @@ describe("a badge with an ordinal", () => {
     const pieces = [...tag.childNodes].filter((n) => n.nodeType === 3 ? n.textContent!.trim() : !(n as Element).matches(".sr-only, img, .dot"));
     expect(pieces).toHaveLength(1);
     expect(plain(pieces[0].textContent)).toContain("dès son 4e tour");
+  });
+});
+
+describe("the card at one level (owner, 2026-12-12)", () => {
+  const s = makeSnapshot();
+  const norm = (el: Element | null) => (el?.textContent ?? "").replace(/[  ]/g, " ");
+  const g = (level: number, hp: number, init: number, n: number) => ({ level, hp, init, ap: 7, mp: 3, res: { n, e: 0, f: 0, w: 0, a: 0 } });
+  const abra = monster({
+    id: 47, name: "Abraknyde", levelMin: 38, levelMax: 50, hpMin: 440, hpMax: 690, initMin: 600, initMax: 840,
+    grades: [g(38, 440, 600, 4), g(41, 500, 660, 8), g(44, 560, 720, 12), g(47, 630, 780, 16), g(50, 690, 840, 20)],
+  });
+  const scale = {
+    level: 30, hp: 280, initBonus: 0, ap: 5, mp: 4, res: { n: 5, e: 0, f: 0, w: 0, a: 0 },
+    ratios: { hp: 1.1, str: 1.50679, int: 1.50679, cha: 1.50679, agi: 1.50679, wis: 1.130093, power: 0.012557 },
+  };
+  const card = (m: typeof abra, at?: CardLevel, songe = false) =>
+    dom(renderMonster(m, s.spells, { tags: [] }, ALL, everyIcon, true, VOCAB, undefined, undefined, undefined, undefined, undefined, at, songe));
+
+  it("shows the top grade by default, one value each", () => {
+    const c = card(abra);
+    expect(norm(c.querySelector(".stats"))).toContain("690");
+    expect(norm(c.querySelector(".stats"))).toContain("840");
+    expect(norm(c.querySelector(".stats"))).not.toContain("–");
+    expect(norm(c.querySelector(".stats"))).toContain("Niv. 50");
+    expect((c.querySelector(".lvlslider") as HTMLInputElement).value).toBe("4");
+    expect(norm(c.querySelector(".resrow"))).toContain("20 %");
+  });
+
+  it("shows the grade picked", () => {
+    const c = card(abra, { kind: "grade", level: 44 });
+    expect(norm(c.querySelector(".stats"))).toContain("560");
+    expect(norm(c.querySelector(".stats"))).toContain("720");
+    expect(norm(c.querySelector(".stats"))).toContain("Niv. 44");
+    expect((c.querySelector(".lvlslider") as HTMLInputElement).value).toBe("2");
+    expect(norm(c.querySelector(".resrow"))).toContain("12 %");
+  });
+
+  it("has no slider for a monster with one grade, or none, and keeps today's ranges without grades", () => {
+    expect(card({ ...abra, grades: [g(50, 690, 840, 20)] }).querySelector(".lvlslider")).toBeNull();
+    const none = card({ ...abra, grades: undefined });
+    expect(none.querySelector(".lvlslider")).toBeNull();
+    expect(norm(none.querySelector(".stats"))).toContain("440 – 690");
+  });
+
+  it("shows a Songes level in its field, and the ranges when none was read", () => {
+    const c = card({ ...abra, scale }, { kind: "songe", level: 60 }, true);
+    const field = c.querySelector(".songelvl input") as HTMLInputElement;
+    expect(field.value).toBe("60");
+    expect(norm(c.querySelector(".songelvl"))).toContain("Niv.");
+    expect(norm(c.querySelector(".stats"))).toContain("3 600");
+    const unread = card({ ...abra, scale }, { kind: "songe", level: null }, true);
+    expect((unread.querySelector(".songelvl input") as HTMLInputElement).value).toBe("");
+    expect(norm(unread.querySelector(".stats"))).toContain("440 – 690");
+  });
+
+  it("shows the level read, its field off, and the ranges for a monster the game does not scale", () => {
+    const c = card(abra, { kind: "songe", level: 60 }, true);
+    const field = c.querySelector(".songelvl input") as HTMLInputElement;
+    expect(field.value).toBe("60");
+    expect(field.disabled).toBe(true);
+    expect(norm(c.querySelector(".stats"))).toContain("440 – 690");
+  });
+
+  it("draws the Aventure grades in an open sub-area", () => {
+    const m = { ...abra, adventure: { levelMin: 10, levelMax: 12, hpMin: 40, hpMax: 46, initMin: 100, initMax: 109, ap: 6, mp: 2, res: abra.res, spellIds: [], grades: [g(10, 40, 100, 1), g(12, 46, 109, 2)] } };
+    const room = dom(renderRoom(null, [m], undefined, s, ALL, everyIcon, "Zone"));
+    expect((room.querySelector(".lvlslider") as HTMLInputElement).max).toBe("1");
+    expect(norm(room.querySelector(".stats"))).toContain("46");
+  });
+
+  it("draws the stats on their own, to be replaced in place", () => {
+    const html = renderStats(abra, { kind: "grade", level: 41 }, false, everyIcon, ALL);
+    const el = dom(html).firstElementChild!;
+    expect(el.classList.contains("lvlstats")).toBe(true);
+    expect(el.getAttribute("data-monster")).toBe("47");
+    expect(norm(el)).toContain("500");
   });
 });
