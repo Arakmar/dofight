@@ -64,16 +64,7 @@ export function renderMonster(
   const achv = achievements?.length ? achievementsButton(m.id) : "";
   parts.push(`<div class="mh" role="button" tabindex="0" aria-expanded="${open}">${thumb}<span class="mtitle"><span class="mline"><span class="mname">${esc(m.name)}</span>${count && count > 1 ? `<small class="mcount">×${count}</small>` : ""}${achv}</span>${kind ? `<small class="mkind"${kindTitle}>${esc(kind)}</small>` : ""}</span>${cue}<span class="chev" aria-hidden="true">${navIcon("chevron")}</span></div>`);
   if (!open) return `<div class="${cls}" data-monster="${m.id}"${more} data-open="false">${parts.join("")}</div>`;
-  // its phases: HP thresholds only (a « Change de phase » badge with percentages), beside its HP with the yellow heart,
-  // « P1 75 % - P2 50 % - P3 25 % » on hover (owner, 2026-11-19: a phase is an HP threshold; a change on an event
-  // stays a badge)
-  const isPhase = (tag: Tag) => tag.id === "phase" && phaseThresholds([tag.param ?? ""]).length > 0;
-  const phases = (summary?.tags ?? []).filter(isPhase).map((tag) => tag.param ?? "");
-  const thresholds = phaseThresholds(phases);
-  const phaseSpan = thresholds.length
-    ? `<span class="phase">${img(icon, "badges/phase.webp")}${esc(t("monster.phases"))}</span>`
-    : "";
-  const stats = renderStats(m, at, songe, icon, show, phaseSpan);
+  const stats = renderStats(m, at, songe, icon, show, summary);
   if (stats) parts.push(stats);
   // the states it keeps the whole fight (Indéplaçable, Lourd…), from the game data: a line of their own before the
   // badges, the game's icon and name, its description on hover (owner, 2026-11-27)
@@ -168,7 +159,15 @@ export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: Mons
 /** The card's stats at its level (the level line, HP, AP, MP, initiative) and its resistances, in one node that is
  * redrawn in place when the level changes. A monster with two grades or more has a slider over them; in a Songe a
  * field takes any level from 50 to 9,999 (levels.ts). With no sure level, today's ranges (owner, 2026-12-12). */
-export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolean, icon: IconUrl, show: Display, phaseSpan = ""): string {
+export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolean, icon: IconUrl, show: Display, summary?: MonsterSummary): string {
+  // its phases: HP thresholds only (a « Change de phase » badge with percentages), beside its HP with the yellow heart,
+  // « P1 75 % - P2 50 % - P3 25 % » on hover (owner, 2026-11-19: a phase is an HP threshold; a change on an event
+  // stays a badge)
+  const isPhase = (tag: Tag) => tag.id === "phase" && phaseThresholds([tag.param ?? ""]).length > 0;
+  const thresholds = phaseThresholds((summary?.tags ?? []).filter(isPhase).map((tag) => tag.param ?? ""));
+  const phaseSpan = thresholds.length
+    ? `<span class="phase">${img(icon, "badges/phase.webp")}${esc(t("monster.phases"))}</span>`
+    : "";
   const grades = m.grades ?? [];
   const now = cardStats(m, at);
   const parts: string[] = [];
@@ -205,6 +204,29 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
     );
   }
   return parts.length ? `<div class="lvlstats" data-monster="${m.id}">${parts.join("")}</div>` : "";
+}
+
+/** Redraws a card's stats (`node`, a « .lvlstats ») from renderStats' new HTML, in place: every part is replaced but
+ * the one holding a control (the slider, the Songes field), which stays the same element, so a drag or the typing
+ * goes on. The two renderings of one monster have the same parts. */
+export function patchStats(node: HTMLElement, html: string): void {
+  const holder = node.ownerDocument.createElement("div");
+  holder.innerHTML = html;
+  const fresh = holder.firstElementChild as HTMLElement | null;
+  if (!fresh) return;
+  const swap = (old: HTMLElement, next: HTMLElement) => {
+    const a = [...old.children] as HTMLElement[];
+    const b = [...next.children] as HTMLElement[];
+    if (a.length !== b.length) return old.replaceWith(next);
+    a.forEach((child, i) => {
+      if (child.matches("input") || child.querySelector("input")) return;
+      child.replaceWith(b[i]);
+    });
+  };
+  const a = [...node.children] as HTMLElement[];
+  const b = [...fresh.children] as HTMLElement[];
+  if (a.length !== b.length) return node.replaceWith(fresh);
+  a.forEach((part, i) => (part.querySelector("input") ? swap(part, b[i]) : part.replaceWith(b[i])));
 }
 
 /** Tags from the vocabulary as badges: danger, then tip, then mechanic; unknown ids skipped; "" when none shown. */

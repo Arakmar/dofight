@@ -45,3 +45,10 @@ export function cardStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | 
   if (at.level === null || !m.scale) return null;
   return songeStats(m.scale, Math.min(SONGE_MAX, Math.max(SONGE_MIN, at.level)));
 }
+
+/** What the player typed in the Songes field: a level within the Songes ones, null when it is no number. */
+export function clampSonge(text: string): number | null {
+  const n = Number(text.trim());
+  if (!text.trim() || !Number.isFinite(n)) return null;
+  return Math.min(SONGE_MAX, Math.max(SONGE_MIN, Math.round(n)));
+}

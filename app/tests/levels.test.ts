@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardStats, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
+import { cardStats, clampSonge, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
 import type { Grade, Scale } from "../src/types";
 
 // the Bouftou (101): reference grade level 30, 280 HP, 5 AP, 4 MP, no initiative bonus
@@ -42,5 +42,11 @@ describe("a card's stats at its level", () => {
   it("is nothing for a monster without grades", () => {
     expect(cardStats({}, undefined)).toBeNull();
     expect(cardStats({ grades: [] }, undefined)).toBeNull();
+  });
+});
+
+describe("the Songes field", () => {
+  it("takes a number within the Songes levels, nothing otherwise", () => {
+    expect(["", "abc", "12", "60", "20000", "60.6"].map(clampSonge)).toEqual([null, null, 50, 60, 9999, 61]);
   });
 });

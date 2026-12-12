@@ -16,7 +16,7 @@ import { initialState, step, type Action, type DirectorState } from "./screen/di
 import { readFight, type BarState } from "./screen/fight";
 import { parseHeader } from "./screen/header";
 import { locate, roomsOfDungeon } from "./screen/locate";
-import { lineName, nameIndex, readGroups } from "./screen/songe";
+import { lineName, nameIndex, readGroups, songeLevels } from "./screen/songe";
 import { inDream } from "./screen/dream";
 import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind } from "./screen/status";
 import type { OcrLine } from "./screen/ocr";
@@ -37,7 +37,8 @@ import { englishReading, englishView, frenchRoom, loadEnglish, zoneName, type En
 import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
-import { renderPeek } from "./render/monster";
+import { patchStats, renderPeek, renderStats } from "./render/monster";
+import { clampSonge, SONGE_MAX, SONGE_MIN, type CardLevel } from "./levels";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
 import { scrollbarsWhileScrolling } from "./scrollbars";
@@ -152,6 +153,10 @@ let room: Room | null = null;
 let results: Result[] = [];
 // rows whose open/closed state differs from the "Détails" button (cleared when the button is used)
 const flipped = new Set<number>();
+// the level each card shows (levels.ts), by monster id: set by its slider or its Songes field, or by the levels read
+// on a Songe's group tooltip; it belongs to the room it was set in (owner, 2026-12-12)
+const levels = new Map<number, CardLevel>();
+let levelsRoom: Room | null = null;
 // a monster is open by default when « Déplier tous les monstres » is on, and a boss always is (like the settings'
 // example); a click flips that, one row at a time
 // (while « Chercher dans la liste » filters it, the monsters that match are open: the match shows)
@@ -256,7 +261,11 @@ function roomHtml(r: Room): string {
     if (special) accessShown = { title: v.title, pa, trip: to };
     trip = renderTrip(to, { special });
   }
-  return renderRoom(v.dungeon, v.monsters, summaryOf(r), view, show, iconResolver(view), v.title, isOpen, v.pinned, v.counts, trip, !!r.empty, achievements, !!r.placeless);
+  if (r !== levelsRoom) {
+    levels.clear();
+    levelsRoom = r;
+  }
+  return renderRoom(v.dungeon, v.monsters, summaryOf(r), view, show, iconResolver(view), v.title, isOpen, v.pinned, v.counts, trip, !!r.empty, achievements, !!r.placeless, (id) => levels.get(id), wasDreaming);
 }
 
 /* ---------- « Songe » mode: the monster groups hovered on the map ---------- */
@@ -335,7 +344,8 @@ function songeTick(lines: OcrLine[]): void {
     counts.set(monster.id, (counts.get(monster.id) ?? 0) + count);
   }
   // the level belongs to the signature: two groups of the same monsters at different levels are not the same reading
-  const signature = `${groups.map((g) => g.level ?? "?").join("+")} ${monsters.map((m) => `${m.id}x${counts.get(m.id)}`).join(",")}`;
+  const read = songeLevels(groups);
+  const signature = `${groups.map((g) => g.level ?? "?").join("+")} ${monsters.map((m) => `${m.id}x${counts.get(m.id)}@${read.get(m.id) ?? "?"}`).join(",")}`;
   if (signature === songeSignature && room === songeRoom) return;
   songeSignature = signature;
   const title = groups.length > 1 ? t("songe.titleMany") : groups[0].level !== null ? t("songe.title", { level: groups[0].level }) : t("songe.titleNoLevel");
@@ -343,6 +353,14 @@ function songeTick(lines: OcrLine[]): void {
   diag("songe", `${groups.map((g) => `level ${g.level ?? "?"}`).join(" + ")}: ${monsters.map((m) => `${m.name}×${counts.get(m.id)}`).join(", ")}`);
   room = songeRoom;
   flipped.clear();
+  // each card at the level read for its monster: in a Songe, any level (the scaling); outside one (Songe mode on in
+  // the world), a level is a grade's, kept only when it is one of the monster's
+  levels.clear();
+  levelsRoom = songeRoom;
+  for (const [id, level] of read) {
+    if (wasDreaming) levels.set(id, { kind: "songe", level });
+    else if (level !== null && snap.monsters.get(id)?.grades?.some((g) => g.level === level)) levels.set(id, { kind: "grade", level });
+  }
   showRoom();
 }
 
@@ -982,7 +1000,7 @@ function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: re
   const v = view ?? snap;
   const m = v.monsters.get(id);
   const summary = cardIn(v, roomSummary, here, id);
-  const html = m ? renderPeek(m, v.spells, summary, settings, iconResolver(v), v.vocabulary) : "";
+  const html = m ? renderPeek(m, v.spells, summary, settings, iconResolver(v), v.vocabulary, levels.get(id), wasDreaming) : "";
   if (!html) return hidePeek();
   void toSide({ token: ++peekToken, html });
 }
@@ -1181,6 +1199,40 @@ $("room").addEventListener("pointerdown", (e) => {
 });
 // a click (or Enter) on a mechanic's chip or a spell pins its sheet beside the panel, even with the hover preview
 // off; a second click closes it
+/** A card's level changed (its slider, or its Songes field): its stats are drawn again in place, the list is not
+ * (the slider keeps the pointer, the list its scroll). */
+function levelInput(e: Event, commit: boolean): void {
+  const input = e.target as HTMLInputElement;
+  const slider = input.classList.contains("lvlslider");
+  if (!slider && !input.closest(".songelvl")) return;
+  if (!snap || !room) return;
+  const v = view ?? snap;
+  const id = Number(input.dataset.monster);
+  const found = v.monsters.get(id);
+  if (!found) return;
+  // in an open sub-area a La Source monster is its Aventure self, as the panel draws it (panel.ts renderRoom)
+  const m = !room.dungeon && found.adventure ? { ...found, ...found.adventure } : found;
+  if (slider) {
+    const grade = m.grades?.[Number(input.value)];
+    if (!grade) return;
+    levels.set(id, { kind: "grade", level: grade.level });
+  } else {
+    const typed = Number(input.value);
+    // typing « 6 » on the way to « 60 »: the stats follow a level within the Songes ones; the field is set right
+    // when it is left (change)
+    if (!commit && !(typed >= SONGE_MIN && typed <= SONGE_MAX)) return;
+    const level = clampSonge(input.value);
+    levels.set(id, { kind: "songe", level });
+  }
+  const node = input.closest<HTMLElement>(".lvlstats");
+  if (!node) return;
+  // the control itself stays: the drag goes on, the field keeps the typing
+  patchStats(node, renderStats(m, levels.get(id), wasDreaming, iconResolver(v), settings, cardIn(v, summaryOf(room), room.monsters, id)));
+  if (commit && !slider) input.value = String(levels.get(id)?.level ?? "");
+}
+$("room").addEventListener("input", (e) => levelInput(e, false));
+$("room").addEventListener("change", (e) => levelInput(e, true));
+
 $("room").addEventListener("click", (e) => {
   const access = (e.target as HTMLElement).closest<HTMLElement>("#room .access");
   if (access) {

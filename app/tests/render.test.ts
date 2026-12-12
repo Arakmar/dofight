@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { phaseThresholds, renderMonster, renderPeek, renderStats, renderTags } from "../src/render/monster";
+import { patchStats, phaseThresholds, renderMonster, renderPeek, renderStats, renderTags } from "../src/render/monster";
 import type { CardLevel } from "../src/levels";
 import { renderRoom } from "../src/render/panel";
 import { renderTrip } from "../src/travel";
@@ -847,5 +847,23 @@ describe("the card at one level (owner, 2026-12-12)", () => {
     expect(el.classList.contains("lvlstats")).toBe(true);
     expect(el.getAttribute("data-monster")).toBe("47");
     expect(norm(el)).toContain("500");
+  });
+});
+
+describe("a card's stats redrawn in place", () => {
+  const g = (level: number, hp: number) => ({ level, hp, init: hp, ap: 7, mp: 3, res: { n: level, e: 0, f: 0, w: 0, a: 0 } });
+  const m = monster({ id: 47, name: "Abraknyde", grades: [g(38, 440), g(44, 560), g(50, 690)] });
+
+  it("keeps the very control the player is moving, and updates the rest", () => {
+    const host = dom(renderStats(m, undefined, false, everyIcon, ALL));
+    document.body.append(host);
+    const node = host.querySelector<HTMLElement>(".lvlstats")!;
+    const slider = node.querySelector(".lvlslider") as HTMLInputElement;
+    patchStats(node, renderStats(m, { kind: "grade", level: 44 }, false, everyIcon, ALL));
+    expect(host.querySelector(".lvlslider")).toBe(slider);
+    expect(host.querySelector(".stats")!.textContent).toContain("560");
+    expect(host.querySelector(".stats")!.textContent).toContain("Niv. 44");
+    expect(host.querySelector(".resrow")!.textContent).toContain("44 %");
+    host.remove();
   });
 });
