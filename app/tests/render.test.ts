@@ -911,3 +911,25 @@ describe("grades at one level, and the Songes field kept true (review, 2026-12-1
     host.remove();
   });
 });
+
+describe("the hover preview at one level", () => {
+  const s = makeSnapshot();
+  const norm = (el: Element | null) => (el?.textContent ?? "").replace(/[  ]/g, " ");
+  const g = (level: number, hp: number) => ({ level, hp, init: hp, ap: 7, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } });
+  const scale = {
+    level: 30, hp: 280, initBonus: 0, ap: 5, mp: 4, res: { n: 5, e: 0, f: 0, w: 0, a: 0 },
+    ratios: { hp: 1.1, str: 1.50679, int: 1.50679, cha: 1.50679, agi: 1.50679, wis: 1.130093, power: 0.012557 },
+  };
+  const abra = monster({ id: 47, name: "Abraknyde", grades: [g(38, 440), g(44, 560), g(50, 690)], scale });
+
+  it("writes the level, with no control the pointer could never reach", () => {
+    const peek = dom(renderPeek(abra, s.spells, { tags: [] }, ALL, everyIcon, VOCAB, { kind: "grade", index: 1 }));
+    expect(peek.querySelector("input")).toBeNull();
+    expect(norm(peek.querySelector(".stats"))).toContain("Niv. 44");
+    expect(norm(peek.querySelector(".stats"))).toContain("560");
+    const songe = dom(renderPeek(abra, s.spells, { tags: [] }, ALL, everyIcon, VOCAB, { kind: "songe", level: 60 }, true));
+    expect(songe.querySelector("input")).toBeNull();
+    expect(norm(songe.querySelector(".stats"))).toContain("Niv. 60");
+    expect(norm(songe.querySelector(".stats"))).toContain("3 600");
+  });
+});

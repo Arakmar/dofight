@@ -50,6 +50,8 @@ export function renderMonster(
   at?: CardLevel,
   /** In a Songe: the Songes level field. */
   songe = false,
+  /** The slider and the field: not in the hover preview, which the pointer never reaches. */
+  controls = true,
 ): string {
   const parts: string[] = [];
   const kind = summon ? t("monster.summonOf") : kindTag(m.kind ?? "normal");
@@ -64,7 +66,7 @@ export function renderMonster(
   const achv = achievements?.length ? achievementsButton(m.id) : "";
   parts.push(`<div class="mh" role="button" tabindex="0" aria-expanded="${open}">${thumb}<span class="mtitle"><span class="mline"><span class="mname">${esc(m.name)}</span>${count && count > 1 ? `<small class="mcount">×${count}</small>` : ""}${achv}</span>${kind ? `<small class="mkind"${kindTitle}>${esc(kind)}</small>` : ""}</span>${cue}<span class="chev" aria-hidden="true">${navIcon("chevron")}</span></div>`);
   if (!open) return `<div class="${cls}" data-monster="${m.id}"${more} data-open="false">${parts.join("")}</div>`;
-  const stats = renderStats(m, at, songe, icon, show, summary);
+  const stats = renderStats(m, at, songe, icon, show, summary, controls);
   if (stats) parts.push(stats);
   // the states it keeps the whole fight (Indéplaçable, Lourd…), from the game data: a line of their own before the
   // badges, the game's icon and name, its description on hover (owner, 2026-11-27)
@@ -151,7 +153,7 @@ export function passiveSpell(m: Monster, spells: Map<number, Spell>): Spell | nu
  * numbers, resistances, badges, summary and spells; owner, 2026-11-26: the badges alone left the spells out). The
  * chevron is hidden there (styles.css `.mob.peek`). */
 export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: MonsterSummary | undefined, show: Display, icon: IconUrl, vocab: Vocabulary, at?: CardLevel, songe = false): string {
-  const card = renderMonster(m, spells, summary, show, icon, true, vocab, undefined, undefined, undefined, undefined, undefined, at, songe);
+  const card = renderMonster(m, spells, summary, show, icon, true, vocab, undefined, undefined, undefined, undefined, undefined, at, songe, false);
   // a preview cannot be clicked (the pointer never reaches it): « + N autres sorts » comes unfolded
   return card.replace(/^<div class="mob\b/, '<div class="mob peek').replace(/<details class="spmore"/g, '<details class="spmore" open');
 }
@@ -159,7 +161,7 @@ export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: Mons
 /** The card's stats at its level (the level line, HP, AP, MP, initiative) and its resistances, in one node that is
  * redrawn in place when the level changes. A monster with two grades or more has a slider over them; in a Songe a
  * field takes any level from 50 to 9,999 (levels.ts). With no sure level, today's ranges (owner, 2026-12-12). */
-export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolean, icon: IconUrl, show: Display, summary?: MonsterSummary): string {
+export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolean, icon: IconUrl, show: Display, summary?: MonsterSummary, controls = true): string {
   // its phases: HP thresholds only (a « Change de phase » badge with percentages), beside its HP with the yellow heart,
   // « P1 75 % - P2 50 % - P3 25 % » on hover (owner, 2026-11-19: a phase is an HP threshold; a change on an event
   // stays a badge)
@@ -174,7 +176,7 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
   if (show.details) {
     // the grade shown (by its place: several grades often share a level), else the default one
     const index = at?.kind === "grade" ? at.index : defaultGrade(grades);
-    const slider = grades.length > 1
+    const slider = controls && grades.length > 1
       ? `<input type="range" class="lvlslider" min="0" max="${grades.length - 1}" step="1" value="${index}" data-monster="${m.id}" aria-label="${esc(t("monster.levelSlider"))}">`
       : "";
     // its level, and which grade when others share it (« Niv. 60 · grade 2 »: the level alone would not move)
@@ -183,7 +185,11 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
     const songeLevel = at?.kind === "songe" ? at.level : null;
     // in a Songe, the field holds a Songes level; a grade shown is written beside it, the field empty (the two never
     // disagree)
-    const level = songe
+    // without controls (the preview) a Songes level is written as a level
+    const written = gradeLevel || (now && at?.kind === "songe" ? t("monster.level", { level: now.level }) : levelRange(m));
+    const level = !controls
+      ? written
+      : songe
       ? `<label class="songelvl">${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label></span><span class="lvlnow">${gradeLevel}`
       : gradeLevel || levelRange(m);
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
