@@ -38,7 +38,8 @@ import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
 import { patchStats, renderPeek, renderSpells, renderStats } from "./render/monster";
-import { clampSonge, readLevel, SONGE_MAX, SONGE_MIN, type CardLevel } from "./levels";
+import { cardCombat, clampSonge, readLevel, SONGE_MAX, SONGE_MIN, type CardCombat, type CardLevel } from "./levels";
+import { retarget, shownMonster } from "./sheetLevel";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
 import { scrollbarsWhileScrolling } from "./scrollbars";
@@ -922,10 +923,14 @@ let peekAnchor: { base: Window; top: number } | null = null;
 // a mechanic's chip or a spell whose sheet a click pinned beside the panel: it stays (hovering elsewhere does not
 // replace it) until a second click on it, a click elsewhere, Escape or a scroll
 let pinned: HTMLElement | null = null;
+/** A spell sheet pinned from a monster's card: that card's monster and the spell's key, so the sheet follows the
+ * card's level (owner, 2026-12-12). */
+let pinnedFrom: { monster: number; spell: number } | null = null;
 const pressedAttr = (el: HTMLElement) => (el.classList.contains("sp") ? "aria-pressed" : "aria-expanded");
 function setPinned(el: HTMLElement | null): void {
   if (pinned) pinned.setAttribute(pressedAttr(pinned), "false");
   pinned = el;
+  pinnedFrom = null; // set again by showSpellAside for a spell pinned from a card
   el?.setAttribute(pressedAttr(el), "true");
 }
 
@@ -1144,8 +1149,19 @@ function showSpellAside(sp: HTMLElement, delay: number, pin = false): void {
     const spell = (view ?? snap)?.spells.get(Number(sp.dataset.spell));
     if (!spell || !snap) return;
     peekAnchor = { base: win, top: sp.getBoundingClientRect().top };
-    void toSide({ token: ++peekToken, html: renderSpellSheet(spell, iconResolver(snap)), pinned: pin, width: SPELL_WIDTH });
+    const at = sheetAt(sp);
+    if (pin && at) pinnedFrom = { monster: Number(sp.closest<HTMLElement>(".mob")?.dataset.monster), spell: Number(sp.dataset.spell) };
+    void toSide({ token: ++peekToken, html: renderSpellSheet(spell, iconResolver(snap), at), pinned: pin, width: SPELL_WIDTH });
   }, delay);
+}
+
+/** What a spell's numbers are computed with: the level of the monster card it sits in (damage.ts), the setting;
+ * undefined outside a card (the settings' example, a spell on its own): the base numbers. */
+function sheetAt(sp: HTMLElement): { combat: CardCombat | null; computed: boolean } | undefined {
+  const id = Number(sp.closest<HTMLElement>(".mob")?.dataset.monster);
+  const found = id ? (view ?? snap)?.monsters.get(id) : undefined;
+  if (!found || !room) return undefined;
+  return { combat: cardCombat(shownMonster(found, !!room.dungeon), levels.get(id)), computed: settings.computedDamage };
 }
 
 /** What the pointer is over: a mechanic's chip, a spell, a folded monster, or nothing of the three. */
@@ -1233,6 +1249,22 @@ function levelInput(e: Event, commit: boolean): void {
   const fresh = renderSpells(m, levels.get(id), v.spells, settings, iconResolver(v));
   const ids = (html: string) => [...html.matchAll(/data-spell="(\d+)"/g)].map((x) => x[1]).join(",");
   if (box && ids(box.outerHTML) !== ids(fresh)) box.outerHTML = fresh;
+  // a spell sheet pinned from this card follows its level: its effects replaced in place (the window keeps its size
+  // and place); the same spell at its new level when the grade changed its spells, closed when it has none
+  if (pinnedFrom?.monster === id && pinned && snap) {
+    const target = pinned.isConnected ? pinned : retarget(node.closest(".mob") ?? document, pinnedFrom.spell, v.spells);
+    if (!target) return hidePeek(true);
+    const now = v.spells.get(Number(target.dataset.spell));
+    if (!now) return;
+    const html = renderSpellSheet(now, iconResolver(snap), sheetAt(target));
+    if (target === pinned) void emit("peek:update", { to: sideLabel, html });
+    else {
+      setPinned(target);
+      pinnedFrom = { monster: id, spell: Number(target.dataset.spell) };
+      peekAnchor = { base: win, top: target.getBoundingClientRect().top };
+      void toSide({ token: ++peekToken, html, pinned: true, width: SPELL_WIDTH });
+    }
+  }
   const now = levels.get(id);
   if (commit && !slider) input.value = now?.kind === "songe" && now.level !== null ? String(now.level) : "";
 }

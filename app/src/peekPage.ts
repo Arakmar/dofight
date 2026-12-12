@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { updateEffects } from "./sheetLevel";
 import { emit, listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { setLang, t } from "./i18n";
@@ -194,6 +195,13 @@ void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit
   const height = (card ? sheetHeight(card) : box.getBoundingClientRect().height) * k;
   const width = payload.width ? Math.ceil(box.getBoundingClientRect().width * k) : undefined;
   void emit("peek:size", { token: payload.token, height: Math.ceil(height), width, minWidth, label });
+});
+
+// the same sheet at another level (its card's slider moved, owner 2026-12-12): only its effects change, the window
+// keeps the size and the place it has (a pinned sheet the player resized stays so)
+void listen<{ html: string; to: string }>("peek:update", ({ payload }) => {
+  if (payload.to !== label || detached) return;
+  updateEffects(document.getElementById("peek")!, payload.html);
 });
 
 // the panel (re)started: it learns which side windows the player has dragged away
