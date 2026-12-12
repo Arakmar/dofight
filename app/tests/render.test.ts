@@ -958,3 +958,30 @@ describe("the spells at the grade shown (owner, 2026-12-12)", () => {
     void base;
   });
 });
+
+describe("a spell's sheet at the card's level (owner, 2026-12-12)", () => {
+  const combat = { str: 200, int: 150, cha: 0, agi: 300, power: 20, fixed: 3, heal: 10, crit: 7, flat: { n: 0, e: 0, f: 5, w: 0, a: 0 } };
+  const at = { combat: { combat, level: 50, flatMult: 1, finalMult: 1 }, computed: true };
+  const fiery = spell({
+    id: 30921, name: "Hémorasoir", ap: 3, rangeMin: 1, rangeMax: 4, categories: ["dmg_f"],
+    effects: [{ text: "46 à 54 dommages Feu", icon: 7, dispellable: false, n: [46, 54], k: "d", el: "f", crit: { n: [56, 64] } }],
+    critEffects: [{ text: "10 dommages Air", icon: 13, dispellable: false, n: [10, 10], k: "d", el: "a" }],
+  });
+  const rows = (el: Element) => [...el.querySelectorAll(".eff")].map((r) => (r.textContent ?? "").replace(/[  ]/g, " "));
+
+  it("shows the numbers at the card's level, the base in the line's tooltip, the critical-only lines after", () => {
+    const sheet = dom(renderSpellSheet(fiery, everyIcon, at));
+    expect(rows(sheet)[0]).toContain("132 à 153 dommages Feu · critique 166 à 187");
+    expect((sheet.querySelector(".eff span[title]")?.getAttribute("title") ?? "").replace(/[  ]/g, " ")).toBe("Base : 46 à 54");
+    expect(rows(sheet)[1]).toContain(`${10 + Math.floor(10 * 320 / 100) + 3} dommages Air (critique)`);
+  });
+
+  it("is today's sheet with the setting off, or opened from no card", () => {
+    for (const sheet of [dom(renderSpellSheet(fiery, everyIcon, { ...at, computed: false })), dom(renderSpellSheet(fiery, everyIcon))]) {
+      expect(rows(sheet)).toHaveLength(1);
+      expect(rows(sheet)[0]).toContain("46 à 54 dommages Feu");
+      expect(rows(sheet)[0]).not.toContain("critique");
+      expect(sheet.querySelector(".eff span[title]")).toBeNull();
+    }
+  });
+});

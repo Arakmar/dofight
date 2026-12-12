@@ -74,3 +74,11 @@ it("allows a fully see-through background", async () => {
   expect(loadSettings({ getItem: () => JSON.stringify({ opacity: 0 }) }).opacity).toBe(0);
   expect(loadSettings({ getItem: () => JSON.stringify({ opacity: -1 }) }).opacity).toBe(0);
 });
+
+describe("computed damage (owner, 2026-12-12)", () => {
+  it("is on by default, for a player whose saved settings predate it too", () => {
+    expect(DEFAULTS.computedDamage).toBe(true);
+    expect(loadSettings(store('{"textSize":110,"spellBadges":false}')).computedDamage).toBe(true);
+    expect(loadSettings(store('{"computedDamage":false}')).computedDamage).toBe(false);
+  });
+});

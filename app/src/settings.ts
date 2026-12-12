@@ -26,6 +26,8 @@ export type Settings = Display & {
   expandAll: boolean;
   /** Hovering a folded monster shows its whole card beside the panel. */
   hoverPeek: boolean;
+  /** A spell's damage, heals and reductions at the level of the card it was opened from; off: its base numbers. */
+  computedDamage: boolean;
   opacity: number;
   /** Text size in %, one of TEXT_SIZES: the whole panel and its side windows are zoomed. */
   textSize: number;
@@ -61,6 +63,7 @@ export const DEFAULTS: Settings = {
   resistances: true,
   spells: true,
   spellBadges: true,
+  computedDamage: true, // owner, 2026-12-12: on by default
   details: true,
   showSpecial: false,
   showArch: false,

@@ -1,4 +1,6 @@
 import { t, type Key } from "../i18n";
+import { lineText } from "../damage";
+import type { CardCombat } from "../levels";
 import { mainZone, rangeMarks, rangeSpan } from "../reach";
 import { icon as navIcon } from "./icons";
 import type { Spell, SpellEffect } from "../types";
@@ -8,7 +10,13 @@ import { zoneLabel } from "./zone";
 
 /** A spell's sheet. First what decides where to stand: its range, how the range is shaped (in a line, in a diagonal,
  * line of sight) and its area; then its cost, its effects and its limits. */
-export function renderSpellSheet(sp: Spell, icon: IconUrl): string {
+export function renderSpellSheet(
+  sp: Spell,
+  icon: IconUrl,
+  /** Opened from a monster's card: what its damage is computed with at the card's level, and the setting. */
+  at?: { combat: CardCombat | null; computed: boolean },
+): string {
+  const computed = !!at?.computed && !!at.combat;
   const range = rangeSpan(sp);
   const head = `<div class="prange"><span class="po">${esc(t("spell.range", { range }))}</span></div>`;
   const around = sp.rangeMax === 0;
@@ -30,6 +38,9 @@ export function renderSpellSheet(sp: Spell, icon: IconUrl): string {
   const rows: { e: SpellEffect; sub: boolean }[] = [];
   const add = (list: SpellEffect[], sub: boolean) => list.forEach((e) => { rows.push({ e, sub }); add(e.then ?? [], true); });
   add(sp.effects, false);
+  // the lines only a critical hit has, after the others, when the numbers are computed (owner, 2026-12-12)
+  const critOnly = new Set(computed ? (sp.critEffects ?? []) : []);
+  for (const e of critOnly) rows.push({ e, sub: false });
   // effects with different zones: each row draws its own, all at one size (render/spellGrid.ts zoneThumb); a nested
   // effect's zone is never in the big drawing, so it always draws its own
   const thumbs = zonesDiffer(sp.effects);
@@ -47,7 +58,11 @@ export function renderSpellSheet(sp: Spell, icon: IconUrl): string {
         : e.outOfSight // its twin needs sight, this one does not (Frappe Cardinale's second branch)
           ? ` <small class="insight out" title="${esc(t("spell.outOfSightTip"))}">${navIcon("noSight")}${esc(t("spell.outOfSight"))}</small>`
           : "";
-      return `<div class="eff${sub ? " sub" : ""}">${img(icon, `spell/effect/${e.icon}.webp`) || "<i></i>"}<span>${when}${esc(e.text)}${sight}</span>${disp}${who}${thumb}</div>`;
+      // its numbers at the card's level, the base in its tooltip (damage.ts)
+      const line = lineText(e, computed ? at!.combat : null, computed);
+      const base = line.base ? ` title="${esc(line.base)}"` : "";
+      const only = critOnly.has(e) ? ` ${esc(t("spell.critOnly"))}` : "";
+      return `<div class="eff${sub ? " sub" : ""}">${img(icon, `spell/effect/${e.icon}.webp`) || "<i></i>"}<span${base}>${when}${esc(line.text)}${only}${sight}</span>${disp}${who}${thumb}</div>`;
     })
     .join("");
   const limits: string[] = [];
