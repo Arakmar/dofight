@@ -10,8 +10,9 @@ import type { OcrLine } from "./ocr";
 
 export interface HoveredGroup {
   level: number | null;
-  /** In tooltip order; a monster met twice in the group has count 2. */
-  monsters: { monster: Monster; count: number }[];
+  /** In tooltip order; a monster met twice in the group has count 2, and a level per line (null: not read for
+   * sure). */
+  monsters: { monster: Monster; count: number; levels: (number | null)[] }[];
 }
 
 // px: the tooltip lines sit under the header. A group holds at most eight monsters, so eleven lines under the
@@ -29,6 +30,42 @@ export function groupLevel(text: string): number | null | undefined {
   const digits = words[1].replace(/\D/g, "");
   if (!digits || digits.length + 1 < words[1].length) return undefined;
   return digits.length === words[1].length ? Number(digits) : null;
+}
+
+/** A monster's own level on its tooltip line: digits between brackets at the end, whatever bracket the OCR read
+ * (« (68} », « {70) » are common, the digits right); anything else is no level (« 4641 » for « (64) », « (bbi »).
+ * settleLevels checks them against the group's level. */
+export function lineLevel(text: string): number | null {
+  const m = /[({[](\d{1,4})[)}\]]\s*$/.exec(text.trim());
+  return m ? Number(m[1]) : null;
+}
+
+/** The levels read against the group's: a group's level is the sum of its monsters'. All read and the sum is not
+ * the group's: one of them is misread, which one is unknown, so none is kept. One missing and the others read: it
+ * is the group's level less theirs. */
+export function settleLevels(group: HoveredGroup): HoveredGroup {
+  if (group.level === null) return group;
+  const all = group.monsters.flatMap((x) => x.levels);
+  const missing = all.filter((l) => l === null).length;
+  const sum = all.reduce((n: number, l) => n + (l ?? 0), 0);
+  const set = (f: (l: number | null) => number | null) => ({
+    ...group, monsters: group.monsters.map((x) => ({ ...x, levels: x.levels.map(f) })),
+  });
+  if (missing === 0 && sum !== group.level) return set(() => null);
+  if (missing === 1 && group.level - sum >= 1) return set((l) => l ?? group.level! - sum);
+  return group;
+}
+
+/** Each monster's level across the groups read: its highest (the worst case for the player), null when none of
+ * its lines has one. */
+export function songeLevels(groups: HoveredGroup[]): Map<number, number | null> {
+  const out = new Map<number, number | null>();
+  for (const g of groups) for (const { monster, levels } of g.monsters) {
+    const best = Math.max(...levels.map((l) => l ?? -1));
+    const seen = out.get(monster.id) ?? null;
+    out.set(monster.id, best < 0 ? seen : Math.max(best, seen ?? -1));
+  }
+  return out;
 }
 
 /** The monster name of a tooltip line, without its level: « Volkorne pourpre sauvage (68} » → « Volkorne pourpre sauvage ». */
@@ -197,7 +234,7 @@ export function readGroups(lines: OcrLine[], index: Index | Index[], onMissed?: 
     .map((l) => ({ l, level: groupLevel(l.text) }))
     .filter((h): h is { l: OcrLine; level: number | null } => h.level !== undefined)
     .sort((a, b) => a.l.y - b.l.y);
-  const groups = headers.map((h) => ({ header: h.l, level: h.level, found: [] as { y: number; monster: Monster }[] }));
+  const groups = headers.map((h) => ({ header: h.l, level: h.level, found: [] as { y: number; monster: Monster; level: number | null }[] }));
   for (const line of clean) {
     if (groupLevel(line.text) !== undefined) continue;
     // the closest header above the line, roughly in the same column
@@ -206,18 +243,20 @@ export function readGroups(lines: OcrLine[], index: Index | Index[], onMissed?: 
       .sort((a, b) => b.header.y - a.header.y)[0];
     if (!owner) continue;
     const monster = matchName(lineName(line.text), ...indexes);
-    if (monster) owner.found.push({ y: line.y, monster });
+    if (monster) owner.found.push({ y: line.y, monster, level: lineLevel(line.text) });
     else onMissed?.(line.text); // a name under a group's level that stands for no monster: a misreading, worth saying
   }
   return groups
     .filter((g) => g.found.length)
     .map((g) => {
-      const monsters: { monster: Monster; count: number }[] = [];
-      for (const { monster } of g.found.sort((a, b) => a.y - b.y)) {
+      const monsters: HoveredGroup["monsters"] = [];
+      for (const { monster, level } of g.found.sort((a, b) => a.y - b.y)) {
         const seen = monsters.find((x) => x.monster.id === monster.id);
-        if (seen) seen.count += 1;
-        else monsters.push({ monster, count: 1 });
+        if (seen) {
+          seen.count += 1;
+          seen.levels.push(level);
+        } else monsters.push({ monster, count: 1, levels: [level] });
       }
-      return { level: g.level, monsters };
+      return settleLevels({ level: g.level, monsters });
     });
 }

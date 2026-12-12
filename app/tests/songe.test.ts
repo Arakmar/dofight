@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { groupLevel, lineName, matchName, nameIndex, readGroups } from "../src/screen/songe";
+import { groupLevel, lineLevel, lineName, matchName, nameIndex, readGroups, settleLevels, songeLevels, type HoveredGroup } from "../src/screen/songe";
 import type { Monster } from "../src/types";
 import fixture from "./fixtures/tooltip-lines.json";
 
@@ -109,5 +109,55 @@ describe("songe: group tooltips", () => {
     const big = groups.find((g) => g.level === 526)!;
     expect(big.monsters.reduce((n, x) => n + x.count, 0)).toBe(8);
     expect(names(big)).toEqual(["Volkorne orchidée sauvage×2", "Volkorne indigo sauvage×4", "Volkorne pourpre sauvage×2"]);
+  });
+});
+
+describe("songe: each monster's own level", () => {
+  const byName = (name: string) => monsters.find((m) => m.name === name)!;
+  const tofoune = byName("Tofoune");
+  const tofu = byName("Tofu");
+  const levelsOf = (g: HoveredGroup) => g.monsters.map((x) => `${x.monster.name} ${x.levels.join(",")}`);
+
+  it("takes a level only from digits between brackets, whatever bracket the OCR read", () => {
+    expect(["Tofu (66)", "Tofu (68}", "Tofu {70)", "Tofu 4641", "Tofu (bbi", "Tofu", "Tofu (6b)"].map(lineLevel))
+      .toEqual([66, 68, 70, null, null, null, null]);
+  });
+
+  it("deduces the one level missing from the group's level", () => {
+    const g = settleLevels({ level: 132, monsters: [{ monster: tofoune, count: 1, levels: [66] }, { monster: tofu, count: 1, levels: [null] }] });
+    expect(g.monsters.map((x) => x.levels)).toEqual([[66], [66]]);
+  });
+
+  it("drops the levels when they do not add up to the group's", () => {
+    const g = settleLevels({ level: 132, monsters: [{ monster: tofoune, count: 1, levels: [66] }, { monster: tofu, count: 1, levels: [4641] }] });
+    expect(g.monsters.flatMap((x) => x.levels)).toEqual([null, null]);
+  });
+
+  it("keeps what it read when the group's level is unknown, and deduces nothing from two missing", () => {
+    const unknown = settleLevels({ level: null, monsters: [{ monster: tofoune, count: 1, levels: [66] }, { monster: tofu, count: 1, levels: [null] }] });
+    expect(unknown.monsters.map((x) => x.levels)).toEqual([[66], [null]]);
+    const two = settleLevels({ level: 200, monsters: [{ monster: tofoune, count: 2, levels: [null, null] }, { monster: tofu, count: 1, levels: [66] }] });
+    expect(two.monsters.map((x) => x.levels)).toEqual([[null, null], [66]]);
+  });
+
+  it("keeps a monster's highest level across groups", () => {
+    const groups: HoveredGroup[] = [
+      { level: 62, monsters: [{ monster: tofu, count: 1, levels: [62] }] },
+      { level: 136, monsters: [{ monster: tofu, count: 1, levels: [70] }, { monster: tofoune, count: 1, levels: [66] }] },
+      { level: null, monsters: [{ monster: tofoune, count: 1, levels: [null] }] },
+    ];
+    const levels = songeLevels(groups);
+    expect(levels.get(tofu.id)).toBe(70);
+    expect(levels.get(tofoune.id)).toBe(66);
+  });
+
+  it("reads every level of a group of eight, which add up to its own (real frame)", () => {
+    const big = readGroups(fixture.two_groups, index).find((g) => g.level === 526)!;
+    expect(big.monsters.flatMap((x) => x.levels).reduce((n: number, l) => n + (l ?? 0), 0)).toBe(526);
+  });
+
+  it("deduces the level the OCR lost, from the group's (real frame)", () => {
+    const g = readGroups(fixture.three_groups, index).find((x) => x.level === 132)!;
+    expect(levelsOf(g)).toEqual(["Volkorne indigo sauvage 66", "Volkorne ébène sauvage 66"]);
   });
 });
