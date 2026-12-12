@@ -24,6 +24,18 @@
         3740
       ],
       "why": "Centre du Labyrinthe du Minotoror: the labyrinth's monsters are met in the centre too (the guide's summary and the Minotot summoned by the Minotoror); the client lists them under the Labyrinthe (dungeon 53) only (2026-11-19)"
+    },
+    "53": {
+      "addMonsters": [
+        121,
+        668,
+        829,
+        830,
+        831,
+        832,
+        3740
+      ],
+      "why": "Salle du Minotot: the December 2026 game update left the Minotot alone in this dungeon's monster list (the ids above were dropped); the dungeon's guide has them in the fight and the Minotot summons the Minotoror and the Mominotor (2026-12-12)"
     }
   },
   "subareas": {

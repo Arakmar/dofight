@@ -53,7 +53,7 @@
      "param": "+1 PM autour de soi"
     }
    ],
-   "detail": "Lézarcèlement le fait avancer vers sa cible, lui vole 1 PM puis la repousse de 2 cases. Lézalerte donne 1 PM, désenvoûtable, à lui et aux autres monstres en cercle de 5 cases. En mode Aventure, ses sorts restent les mêmes."
+   "detail": "Lézarcèlement le fait avancer vers sa cible, lui vole 1 PM puis la repousse de 2 cases. Lézalerte donne 1 PM, désenvoûtable, à lui et aux autres monstres en cercle de 5 cases. En mode Aventure, Lézarcèlement ne repousse que de 1 case."
   },
   "8423": {
    "tags": [
@@ -70,7 +70,7 @@
      "param": "Critique"
     }
    ],
-   "detail": "Taekwondodo ajoute des dommages Neutre égaux à 20 % des PV qu'il a perdus. Dodomination le téléporte et repousse de 2 cases ceux en croix de 1 case autour de lui. En mode Aventure, ses sorts restent les mêmes."
+   "detail": "Taekwondodo ajoute des dommages Neutre égaux à 20 % des PV qu'il a perdus. Dodomination le téléporte et repousse de 2 cases ceux en croix de 1 case autour de lui. En mode Aventure : 10 % au lieu de 20, poussée de 1 case."
   },
   "8424": {
    "tags": [
@@ -86,7 +86,7 @@
      "id": "erodes"
     }
    ],
-   "detail": "Griffes de Vent retire 100 Résistances Poussée à sa cible pour 1 tour. Souffle Tempétueux repousse de 4 cases en cône : poussée contre un obstacle, sa cible subit alors plus de dommages. En mode Aventure, ce retrait est réduit de moitié.",
+   "detail": "Griffes de Vent retire 100 Résistances Poussée pour 1 tour. Souffle Tempétueux repousse de 4 cases en cône : poussée contre un obstacle, sa cible subit alors plus de dommages. En mode Aventure : retrait de 20, poussée de 1 case.",
    "deductions": [
     {
      "text": "poussée contre un obstacle, sa cible subit alors plus de dommages",
@@ -105,7 +105,7 @@
      "param": "attire et repousse"
     }
    ],
-   "detail": "Ballon d'air vole de la vie en cône, attire de 2 cases et donne un bouclier désenvoûtable pour 2 tours aux monstres en cercle de 3 cases. Plumes Tranchantes repousse de 2 cases. En mode Aventure, Plumes Tranchantes a moins de portée."
+   "detail": "Ballon d'air vole de la vie en cône, attire de 2 cases et donne un bouclier désenvoûtable pour 2 tours aux monstres en cercle de 3 cases. Plumes Tranchantes repousse de 2 cases. En mode Aventure : poussée de 1 case, bouclier réduit."
   }
  },
  "dungeon": "Cachette du Vent Voyageur",
