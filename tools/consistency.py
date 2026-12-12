@@ -20,9 +20,18 @@ DERIVABLE = {"revives", "inflicts", "poison_ap", "poison_mp", "no_summon", "summ
              "reflect", "dispels_you", "buffs_allies", "moves", "moves_self", "erodes", "invisible", "glyphs"}
 
 
+# the numbers the app computes damage with (n, k, el, crit) say again what the text says: not part of what a spell does
+_COMPUTED = ("n", "k", "el", "crit")
+
+
+def _words(rows):
+    return None if rows is None else [{k: (_words(v) if k == "then" else v) for k, v in r.items() if k not in _COMPUTED}
+                                      for r in rows]
+
+
 def fingerprint(monster: dict, spells: dict) -> str:
     """A short hash of what the monster's spells do: changes when a game update changes them."""
-    data = [spells.get(i, {}).get("effects") for i in sorted(monster.get("spellIds", []))]
+    data = [_words(spells.get(i, {}).get("effects")) for i in sorted(monster.get("spellIds", []))]
     return hashlib.sha1(json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:10]
 
 
