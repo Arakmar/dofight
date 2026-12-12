@@ -196,6 +196,19 @@ describe("renderMonster", () => {
     expect(phaseThresholds(["à la mort du Professeur Xa"])).toEqual([]);
   });
 
+  it("shows the initiative in the stats line, after the MP (owner, 2026-12-12)", () => {
+    const abraknyde = monster({ id: 47, name: "Abraknyde", initMin: 600, initMax: 840 });
+    const card = dom(renderMonster(abraknyde, s.spells, { tags: [] }, ALL, everyIcon, true, VOCAB));
+    const spans = [...card.querySelectorAll(".stats > span")];
+    const init = spans[spans.length - 1];
+    expect(init.querySelector("img")?.getAttribute("src")).toBe("icons/hud/initiative.webp");
+    expect(init.getAttribute("aria-label")).toBe("Initiative 600 – 840");
+    expect(init.textContent!.replace(/ /g, " ")).toBe("600 – 840");
+    // without icons, the word says it
+    const plainCard = dom(renderMonster(abraknyde, s.spells, { tags: [] }, ALL, noIcon, true, VOCAB));
+    expect(plainCard.querySelector(".stats")!.textContent!.replace(/ /g, " ")).toContain("Initiative 600 – 840");
+  });
+
   it("shows « Phases » beside the HP, the thresholds on the badge", () => {
     const card = dom(renderMonster(m, s.spells, { tags: [...tags, { id: "phase", param: "à 25 % PV" }] }, ALL, everyIcon, true, VOCAB));
     const phase = card.querySelector(".stats .phase")!;

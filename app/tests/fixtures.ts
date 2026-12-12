@@ -4,7 +4,7 @@ export const res = { n: 0, e: 0, f: 0, w: 0, a: 0 };
 
 export function monster(p: Partial<Monster> & Pick<Monster, "id" | "name">): Monster {
   return {
-    boss: false, levelMin: 1, levelMax: 1, hpMin: 10, hpMax: 10, ap: 6, mp: 3, res,
+    boss: false, levelMin: 1, levelMax: 1, hpMin: 10, hpMax: 10, initMin: 0, initMax: 0, ap: 6, mp: 3, res,
     spellIds: [], dungeonIds: [], subareas: [], ...p,
   };
 }

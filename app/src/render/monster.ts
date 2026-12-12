@@ -72,7 +72,9 @@ export function renderMonster(
     parts.push(
       `<div class="lvl stats"><span>${m.boss ? `${t("monster.boss")} · ` : ""}${levelRange(m)}</span>` +
         `<span>${img(icon, "hud/health.webp") || `${t("monster.hp")} `}${range(m.hpMin, m.hpMax)}</span>${phaseSpan}` +
-        `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${m.mp}</span></div>`,
+        `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${m.mp}</span>` +
+        // its initiative, after the MP, the game's icon (owner, 2026-12-12); its name for screen readers, no tooltip
+        `<span aria-label="${esc(t("monster.initiative"))} ${range(m.initMin, m.initMax)}">${img(icon, "hud/initiative.webp") || `${t("monster.initiative")} `}${range(m.initMin, m.initMax)}</span></div>`,
     );
   }
   if (show.resistances) {
