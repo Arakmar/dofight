@@ -83,3 +83,25 @@ it("unpacks the spells of each grade when they differ (« p »)", async () => {
   });
   expect(s.monsters.get(53)?.grades?.map((g) => g.spellIds)).toEqual([[1010197, 10196], [10197, 10196]]);
 });
+
+it("unpacks the combat characteristics of each grade and of the scaling, and the reference grade's spells", async () => {
+  const combat = [180, 150, 0, 300, 20, 3, 10, 7, 0, 0, 5, 0, 0];
+  const packed: Record<string, unknown> = {
+    ...files,
+    "snapshot/monsters.json": [{ id: 47, name: "Abraknyde", spellIds: [1] }],
+    "snapshot/grades.json": { "47": {
+      g: [[50, 690, 630, 7, 3, 0, 0, 0, 0, 0, ...combat]],
+      s: [50, 690, 0, 7, 3, 0, 0, 0, 0, 0, 1.2, 1.4, 1.4, 1.4, 1.4, 2.8, 0.01, ...combat],
+      r: [1000001],
+    } },
+  };
+  const s = await loadSnapshot(async (p) => {
+    if (!(p in packed)) throw new Error("404");
+    return packed[p];
+  });
+  const expected = { str: 180, int: 150, cha: 0, agi: 300, power: 20, fixed: 3, heal: 10, crit: 7, flat: { n: 0, e: 0, f: 5, w: 0, a: 0 } };
+  const m = s.monsters.get(47)!;
+  expect(m.grades?.[0].combat).toEqual(expected);
+  expect(m.scale?.combat).toEqual(expected);
+  expect(m.scale?.spellIds).toEqual([1000001]);
+});

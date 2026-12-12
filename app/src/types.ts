@@ -19,6 +19,20 @@ export interface Dungeon {
   maps: DungeonMap[];
 }
 
+/** What a monster's damage and heals are computed with (damage.ts): its four characteristics, Puissance, fixed
+ * damage, heals, critical fixed damage, and each element's fixed damage. */
+export interface Combat {
+  str: number;
+  int: number;
+  cha: number;
+  agi: number;
+  power: number;
+  fixed: number;
+  heal: number;
+  crit: number;
+  flat: Record<Element, number>;
+}
+
 /** One grade of a monster, as its card shows it (data/snapshot/grades.json). */
 export interface Grade {
   level: number;
@@ -29,6 +43,7 @@ export interface Grade {
   res: Record<Element, number>;
   /** Its spells (keys in the spells, like `Monster.spellIds`), when they are not the monster's own list. */
   spellIds?: number[];
+  combat?: Combat;
 }
 
 /** The game data's scaling of a monster to any level (the Songes): its reference grade and a ratio per
@@ -41,6 +56,9 @@ export interface Scale {
   mp: number;
   res: Record<Element, number>;
   ratios: { hp: number; str: number; int: number; cha: number; agi: number; wis: number; power: number };
+  /** The reference grade's combat characteristics, and its spells when they are not the monster's own. */
+  combat?: Combat;
+  spellIds?: number[];
 }
 
 export interface Monster {

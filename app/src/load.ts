@@ -1,6 +1,6 @@
 import type { Access } from "./access";
 import { areasOf, emptyPlacesOf, placesOf, type Travel } from "./travel";
-import type { Achievement, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
+import type { Achievement, Combat, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
@@ -13,11 +13,19 @@ interface PackedGrades {
   s?: number[];
   /** The spells of each grade, aligned with « g », when one differs from the monster's own. */
   p?: number[][];
+  /** The reference grade's spells, when they differ from the monster's own (the Songes start from it). */
+  r?: number[];
 }
 
 const ELEMENT_ORDER: Element[] = ["n", "e", "f", "w", "a"];
 const res = (v: number[]) => Object.fromEntries(ELEMENT_ORDER.map((k, i) => [k, v[i]])) as Record<Element, number>;
-const grade = ([level, hp, init, ap, mp, ...r]: number[]): Grade => ({ level, hp, init, ap, mp, res: res(r) });
+/** [str, int, cha, agi, power, fixed, heal, crit, flat n e f w a], after the resistances (an older file has none). */
+const combat = (v: number[]): Combat | undefined =>
+  v.length < 13 ? undefined : { str: v[0], int: v[1], cha: v[2], agi: v[3], power: v[4], fixed: v[5], heal: v[6], crit: v[7], flat: res(v.slice(8, 13)) };
+const grade = ([level, hp, init, ap, mp, ...r]: number[]): Grade => {
+  const c = combat(r.slice(5));
+  return { level, hp, init, ap, mp, res: res(r), ...(c ? { combat: c } : {}) };
+};
 
 function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
   if (!p) return;
@@ -26,7 +34,11 @@ function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
   if (p.s) {
     const [level, hp, initBonus, ap, mp, ...rest] = p.s;
     const [hpR, str, int, cha, agi, wis, power] = rest.slice(5);
-    m.scale = { level, hp, initBonus, ap, mp, res: res(rest.slice(0, 5)), ratios: { hp: hpR, str, int, cha, agi, wis, power } } satisfies Scale;
+    const c = combat(rest.slice(12));
+    m.scale = {
+      level, hp, initBonus, ap, mp, res: res(rest.slice(0, 5)), ratios: { hp: hpR, str, int, cha, agi, wis, power },
+      ...(c ? { combat: c } : {}), ...(p.r ? { spellIds: p.r } : {}),
+    } satisfies Scale;
   }
 }
 

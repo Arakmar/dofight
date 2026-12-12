@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardStats, clampSonge, defaultGrade, gradeOfLevel, readLevel, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
+import { cardCombat, cardStats, clampSonge, defaultGrade, gradeOfLevel, readLevel, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
 import type { Grade, Scale } from "../src/types";
 
 // the Bouftou (101): reference grade level 30, 280 HP, 5 AP, 4 MP, no initiative bonus
@@ -89,4 +89,42 @@ describe("a level read on a group tooltip", () => {
     expect(readLevel(45, false, abraknyde.grades)).toBeUndefined();
     expect(readLevel(null, false, abraknyde.grades)).toBeUndefined();
   });
+});
+
+describe("the combat characteristics at the card's level", () => {
+  const combat = { str: 180, int: 150, cha: 0, agi: 300, power: 20, fixed: 3, heal: 10, crit: 7, flat: { n: 0, e: 0, f: 5, w: 0, a: 0 } };
+  const graded = { grades: [{ ...g(44, 560, 720, 12), combat: { ...combat, str: 100 } }, { ...g(50, 690, 840, 20), combat }] };
+
+  it("is a grade's own, multipliers 1, the default grade by default", () => {
+    expect(cardCombat(graded, { kind: "grade", index: 0 })).toEqual({ combat: { ...combat, str: 100 }, level: 44, flatMult: 1, finalMult: 1 });
+    expect(cardCombat(graded, undefined)?.level).toBe(50);
+  });
+
+  it("is the Songes scaling at a Songes level", () => {
+    const m = { scale: { ...bouftou, combat: { ...combat, heal: 10, crit: 7 } } };
+    const c = cardCombat(m, { kind: "songe", level: 60 })!;
+    expect(c.combat).toMatchObject({ str: 269, int: 269, cha: 269, agi: 269, power: 60, fixed: 0, heal: 10, crit: 7, flat: { n: 6, e: 6, f: 6, w: 6, a: 6 } });
+    expect(c.level).toBe(60);
+    expect(c.flatMult).toBeCloseTo(1.02);
+    expect(c.finalMult).toBeCloseTo(1.43);
+  });
+
+  it("starts from the level when the reference grade is higher (no negative Puissance)", () => {
+    const high = { scale: { ...bouftou, level: 200, combat } };
+    const c = cardCombat(high, { kind: "songe", level: 60 })!;
+    expect(c.combat.power).toBe(0);
+    expect(c.combat.flat.f).toBe(0);
+  });
+
+  it("is nothing without a grade, without characteristics, or in the Songes without a scaling", () => {
+    expect(cardCombat({}, undefined)).toBeNull();
+    expect(cardCombat(abraknyde, undefined)).toBeNull();
+    expect(cardCombat(graded, { kind: "songe", level: 60 })).toBeNull();
+    expect(cardCombat({ scale: { ...bouftou, combat } }, { kind: "songe", level: null })).toBeNull();
+  });
+});
+
+it("lists the reference grade's spells at a Songes level", () => {
+  expect(cardStats({ scale: { ...bouftou, spellIds: [1000205] } }, { kind: "songe", level: 60 })?.spellIds).toEqual([1000205]);
+  expect(cardStats({ scale: bouftou }, { kind: "songe", level: 60 })?.spellIds).toBeUndefined();
 });
