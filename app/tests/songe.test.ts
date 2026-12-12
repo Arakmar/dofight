@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { groupLevel, lineLevel, lineName, matchName, nameIndex, readGroups, settleLevels, songeLevels, type HoveredGroup } from "../src/screen/songe";
+import { groupLevel, lineLevel, lineName, looksLikeName, matchName, nameIndex, readGroups, settleLevels, songeLevels, type HoveredGroup } from "../src/screen/songe";
 import type { Monster } from "../src/types";
 import fixture from "./fixtures/tooltip-lines.json";
 
@@ -159,5 +159,22 @@ describe("songe: each monster's own level", () => {
   it("deduces the level the OCR lost, from the group's (real frame)", () => {
     const g = readGroups(fixture.three_groups, index).find((x) => x.level === 132)!;
     expect(levelsOf(g)).toEqual(["Volkorne indigo sauvage 66", "Volkorne ébène sauvage 66"]);
+  });
+});
+
+describe("songe: a name not recognised (review, 2026-12-12)", () => {
+  const line = (text: string, y: number) => ({ text, x: 100, y, w: 160, h: 11 });
+
+  it("deduces no level when a monster of the group was not recognised", () => {
+    // « Niveau 200 »: a Tofoune (60), a name the reading got wrong (70), a Tofu whose level was not read: the Tofu
+    // is not 140
+    const lines = [line("Niveau 200", 0), line("Tofoune (60)", 30), line("Qwrtzplkj vrbn (70)", 55), line("Tofu", 80)];
+    const g = readGroups(lines, index)[0];
+    expect(g.monsters.map((x) => `${x.monster.name} ${x.levels.join(",")}`)).toEqual(["Tofoune 60", "Tofu "]);
+  });
+
+  it("tells a monster's line from the experience lines", () => {
+    expect(["Qwrtzplkj vrbn (70)", "Volkorne ébène sauvagi", "266 701 HP", "103 466", "155 538 XP"].map(looksLikeName))
+      .toEqual([true, true, false, false, false]);
   });
 });

@@ -16,7 +16,7 @@ import { initialState, step, type Action, type DirectorState } from "./screen/di
 import { readFight, type BarState } from "./screen/fight";
 import { parseHeader } from "./screen/header";
 import { locate, roomsOfDungeon } from "./screen/locate";
-import { lineName, nameIndex, readGroups, songeLevels } from "./screen/songe";
+import { looksLikeName, nameIndex, readGroups, songeLevels } from "./screen/songe";
 import { inDream } from "./screen/dream";
 import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind } from "./screen/status";
 import type { OcrLine } from "./screen/ocr";
@@ -38,7 +38,7 @@ import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
 import { patchStats, renderPeek, renderStats } from "./render/monster";
-import { clampSonge, SONGE_MAX, SONGE_MIN, type CardLevel } from "./levels";
+import { clampSonge, readLevel, SONGE_MAX, SONGE_MIN, type CardLevel } from "./levels";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
 import { scrollbarsWhileScrolling } from "./scrollbars";
@@ -317,8 +317,7 @@ function songeTick(lines: OcrLine[]): void {
   // They are told apart by what is left once the level is taken off the line: a run of digits (« 155 538 ») is an
   // experience line, letters are a name the reading got wrong (owner, 2026-11-21).
   const groups = readGroups(lines, songeZoneIndex ? [songeZoneIndex, songeIndex] : songeIndex, (text) => {
-    const name = lineName(text);
-    if (/\p{L}{4,}/u.test(name) && !/\d{3}/.test(name)) missed.push(text);
+    if (looksLikeName(text)) missed.push(text);
   });
   // a line of a tooltip that matched no monster: the group is read short, and only the log can show why
   if (missed.length) {
@@ -358,8 +357,8 @@ function songeTick(lines: OcrLine[]): void {
   levels.clear();
   levelsRoom = songeRoom;
   for (const [id, level] of read) {
-    if (wasDreaming) levels.set(id, { kind: "songe", level });
-    else if (level !== null && snap.monsters.get(id)?.grades?.some((g) => g.level === level)) levels.set(id, { kind: "grade", level });
+    const at = readLevel(level, wasDreaming, snap.monsters.get(id)?.grades ?? []);
+    if (at) levels.set(id, at);
   }
   showRoom();
 }
@@ -1213,9 +1212,9 @@ function levelInput(e: Event, commit: boolean): void {
   // in an open sub-area a La Source monster is its Aventure self, as the panel draws it (panel.ts renderRoom)
   const m = !room.dungeon && found.adventure ? { ...found, ...found.adventure } : found;
   if (slider) {
-    const grade = m.grades?.[Number(input.value)];
-    if (!grade) return;
-    levels.set(id, { kind: "grade", level: grade.level });
+    const index = Number(input.value);
+    if (!m.grades?.[index]) return;
+    levels.set(id, { kind: "grade", index });
   } else {
     const typed = Number(input.value);
     // typing « 6 » on the way to « 60 »: the stats follow a level within the Songes ones; the field is set right
@@ -1228,7 +1227,8 @@ function levelInput(e: Event, commit: boolean): void {
   if (!node) return;
   // the control itself stays: the drag goes on, the field keeps the typing
   patchStats(node, renderStats(m, levels.get(id), wasDreaming, iconResolver(v), settings, cardIn(v, summaryOf(room), room.monsters, id)));
-  if (commit && !slider) input.value = String(levels.get(id)?.level ?? "");
+  const now = levels.get(id);
+  if (commit && !slider) input.value = now?.kind === "songe" && now.level !== null ? String(now.level) : "";
 }
 $("room").addEventListener("input", (e) => levelInput(e, false));
 $("room").addEventListener("change", (e) => levelInput(e, true));

@@ -1,6 +1,6 @@
 import { frenchSpaces, getLang, kindName, t, type Key } from "../i18n";
 import { levelRange } from "../search";
-import { cardStats, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
+import { cardStats, defaultGrade, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
 import type { Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
 import { renderMechanicChips } from "./mechanic";
 import { SHOW_DEDUCTIONS } from "../report";
@@ -172,15 +172,20 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
   const now = cardStats(m, at);
   const parts: string[] = [];
   if (show.details) {
-    const top = grades.length - 1;
-    const at_ = grades.findIndex((g) => g.level === now?.level);
+    // the grade shown (by its place: several grades often share a level), else the default one
+    const index = at?.kind === "grade" ? at.index : defaultGrade(grades);
     const slider = grades.length > 1
-      ? `<input type="range" class="lvlslider" min="0" max="${top}" step="1" value="${at_ < 0 ? top : at_}" data-monster="${m.id}" aria-label="${esc(t("monster.levelSlider"))}">`
+      ? `<input type="range" class="lvlslider" min="0" max="${grades.length - 1}" step="1" value="${index}" data-monster="${m.id}" aria-label="${esc(t("monster.levelSlider"))}">`
       : "";
+    // its level, and which grade when others share it (« Niv. 60 · grade 2 »: the level alone would not move)
+    const shared = !!now && at?.kind !== "songe" && grades.filter((g) => g.level === now.level).length > 1;
+    const gradeLevel = !now || at?.kind === "songe" ? "" : shared ? t("monster.levelGrade", { level: now.level, grade: index + 1 }) : t("monster.level", { level: now.level });
     const songeLevel = at?.kind === "songe" ? at.level : null;
+    // in a Songe, the field holds a Songes level; a grade shown is written beside it, the field empty (the two never
+    // disagree)
     const level = songe
-      ? `<label class="songelvl">${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label>`
-      : now ? t("monster.level", { level: now.level }) : levelRange(m);
+      ? `<label class="songelvl">${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label></span><span class="lvlnow">${gradeLevel}`
+      : gradeLevel || levelRange(m);
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
     const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
     parts.push(
@@ -219,8 +224,12 @@ export function patchStats(node: HTMLElement, html: string): void {
     const b = [...next.children] as HTMLElement[];
     if (a.length !== b.length) return old.replaceWith(next);
     a.forEach((child, i) => {
-      if (child.matches("input") || child.querySelector("input")) return;
-      child.replaceWith(b[i]);
+      const kept = child.matches("input") ? (child as HTMLInputElement) : child.querySelector("input");
+      if (!kept) return child.replaceWith(b[i]);
+      // the control stays, its value follows the new rendering (the field emptied when the slider takes a grade)
+      const twin = b[i].matches("input") ? (b[i] as HTMLInputElement) : b[i].querySelector("input");
+      if (twin && kept.value !== twin.value) kept.value = twin.value;
+      if (twin) kept.disabled = twin.disabled;
     });
   };
   const a = [...node.children] as HTMLElement[];

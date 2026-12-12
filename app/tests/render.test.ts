@@ -800,7 +800,7 @@ describe("the card at one level (owner, 2026-12-12)", () => {
   });
 
   it("shows the grade picked", () => {
-    const c = card(abra, { kind: "grade", level: 44 });
+    const c = card(abra, { kind: "grade", index: 2 });
     expect(norm(c.querySelector(".stats"))).toContain("560");
     expect(norm(c.querySelector(".stats"))).toContain("720");
     expect(norm(c.querySelector(".stats"))).toContain("Niv. 44");
@@ -842,7 +842,7 @@ describe("the card at one level (owner, 2026-12-12)", () => {
   });
 
   it("draws the stats on their own, to be replaced in place", () => {
-    const html = renderStats(abra, { kind: "grade", level: 41 }, false, everyIcon, ALL);
+    const html = renderStats(abra, { kind: "grade", index: 1 }, false, everyIcon, ALL);
     const el = dom(html).firstElementChild!;
     expect(el.classList.contains("lvlstats")).toBe(true);
     expect(el.getAttribute("data-monster")).toBe("47");
@@ -859,11 +859,55 @@ describe("a card's stats redrawn in place", () => {
     document.body.append(host);
     const node = host.querySelector<HTMLElement>(".lvlstats")!;
     const slider = node.querySelector(".lvlslider") as HTMLInputElement;
-    patchStats(node, renderStats(m, { kind: "grade", level: 44 }, false, everyIcon, ALL));
+    patchStats(node, renderStats(m, { kind: "grade", index: 1 }, false, everyIcon, ALL));
     expect(host.querySelector(".lvlslider")).toBe(slider);
     expect(host.querySelector(".stats")!.textContent).toContain("560");
     expect(host.querySelector(".stats")!.textContent).toContain("Niv. 44");
     expect(host.querySelector(".resrow")!.textContent).toContain("44 %");
+    host.remove();
+  });
+});
+
+describe("grades at one level, and the Songes field kept true (review, 2026-12-12)", () => {
+  const s = makeSnapshot();
+  const norm = (el: Element | null) => (el?.textContent ?? "").replace(/[\u00a0\u202f]/g, " ");
+  const g = (level: number, hp: number) => ({ level, hp, init: hp, ap: 10, mp: 5, res: { n: 70, e: 0, f: 0, w: 0, a: 0 } });
+  const gelee = monster({ id: 58, name: "Gelée Royale Bleuet", levelMin: 60, levelMax: 60, grades: [g(60, 1400), g(60, 1500), g(60, 1700), g(60, 1800), g(60, 2000)] });
+  const scale = {
+    level: 30, hp: 280, initBonus: 0, ap: 5, mp: 4, res: { n: 5, e: 0, f: 0, w: 0, a: 0 },
+    ratios: { hp: 1.1, str: 1.50679, int: 1.50679, cha: 1.50679, agi: 1.50679, wis: 1.130093, power: 0.012557 },
+  };
+
+  it("moves through grades that share a level, and says which grade it shows", () => {
+    const top = dom(renderStats(gelee, undefined, false, everyIcon, ALL));
+    expect((top.querySelector(".lvlslider") as HTMLInputElement).value).toBe("4");
+    expect(norm(top.querySelector(".stats"))).toContain("2 000");
+    const second = dom(renderStats(gelee, { kind: "grade", index: 1 }, false, everyIcon, ALL));
+    expect((second.querySelector(".lvlslider") as HTMLInputElement).value).toBe("1");
+    expect(norm(second.querySelector(".stats"))).toContain("1 500");
+    expect(norm(second.querySelector(".stats"))).toContain("Niv. 60 · grade 2");
+  });
+
+  it("in a Songe, writes the grade's level beside an empty field when a grade is shown", () => {
+    const abra = { ...gelee, scale };
+    const grade = dom(renderStats(abra, { kind: "grade", index: 1 }, true, everyIcon, ALL));
+    expect((grade.querySelector(".songelvl input") as HTMLInputElement).value).toBe("");
+    expect(norm(grade.querySelector(".lvlnow"))).toContain("Niv. 60");
+    const songe = dom(renderStats(abra, { kind: "songe", level: 80 }, true, everyIcon, ALL));
+    expect((songe.querySelector(".songelvl input") as HTMLInputElement).value).toBe("80");
+    expect(norm(songe.querySelector(".lvlnow"))).toBe("");
+  });
+
+  it("keeps the Songes field but empties it when the slider takes a grade", () => {
+    const abra = { ...gelee, scale };
+    const host = dom(renderStats(abra, { kind: "songe", level: 80 }, true, everyIcon, ALL));
+    document.body.append(host);
+    const node = host.querySelector<HTMLElement>(".lvlstats")!;
+    const field = node.querySelector(".songelvl input") as HTMLInputElement;
+    patchStats(node, renderStats(abra, { kind: "grade", index: 1 }, true, everyIcon, ALL));
+    expect(host.querySelector(".songelvl input")).toBe(field);
+    expect(field.value).toBe("");
+    expect(norm(host.querySelector(".lvlnow"))).toContain("Niv. 60");
     host.remove();
   });
 });

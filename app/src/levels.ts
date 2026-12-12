@@ -2,8 +2,9 @@
  * scaling (its reference grade and a ratio per characteristic). */
 import type { Grade, Monster, Scale } from "./types";
 
-/** The card's level: a grade's level, or a Songes level (null: none read for sure, the card keeps its ranges). */
-export type CardLevel = { kind: "grade"; level: number } | { kind: "songe"; level: number | null };
+/** The card's level: one of its grades, by its place (several grades often share a level: the Gelée Royale
+ * Bleuet's five are all level 60), or a Songes level (null: none read for sure, the card keeps its ranges). */
+export type CardLevel = { kind: "grade"; index: number } | { kind: "songe"; level: number | null };
 /** What the card shows at a level. */
 export type LevelStats = Grade;
 
@@ -36,12 +37,30 @@ export function songeStats(scale: Scale, level: number): LevelStats {
   };
 }
 
+/** The grade a card shows by default: the highest level, then the most HP, the first of equals (the one the card's
+ * AP, MP and resistances came from before the slider: client_snapshot.py `max(grades, key=(level, lifePoints))`). */
+export function defaultGrade(grades: Grade[]): number {
+  let best = 0;
+  grades.forEach((g, i) => {
+    const b = grades[best];
+    if (g.level > b.level || (g.level === b.level && g.hp > b.hp)) best = i;
+  });
+  return best;
+}
+
+/** The grade a level read on screen stands for: only when exactly one grade has it. */
+export function gradeOfLevel(grades: Grade[], level: number): number | null {
+  const at = grades.flatMap((g, i) => (g.level === level ? [i] : []));
+  return at.length === 1 ? at[0] : null;
+}
+
 /** The stats a card shows at its level; null when there is no sure one (the card keeps its ranges). By default,
  * the top grade. */
 export function cardStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): LevelStats | null {
   const grades = m.grades ?? [];
-  if (!at) return grades[grades.length - 1] ?? null;
-  if (at.kind === "grade") return grades.find((g) => g.level === at.level) ?? null;
+  if (!grades.length && at?.kind !== "songe") return null;
+  if (!at) return grades[defaultGrade(grades)];
+  if (at.kind === "grade") return grades[at.index] ?? null;
   if (at.level === null || !m.scale) return null;
   return songeStats(m.scale, Math.min(SONGE_MAX, Math.max(SONGE_MIN, at.level)));
 }
@@ -51,4 +70,13 @@ export function clampSonge(text: string): number | null {
   const n = Number(text.trim());
   if (!text.trim() || !Number.isFinite(n)) return null;
   return Math.min(SONGE_MAX, Math.max(SONGE_MIN, Math.round(n)));
+}
+
+/** The level a card takes from a group tooltip: in a Songe a Songes level (under the Songes ones it is a
+ * misreading, « (6) » for « (68) »: none); outside one (Songe mode on in the world) a grade, when exactly one has
+ * that level; undefined: the card keeps its default. */
+export function readLevel(level: number | null, dreaming: boolean, grades: Grade[]): CardLevel | undefined {
+  if (dreaming) return { kind: "songe", level: level !== null && level >= SONGE_MIN ? level : null };
+  const index = level === null ? null : gradeOfLevel(grades, level);
+  return index === null ? undefined : { kind: "grade", index };
 }

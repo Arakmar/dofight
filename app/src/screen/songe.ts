@@ -40,11 +40,19 @@ export function lineLevel(text: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
+/** A tooltip line that is a monster's, whatever its name was read as: letters left once the level is taken off
+ * (a run of four), and no run of digits (the experience lines, « 155 538 », « 266 701 HP »). */
+export function looksLikeName(text: string): boolean {
+  const name = lineName(text);
+  return /\p{L}{4,}/u.test(name) && !/\d{3}/.test(name);
+}
+
 /** The levels read against the group's: a group's level is the sum of its monsters'. All read and the sum is not
  * the group's: one of them is misread, which one is unknown, so none is kept. One missing and the others read: it
  * is the group's level less theirs. */
-export function settleLevels(group: HoveredGroup): HoveredGroup {
-  if (group.level === null) return group;
+export function settleLevels(group: HoveredGroup, unrecognised = 0): HoveredGroup {
+  // a monster whose name was not recognised holds part of the group's level: nothing can be checked or deduced
+  if (group.level === null || unrecognised > 0) return group;
   const all = group.monsters.flatMap((x) => x.levels);
   const missing = all.filter((l) => l === null).length;
   const sum = all.reduce((n: number, l) => n + (l ?? 0), 0);
@@ -234,7 +242,7 @@ export function readGroups(lines: OcrLine[], index: Index | Index[], onMissed?: 
     .map((l) => ({ l, level: groupLevel(l.text) }))
     .filter((h): h is { l: OcrLine; level: number | null } => h.level !== undefined)
     .sort((a, b) => a.l.y - b.l.y);
-  const groups = headers.map((h) => ({ header: h.l, level: h.level, found: [] as { y: number; monster: Monster; level: number | null }[] }));
+  const groups = headers.map((h) => ({ header: h.l, level: h.level, found: [] as { y: number; monster: Monster; level: number | null }[], unrecognised: 0 }));
   for (const line of clean) {
     if (groupLevel(line.text) !== undefined) continue;
     // the closest header above the line, roughly in the same column
@@ -244,7 +252,10 @@ export function readGroups(lines: OcrLine[], index: Index | Index[], onMissed?: 
     if (!owner) continue;
     const monster = matchName(lineName(line.text), ...indexes);
     if (monster) owner.found.push({ y: line.y, monster, level: lineLevel(line.text) });
-    else onMissed?.(line.text); // a name under a group's level that stands for no monster: a misreading, worth saying
+    else {
+      if (looksLikeName(line.text)) owner.unrecognised += 1;
+      onMissed?.(line.text);
+    } // a name under a group's level that stands for no monster: a misreading, worth saying
   }
   return groups
     .filter((g) => g.found.length)
@@ -257,6 +268,6 @@ export function readGroups(lines: OcrLine[], index: Index | Index[], onMissed?: 
           seen.levels.push(level);
         } else monsters.push({ monster, count: 1, levels: [level] });
       }
-      return settleLevels({ level: g.level, monsters });
+      return settleLevels({ level: g.level, monsters }, g.unrecognised);
     });
 }
