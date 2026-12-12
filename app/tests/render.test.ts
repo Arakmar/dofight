@@ -983,9 +983,16 @@ describe("a spell's sheet at the card's level (owner, 2026-12-12)", () => {
 
   it("shows the numbers at the card's level, the base in the line's tooltip, the critical-only lines after", () => {
     const sheet = dom(renderSpellSheet(fiery, everyIcon, at));
-    expect(rows(sheet)[0]).toContain("132 à 153 dommages Feu · critique 166 à 187");
+    expect(rows(sheet)[0]).toContain("132 à 153 dommages Feu");
+    // the critical numbers after the game's critical icon, not a word (owner, 2026-12-12)
+    const crit = sheet.querySelector(".eff .crit")!;
+    expect(crit.querySelector("img")?.getAttribute("src")).toBe("icons/spell/critical.webp");
+    expect((crit.textContent ?? "").replace(/[\u00a0\u202f]/g, " ").trim()).toBe("166 à 187");
+    expect(rows(sheet)[0]).not.toContain("critique");
     expect((sheet.querySelector(".eff span[title]")?.getAttribute("title") ?? "").replace(/[  ]/g, " ")).toBe("Base : 46 à 54");
-    expect(rows(sheet)[1]).toContain(`${10 + Math.floor(10 * 320 / 100) + 3 + 7} dommages Air (critique)`);
+    expect(rows(sheet)[1]).toContain(`${10 + Math.floor(10 * 320 / 100) + 3 + 7} dommages Air`);
+    expect(rows(sheet)[1]).not.toContain("(critique)");
+    expect(sheet.querySelectorAll(".eff")[1].querySelector(".critonly img")?.getAttribute("src")).toBe("icons/spell/critical.webp");
   });
 
   it("is today's sheet with the setting off, or opened from no card", () => {
@@ -1046,5 +1053,17 @@ describe("the Songes field beside the grades (Fable's review, 2026-12-12)", () =
     expect(chosen(host)?.label).toBe("120");
     expect(host.querySelector<HTMLInputElement>(".songelvl input")!.value).toBe("");
     host.remove();
+  });
+});
+
+describe("the critical icon falls back to words without icons", () => {
+  it("writes « critique » when the icons are off", () => {
+    const combat = { str: 0, int: 0, cha: 0, agi: 0, power: 0, fixed: 0, heal: 0, crit: 0, flat: { n: 0, e: 0, f: 0, w: 0, a: 0 } };
+    const sp = spell({ id: 2, name: "x", effects: [{ text: "10 dommages Feu", icon: 7, dispellable: false, n: [10, 10], k: "d", el: "f", crit: { n: [12, 12] } }],
+      critEffects: [{ text: "Affaibli (1 tour)", icon: 1, dispellable: false }] });
+    const sheet = dom(renderSpellSheet(sp, noIcon, { combat: { combat, level: 1, flatMult: 1, finalMult: 1 }, computed: true }));
+    const texts = [...sheet.querySelectorAll(".eff")].map((r) => (r.textContent ?? "").replace(/[\u00a0\u202f]/g, " "));
+    expect(texts[0]).toContain("10 dommages Feu · critique 12");
+    expect(texts[1]).toContain("Affaibli (1 tour) (critique)");
   });
 });

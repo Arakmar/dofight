@@ -182,6 +182,9 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .stats .songelvl input::placeholder{color:var(--warn-fg);font-weight:400}
 .stats .songelvl input:focus{outline:2px solid var(--blue);outline-offset:1px}
 .stats .songelvl input:disabled{opacity:.6}
+/* a critical hit on a spell's line: the game's critical icon before its numbers */
+.eff .crit,.eff .critonly{white-space:nowrap}
+.eff .crit img,.eff .critonly img{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
 /* the spells' box only groups them, to be redrawn when the grade changes: it adds no box of its own */
 .spellbox{display:contents}
 .tags{display:flex;flex-wrap:wrap;gap:4px}

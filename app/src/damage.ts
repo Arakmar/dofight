@@ -38,9 +38,9 @@ export function computeNumber(base: number, line: Pick<SpellEffect, "k" | "el">,
 const LEAD = /^(-?)(\d+)(?:( à | to )-?(\d+))?/;
 
 /** A line's text at the card's level: the computed numbers in the game's words, the element named for a best or
- * worst element line, its critical numbers after it, and its base numbers for the tooltip. Today's text, untouched,
+ * worst element line, its critical numbers apart, and its base numbers for the tooltip. Today's text, untouched,
  * when the setting is off, when no level is sure, or for a line the formula does not cover. */
-export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolean, critical = false): { text: string; base?: string } {
+export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolean, critical = false): { text: string; crit?: string; base?: string } {
   if (!computed || !at || !e.n || !e.k) return { text: e.text };
   const lead = LEAD.exec(e.text);
   if (!lead || Number(lead[2]) !== e.n[0] || (lead[4] !== undefined && Number(lead[4]) !== e.n[1])) return { text: e.text };
@@ -54,7 +54,12 @@ export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolea
     return a === b ? `${sign}${a}` : `${sign}${a}${between}${b}`;
   };
   const named = e.el === "best" || e.el === "worst" ? ` (${t(`element.${elementOf(e.el, at.combat)}` as never)})` : "";
-  const crit = e.crit ? ` · ${t("spell.critLine", { n: range(e.crit.n, true) })}` : "";
+
   // a critical-only line is itself a critical hit: its numbers take the critical fixed damage
-  return { text: range(e.n, critical) + e.text.slice(lead[0].length) + named + crit, base: t("spell.base", { n: lead[0] }) };
+  // the critical numbers apart: the sheet writes them after the game's critical icon
+  return {
+    text: range(e.n, critical) + e.text.slice(lead[0].length) + named,
+    ...(e.crit ? { crit: range(e.crit.n, true) } : {}),
+    base: t("spell.base", { n: lead[0] }),
+  };
 }

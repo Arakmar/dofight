@@ -53,19 +53,22 @@ describe("a line's text at the card's level", () => {
 
   it("writes its critical numbers on the same line", () => {
     const r = lineText({ ...fire, crit: { n: [56, 64] } }, at, true);
-    expect(nb(r.text)).toBe("132 à 153 dommages Feu · critique 166 à 187");
+    expect(r.text).toBe("132 à 153 dommages Feu");
+    expect(nb(r.crit!)).toBe("166 à 187");
   });
 
   it("names the best element before the critical part", () => {
     const best = line("46 à 54 dommages du meilleur élément", { n: [46, 54], k: "d", el: "best", crit: { n: [56, 64] } });
     const r = lineText(best, at, true);
-    expect(nb(r.text)).toMatch(/^\d+ à \d+ dommages du meilleur élément \(Air\) · critique \d+ à \d+$/);
+    expect(nb(r.text)).toMatch(/^\d+ à \d+ dommages du meilleur élément \(Air\)$/);
+    expect(nb(r.crit!)).toMatch(/^\d+ à \d+$/);
   });
 
   it("keeps a single value single, and a reduction's minus, critical too", () => {
     expect(lineText(line("8 dommages Feu", { n: [8, 8], k: "d", el: "f" }), at, true).text).toBe(`${8 + 13 + 8} dommages Feu`);
     const r = lineText(line("-8 dommages reçus", { n: [8, 8], k: "r", crit: { n: [10, 10] } }), at, true);
-    expect(nb(r.text)).toBe("-28 dommages reçus · critique -35");
+    expect(r.text).toBe("-28 dommages reçus");
+    expect(r.crit).toBe("-35");
     expect(nb(r.base!)).toBe("Base : -8");
   });
 
@@ -79,7 +82,8 @@ describe("a line's text at the card's level", () => {
   it("speaks English on an English client", () => {
     setLang("en");
     const r = lineText(line("46 to 54 Fire damage", { n: [46, 54], k: "d", el: "f", crit: { n: [56, 64] } }), at, true);
-    expect(nb(r.text)).toBe("132 to 153 Fire damage · critical 166 to 187");
+    expect(r.text).toBe("132 to 153 Fire damage");
+    expect(nb(r.crit!)).toBe("166 to 187");
     expect(r.base).toBe("Base: 46 to 54");
   });
 });
@@ -88,12 +92,13 @@ describe("review fixes (2026-12-12)", () => {
   it("writes an English critical range with « to », after a single value", () => {
     setLang("en");
     const r = lineText(line("11 Neutral damage", { n: [11, 11], k: "d", el: "n", crit: { n: [16, 17] } }), at, true);
-    expect(nb(r.text)).toMatch(/^\d+ Neutral damage · critical \d+ to \d+$/);
+    expect(nb(r.text)).toMatch(/^\d+ Neutral damage$/);
+    expect(nb(r.crit!)).toMatch(/^\d+ to \d+$/);
   });
 
   it("writes a French critical range with « à », after a single value", () => {
     const r = lineText(line("11 dommages Neutre", { n: [11, 11], k: "d", el: "n", crit: { n: [16, 17] } }), at, true);
-    expect(nb(r.text)).toMatch(/ · critique \d+ à \d+$/);
+    expect(nb(r.crit!)).toMatch(/^\d+ à \d+$/);
   });
 
   it("adds the critical fixed damage to a critical-only line", () => {
