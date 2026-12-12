@@ -273,7 +273,7 @@ describe("a monster's spells as a list", () => {
 
   it("shows the six furthest reaching as rows, with their names, the rest folded", () => {
     const div = card();
-    const top = [...div.querySelectorAll(":scope .mob > .spells > .sp, :scope > div > .spells > .sp")].map((b) => b.querySelector(".spn")?.textContent);
+    const top = [...div.querySelectorAll(":scope .mob > .spellbox > .spells > .sp")].map((b) => b.querySelector(".spn")?.textContent);
     expect(top).toEqual(["Sort 0", "Sort 1", "Sort 2", "Sort 3", "Sort 4", "Sort 5"]);
     const more = div.querySelector("details.spmore")!;
     expect(more.querySelector("summary")!.textContent).toBe("+ 4 autres sorts");

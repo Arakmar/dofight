@@ -11,6 +11,8 @@ interface PackedGrades {
   g?: number[][];
   a?: number[][];
   s?: number[];
+  /** The spells of each grade, aligned with « g », when one differs from the monster's own. */
+  p?: number[][];
 }
 
 const ELEMENT_ORDER: Element[] = ["n", "e", "f", "w", "a"];
@@ -19,7 +21,7 @@ const grade = ([level, hp, init, ap, mp, ...r]: number[]): Grade => ({ level, hp
 
 function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
   if (!p) return;
-  if (p.g) m.grades = p.g.map(grade);
+  if (p.g) m.grades = p.g.map((g, i) => (p.p?.[i] ? { ...grade(g), spellIds: p.p[i] } : grade(g)));
   if (p.a && m.adventure) m.adventure.grades = p.a.map(grade);
   if (p.s) {
     const [level, hp, initBonus, ap, mp, ...rest] = p.s;

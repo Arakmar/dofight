@@ -27,6 +27,8 @@ export interface Grade {
   ap: number;
   mp: number;
   res: Record<Element, number>;
+  /** Its spells (keys in the spells, like `Monster.spellIds`), when they are not the monster's own list. */
+  spellIds?: number[];
 }
 
 /** The game data's scaling of a monster to any level (the Songes): its reference grade and a ratio per

@@ -70,3 +70,16 @@ it("unpacks each monster's grades, Aventure grades and scaling (snapshot/grades.
   });
   expect(s.monsters.get(8374)?.adventure?.grades?.[0]).toMatchObject({ level: 10, hp: 46, res: { n: -1, w: 14 } });
 });
+
+it("unpacks the spells of each grade when they differ (« p »)", async () => {
+  const packed: Record<string, unknown> = {
+    ...files,
+    "snapshot/monsters.json": [{ id: 53, name: "Bwork Mage", spellIds: [10197, 10196] }],
+    "snapshot/grades.json": { "53": { g: [[42, 300, 400, 6, 3, 0, 0, 0, 0, 0], [50, 380, 480, 6, 3, 0, 0, 0, 0, 0]], p: [[1010197, 10196], [10197, 10196]] } },
+  };
+  const s = await loadSnapshot(async (p) => {
+    if (!(p in packed)) throw new Error("404");
+    return packed[p];
+  });
+  expect(s.monsters.get(53)?.grades?.map((g) => g.spellIds)).toEqual([[1010197, 10196], [10197, 10196]]);
+});

@@ -164,6 +164,8 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .stats .songelvl{display:inline-flex;align-items:center;gap:3px}
 .stats .songelvl input{width:5.5ch;padding:0 2px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px}
 .stats .songelvl input:disabled{opacity:.6}
+/* the spells' box only groups them, to be redrawn when the grade changes: it adds no box of its own */
+.spellbox{display:contents}
 .tags{display:flex;flex-wrap:wrap;gap:4px}
 .tag{font-size:12.5px;padding:2px 8px;border-radius:10px;font-weight:600}
 .tag.danger{background:var(--danger-bg);color:var(--danger-fg)}

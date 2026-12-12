@@ -37,7 +37,7 @@ import { englishReading, englishView, frenchRoom, loadEnglish, zoneName, type En
 import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
-import { patchStats, renderPeek, renderStats } from "./render/monster";
+import { patchStats, renderPeek, renderSpells, renderStats } from "./render/monster";
 import { clampSonge, readLevel, SONGE_MAX, SONGE_MIN, type CardLevel } from "./levels";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
@@ -1227,6 +1227,12 @@ function levelInput(e: Event, commit: boolean): void {
   if (!node) return;
   // the control itself stays: the drag goes on, the field keeps the typing
   patchStats(node, renderStats(m, levels.get(id), wasDreaming, iconResolver(v), settings, cardIn(v, summaryOf(room), room.monsters, id)));
+  // the spells of the new grade, when they are other spell levels (the box is left alone otherwise: a « + N autres
+  // sorts » opened stays open)
+  const box = node.closest(".mob")?.querySelector<HTMLElement>(".spellbox");
+  const fresh = renderSpells(m, levels.get(id), v.spells, settings, iconResolver(v));
+  const ids = (html: string) => [...html.matchAll(/data-spell="(\d+)"/g)].map((x) => x[1]).join(",");
+  if (box && ids(box.outerHTML) !== ids(fresh)) box.outerHTML = fresh;
   const now = levels.get(id);
   if (commit && !slider) input.value = now?.kind === "songe" && now.level !== null ? String(now.level) : "";
 }

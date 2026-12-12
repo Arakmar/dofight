@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { patchStats, phaseThresholds, renderMonster, renderPeek, renderStats, renderTags } from "../src/render/monster";
+import { patchStats, phaseThresholds, renderMonster, renderPeek, renderSpells, renderStats, renderTags } from "../src/render/monster";
 import type { CardLevel } from "../src/levels";
 import { renderRoom } from "../src/render/panel";
 import { renderTrip } from "../src/travel";
@@ -931,5 +931,30 @@ describe("the hover preview at one level", () => {
     expect(songe.querySelector("input")).toBeNull();
     expect(norm(songe.querySelector(".stats"))).toContain("Niv. 60");
     expect(norm(songe.querySelector(".stats"))).toContain("3 600");
+  });
+});
+
+describe("the spells at the grade shown (owner, 2026-12-12)", () => {
+  const base = makeSnapshot();
+  const sp = (id: number, name: string) => spell({ id, name, ap: 3, rangeMin: 1, rangeMax: 4, categories: ["dmg_f"], effects: [{ text: name, icon: 7, dispellable: false }] });
+  const spells = new Map([[10197, sp(10197, "Bâton de feu 5")], [1010197, sp(1010197, "Bâton de feu 1")]]);
+  const g = (level: number, ids: number[]) => ({ level, hp: level * 6, init: 400, ap: 6, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 }, spellIds: ids });
+  const mage = monster({ id: 53, name: "Bwork Mage", spellIds: [10197], grades: [g(42, [1010197]), g(50, [10197])] });
+  const ids = (el: Element) => [...el.querySelectorAll(".sp")].map((b) => b.getAttribute("data-spell"));
+
+  it("lists the spells of the grade the slider is on, its own list by default", () => {
+    const top = dom(renderMonster(mage, spells, { tags: [] }, ALL, everyIcon, true, VOCAB));
+    expect(ids(top)).toEqual(["10197"]);
+    const first = dom(renderMonster(mage, spells, { tags: [] }, ALL, everyIcon, true, VOCAB, undefined, undefined, undefined, undefined, undefined, { kind: "grade", index: 0 }));
+    expect(ids(first)).toEqual(["1010197"]);
+  });
+
+  it("draws the spells on their own, to be replaced when the grade changes", () => {
+    const html = renderSpells(mage, { kind: "grade", index: 0 }, spells, ALL, everyIcon);
+    const el = dom(html).firstElementChild!;
+    expect(el.classList.contains("spellbox")).toBe(true);
+    expect(el.getAttribute("data-monster")).toBe("53");
+    expect(ids(el)).toEqual(["1010197"]);
+    void base;
   });
 });
