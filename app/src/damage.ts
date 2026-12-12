@@ -41,7 +41,16 @@ const LEAD = /^(-?)(\d+)(?:( à | to )-?(\d+))?/;
  * worst element line, its critical numbers apart, and its base numbers for the tooltip. Today's text, untouched,
  * when the setting is off, when no level is sure, or for a line the formula does not cover. */
 export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolean, critical = false): { text: string; crit?: string; base?: string } {
-  if (!computed || !at || !e.n || !e.k) return { text: e.text };
+  if (!computed || !at) return { text: e.text };
+  // a line the formula does not cover, whose critical only changes its numbers (« -2 PA (1 tour) », « -4 PA »): the
+  // critical's leading numbers when both lines start with theirs, else its whole line
+  if (!e.n || !e.k) {
+    const other = e.crit?.text;
+    if (!other) return { text: e.text };
+    const mine = LEAD.exec(e.text);
+    const theirs = LEAD.exec(other);
+    return { text: e.text, crit: mine && theirs && e.text.slice(mine[0].length) === other.slice(theirs[0].length) ? theirs[0] : other };
+  }
   const lead = LEAD.exec(e.text);
   if (!lead || Number(lead[2]) !== e.n[0] || (lead[4] !== undefined && Number(lead[4]) !== e.n[1])) return { text: e.text };
   const sign = lead[1];
@@ -59,7 +68,7 @@ export function lineText(e: SpellEffect, at: CardCombat | null, computed: boolea
   // the critical numbers apart: the sheet writes them after the game's critical icon
   return {
     text: range(e.n, critical) + e.text.slice(lead[0].length) + named,
-    ...(e.crit ? { crit: range(e.crit.n, true) } : {}),
+    ...(e.crit?.n ? { crit: range(e.crit.n, true) } : {}),
     base: t("spell.base", { n: lead[0] }),
   };
 }

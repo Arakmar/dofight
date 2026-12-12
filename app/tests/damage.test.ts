@@ -111,3 +111,21 @@ describe("review fixes (2026-12-12)", () => {
     expect(r.text).toBe(`-${3 + Math.floor(3 * 50 / 20)} à ${5 + Math.floor(5 * 50 / 20)} dommages reçus`);
   });
 });
+
+describe("a critical that only changes the numbers (owner, 2026-12-12)", () => {
+  it("writes the critical's numbers when both lines start with them", () => {
+    const r = lineText(line("-2 PA (1 tour)", { crit: { text: "-4 PA (1 tour)" } }), at, true);
+    expect(r).toEqual({ text: "-2 PA (1 tour)", crit: "-4" });
+  });
+
+  it("writes the critical's whole line otherwise", () => {
+    const r = lineText(line("Dommages Terre : 20% PV du lanceur", { crit: { text: "Dommages Terre : 30% PV du lanceur" } }), at, true);
+    expect(r).toEqual({ text: "Dommages Terre : 20% PV du lanceur", crit: "Dommages Terre : 30% PV du lanceur" });
+  });
+
+  it("is today's text with the setting off or no level", () => {
+    const e = line("-2 PA (1 tour)", { crit: { text: "-4 PA (1 tour)" } });
+    expect(lineText(e, at, false)).toEqual({ text: "-2 PA (1 tour)" });
+    expect(lineText(e, null, true)).toEqual({ text: "-2 PA (1 tour)" });
+  });
+});

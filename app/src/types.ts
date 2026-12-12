@@ -127,7 +127,8 @@ export interface SpellEffect {
   n?: [number, number];
   k?: "d" | "s" | "h" | "r";
   el?: Element | "best" | "worst";
-  crit?: { n: [number, number] };
+  /** Its critical version: its numbers (a computed line), or its words when only the numbers change (« -4 PA »). */
+  crit?: { n?: [number, number]; text?: string };
   /** The same line as an `inSight` one beside it, but needing no line of sight (Frappe Cardinale's second branch). */
   outOfSight?: boolean;
 }
