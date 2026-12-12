@@ -121,6 +121,13 @@ export interface SpellEffect {
   then?: SpellEffect[];
   /** Its area only reaches the targets the caster sees (the Ravalame's Frappe Cardinale, over the whole map). */
   inSight?: boolean;
+  /** A line the app computes at the monster's level (damage.ts): its base numbers [min, max], its kind (« d »
+   * damage, « s » life steal, « h » heal, « r » damage reduction), its element (« best » / « worst »: the monster's
+   * highest / lowest characteristic), and its critical numbers. */
+  n?: [number, number];
+  k?: "d" | "s" | "h" | "r";
+  el?: Element | "best" | "worst";
+  crit?: { n: [number, number] };
   /** The same line as an `inSight` one beside it, but needing no line of sight (Frappe Cardinale's second branch). */
   outOfSight?: boolean;
 }
@@ -148,6 +155,8 @@ export interface Spell {
   critical: number;
   categories: string[];
   effects: SpellEffect[];
+  /** The lines only a critical hit has (another element, an extra or stronger effect): shown under the effects. */
+  critEffects?: SpellEffect[];
   conditions: string[];
 }
 
