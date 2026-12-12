@@ -1,6 +1,6 @@
 import { frenchSpaces, getLang, kindName, t, type Key } from "../i18n";
 import { levelRange } from "../search";
-import { cardStats, defaultGrade, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
+import { cardStats, defaultGrade, distinctGrades, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
 import type { Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
 import { renderMechanicChips } from "./mechanic";
 import { SHOW_DEDUCTIONS } from "../report";
@@ -132,28 +132,42 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
   const now = cardStats(m, at);
   const parts: string[] = [];
   if (show.details) {
-    // the grade shown (by its place: several grades often share a level), else the default one
-    const index = at?.kind === "grade" ? at.index : defaultGrade(grades);
-    const slider = controls && grades.length > 1
-      ? `<input type="range" class="lvlslider" min="0" max="${grades.length - 1}" step="1" value="${index}" data-monster="${m.id}" aria-label="${esc(t("monster.levelSlider"))}">`
-      : "";
-    // its level, and which grade when others share it (« Niv. 60 · grade 2 »: the level alone would not move)
-    const shared = !!now && at?.kind !== "songe" && grades.filter((g) => g.level === now.level).length > 1;
-    const gradeLevel = !now || at?.kind === "songe" ? "" : shared ? t("monster.levelGrade", { level: now.level, grade: index + 1 }) : t("monster.level", { level: now.level });
+    // the grade shown (by its place: several grades often share a level), else the default one; among identical
+    // grades, the first of them (distinctGrades)
+    const stops = distinctGrades(grades);
+    const sameAs = (i: number) => stops.find((j) => JSON.stringify(grades[j]) === JSON.stringify(grades[i])) ?? i;
+    const index = sameAs(at?.kind === "grade" ? at.index : defaultGrade(grades));
+    const boss = m.boss ? `${t("monster.boss")} · ` : "";
+    // grades that share a level: the chips are numbered, the level written beside them (« Niv. 60 grade [1][2]… »)
+    const shared = new Set(stops.map((i) => grades[i].level)).size < stops.length;
     const songeLevel = at?.kind === "songe" ? at.level : null;
-    // in a Songe, the field holds a Songes level; a grade shown is written beside it, the field empty (the two never
-    // disagree)
-    // without controls (the preview) a Songes level is written as a level
-    const written = gradeLevel || (now && at?.kind === "songe" ? t("monster.level", { level: now.level }) : levelRange(m));
-    const level = !controls
-      ? written
-      : songe
-      ? `<label class="songelvl">${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label></span><span class="lvlnow">${gradeLevel}`
-      : gradeLevel || levelRange(m);
+    const gradeShown = !!now && at?.kind !== "songe";
+    // a chip per grade worth a choice, the one shown lit (Fable's design, owner 2026-12-12: the player reads the level
+    // in the game and clicks it); none when the grades are all alike
+    const chips = controls && stops.length > 1
+      ? `<span class="lvlchips" role="radiogroup" aria-label="${esc(t("monster.levelSlider"))}">${stops.map((i, k) =>
+          `<label><input type="radio" name="lvl-${m.id}" value="${i}" data-monster="${m.id}"${gradeShown && i === index ? " checked" : ""} aria-label="${esc(shared ? t("monster.chipGrade", { n: k + 1 }) : t("monster.chipLevel", { n: grades[i].level }))}"><span>${shared ? k + 1 : grades[i].level}</span></label>`).join("")}</span>`
+      : "";
+    const levelText = now && at?.kind === "songe" ? t("monster.level", { level: now.level }) : now ? t("monster.level", { level: now.level }) : levelRange(m);
+    let row = "";
+    let level = "";
+    if (!controls) level = `<span>${boss}${levelText}</span>`; // the preview: the level written
+    else if (songe) {
+      // in a Songe the field comes first, lit when it is the level shown, marked when nothing was read; the grades
+      // after it, dimmed until hovered (the two never both lit)
+      const state = songeLevel !== null ? " on" : at?.kind === "songe" ? " unread" : "";
+      const field = `<label class="songelvl${state}">${boss}${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" placeholder="?" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label>`;
+      const now_ = gradeShown && (shared || !chips) ? t("monster.level", { level: now!.level }) : "";
+      row = `<span class="lvlrow songe">${field}${chips ? `<span class="lvlsep">·</span>${chips}` : ""}<span class="lvlnow">${now_}</span></span>`;
+    } else if (chips) {
+      row = shared
+        ? `<span class="lvlrow"><span>${boss}${levelText}</span><span class="lvlsep">${esc(t("monster.gradeWord"))}</span>${chips}</span>`
+        : `<span class="lvlrow"><span>${boss}${esc(t("monster.songeLevel"))}</span>${chips}</span>`;
+    } else level = `<span>${boss}${levelText}</span>`;
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
     const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
     parts.push(
-      `<div class="lvl stats">${slider}<span>${m.boss ? `${t("monster.boss")} · ` : ""}${level}</span>` +
+      `<div class="lvl stats">${row}${level}` +
         `<span>${img(icon, "hud/health.webp") || `${t("monster.hp")} `}${hp}</span>${phaseSpan}` +
         `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${now?.ap ?? m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${now?.mp ?? m.mp}</span>` +
         // its initiative, after the MP, the game's icon (owner, 2026-12-12); its name for screen readers, no tooltip
@@ -234,23 +248,26 @@ export function patchStats(node: HTMLElement, html: string): void {
   holder.innerHTML = html;
   const fresh = holder.firstElementChild as HTMLElement | null;
   if (!fresh) return;
-  const swap = (old: HTMLElement, next: HTMLElement) => {
+  // a part holding a control is gone through, its other parts replaced; a control keeps itself and takes the new
+  // rendering's value, checked and disabled state; a part's classes follow (the Songes field lit or not)
+  const sync = (old: HTMLElement, next: HTMLElement): void => {
     const a = [...old.children] as HTMLElement[];
     const b = [...next.children] as HTMLElement[];
-    if (a.length !== b.length) return old.replaceWith(next);
-    a.forEach((child, i) => {
-      const kept = child.matches("input") ? (child as HTMLInputElement) : child.querySelector("input");
-      if (!kept) return child.replaceWith(b[i]);
-      // the control stays, its value follows the new rendering (the field emptied when the slider takes a grade)
-      const twin = b[i].matches("input") ? (b[i] as HTMLInputElement) : b[i].querySelector("input");
-      if (twin && kept.value !== twin.value) kept.value = twin.value;
-      if (twin) kept.disabled = twin.disabled;
+    if (a.length !== b.length || old.tagName !== next.tagName) return old.replaceWith(next);
+    if (old.className !== next.className) old.className = next.className;
+    a.forEach((child, k) => {
+      const twin = b[k];
+      if (child instanceof HTMLInputElement && twin instanceof HTMLInputElement) {
+        if (child.value !== twin.value && child.type !== "radio") child.value = twin.value;
+        child.checked = twin.checked;
+        child.disabled = twin.disabled;
+        return;
+      }
+      if (!child.querySelector("input")) return child.replaceWith(twin);
+      sync(child, twin);
     });
   };
-  const a = [...node.children] as HTMLElement[];
-  const b = [...fresh.children] as HTMLElement[];
-  if (a.length !== b.length) return node.replaceWith(fresh);
-  a.forEach((part, i) => (part.querySelector("input") ? swap(part, b[i]) : part.replaceWith(b[i])));
+  sync(node, fresh);
 }
 
 /** Tags from the vocabulary as badges: danger, then tip, then mechanic; unknown ids skipped; "" when none shown. */

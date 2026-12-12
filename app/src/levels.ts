@@ -48,6 +48,19 @@ export function defaultGrade(grades: Grade[]): number {
   return best;
 }
 
+/** The grades worth a choice: one of each set of identical grades (the first), in order. 2,175 monsters have only
+ * identical grades: nothing changes from one to the other, so their card offers no choice (Fable's review,
+ * 2026-12-12). */
+export function distinctGrades(grades: Grade[]): number[] {
+  const seen = new Set<string>();
+  return grades.flatMap((g, i) => {
+    const key = JSON.stringify(g);
+    if (seen.has(key)) return [];
+    seen.add(key);
+    return [i];
+  });
+}
+
 /** The grade a level read on screen stands for: only when exactly one grade has it. */
 export function gradeOfLevel(grades: Grade[], level: number): number | null {
   const at = grades.flatMap((g, i) => (g.level === level ? [i] : []));

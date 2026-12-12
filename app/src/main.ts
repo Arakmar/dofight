@@ -1214,11 +1214,11 @@ $("room").addEventListener("pointerdown", (e) => {
 });
 // a click (or Enter) on a mechanic's chip or a spell pins its sheet beside the panel, even with the hover preview
 // off; a second click closes it
-/** A card's level changed (its slider, or its Songes field): its stats are drawn again in place, the list is not
- * (the slider keeps the pointer, the list its scroll). */
+/** A card's level changed (one of its level chips, or its Songes field): its stats are drawn again in place, the list
+ * is not (the chip keeps the focus, the field the typing, the list its scroll). */
 function levelInput(e: Event, commit: boolean): void {
   const input = e.target as HTMLInputElement;
-  const slider = input.classList.contains("lvlslider");
+  const slider = input.type === "radio" && !!input.closest(".lvlchips"); // a grade picked
   if (!slider && !input.closest(".songelvl")) return;
   if (!snap || !room) return;
   const v = view ?? snap;

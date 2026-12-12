@@ -17,6 +17,13 @@ const ALL: Display = {
 const everyIcon = (p: string) => `icons/${p}`;
 const noIcon = () => null;
 
+/** The level chip chosen on a card: its grade index and its label. */
+function chosen(el: Element): { value: string; label: string } | null {
+  const r = el.querySelector<HTMLInputElement>(".lvlchips input:checked");
+  return r ? { value: r.value, label: (r.nextElementSibling?.textContent ?? "").trim() } : null;
+}
+const chipLabels = (el: Element) => [...el.querySelectorAll(".lvlchips label > span")].map((x) => (x.textContent ?? "").trim());
+
 function dom(html: string): HTMLElement {
   const div = document.createElement("div");
   div.innerHTML = html;
@@ -794,8 +801,8 @@ describe("the card at one level (owner, 2026-12-12)", () => {
     expect(norm(c.querySelector(".stats"))).toContain("690");
     expect(norm(c.querySelector(".stats"))).toContain("840");
     expect(norm(c.querySelector(".stats"))).not.toContain("–");
-    expect(norm(c.querySelector(".stats"))).toContain("Niv. 50");
-    expect((c.querySelector(".lvlslider") as HTMLInputElement).value).toBe("4");
+    expect(chosen(c)).toEqual({ value: "4", label: "50" });
+    expect(chipLabels(c)).toEqual(["38", "41", "44", "47", "50"]);
     expect(norm(c.querySelector(".resrow"))).toContain("20 %");
   });
 
@@ -803,15 +810,18 @@ describe("the card at one level (owner, 2026-12-12)", () => {
     const c = card(abra, { kind: "grade", index: 2 });
     expect(norm(c.querySelector(".stats"))).toContain("560");
     expect(norm(c.querySelector(".stats"))).toContain("720");
-    expect(norm(c.querySelector(".stats"))).toContain("Niv. 44");
-    expect((c.querySelector(".lvlslider") as HTMLInputElement).value).toBe("2");
+    expect(chosen(c)).toEqual({ value: "2", label: "44" });
     expect(norm(c.querySelector(".resrow"))).toContain("12 %");
   });
 
   it("has no slider for a monster with one grade, or none, and keeps today's ranges without grades", () => {
-    expect(card({ ...abra, grades: [g(50, 690, 840, 20)] }).querySelector(".lvlslider")).toBeNull();
+    expect(card({ ...abra, grades: [g(50, 690, 840, 20)] }).querySelector(".lvlchips")).toBeNull();
+    // identical grades: nothing changes from one to the other, so no choice (2,175 monsters)
+    const twins = card({ ...abra, grades: [g(50, 690, 840, 20), g(50, 690, 840, 20)] });
+    expect(twins.querySelector(".lvlchips")).toBeNull();
+    expect(norm(twins.querySelector(".stats"))).toContain("Niv. 50");
     const none = card({ ...abra, grades: undefined });
-    expect(none.querySelector(".lvlslider")).toBeNull();
+    expect(none.querySelector(".lvlchips")).toBeNull();
     expect(norm(none.querySelector(".stats"))).toContain("440 – 690");
   });
 
@@ -837,7 +847,7 @@ describe("the card at one level (owner, 2026-12-12)", () => {
   it("draws the Aventure grades in an open sub-area", () => {
     const m = { ...abra, adventure: { levelMin: 10, levelMax: 12, hpMin: 40, hpMax: 46, initMin: 100, initMax: 109, ap: 6, mp: 2, res: abra.res, spellIds: [], grades: [g(10, 40, 100, 1), g(12, 46, 109, 2)] } };
     const room = dom(renderRoom(null, [m], undefined, s, ALL, everyIcon, "Zone"));
-    expect((room.querySelector(".lvlslider") as HTMLInputElement).max).toBe("1");
+    expect(chipLabels(room)).toEqual(["10", "12"]);
     expect(norm(room.querySelector(".stats"))).toContain("46");
   });
 
@@ -858,11 +868,12 @@ describe("a card's stats redrawn in place", () => {
     const host = dom(renderStats(m, undefined, false, everyIcon, ALL));
     document.body.append(host);
     const node = host.querySelector<HTMLElement>(".lvlstats")!;
-    const slider = node.querySelector(".lvlslider") as HTMLInputElement;
+    const radio = node.querySelector(".lvlchips input") as HTMLInputElement;
     patchStats(node, renderStats(m, { kind: "grade", index: 1 }, false, everyIcon, ALL));
-    expect(host.querySelector(".lvlslider")).toBe(slider);
+    expect(host.querySelector(".lvlchips input")).toBe(radio);
+    expect(chosen(host)?.value).toBe("1");
     expect(host.querySelector(".stats")!.textContent).toContain("560");
-    expect(host.querySelector(".stats")!.textContent).toContain("Niv. 44");
+    expect(chosen(host)?.label).toBe("44");
     expect(host.querySelector(".resrow")!.textContent).toContain("44 %");
     host.remove();
   });
@@ -880,12 +891,13 @@ describe("grades at one level, and the Songes field kept true (review, 2026-12-1
 
   it("moves through grades that share a level, and says which grade it shows", () => {
     const top = dom(renderStats(gelee, undefined, false, everyIcon, ALL));
-    expect((top.querySelector(".lvlslider") as HTMLInputElement).value).toBe("4");
+    expect(chosen(top)).toEqual({ value: "4", label: "5" });
     expect(norm(top.querySelector(".stats"))).toContain("2 000");
     const second = dom(renderStats(gelee, { kind: "grade", index: 1 }, false, everyIcon, ALL));
-    expect((second.querySelector(".lvlslider") as HTMLInputElement).value).toBe("1");
+    expect(chosen(second)).toEqual({ value: "1", label: "2" });
     expect(norm(second.querySelector(".stats"))).toContain("1 500");
-    expect(norm(second.querySelector(".stats"))).toContain("Niv. 60 · grade 2");
+    expect(norm(second.querySelector(".stats"))).toContain("Niv. 60");
+    expect(norm(second.querySelector(".lvlrow"))).toContain("grade");
   });
 
   it("in a Songe, writes the grade's level beside an empty field when a grade is shown", () => {
@@ -997,5 +1009,42 @@ describe("critical-only lines and what they cast (review, 2026-12-12)", () => {
     const texts = [...sheet.querySelectorAll(".eff")].map((r) => r.textContent ?? "");
     expect(texts.some((t) => t.includes("20 dommages Feu"))).toBe(true);
     expect(sheet.querySelector(".eff.sub")).not.toBeNull();
+  });
+});
+
+describe("the Songes field beside the grades (Fable's review, 2026-12-12)", () => {
+  const s0 = makeSnapshot();
+  void s0;
+  const g = (level: number, hp: number) => ({ level, hp, init: hp, ap: 7, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } });
+  const scale = {
+    level: 30, hp: 280, initBonus: 0, ap: 5, mp: 4, res: { n: 5, e: 0, f: 0, w: 0, a: 0 },
+    ratios: { hp: 1.1, str: 1.50679, int: 1.50679, cha: 1.50679, agi: 1.50679, wis: 1.130093, power: 0.012557 },
+  };
+  const m = monster({ id: 3, name: "Mominotor", grades: [g(108, 4000), g(120, 4800)], scale });
+
+  it("puts the field first, lit when it speaks, marked when nothing was read, the grades after", () => {
+    const read = dom(renderStats(m, { kind: "songe", level: 812 }, true, everyIcon, ALL));
+    const row = read.querySelector(".lvlrow")!;
+    expect(row.firstElementChild?.classList.contains("songelvl")).toBe(true);
+    expect(read.querySelector(".songelvl")!.classList.contains("on")).toBe(true);
+    expect(chosen(read)).toBeNull();
+    expect(row.classList.contains("songe")).toBe(true);
+    const unread = dom(renderStats(m, { kind: "songe", level: null }, true, everyIcon, ALL));
+    expect(unread.querySelector(".songelvl")!.classList.contains("unread")).toBe(true);
+    expect(unread.querySelector<HTMLInputElement>(".songelvl input")!.placeholder).toBe("?");
+    const grade = dom(renderStats(m, { kind: "grade", index: 0 }, true, everyIcon, ALL));
+    expect(grade.querySelector(".songelvl")!.classList.contains("on")).toBe(false);
+    expect(chosen(grade)?.label).toBe("108");
+  });
+
+  it("lights the chip and unlights the field in place when a grade is picked", () => {
+    const host = dom(renderStats(m, { kind: "songe", level: 812 }, true, everyIcon, ALL));
+    document.body.append(host);
+    const node = host.querySelector<HTMLElement>(".lvlstats")!;
+    patchStats(node, renderStats(m, { kind: "grade", index: 1 }, true, everyIcon, ALL));
+    expect(host.querySelector(".songelvl")!.classList.contains("on")).toBe(false);
+    expect(chosen(host)?.label).toBe("120");
+    expect(host.querySelector<HTMLInputElement>(".songelvl input")!.value).toBe("");
+    host.remove();
   });
 });

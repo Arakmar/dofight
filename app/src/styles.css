@@ -159,10 +159,28 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .stats span{display:inline-flex;align-items:center;gap:3px}
 .stats img{width:16px;height:16px}
-/* the level: a slider over the monster's grades, and in a Songe a field for any level (owner, 2026-12-12) */
-.stats .lvlslider{width:72px;margin:0;accent-color:var(--gold)}
+/* the level: a chip per grade worth a choice, the one shown lit, on a line of its own so the numbers under it never
+   move; in a Songe the « Niv. » field first, lit when it is the level shown, marked when nothing was read, the grades
+   after it, dimmed until hovered (Fable's design, owner 2026-12-12) */
+.stats .lvlrow{flex:1 0 100%;gap:6px;flex-wrap:wrap}
+.stats .lvlchips{gap:0}
+.lvlchips label{position:relative;display:inline-flex}
+.lvlchips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.lvlchips label>span{min-width:14px;justify-content:center;padding:1px 6px;border:1px solid var(--line);margin-left:-1px;color:var(--muted);line-height:16px}
+.lvlchips label:first-child>span{border-radius:6px 0 0 6px;margin-left:0}
+.lvlchips label:last-child>span{border-radius:0 6px 6px 0}
+.lvlchips input:hover+span{color:var(--fg);background:rgba(255,255,255,.05)}
+.lvlchips input:checked+span{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:600;z-index:1;position:relative}
+.lvlchips input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px;z-index:2;position:relative}
+.lvlrow.songe .lvlchips{opacity:.6}
+.lvlrow.songe .lvlchips:hover,.lvlrow.songe .lvlchips:focus-within{opacity:1}
 .stats .songelvl{display:inline-flex;align-items:center;gap:3px}
-.stats .songelvl input{width:5.5ch;padding:0 2px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px}
+.stats .songelvl input{width:5ch;padding:1px 4px;font:inherit;font-weight:600;line-height:16px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:6px;text-align:center;-moz-appearance:textfield}
+.stats .songelvl input::-webkit-inner-spin-button{display:none}
+.stats .songelvl.on input{color:var(--gold);border-color:var(--gold);background:var(--gold-soft)}
+.stats .songelvl.unread input{border:1px dashed var(--warn-fg);background:var(--warn-bg)}
+.stats .songelvl input::placeholder{color:var(--warn-fg);font-weight:400}
+.stats .songelvl input:focus{outline:2px solid var(--blue);outline-offset:1px}
 .stats .songelvl input:disabled{opacity:.6}
 /* the spells' box only groups them, to be redrawn when the grade changes: it adds no box of its own */
 .spellbox{display:contents}

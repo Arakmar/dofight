@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardCombat, cardStats, clampSonge, defaultGrade, gradeOfLevel, readLevel, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
+import { cardCombat, cardStats, clampSonge, distinctGrades, defaultGrade, gradeOfLevel, readLevel, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
 import type { Grade, Scale } from "../src/types";
 
 // the Bouftou (101): reference grade level 30, 280 HP, 5 AP, 4 MP, no initiative bonus
@@ -127,4 +127,15 @@ describe("the combat characteristics at the card's level", () => {
 it("lists the reference grade's spells at a Songes level", () => {
   expect(cardStats({ scale: { ...bouftou, spellIds: [1000205] } }, { kind: "songe", level: 60 })?.spellIds).toEqual([1000205]);
   expect(cardStats({ scale: bouftou }, { kind: "songe", level: 60 })?.spellIds).toBeUndefined();
+});
+
+describe("the grades worth a choice (Fable's review, 2026-12-12)", () => {
+  it("keeps one grade of each set of identical ones, the first", () => {
+    expect(distinctGrades(abraknyde.grades)).toEqual([0, 1, 2, 3, 4]);
+    // the Tofu lancé: five identical grades, nothing to choose
+    const same = [g(5, 20, 0, 0), g(5, 20, 0, 0), g(5, 20, 0, 0)];
+    expect(distinctGrades(same)).toEqual([0]);
+    expect(distinctGrades([g(5, 20, 0, 0), g(5, 20, 0, 0), g(6, 25, 0, 0)])).toEqual([0, 2]);
+    expect(distinctGrades([])).toEqual([]);
+  });
 });
