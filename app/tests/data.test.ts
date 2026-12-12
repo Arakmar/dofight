@@ -12,6 +12,14 @@ describe("data the panel relies on", () => {
     const missing = Object.entries(vocab.tags).filter(([, tag]) => !tag.icon || !icons.has(tag.icon)).map(([id]) => id);
     expect(missing).toEqual([]);
   });
+
+  it("every icon the cards name is in the icon index (else the card shows the word: the initiative, 2026-12-12)", () => {
+    const icons = new Set(data("icons/index.json") as string[]);
+    const src = readFileSync(resolve(__dirname, "../src/render/monster.ts"), "utf-8");
+    const named = [...src.matchAll(/"((?:hud|badges|characteristics)\/[\w-]+\.webp)"/g)].map((m) => m[1]);
+    expect(named).toContain("hud/initiative.webp");
+    expect(named.filter((path) => !icons.has(path))).toEqual([]);
+  });
 });
 
 describe("French typography", () => {
