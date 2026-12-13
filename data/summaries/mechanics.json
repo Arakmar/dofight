@@ -3766,12 +3766,12 @@
   "points": [
    "Au début du combat, ils sont éteints et subissent 70 % de dommages en moins. Cette première réduction est désenvoûtable.",
    "Un Charbosaure éteint qui entre sur une braise s'enflamme pendant 2 tours.",
-   "Enflammé : +4 PM (hors Aventure), des caractéristiques en plus, -70 % de résistance Neutre, Eau et Terre, -30 % Feu et Air ; ses PV ne descendent pas sous 1 %.",
+   "Enflammé : +4 PM (+75 % en Aventure), des caractéristiques en plus, -70 % de résistance Neutre, Eau et Terre, -30 % Feu et Air ; PV jamais sous 1 %.",
    "Tour de la Colère de la Protectrice : dommages Feu à tous à 2 cases de chaque Charbosaure enflammé ; dès le tour 2, ceux hors d'une braise changent de forme.",
    "Dès le tour 2, un Charbosaure enflammé qui n'inflige aucun dommage à son tour gagne 50 % de dommages et 3 PM, cumulables ; il les perd dès qu'il en inflige.",
    "On ne tue un Charbosaure qu'éteint. Quand il meurt, il explose : dommages Feu, et les autres Charbosaures éteints à 2 cases ou moins s'enflamment.",
    "Les frapper enflammés, quand leurs résistances baissent, puis les achever éteints : enflammés, leurs PV ne descendent pas sous 1 %.",
-   "En mode Aventure : ni réduction, ni PV bloqués, ni explosion, ni bonus ; un joueur sur une braise qui frappe un Charbosaure éteint l'enflamme 2 tours."
+   "En mode Aventure : ni réduction, ni PV bloqués, ni explosion, ni bonus cumulable ; un joueur sur une braise qui frappe un Charbosaure éteint l'enflamme 2 tours."
   ],
   "status": "draft"
  },
