@@ -4035,13 +4035,13 @@
    "Un personnage dans l'état Encoquillé est libéré quand tes autres personnages l'ont frappé 5 fois ; sinon il est tué au début du tour suivant de Zuhul.",
    "À la fin de chacun de ses tours, Zuhul marque des cases ; à son tour suivant, ceux qui y sont subissent le sort : Pourpre, Émeraude, Ocre, puis Ébène.",
    "Éruption Pourpre : dommages Feu et l'état Brûlure Pourpre, qui augmente les dommages de Calcination.",
-   "Ouragan Émeraude : dommages Air, et repousse de 10 cases ceux qui sont sur les cases marquées.",
-   "Geyser Ocre : dommages Terre sur les cases marquées.",
+   "Ouragan Émeraude : dommages Air et repousse de 10 cases ceux qui sont sur les cases marquées. Geyser Ocre : dommages Terre sur les cases marquées.",
    "Rupture Ébène tue ceux qui sont sur les cases marquées, désactive ces cases, tue les Morceaux de dard et invoque deux Vestiges Ébène.",
    "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui s'y trouve, y commence ou y finit son tour ; pas de Vortex.",
-   "Pendant Rupture Ébène, le Dard d'Ivoire est dans l'état Invulnérable et ne joue plus ; Zuhul aussi, même si le Dard est déjà mort.",
+   "Le Dard d'Ivoire mort, Zuhul perd l'état Invulnérable jusqu'à Rupture Ébène, qui le lui rend ; le Dard, s'il vit, y est Invulnérable et ne joue plus.",
    "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes, son état Invulnérable et le seuil à 20 % des PV de Zuhul sont retirés ; le cycle reprend.",
-   "Quand le Dard d'Ivoire meurt, l'état Invulnérable de Zuhul est retiré, jusqu'à la Rupture Ébène suivante.",
+   "Typhon : 2 personnages au hasard prennent Bourrasque Émeraude ; au tour suivant de Zuhul, ceux à 3 cases ou moins de chacun subissent des dommages Air.",
+   "Vortex : poison sur les 3 personnages qui ont le plus de Fuite ; il repousse de 4 cases ceux à moins de 15 PO et attire de 4 cases ceux à 15 PO ou plus.",
    "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
   ],
   "status": "draft"
