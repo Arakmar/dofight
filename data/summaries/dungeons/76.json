@@ -37,7 +37,7 @@
    ],
    "deductions": [
     {
-     "text": "Son bouclier de début de tour (500, désenvoûtable) ne va qu'aux personnages de son camp : à tes personnages quand il est dans ton camp.",
+     "text": "Dans ton camp, son bouclier de début de tour (500, désenvoûtable) va à tes personnages.",
      "status": "à vérifier"
     },
     {
@@ -57,7 +57,7 @@
      "param": "change de camp à 0 PV"
     }
    ],
-   "detail": "Au début de son tour : Puissance et critique aux monstres de son camp, plus au Roi Nidas ; 500 bouclier aux personnages de son camp. À 0 PV, il passe 2 tours dans ton camp, soigné entièrement et Invulnérable, puis revient près du Roi Nidas."
+   "detail": "Au début de son tour : Puissance et critique aux monstres de son camp, plus au Roi Nidas ; dans ton camp, 500 bouclier à tes personnages. À 0 PV, il passe 2 tours dans ton camp, soigné entièrement et Invulnérable, puis rejoint le Roi Nidas."
   },
   "3649": {
    "tags": [

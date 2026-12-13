@@ -1,5 +1,9 @@
 {
  "dungeonId": 214,
+ "dungeon": "Cachette du Vent Voyageur",
+ "mechanics": [
+  "gen-214-room"
+ ],
  "status": "draft",
  "strategy": "Les monstres sont invulnérables à distance sous Vents d'Émeraude. Un coup en mêlée ou des dommages de poussée le leur retirent pour 1 tour.\n\nEn mode Aventure : un bouclier à la place ; niveau du personnage le plus fort.",
  "monsters": {
@@ -107,9 +111,5 @@
    ],
    "detail": "Ballon d'air vole de la vie en cône, attire de 2 cases et donne un bouclier désenvoûtable pour 2 tours aux monstres en cercle de 3 cases. Plumes Tranchantes repousse de 2 cases. En mode Aventure : poussée de 1 case, bouclier réduit."
   }
- },
- "dungeon": "Cachette du Vent Voyageur",
- "mechanics": [
-  "gen-214-room"
- ]
+ }
 }
