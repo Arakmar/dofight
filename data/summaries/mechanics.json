@@ -981,20 +981,6 @@
   ],
   "status": "draft"
  },
- "gen-76-3648": {
-  "title": "Le Boubourse",
-  "gist": "Le Boubourse booste les monstres au début de chacun de ses tours ; ramené à 0 PV, il ne meurt pas mais passe 2 tours dans ton camp.",
-  "points": [
-   "Le Boubourse est Lourd et Insoignable.",
-   "Au début de son tour : 500 bouclier aux autres monstres (désenvoûtable), 300 Puissance et 50 % de critique au Roi Nidas, 200 et 30 % aux autres (1 tour).",
-   "Ramené à 0 PV, il passe dans ton camp : il est soigné entièrement, prend l'état Invulnérable 2 tours et se téléporte près d'une cible.",
-   "Dans ton camp, ses bonus de début de tour (bouclier, Puissance, critique) vont à tes personnages.",
-   "2 tours plus tard, il repasse dans le camp des monstres et se téléporte à côté du Roi Nidas.",
-   "Mon précieux (dès le tour 3, au plus tous les 2 tours, sans ligne de vue) : le Roi Nidas peut échanger de place avec le Boubourse.",
-   "Mettre le Boubourse à 0 PV avant son tour prive le Roi Nidas de ses bonus pendant 2 tours."
-  ],
-  "status": "draft"
- },
  "gen-120-6014": {
   "title": "Guerre et ses armes géantes",
   "gist": "Guerre est invulnérable tant que les autres monstres vivent, puis invoque une arme géante sous 80, 60, 40 et 20 % de ses PV.",
@@ -3279,6 +3265,7 @@
   "gist": "Les Mandragons changent de forme ; deux monstres de même forme déclenchent une Syncrise, et l'état Invulnérable est retiré à celui dont la Syncrise touche.",
   "points": [
    "Chaque Mandragon a une forme : Coniféroce, Scorbois, Dracinaire ou Troncaille. Ses sorts, PM et résistances suivent sa forme.",
+   "Ses dommages finaux suivent aussi sa forme : +30 % en Coniféroce, +50 % en Scorbois, +25 % en Dracinaire, aucun bonus en Troncaille.",
    "Cycle : Coniféroce › Scorbois › Dracinaire › Troncaille › Coniféroce.",
    "Il passe à la forme suivante quand il subit une tentative de retrait de PA ou PM (même esquivée) ou un retrait de PO, et sous 75 % de ses PV.",
    "En mode Avancé, chaque Mandragon a l'état Invulnérable dès le début du combat.",
@@ -3993,21 +3980,6 @@
   ],
   "status": "draft"
  },
- "gen-218-8416": {
-  "title": "Déni de la Juge",
-  "gist": "Un boss à 100 % de résistance qui renvoie les dommages un tour sur trois et passe en état Lumière Prismatique avec les quatre états Lumière.",
-  "points": [
-   "Hors de son tour, il est en état Statue : ni déplacé, ni porté, ni téléporté, ni échangé.",
-   "Frappé par un personnage, il suit son attaquant, avec 100 % de PM en plus pendant 1 tour.",
-   "Dès le tour 2, tous les 3 tours, Miroir de Psyché : pendant 1 tour, il renvoie 50 % des dommages subis à celui qui le frappe.",
-   "Dès le tour 4, tous les 4 tours, sans l'état Lumière Prismatique : il invoque les quatre Prismantiques, qui disparaissent 2 tours plus tard.",
-   "Avec les états Lumière Rouge, Verte, Bleue et Jaune, il passe en état Lumière Prismatique (2 tours) : son aura retire des Résistances dans tous les éléments.",
-   "Avec l'état Lumière Prismatique (aura), Face cachée de la Lune tape en Terre, Feu, Eau et Air au lieu de Neutre, puis cet état est retiré à tous.",
-   "Glaive Impartial tape selon ses PV actuels ; avec l'état Lumière Prismatique (aura), il tape aussi selon ses PV manquants.",
-   "En mode Aventure : ses résistances sont plus basses et Face cachée de la Lune retire moins de Portée."
-  ],
-  "status": "draft"
- },
  "gen-220-8378": {
   "title": "Flux et reflux de Tiama",
   "gist": "Au début de chacun de ses tours, Tiama déclenche ses runes et déplace tous tes personnages selon son état, qui change à chaque tour.",
@@ -4025,6 +3997,20 @@
   ],
   "status": "draft"
  },
+ "gen-76-3648": {
+  "title": "Le Boubourse",
+  "gist": "Le Boubourse booste les monstres au début de chacun de ses tours ; ramené à 0 PV, il ne meurt pas mais passe 2 tours dans ton camp.",
+  "points": [
+   "Le Boubourse est Lourd et Insoignable.",
+   "Au début de son tour : 300 Puissance et 50 % de critique au Roi Nidas, 200 et 30 % aux autres monstres de son camp (1 tour).",
+   "Ramené à 0 PV, il passe dans ton camp : il est soigné entièrement, prend l'état Invulnérable 2 tours et se téléporte près d'une cible.",
+   "Son bouclier de début de tour (500, désenvoûtable) ne va qu'aux personnages de son camp : à tes personnages quand il est dans ton camp.",
+   "2 tours plus tard, il repasse dans le camp des monstres et se téléporte à côté du Roi Nidas.",
+   "Mon précieux (dès le tour 3, au plus tous les 2 tours, sans ligne de vue) : le Roi Nidas peut échanger de place avec le Boubourse.",
+   "Mettre le Boubourse à 0 PV avant son tour prive le Roi Nidas de ses bonus pendant 2 tours."
+  ],
+  "status": "draft"
+ },
  "gen-208-8427": {
   "title": "Cycle de Zuhul",
   "gist": "Zuhul lance cinq sorts scriptés dans l'ordre, chacun sur des cases marquées un tour à l'avance, et reste invulnérable tant que le Dard d'Ivoire vit.",
@@ -4038,9 +4024,24 @@
    "Rupture Ébène tue ceux qui sont sur les cases marquées, désactive ces cases, tue les Morceaux de dard et invoque deux Vestiges Ébène.",
    "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui s'y trouve, y commence ou y finit son tour ; pas de Vortex.",
    "Pendant Rupture Ébène, le Dard d'Ivoire est dans l'état Invulnérable et ne joue plus ; Zuhul aussi, même si le Dard est déjà mort.",
-   "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes et son état Invulnérable sont retirés ; le cycle reprend à Matrice Turquoise.",
+   "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes, son état Invulnérable et le seuil à 20 % des PV de Zuhul sont retirés ; le cycle reprend.",
    "Quand le Dard d'Ivoire meurt, l'état Invulnérable de Zuhul est retiré, jusqu'à la Rupture Ébène suivante.",
    "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
+  ],
+  "status": "draft"
+ },
+ "gen-218-8416": {
+  "title": "Déni de la Juge",
+  "gist": "Un boss à 100 % de résistance qui renvoie les dommages un tour sur trois et passe en état Lumière Prismatique avec les quatre états Lumière.",
+  "points": [
+   "Hors de son tour, il est en état Statue : ni déplacé, ni porté, ni téléporté, ni échangé.",
+   "Frappé par un personnage, il suit son attaquant, avec 100 % de PM en plus pendant 1 tour.",
+   "Dès le tour 2, tous les 3 tours, Miroir de Psyché : pendant 1 tour, il renvoie 50 % des dommages subis à celui qui le frappe.",
+   "Dès le tour 4, tous les 4 tours, sans l'état Lumière Prismatique : il invoque les quatre Prismantiques, qui disparaissent 2 tours plus tard.",
+   "Avec les états Lumière Rouge, Verte, Bleue et Jaune, il passe en état Lumière Prismatique (2 tours) : son aura retire des Résistances dans tous les éléments.",
+   "Avec l'état Lumière Prismatique (aura), Face cachée de la Lune tape en Terre, Feu, Eau et Air au lieu de Neutre, puis cet état est retiré à tous.",
+   "Glaive Impartial tape selon ses PV actuels ; avec l'état Lumière Prismatique (aura), il tape aussi selon ses PV manquants.",
+   "En mode Aventure : ses résistances sont plus basses, Face cachée de la Lune retire moins de Portée et il n'invoque pas les Prismantiques."
   ],
   "status": "draft"
  }

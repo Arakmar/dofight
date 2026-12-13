@@ -34,7 +34,7 @@
      "param": "Statue hors de son tour"
     }
    ],
-   "detail": "100 % de résistance dans tous les éléments. Dès le tour 4, sans l'état Lumière Prismatique, il invoque les quatre Prismantiques ; ils disparaissent 2 tours plus tard. Glaive Impartial tape selon ses PV actuels.",
+   "detail": "100 % de résistance dans tous les éléments. Dès le tour 4, sans l'état Lumière Prismatique, il invoque les quatre Prismantiques (pas en mode Aventure) ; ils disparaissent 2 tours plus tard. Glaive Impartial tape selon ses PV actuels.",
    "mechanics": [
     "gen-218-8416"
    ],

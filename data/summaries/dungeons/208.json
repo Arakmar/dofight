@@ -1,5 +1,6 @@
 {
  "dungeonId": 208,
+ "dungeon": "Pinacle du Temple",
  "status": "draft",
  "strategy": "Dans l'histoire, chacun des 5 combats de Zuhul lui donne un sort scripté. En mode Aventure : niveau du personnage le plus fort ; seul sort scripté : Rupture Ébène (glyphes non mortels) ; Vortex ne repousse ni n'attire.",
  "monsters": {
@@ -183,7 +184,6 @@
    "tags": []
   }
  },
- "dungeon": "Pinacle du Temple",
  "bossSummons": {
   "8427": [
    8375,
