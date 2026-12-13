@@ -1059,13 +1059,13 @@ void listen<{ token: number; height: number; width?: number; minWidth?: number; 
   // spell's sheet (its drawing) wider
   if (payload.width) {
     const w = Math.ceil(payload.width * px);
-    side = w > side.width ? widened(side, base.x, w, screen) : narrowed(side, base.x, w);
+    side = w > side.width ? widened(side, base.x, w, screen, base, gap) : narrowed(side, base.x, w);
   }
   // a pinned sheet's bar shows its whole title beside the grip and the ✕: wider if it needs, never narrower
   // (owner, 2026-11-27)
   if (payload.minWidth) {
     const w = Math.ceil(payload.minWidth * px);
-    if (w > side.width) side = widened(side, base.x, w, screen);
+    if (w > side.width) side = widened(side, base.x, w, screen, base, gap);
   }
   const height = sideHeight(payload.height, px, screen.height);
   const top = base.y + Math.round(anchor.top * drawnScale(document) * px); // the row's top, in screen units

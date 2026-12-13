@@ -26,11 +26,20 @@ export function narrowed(side: Rect, panelX: number, width: number): Rect {
 }
 
 /** A sheet wider than the panel (a spell's sheet and its drawing, owner 2026-11-26): `width`, its edge still next to
- * the panel, and kept on `screen` (on the left it grows away from the panel, on the right too). */
-export function widened(side: Rect, panelX: number, width: number, screen: Rect): Rect {
+ * the panel, and kept on `screen` (on the left it grows away from the panel, on the right too).
+ * With `panel` given: kept off the panel. The side was picked for the panel's width; a 420 px sheet with less room
+ * than that on its side was pushed back onto the panel to stay on screen (Fable's review, 2026-11-27). It goes to the
+ * other side when it fits there, else to the side where it covers the panel least. */
+export function widened(side: Rect, panelX: number, width: number, screen: Rect, panel?: Rect, gap = 0): Rect {
   const w = Math.min(width, screen.width);
-  const x = side.x < panelX ? side.x + side.width - w : side.x;
-  return { ...side, x: Math.min(Math.max(x, screen.x), screen.x + screen.width - w), width: w };
+  const onScreen = (x: number) => Math.min(Math.max(x, screen.x), screen.x + screen.width - w);
+  const x = onScreen(side.x < panelX ? side.x + side.width - w : side.x);
+  if (!panel) return { ...side, x, width: w };
+  const covered = (at: number) => Math.max(0, Math.min(at + w, panel.x + panel.width) - Math.max(at, panel.x));
+  if (!covered(x)) return { ...side, x, width: w };
+  const left = onScreen(panel.x - gap - w), right = onScreen(panel.x + panel.width + gap);
+  const best = [x, left, right].reduce((a, b) => (covered(b) < covered(a) ? b : a));
+  return { ...side, x: best, width: w };
 }
 
 /** Where a side window's top goes: level with the hovered row, but its bottom never under the panel's bottom nor its

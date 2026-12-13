@@ -44,6 +44,21 @@ it("widens a sheet wider than the panel against the panel, and keeps it on scree
   expect(widened({ x: 1700, y: 40, width: 220, height: 500 }, 10, 420, screen)).toEqual({ x: 1500, y: 40, width: 420, height: 500 });
 });
 
+it("moves a wide sheet off the panel when its side has no room for it (Fable's review, 2026-11-27)", () => {
+  // a 1280 px screen, a 320 px panel in the middle: 480 px free on its left, 480 on its right
+  const screen = { x: 0, y: 0, width: 1280, height: 800 }, panel = { x: 480, y: 40, width: 320, height: 600 };
+  // fits on its side: unchanged
+  expect(widened({ x: 156, y: 40, width: 320, height: 500 }, 480, 420, screen, panel, 4).x).toBe(56);
+  // a 600 px sheet fits on neither side: on the side where it covers the panel least, never onto the middle of it
+  const small = { x: 0, y: 0, width: 1000, height: 800 }, mid = { x: 380, y: 40, width: 320, height: 600 };
+  // 380 px free on the left, 300 on the right: the left one covers 220 px of the panel, the right one 300
+  expect(widened({ x: 56, y: 40, width: 320, height: 500 }, 380, 600, small, mid, 4).x).toBe(0);
+  // on the right with little room left there, it goes to the left, where it fits
+  const wide = { x: 0, y: 0, width: 1300, height: 800 }, right = { x: 860, y: 40, width: 320, height: 600 };
+  // 120 px free on the right, 860 on the left; picked on the right (as previewRect could for an example window)
+  expect(widened({ x: 1184, y: 40, width: 116, height: 500 }, 860, 420, wide, right, 4).x).toBe(436);
+});
+
 it("keeps a preview between the panel's top and bottom, level with the row when it fits (owner, 2026-11-26)", () => {
   const panel = { y: 100, height: 800 }, screen = { y: 0, height: 1040 };
   expect(sideTop(400, 200, panel, screen)).toBe(400); // fits under the row
