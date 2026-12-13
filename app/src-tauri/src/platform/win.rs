@@ -297,26 +297,38 @@ pub fn ocr_language(engine: &OcrEngine) -> String {
 
 /// Installs Windows' OCR reader `capability` (`crate::ocr::ocr_capability`: one of two fixed names) with
 /// Add-WindowsCapability, which needs the administrator: Windows asks the player first (UAC). Blocks until done.
-/// Err("cancelled") when the player said no, Err(the exit code) when the install failed (no internet, a managed PC,
+/// Err("cancelled") when the player said no, Err("restart") when Windows needs a restart to finish it,
+/// Err("timeout") after INSTALL_TIMEOUT, Err(anything else) when the install failed (no internet, a managed PC,
 /// Windows Update off). The reader loop picks the new reader up by itself (OCR_RETRY in screen.rs).
 pub fn install_ocr(capability: &str) -> Result<(), String> {
-    use windows::Win32::Foundation::{CloseHandle, ERROR_CANCELLED};
-    use windows::Win32::System::Threading::{GetExitCodeProcess, INFINITE, WaitForSingleObject};
-    use windows::Win32::UI::Shell::{SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW};
+    use windows::Win32::Foundation::{CloseHandle, ERROR_CANCELLED, WAIT_TIMEOUT};
+    use windows::Win32::System::SystemInformation::GetSystemDirectoryW;
+    use windows::Win32::System::Threading::{GetExitCodeProcess, WaitForSingleObject};
+    use windows::Win32::UI::Shell::{SEE_MASK_NOASYNC, SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW};
+    /// A download from Windows Update can take minutes; past this, the player is told rather than left waiting.
+    const INSTALL_TIMEOUT_MS: u32 = 10 * 60 * 1000;
     use windows::Win32::UI::WindowsAndMessaging::SW_HIDE;
     if !capability.starts_with("Language.OCR~~~") || capability.contains(['\'', '"', ';', ' ']) {
         return Err(format!("not an OCR reader: {capability}"));
     }
     let script = format!(
         "Add-WindowsCapability -Online -Name '{capability}' | Out-Null; \
-         if ((Get-WindowsCapability -Online -Name '{capability}').State -ne 'Installed') {{ exit 2 }}"
+         $state = (Get-WindowsCapability -Online -Name '{capability}').State; \
+         if ($state -eq 'InstallPending') {{ exit 3 }}; if ($state -ne 'Installed') {{ exit 2 }}"
     );
     let params = HSTRING::from(format!("-NoProfile -NonInteractive -WindowStyle Hidden -Command \"{script}\""));
     let verb = HSTRING::from("runas");
-    let file = HSTRING::from("powershell.exe");
+    // the full path in Windows' own folder: a bare name would also be looked for in the current folder, where a
+    // file of that name (the portable exe started from Downloads) would be what runs as administrator
+    let mut dir = [0u16; 260];
+    let len = unsafe { GetSystemDirectoryW(Some(&mut dir)) } as usize;
+    if len == 0 || len >= dir.len() {
+        return Err("no system folder".into());
+    }
+    let file = HSTRING::from(format!("{}\\WindowsPowerShell\\v1.0\\powershell.exe", String::from_utf16_lossy(&dir[..len])));
     let mut info = SHELLEXECUTEINFOW {
         cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
-        fMask: SEE_MASK_NOCLOSEPROCESS,
+        fMask: SEE_MASK_NOCLOSEPROCESS | SEE_MASK_NOASYNC,
         lpVerb: windows::core::PCWSTR(verb.as_ptr()),
         lpFile: windows::core::PCWSTR(file.as_ptr()),
         lpParameters: windows::core::PCWSTR(params.as_ptr()),
@@ -330,12 +342,19 @@ pub fn install_ocr(capability: &str) -> Result<(), String> {
         if info.hProcess.is_invalid() {
             return Err("no process".into());
         }
-        WaitForSingleObject(info.hProcess, INFINITE);
+        if WaitForSingleObject(info.hProcess, INSTALL_TIMEOUT_MS) == WAIT_TIMEOUT {
+            let _ = CloseHandle(info.hProcess);
+            return Err("timeout".into());
+        }
         let mut code = 1u32;
         let got = GetExitCodeProcess(info.hProcess, &mut code);
         let _ = CloseHandle(info.hProcess);
         got.map_err(|e| e.message().to_string())?;
-        if code == 0 { Ok(()) } else { Err(format!("exit code {code}")) }
+        match code {
+            0 => Ok(()),
+            3 => Err("restart".into()),
+            _ => Err(format!("exit code {code}")),
+        }
     }
 }
 

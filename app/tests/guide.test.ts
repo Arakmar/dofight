@@ -199,14 +199,66 @@ it("says when Windows has no French or English reader, and offers to install one
 it("installs the reader for the interface's language, and says how it went", async () => {
   const { invoke } = await import("@tauri-apps/api/core");
   const mocked = vi.mocked(invoke);
-  const answers: Array<() => Promise<unknown>> = [async () => undefined, async () => Promise.reject("cancelled"), async () => Promise.reject("exit code 2")];
-  const expected = ["Installée", "annulée", "Add-WindowsCapability -Online -Name Language.OCR~~~fr-FR~0.0.1.0"];
-  for (let i = 0; i < answers.length; i++) {
-    mocked.mockImplementationOnce(answers[i] as never);
+  const outcomes: Array<[() => Promise<unknown>, string]> = [
+    [async () => undefined, "lira l"],
+    [async () => Promise.reject("cancelled"), "Installation annulée"],
+    [async () => Promise.reject("restart"), "redémarre ton PC"],
+    [async () => Promise.reject("timeout"), "prend trop de temps"],
+    [async () => Promise.reject("exit code 2"), "Envoie une suggestion"],
+  ];
+  for (const [answer, expected] of outcomes) {
+    mocked.mockImplementationOnce(answer as never);
     document.getElementById("ocr-install")!.click();
-    await vi.waitFor(() => expect(document.getElementById("ocr-msg")!.textContent).toContain(expected[i]));
+    await vi.waitFor(() => expect(document.getElementById("ocr-msg")!.textContent).toContain(expected));
     expect(mocked).toHaveBeenCalledWith("install_ocr", { lang: "fr" });
     expect((document.getElementById("ocr-install") as HTMLButtonElement).disabled).toBe(false);
+  }
+});
+
+it("offers the same install inside the guide, which hides the button under the zone line", async () => {
+  const { invoke } = await import("@tauri-apps/api/core");
+  const mocked = vi.mocked(invoke);
+  await handler("screen:tick")({ payload: { front: true, lines: [], error: "no-ocr", bar: null } });
+  const fix = document.getElementById("guide-ocr-fix")!;
+  expect(fix.hidden).toBe(false);
+  let release: () => void = () => {};
+  mocked.mockImplementationOnce((() => new Promise<void>((r) => (release = r))) as never);
+  fix.querySelector<HTMLButtonElement>(".ocr-install")!.click();
+  // while it installs, both buttons wait and both say so
+  await vi.waitFor(() => expect(fix.querySelector(".ocr-msg")!.textContent).toContain("Windows PowerShell"));
+  expect((document.getElementById("ocr-install") as HTMLButtonElement).disabled).toBe(true);
+  release();
+  await vi.waitFor(() => expect(document.getElementById("ocr-msg")!.textContent).toContain("installé"));
+});
+
+it("shows the install with the reading off too, when « Scanner ma sous-zone » finds no reader", async () => {
+  await handler("screen:tick")({ payload: { front: true, lines: [{ text: "Astrub", x: 0, y: 0, w: 10, h: 10 }], error: null, bar: null } });
+  expect(document.getElementById("ocr-fix")!.hidden).toBe(true);
+  const reading = document.getElementById("opt-reading") as HTMLInputElement;
+  reading.checked = false;
+  reading.dispatchEvent(new Event("change", { bubbles: true }));
+  try {
+    document.getElementById("scan-go")!.click();
+    await vi.waitFor(async () => {
+      await handler("screen:scan")({ payload: { lines: [], bar: null, error: "no-ocr", left: 0 } });
+      expect(document.getElementById("ocr-fix")!.hidden).toBe(false);
+    });
+  } finally {
+    reading.checked = true;
+    reading.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+});
+
+it("never offers an install on a Mac", async () => {
+  const { setPlatform } = await import("../src/i18n");
+  await handler("screen:tick")({ payload: { front: true, lines: [{ text: "Astrub", x: 0, y: 0, w: 10, h: 10 }], error: null, bar: null } });
+  setPlatform("macos");
+  try {
+    await handler("screen:tick")({ payload: { front: true, lines: [], error: "no-ocr", bar: null } });
+    expect(document.getElementById("ocr-fix")!.hidden).toBe(true);
+    expect(document.getElementById("guide-ocr-fix")!.hidden).toBe(true);
+  } finally {
+    setPlatform("windows");
   }
 });
 

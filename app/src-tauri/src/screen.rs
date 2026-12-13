@@ -1117,6 +1117,15 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
             if slow_due {
                 r.last_slow = Some(Instant::now());
             }
+            // before any check of the game's window: the reader installed from the panel (the panel in front, not
+            // Dofus) or with the reading off (« Scanner ma sous-zone ») is found too (review, 2026-12-13)
+            if engine.is_err() && engine_tried.elapsed() >= OCR_RETRY {
+                engine_tried = Instant::now();
+                engine = platform::ocr_engine();
+                if let Ok(e) = &engine {
+                    diag::log("screen", &format!("OCR reader found: {}", platform::ocr_language(e)));
+                }
+            }
             let prefix = reference.0.lock().map(|p| p.clone()).unwrap_or_default();
             let Some(target) = pick(&platform::dofus_windows(), &prefix) else {
                 note(&mut r, "no Dofus window".into());
@@ -1158,13 +1167,6 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
                     });
                 }
                 continue;
-            }
-            if engine.is_err() && engine_tried.elapsed() >= OCR_RETRY {
-                engine_tried = Instant::now();
-                engine = platform::ocr_engine();
-                if let Ok(e) = &engine {
-                    diag::log("screen", &format!("OCR reader found: {}", platform::ocr_language(e)));
-                }
             }
             let engine = match &engine {
                 Ok(engine) => engine,

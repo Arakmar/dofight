@@ -44,7 +44,7 @@
         <div id="status" class="status" role="status">Chargement des données…</div>
         <div id="zone" class="status" role="status"></div>
         <!-- Windows with no French or English OCR reader: installs one, Windows asking the player first (lib.rs install_ocr) -->
-        <div id="ocr-fix" class="status ocr-fix" hidden><button type="button" id="ocr-install" class="pill" data-i18n="ocr.install">Installer la reconnaissance de texte</button> <span id="ocr-msg" role="status"></span></div>
+        <div id="ocr-fix" class="status ocr-fix" hidden><button type="button" id="ocr-install" class="pill ocr-install" data-i18n="ocr.install">Installer la reconnaissance de texte</button> <span id="ocr-msg" class="ocr-msg" role="status"></span></div>
         <!-- « Lecture de l'écran » off: one reading of the corner on demand (screen.rs, Reading's second field) -->
         <div id="scan" class="status scan" hidden><button type="button" id="scan-go" class="pill" data-i18n="scan.button" data-i18n-title="Met Dofus au premier plan et lit son coin en haut à gauche, une seule fois" title="Dofus passe au premier plan, puis Dofight lit le coin en haut à gauche, à ce moment-là seulement.">Scanner ma sous-zone</button> <span id="scan-msg" role="status"></span></div>
         <!-- « Songe » clicked with « Lecture de l'écran » cut by hand: Songe stays off and this says why -->
@@ -156,6 +156,8 @@
         <p class="hint" data-i18n="guide.beside"></p>
         </div>
         <p class="guide-warn" id="guide-ocr" role="status" data-i18n="guide.ocr" hidden></p>
+        <!-- the same install as under the zone line: the guide hides the main view (review, 2026-12-13) -->
+        <div id="guide-ocr-fix" class="ocr-fix" hidden><button type="button" class="pill ocr-install" data-i18n="ocr.install">Installer la reconnaissance de texte</button> <span class="ocr-msg" role="status"></span></div>
         <p class="guide-warn" id="guide-permission" role="status" data-i18n="guide.permission" hidden></p>
         <!-- one step at a time (the setup, then the panel's tour); the window beside the panel shows where to look -->
         <div id="guide-steps" aria-live="polite">

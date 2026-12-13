@@ -454,7 +454,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 6px var(--gold)}}
 @media (prefers-reduced-motion:reduce){#opt-reading.flash{animation:none;box-shadow:0 0 0 3px var(--gold)}}
 #main-body>.songe-off:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#main-body>.ocr-fix:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px} /* like .songe-off */
+#main-body>.ocr-fix:not([hidden]),#guide-ocr-fix:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px} /* like .songe-off */
 .switch.cardtitle #opt-reading{margin-left:auto} /* the card's own switch, at the right of its title */
 /* a card folds on a click on its title (the switch, the « i » and the arrow keep their own click) */
 .cardhead{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}

@@ -12,29 +12,22 @@ pub struct OcrLine {
 }
 
 /// Which of Windows' OCR readers Dofight uses, from the language tags Windows has a reader for (`available`) and the
-/// player's own languages in their order (`user`). French and English readers only: the French one and the English
-/// one both read every fixture right (measured 2026-12-13, 15 checks each); another language's reader was never
-/// measured. The player's order first, so a player who put English first gets the English reader; then any French
-/// or English reader Windows has, French first. Before 1.24.2 only fr-FR was accepted, and a French Windows without
-/// the French reader (a component installed apart from the language) could not read at all.
+/// player's own languages in their order (`user`). French first whenever Windows has a French reader: it is the one
+/// every fixture was tuned on, so a player who read fine before 1.24.2 keeps exactly the same reader. English only
+/// when there is no French one: it read all 15 fixture checks too (measured 2026-12-13), but no accented name nor
+/// English-client capture was measured with it (TODO). Another language's reader is never used. Within a language,
+/// the tag closest to the player's own (fr-BE before fr-FR for a Belgian player).
 pub fn pick_ocr_language(user: &[String], available: &[String]) -> Option<String> {
-    let ours = |tag: &str| {
-        let t = tag.to_ascii_lowercase();
-        t == "fr" || t.starts_with("fr-") || t == "en" || t.starts_with("en-")
-    };
-    let same = |a: &str, b: &str| a.eq_ignore_ascii_case(b);
     let primary = |tag: &str| tag.split('-').next().unwrap_or("").to_ascii_lowercase();
-    for u in user.iter().filter(|u| ours(u)) {
-        if let Some(a) = available.iter().find(|a| same(a, u)) {
-            return Some(a.clone());
+    for lang in ["fr", "en"] {
+        let readers: Vec<&String> = available.iter().filter(|a| primary(a) == lang).collect();
+        if readers.is_empty() {
+            continue;
         }
-        if let Some(a) = available.iter().find(|a| primary(a) == primary(u)) {
-            return Some(a.clone());
-        }
+        let mine = user.iter().find_map(|u| readers.iter().find(|a| a.eq_ignore_ascii_case(u)));
+        return Some(mine.unwrap_or(&readers[0]).to_string());
     }
-    let french = available.iter().find(|a| primary(a) == "fr");
-    let english = available.iter().find(|a| primary(a) == "en");
-    french.or(english).cloned()
+    None
 }
 
 /// The reader Dofight offers to install when Windows has none it can use: the one for the interface's language
@@ -58,9 +51,16 @@ mod tests {
     }
 
     #[test]
-    fn the_players_own_order_comes_first() {
-        assert_eq!(pick_ocr_language(&v(&["en-GB", "fr-FR"]), &v(&["fr-FR", "en-GB"])).as_deref(), Some("en-GB"));
-        assert_eq!(pick_ocr_language(&v(&["fr-FR", "en-US"]), &v(&["en-US", "fr-FR"])).as_deref(), Some("fr-FR"));
+    fn french_first_whenever_windows_has_it_whatever_the_players_order() {
+        // a player with English Windows who added French, as Dofight asked before 1.24.2, keeps the French reader
+        assert_eq!(pick_ocr_language(&v(&["en-GB", "fr-FR"]), &v(&["fr-FR", "en-GB"])).as_deref(), Some("fr-FR"));
+        assert_eq!(pick_ocr_language(&v(&["en-US"]), &v(&["en-US", "fr-FR"])).as_deref(), Some("fr-FR"));
+    }
+
+    #[test]
+    fn within_a_language_the_players_own_country_comes_first() {
+        assert_eq!(pick_ocr_language(&v(&["fr-BE"]), &v(&["fr-FR", "fr-BE"])).as_deref(), Some("fr-BE"));
+        assert_eq!(pick_ocr_language(&v(&["en-GB"]), &v(&["en-US", "en-GB"])).as_deref(), Some("en-GB"));
     }
 
     #[test]
@@ -69,7 +69,7 @@ mod tests {
     }
 
     #[test]
-    fn other_languages_are_skipped_and_french_comes_before_english_when_the_player_has_neither() {
+    fn other_languages_are_skipped() {
         assert_eq!(pick_ocr_language(&v(&["de-DE"]), &v(&["de-DE", "en-US", "fr-FR"])).as_deref(), Some("fr-FR"));
         assert_eq!(pick_ocr_language(&v(&["de-DE"]), &v(&["de-DE", "en-US"])).as_deref(), Some("en-US"));
     }

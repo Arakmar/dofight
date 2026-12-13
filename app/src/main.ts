@@ -414,17 +414,39 @@ $("songe").addEventListener("click", () => {
   }
   setSonge(!settings.songe, "player");
 });
-// « Installer la reconnaissance de texte »: Windows asks the player, then downloads the reader for the interface's
-// language; the reader loop picks it up by itself within seconds (screen.rs OCR_RETRY)
-$("ocr-install").addEventListener("click", async () => {
-  const button = $("ocr-install") as HTMLButtonElement;
-  button.disabled = true;
-  $("ocr-msg").textContent = t("ocr.installing");
-  const out = await invoke("install_ocr", { lang: settings.lang }).then(() => "ok", (e: unknown) => String(e));
-  diag("screen", `OCR install: ${out}`);
-  button.disabled = false;
-  $("ocr-msg").textContent = t(out === "ok" ? "ocr.installed" : out === "cancelled" ? "ocr.cancelled" : "ocr.failed");
-});
+// « Installer la reconnaissance de texte » (under the zone line and in the guide): Windows asks the player, then
+// downloads the reader for the interface's language; the reader loop picks it up by itself (screen.rs OCR_RETRY)
+let installingOcr = false;
+/** The install's outcome under both buttons, kept as a key so a language switch translates it again; null clears it. */
+function ocrMessage(key: Key | null): void {
+  document.querySelectorAll<HTMLElement>(".ocr-msg").forEach((el) => {
+    if (key) el.setAttribute("data-i18n", key);
+    else el.removeAttribute("data-i18n");
+    el.textContent = key ? t(key) : "";
+  });
+}
+/** Both install blocks shown or hidden (never on a Mac: nothing to install); an old outcome goes when they show again. */
+function showOcrFix(show: boolean): void {
+  const on = show && getPlatform() !== "macos";
+  if (on && $("ocr-fix").hidden && !installingOcr) ocrMessage(null);
+  $("ocr-fix").hidden = !on;
+  $("guide-ocr-fix").hidden = !on;
+}
+const OCR_OUTCOME: Record<string, Key> = { ok: "ocr.installed", cancelled: "ocr.cancelled", restart: "ocr.restart", timeout: "ocr.timeout" };
+document.querySelectorAll<HTMLButtonElement>(".ocr-install").forEach((button) =>
+  button.addEventListener("click", async () => {
+    if (installingOcr) return;
+    installingOcr = true;
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>(".ocr-install")];
+    buttons.forEach((b) => ((b.disabled = true), b.setAttribute("aria-busy", "true")));
+    ocrMessage("ocr.installing");
+    const out = await invoke("install_ocr", { lang: settings.lang }).then(() => "ok", (e: unknown) => String(e));
+    diag("screen", `OCR install: ${out}`);
+    installingOcr = false;
+    buttons.forEach((b) => ((b.disabled = false), b.removeAttribute("aria-busy")));
+    ocrMessage(OCR_OUTCOME[out] ?? "ocr.failed");
+  }),
+);
 $("songe-off-go").addEventListener("click", () => {
   $("songe-off").hidden = true;
   openSettings(true);
@@ -2365,6 +2387,11 @@ void listen<{ lines: OcrLine[]; bar: BarState | null; error: string | null; left
   if (!scanning || !snap) return;
   if (payload.error) {
     diag("zone", `scan: ${payload.error}`);
+    if (payload.error === "no-ocr") {
+      // the reading off, « Scanner ma sous-zone » is the only way this is found: the install shows here too
+      $("guide-ocr").hidden = false;
+      showOcrFix(true);
+    }
     return endScan(payload.error === "no-ocr" ? "status.noOcr" : payload.error === "not-front" ? "scan.notFront" : "scan.failed");
   }
   const header = payload.lines.length ? parseHeader(payload.lines) : null;
@@ -2392,12 +2419,12 @@ void listen<{ front: boolean; lines: OcrLine[]; error: string | null; bar: BarSt
   if (payload.error === "no-dofus") return zoneStatus("noDofus", t("status.noDofus"));
   if (payload.error === "no-ocr") {
     $("guide-ocr").hidden = false;
-    if (getPlatform() !== "macos") $("ocr-fix").hidden = false; // nothing to install on a Mac
+    showOcrFix(true);
     return zoneStatus("noOcr", t("status.noOcr"));
   }
   // something was read: a reader works (installed meanwhile, or there all along), so what says it is missing goes
   if (payload.lines.length || payload.bar) {
-    $("ocr-fix").hidden = true;
+    showOcrFix(false);
     $("guide-ocr").hidden = true;
   }
   // macOS: « Enregistrement de l'écran » not granted yet (the system asked once)

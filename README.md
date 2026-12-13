@@ -35,9 +35,9 @@ mécanique), ses résistances et ses sorts.
 ## Avant de commencer
 
 - Dofus 3 (en français ou en anglais), sur Windows 10 ou 11, ou sur un Mac avec macOS 14 ou plus récent.
-- Sur Windows, Dofight lit le texte à l'écran avec la reconnaissance de texte de Windows, en français ou en anglais :
-  elle vient d'habitude avec ces langues de Windows. S'il n'en trouve aucune, Dofight propose de l'installer d'un
-  clic. Sur Mac, il n'y a rien à ajouter.
+- Sur Windows, Dofight lit l'écran grâce à la reconnaissance de texte de Windows (en français ou en anglais), qui
+  s'installe d'habitude avec la langue. Si elle manque, Dofight affiche un bouton « Installer la reconnaissance de
+  texte ». Sur Mac, il n'y a rien à ajouter.
 
 ## Installation
 
@@ -106,10 +106,19 @@ Il contacte GitHub pour ses mises à jour. Si tu envoies une suggestion, il tran
 les deux options activées, l'état de Dofight (sous-zone lue, combat, version, paramètres) et son journal des 10
 dernières minutes. Jamais de capture d'écran ni de tchat, ni de nom de personnage, de guilde ou de compte.
 
-**Dofight n'affiche rien, ou pas les bons monstres ?** Revérifie les étapes 3 et 4 de l'installation, et regarde
-si Dofight signale sous la barre de recherche que la reconnaissance de texte manque (sur Mac, que Dofight est
-autorisé dans Enregistrement de l'écran). Si tu joues sur plusieurs comptes, choisis la fenêtre à lire dans
-Paramètres → Lecture de l'écran.
+**Dofight n'affiche rien, ou pas les bons monstres ?** Revérifie les étapes 3 et 4 de l'installation, et, si un bouton
+« Installer la reconnaissance de texte » apparaît sous la barre de recherche, clique dessus (sur Mac, vérifie que
+Dofight est autorisé dans Enregistrement de l'écran). Si tu joues sur plusieurs comptes, choisis la fenêtre à lire
+dans Paramètres → Lecture de l'écran.
+
+**La reconnaissance de texte ne s'installe pas ?** Fais un clic droit sur Démarrer → Terminal (administrateur)
+(Windows PowerShell (admin) sur Windows 10), colle cette ligne et appuie sur Entrée :
+
+```
+Add-WindowsCapability -Online -Name Language.OCR~~~fr-FR~0.0.1.0
+```
+
+Sur un PC géré par ton travail ou ton école, c'est son administrateur qui peut l'installer.
 
 **Une erreur, une idée, besoin d'aide ?** Le bouton « Envoyer une suggestion » (en bas des résultats) envoie ton
 message à l'équipe, de façon anonyme. Si tu veux une réponse, passe par le [Discord](https://discord.gg/G8G4cyvpx6).
@@ -135,9 +144,9 @@ memory, files or network traffic.
 ### What you need
 
 - Dofus 3 (French or English client), on Windows 10 or 11, or on a Mac with macOS 14 or later.
-- On Windows, Dofight reads the text on screen with Windows' own text recognition, in French or English: it usually
-  comes with those Windows languages. If it finds neither, Dofight offers to install it in one click. On a Mac, there
-  is nothing to add.
+- On Windows, Dofight reads the screen with Windows' own text recognition (French or English), which usually comes
+  with the language. If it's missing, Dofight shows an “Install text recognition” button. On a Mac, there is
+  nothing to add.
 
 ### Install
 
@@ -202,8 +211,18 @@ GitHub for its updates. If you use “Suggestion”, it sends your message and, 
 Dofight's state (subarea read, fight, version, settings) and its log of the last 10 minutes. Never a screenshot,
 the chat, or a character, guild or account name.
 
-**Dofight shows nothing, or the wrong monsters?** Check steps 3 and 4 of the install, and whether Dofight
-says under the search bar that text recognition is missing (on a Mac, that Dofight is allowed in Screen Recording). If you play several accounts, pick the window to read in Settings → Screen reading.
+**Dofight shows nothing, or the wrong monsters?** Check steps 3 and 4 of the install, and, if an “Install text
+recognition” button shows under the search bar, click it (on a Mac, check that Dofight is allowed in Screen
+Recording). If you play several accounts, pick the window to read in Settings → Screen reading.
+
+**Text recognition won't install?** Right-click Start → Terminal (Admin) (Windows PowerShell (Admin) on Windows 10),
+paste this line and press Enter:
+
+```
+Add-WindowsCapability -Online -Name Language.OCR~~~en-US~0.0.1.0
+```
+
+On a PC managed by your work or school, its administrator is the one who can install it.
 
 **A mistake, an idea, need help?** The “Send a suggestion” button (at the bottom of the results) sends it anonymously to
 the team. For an answer, use the [Discord](https://discord.gg/G8G4cyvpx6).
