@@ -16,6 +16,8 @@ use tauri::{AppHandle, Emitter};
 /// readings in a row), when Dofus comes back in front, or every CALM_READ_EVERY / FIGHT_READ_EVERY to notice a fight
 /// starting or ending.
 const TICK: Duration = Duration::from_millis(300);
+/// How often Windows is asked again for an OCR reader while it has none Dofight can use.
+const OCR_RETRY: Duration = Duration::from_secs(5);
 const CALM_READ_EVERY: Duration = Duration::from_millis(2000);
 const FIGHT_READ_EVERY: Duration = Duration::from_millis(1500);
 /// When the icon bar tells fights from calm (iconbar.rs), a fight starting or ending is seen without reading text:
@@ -1041,7 +1043,14 @@ pub fn start(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFig
 
 fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, reading: Reading) {
     {
-        let engine = platform::ocr_engine();
+        let mut engine = platform::ocr_engine();
+        // with no reader, Windows is asked again every OCR_RETRY: a reader installed meanwhile (the panel's button,
+        // or by hand) is picked up without restarting Dofight
+        let mut engine_tried = Instant::now();
+        match &engine {
+            Ok(e) => diag::log("screen", &format!("OCR reader: {}", platform::ocr_language(e))),
+            Err(e) => diag::log("screen", &format!("OCR: {e}")),
+        }
         let now = Instant::now();
         let mut r = Reader {
             loop_start: now,
@@ -1150,10 +1159,17 @@ fn run(app: AppHandle, reference: Reference, songe: Songe, in_fight: InFight, re
                 }
                 continue;
             }
+            if engine.is_err() && engine_tried.elapsed() >= OCR_RETRY {
+                engine_tried = Instant::now();
+                engine = platform::ocr_engine();
+                if let Ok(e) = &engine {
+                    diag::log("screen", &format!("OCR reader found: {}", platform::ocr_language(e)));
+                }
+            }
             let engine = match &engine {
                 Ok(engine) => engine,
-                Err(_) => {
-                    note(&mut r, "no French OCR on this system".into());
+                Err(e) => {
+                    note(&mut r, format!("no OCR reader Dofight can use: {e}"));
                     if slow_due {
                         emit(fail("no-ocr"));
                     }
@@ -1416,12 +1432,26 @@ mod tests {
         (px, w, h)
     }
 
-    fn texts(name: &str) -> Vec<String> {
+    /// The OCR engines every fixture is read with. Windows: the French reader (required, it is the one the fixtures
+    /// were tuned on) and the English one when this PC has it: since 1.24.2 a player may have only that one, and it
+    /// read every fixture right (2026-12-13). macOS: Vision.
+    fn engines() -> Vec<(String, OcrEngine)> {
+        #[cfg(windows)]
+        {
+            let mut out = vec![("fr-FR".to_string(), platform::ocr_engine_for("fr-FR").expect("fr-FR OCR"))];
+            out.extend(platform::ocr_engine_for("en-US").map(|e| ("en-US".to_string(), e)));
+            out
+        }
+        #[cfg(not(windows))]
+        vec![("vision".to_string(), platform::ocr_engine().expect("OCR"))]
+    }
+
+    /// Each engine's reading of a fixture, with the engine's name.
+    fn texts(name: &str) -> Vec<(String, Vec<String>)> {
         let (px, w, h) = load(name);
-        read_frame(&platform::ocr_engine().expect("fr-FR OCR"), &px, w, h)
-            .unwrap()
+        engines()
             .into_iter()
-            .map(|l| l.text)
+            .map(|(tag, e)| (tag, read_frame(&e, &px, w, h).unwrap().into_iter().map(|l| l.text).collect()))
             .collect()
     }
 
@@ -1445,9 +1475,10 @@ mod tests {
     #[test]
     #[cfg(windows)]
     fn reads_the_map_header() {
-        let t = texts("header_brakmar.png");
-        assert!(t.iter().any(|l| l.contains("Haras de Br")), "{t:?}");
-        assert!(t.iter().any(|l| l.starts_with("-26")), "{t:?}");
+        for (tag, t) in texts("header_brakmar.png") {
+            assert!(t.iter().any(|l| l.contains("Haras de Br")), "{tag}: {t:?}");
+            assert!(t.iter().any(|l| l.starts_with("-26")), "{tag}: {t:?}");
+        }
     }
 
     #[test]
@@ -1456,8 +1487,10 @@ mod tests {
         // full screen, a bright yellow-green map behind the header (owner, 2026-11-20): specks of grass next to
         // dark pixels used to cut the line at « (Champ•des »
         let (px, w, h) = load("header_bright_fullscreen.png");
-        let lines = read_corner(&platform::ocr_engine().expect("fr-FR OCR"), &px, w, h).unwrap();
-        assert!(lines.iter().any(|l| l.text.contains("Champ des Ingalsse)")), "{:?}", lines.iter().map(|l| &l.text).collect::<Vec<_>>());
+        for (tag, engine) in engines() {
+            let lines = read_corner(&engine, &px, w, h).unwrap();
+            assert!(lines.iter().any(|l| l.text.contains("Champ des Ingalsse)")), "{tag}: {:?}", lines.iter().map(|l| &l.text).collect::<Vec<_>>());
+        }
     }
 
     #[test]
@@ -1465,10 +1498,12 @@ mod tests {
     fn reads_the_header_and_coordinates_on_snow() {
         // windowed, white snow behind the header (owner, 2026-11-20, Entrée du château de Harebourg)
         let (px, w, h) = load("header_snow_windowed.png");
-        let lines = read_corner(&platform::ocr_engine().expect("fr-FR OCR"), &px, w, h).unwrap();
-        let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
-        assert!(texts.iter().any(|t| t.contains("Harebourg)")), "{texts:?}");
-        assert!(texts.iter().any(|t| has_coordinates(t) && t.contains("68") && t.contains("78")), "{texts:?}");
+        for (tag, engine) in engines() {
+            let lines = read_corner(&engine, &px, w, h).unwrap();
+            let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
+            assert!(texts.iter().any(|t| t.contains("Harebourg)")), "{tag}: {texts:?}");
+            assert!(texts.iter().any(|t| has_coordinates(t) && t.contains("68") && t.contains("78")), "{tag}: {texts:?}");
+        }
     }
 
     #[test]
@@ -1477,10 +1512,12 @@ mod tests {
         // windowed, the corner piece alone (owner, 2026-11-20): « Baie de Sufokia (Temple des alliances) », « 13, 35 »;
         // the outline reading dropped the comma (« 13 35 10 ») and its title alone ended the search
         let (px, w, h) = load("header_temple_windowed.png");
-        let lines = read_corner_piece(&platform::ocr_engine().expect("fr-FR OCR"), &px, w, h).unwrap();
-        let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
-        assert!(texts.iter().any(|t| t.contains("Temple des alliances)")), "{texts:?}");
-        assert!(texts.iter().any(|t| has_coordinates(t) && t.contains("13") && t.contains("35")), "{texts:?}");
+        for (tag, engine) in engines() {
+            let lines = read_corner_piece(&engine, &px, w, h).unwrap();
+            let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
+            assert!(texts.iter().any(|t| t.contains("Temple des alliances)")), "{tag}: {texts:?}");
+            assert!(texts.iter().any(|t| has_coordinates(t) && t.contains("13") && t.contains("35")), "{tag}: {texts:?}");
+        }
     }
 
     /// The owner's Songe captures (2026-11-20): image, the group's level, monsters read.
@@ -1520,15 +1557,16 @@ mod tests {
     fn reads_the_hovered_group_wherever_its_tooltip_is() {
         // the whole window is looked at, wherever the mouse is: the game shows every group's tooltip at once on a
         // key the player chooses, and a tooltip belongs to its group's place on the map (owner, 2026-11-22)
-        let engine = platform::ocr_engine().expect("fr-FR OCR");
-        for (name, level, monsters) in SONGE {
-            let (px, w, h) = load(name);
-            let lines = read_window(&engine, &px, w, h);
-            let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
-            // the level line, as the reader recognises it (« Niveau » may be misread: « Niueau 248 »)
-            assert!(texts.iter().any(|t| is_group_header(t) && t.contains(level)), "{name}: {texts:?}");
-            for m in monsters {
-                assert!(texts.iter().any(|t| t.contains(m)), "{name}: {m} in {texts:?}");
+        for (tag, engine) in engines() {
+            for (name, level, monsters) in SONGE {
+                let (px, w, h) = load(name);
+                let lines = read_window(&engine, &px, w, h);
+                let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
+                // the level line, as the reader recognises it (« Niveau » may be misread: « Niueau 248 »)
+                assert!(texts.iter().any(|t| is_group_header(t) && t.contains(level)), "{tag} {name}: {texts:?}");
+                for m in monsters {
+                    assert!(texts.iter().any(|t| t.contains(m)), "{tag} {name}: {m} in {texts:?}");
+                }
             }
         }
     }
@@ -1538,7 +1576,7 @@ mod tests {
         // On a Retina screen the window is captured at two pixels to a point: the tooltips are found on the points
         // and the text read on the pixels. Here the saved frame stands for the points and is doubled to stand for
         // the pixels, so the plumbing is exercised end to end — the same group has to come back (owner, 2026-11-21).
-        let engine = platform::ocr_engine().expect("fr-FR OCR");
+        let (_, engine) = engines().remove(0); // the plumbing, once: the French reader on Windows
         let (name, level, monsters) = SONGE[0];
         let (px, w, h) = load(name);
         let (pw, ph) = (w * 2, h * 2);
@@ -1664,16 +1702,12 @@ mod tests {
     #[test]
     #[cfg(windows)]
     fn reads_the_fight_buttons() {
-        assert!(
-            texts("button_fin_de_tour.png")
-                .iter()
-                .any(|l| l == "FIN DE TOUR")
-        );
-        assert!(
-            texts("button_challenges.png")
-                .iter()
-                .any(|l| l.contains("CHALLENGES"))
-        );
+        for (tag, t) in texts("button_fin_de_tour.png") {
+            assert!(t.iter().any(|l| l == "FIN DE TOUR"), "{tag}: {t:?}");
+        }
+        for (tag, t) in texts("button_challenges.png") {
+            assert!(t.iter().any(|l| l.contains("CHALLENGES")), "{tag}: {t:?}");
+        }
     }
 
     #[test]

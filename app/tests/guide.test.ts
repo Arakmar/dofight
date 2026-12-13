@@ -190,9 +190,31 @@ it("the settings left another way than their back arrow no longer lead back to t
   expect(document.getElementById("view-main")!.hidden).toBe(false);
 });
 
-it("says when Windows has no French (the zone line saying it is under the guide)", async () => {
+it("says when Windows has no French or English reader, and offers to install one", async () => {
   await handler("screen:tick")({ payload: { front: true, lines: [], error: "no-ocr", bar: null } });
   expect(document.getElementById("guide-ocr")!.hidden).toBe(false);
+  expect(document.getElementById("ocr-fix")!.hidden).toBe(false);
+});
+
+it("installs the reader for the interface's language, and says how it went", async () => {
+  const { invoke } = await import("@tauri-apps/api/core");
+  const mocked = vi.mocked(invoke);
+  const answers: Array<() => Promise<unknown>> = [async () => undefined, async () => Promise.reject("cancelled"), async () => Promise.reject("exit code 2")];
+  const expected = ["Installée", "annulée", "Add-WindowsCapability -Online -Name Language.OCR~~~fr-FR~0.0.1.0"];
+  for (let i = 0; i < answers.length; i++) {
+    mocked.mockImplementationOnce(answers[i] as never);
+    document.getElementById("ocr-install")!.click();
+    await vi.waitFor(() => expect(document.getElementById("ocr-msg")!.textContent).toContain(expected[i]));
+    expect(mocked).toHaveBeenCalledWith("install_ocr", { lang: "fr" });
+    expect((document.getElementById("ocr-install") as HTMLButtonElement).disabled).toBe(false);
+  }
+});
+
+it("hides the install once something is read (a reader was installed)", async () => {
+  await handler("screen:tick")({ payload: { front: true, lines: [], error: "no-ocr", bar: null } });
+  await handler("screen:tick")({ payload: { front: true, lines: [{ text: "Astrub", x: 0, y: 0, w: 10, h: 10 }], error: null, bar: null } });
+  expect(document.getElementById("ocr-fix")!.hidden).toBe(true);
+  expect(document.getElementById("guide-ocr")!.hidden).toBe(true);
 });
 
 it("reopens from the menu at its first step, « J'ai compris » at the end; it, back and Escape close it and mark it seen", () => {

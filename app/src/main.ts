@@ -5,7 +5,7 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
 import { buildReport, cooldownLeft, KINDS, KINDS_OFFERED, type Reading, type ReportInput, type ReportKind, headerForReport } from "./report";
-import { applyI18n, hasKey, setLang, t, type Key, type Lang } from "./i18n";
+import { applyI18n, getPlatform, hasKey, setLang, t, type Key, type Lang } from "./i18n";
 import { check } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { autoUpdate, checksForUpdates, portableCheck, type DownloadEvent } from "./update";
@@ -413,6 +413,17 @@ $("songe").addEventListener("click", () => {
     return;
   }
   setSonge(!settings.songe, "player");
+});
+// « Installer la reconnaissance de texte »: Windows asks the player, then downloads the reader for the interface's
+// language; the reader loop picks it up by itself within seconds (screen.rs OCR_RETRY)
+$("ocr-install").addEventListener("click", async () => {
+  const button = $("ocr-install") as HTMLButtonElement;
+  button.disabled = true;
+  $("ocr-msg").textContent = t("ocr.installing");
+  const out = await invoke("install_ocr", { lang: settings.lang }).then(() => "ok", (e: unknown) => String(e));
+  diag("screen", `OCR install: ${out}`);
+  button.disabled = false;
+  $("ocr-msg").textContent = t(out === "ok" ? "ocr.installed" : out === "cancelled" ? "ocr.cancelled" : "ocr.failed");
 });
 $("songe-off-go").addEventListener("click", () => {
   $("songe-off").hidden = true;
@@ -2381,7 +2392,13 @@ void listen<{ front: boolean; lines: OcrLine[]; error: string | null; bar: BarSt
   if (payload.error === "no-dofus") return zoneStatus("noDofus", t("status.noDofus"));
   if (payload.error === "no-ocr") {
     $("guide-ocr").hidden = false;
+    if (getPlatform() !== "macos") $("ocr-fix").hidden = false; // nothing to install on a Mac
     return zoneStatus("noOcr", t("status.noOcr"));
+  }
+  // something was read: a reader works (installed meanwhile, or there all along), so what says it is missing goes
+  if (payload.lines.length || payload.bar) {
+    $("ocr-fix").hidden = true;
+    $("guide-ocr").hidden = true;
   }
   // macOS: « Enregistrement de l'écran » not granted yet (the system asked once)
   if (payload.error === "no-permission") {

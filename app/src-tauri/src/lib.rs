@@ -217,6 +217,19 @@ fn set_reading(on: bool, reading: tauri::State<screen::Reading>) {
     reading.0.store(on, std::sync::atomic::Ordering::Relaxed);
 }
 
+/// « Installer la reconnaissance de texte » (Windows with no French or English OCR reader): installs the reader for
+/// the interface's language (`fr` or `en`), after Windows asks the player. Err("cancelled") when the player said no.
+#[tauri::command]
+async fn install_ocr(lang: String) -> Result<(), String> {
+    let capability = ocr::ocr_capability(&lang);
+    diag::log("screen", &format!("OCR install asked: {capability}"));
+    let out = tauri::async_runtime::spawn_blocking(move || platform::install_ocr(capability))
+        .await
+        .map_err(|e| e.to_string())?;
+    diag::log("screen", &format!("OCR install: {}", out.as_ref().map(|_| "done".to_string()).unwrap_or_else(|e| e.clone())));
+    out
+}
+
 /// « Scanner ma sous-zone » (the reading off): Dofus is brought in front, then the corner is read SCAN_READS times
 /// (`screen:scan`), and nothing more.
 #[tauri::command]
@@ -432,7 +445,8 @@ pub fn run() {
             set_reading,
             update_kind,
             portable_check,
-            portable_install
+            portable_install,
+            install_ocr
         ])
         .build(tauri::generate_context!())
         .expect("error while running Dofight")

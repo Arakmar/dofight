@@ -25,13 +25,16 @@ const vocab: Vocabulary = {
   tags: { revives: { category: "danger", label: "Ressuscite ses alliés", labelEn: "Revives allies", param: "optional", icon: null } },
 };
 
+/** Texts a Mac never shows: the install of Windows' OCR reader (its button is hidden on a Mac, main.ts). */
+const WINDOWS_ONLY = new Set(["ocr.install", "ocr.installing", "ocr.installed", "ocr.cancelled", "ocr.failed"]);
+
 describe("dictionaries", () => {
   it("on a Mac, no text names Windows or the PC (a .mac variant takes over), in both languages", () => {
     setPlatform("macos");
     for (const lang of ["fr", "en"] as const) {
       setLang(lang);
       for (const key of Object.keys(DICTIONARIES.fr) as Key[]) {
-        if (key.endsWith(".mac")) continue;
+        if (key.endsWith(".mac") || WINDOWS_ONLY.has(key)) continue;
         expect(t(key), `${lang} ${key}`).not.toMatch(/Windows|PC/);
       }
     }

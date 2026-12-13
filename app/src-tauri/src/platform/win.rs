@@ -1,5 +1,5 @@
 //! Windows: Win32 window list and capture (PrintWindow, else the screen pixels), Windows OCR (Windows.Media.Ocr,
-//! fr-FR), the panel shown without being activated. Moved as is from screen.rs, ocr.rs and lib.rs.
+//! a French or English reader), the panel shown without being activated. Moved as is from screen.rs, ocr.rs and lib.rs.
 
 use super::{CaptureError, DofusWindow, Frame, WindowId};
 use crate::ocr::OcrLine;
@@ -244,22 +244,99 @@ pub fn cursor_in(id: WindowId, width: u32, height: u32) -> Option<(i32, i32)> {
     (p.x >= 0 && p.y >= 0 && p.x < width as i32 && p.y < height as i32).then_some((p.x, p.y))
 }
 
-/// The French OCR engine of Windows.
-pub struct OcrEngine(WinOcrEngine);
+/// Windows' OCR engine, and the language of its reader (« fr-FR », « en-US »).
+pub struct OcrEngine(WinOcrEngine, String);
 
-/// French OCR engine, or an error when the French recognizer is not installed in Windows.
-pub fn ocr_engine() -> Result<OcrEngine, String> {
-    let make = || -> windows::core::Result<WinOcrEngine> {
-        let lang = Language::CreateLanguage(&HSTRING::from("fr-FR"))?;
-        if !WinOcrEngine::IsLanguageSupported(&lang)? {
-            return Err(windows::core::Error::new(
-                windows::core::HRESULT(0x80004005u32 as i32),
-                "fr-FR OCR missing",
-            ));
+/// The language tags Windows has an OCR reader for.
+pub fn ocr_languages() -> Vec<String> {
+    let list = || -> windows::core::Result<Vec<String>> {
+        let mut out = Vec::new();
+        for lang in WinOcrEngine::AvailableRecognizerLanguages()? {
+            out.push(lang.LanguageTag()?.to_string());
         }
-        WinOcrEngine::TryCreateFromLanguage(&lang)
+        Ok(out)
     };
-    make().map(OcrEngine).map_err(|e| e.message().to_string())
+    list().unwrap_or_default()
+}
+
+/// The player's Windows languages, in their order.
+fn user_languages() -> Vec<String> {
+    windows::System::UserProfile::GlobalizationPreferences::Languages()
+        .map(|l| l.into_iter().map(|t| t.to_string()).collect())
+        .unwrap_or_default()
+}
+
+/// An OCR engine with a French or English reader (`crate::ocr::pick_ocr_language`), or an error naming the
+/// readers Windows has.
+pub fn ocr_engine() -> Result<OcrEngine, String> {
+    let available = ocr_languages();
+    let Some(tag) = crate::ocr::pick_ocr_language(&user_languages(), &available) else {
+        let have = if available.is_empty() { "none".to_string() } else { available.join(", ") };
+        return Err(format!("no French or English OCR reader in Windows (readers: {have})"));
+    };
+    let make = || -> windows::core::Result<WinOcrEngine> {
+        WinOcrEngine::TryCreateFromLanguage(&Language::CreateLanguage(&HSTRING::from(tag.as_str()))?)
+    };
+    make().map(|e| OcrEngine(e, tag.clone())).map_err(|e| format!("OCR reader {tag}: {}", e.message()))
+}
+
+/// The engine for one language tag, for the tests: None when Windows has no reader for it.
+#[cfg(test)]
+pub fn ocr_engine_for(tag: &str) -> Option<OcrEngine> {
+    let lang = Language::CreateLanguage(&HSTRING::from(tag)).ok()?;
+    if !WinOcrEngine::IsLanguageSupported(&lang).ok()? {
+        return None;
+    }
+    WinOcrEngine::TryCreateFromLanguage(&lang).ok().map(|e| OcrEngine(e, tag.to_string()))
+}
+
+/// What the engine reads with, for the log.
+pub fn ocr_language(engine: &OcrEngine) -> String {
+    engine.1.clone()
+}
+
+/// Installs Windows' OCR reader `capability` (`crate::ocr::ocr_capability`: one of two fixed names) with
+/// Add-WindowsCapability, which needs the administrator: Windows asks the player first (UAC). Blocks until done.
+/// Err("cancelled") when the player said no, Err(the exit code) when the install failed (no internet, a managed PC,
+/// Windows Update off). The reader loop picks the new reader up by itself (OCR_RETRY in screen.rs).
+pub fn install_ocr(capability: &str) -> Result<(), String> {
+    use windows::Win32::Foundation::{CloseHandle, ERROR_CANCELLED};
+    use windows::Win32::System::Threading::{GetExitCodeProcess, INFINITE, WaitForSingleObject};
+    use windows::Win32::UI::Shell::{SEE_MASK_NOCLOSEPROCESS, SHELLEXECUTEINFOW, ShellExecuteExW};
+    use windows::Win32::UI::WindowsAndMessaging::SW_HIDE;
+    if !capability.starts_with("Language.OCR~~~") || capability.contains(['\'', '"', ';', ' ']) {
+        return Err(format!("not an OCR reader: {capability}"));
+    }
+    let script = format!(
+        "Add-WindowsCapability -Online -Name '{capability}' | Out-Null; \
+         if ((Get-WindowsCapability -Online -Name '{capability}').State -ne 'Installed') {{ exit 2 }}"
+    );
+    let params = HSTRING::from(format!("-NoProfile -NonInteractive -WindowStyle Hidden -Command \"{script}\""));
+    let verb = HSTRING::from("runas");
+    let file = HSTRING::from("powershell.exe");
+    let mut info = SHELLEXECUTEINFOW {
+        cbSize: std::mem::size_of::<SHELLEXECUTEINFOW>() as u32,
+        fMask: SEE_MASK_NOCLOSEPROCESS,
+        lpVerb: windows::core::PCWSTR(verb.as_ptr()),
+        lpFile: windows::core::PCWSTR(file.as_ptr()),
+        lpParameters: windows::core::PCWSTR(params.as_ptr()),
+        nShow: SW_HIDE.0,
+        ..Default::default()
+    };
+    unsafe {
+        if let Err(e) = ShellExecuteExW(&mut info) {
+            return Err(if e.code() == ERROR_CANCELLED.to_hresult() { "cancelled".into() } else { e.message().to_string() });
+        }
+        if info.hProcess.is_invalid() {
+            return Err("no process".into());
+        }
+        WaitForSingleObject(info.hProcess, INFINITE);
+        let mut code = 1u32;
+        let got = GetExitCodeProcess(info.hProcess, &mut code);
+        let _ = CloseHandle(info.hProcess);
+        got.map_err(|e| e.message().to_string())?;
+        if code == 0 { Ok(()) } else { Err(format!("exit code {code}")) }
+    }
 }
 
 /// Lines read in a BGRA image (`width * height * 4` bytes), in image pixels.

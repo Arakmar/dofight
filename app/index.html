@@ -43,6 +43,8 @@
         <!-- messages above the list, where a scrolled player still sees them -->
         <div id="status" class="status" role="status">Chargement des données…</div>
         <div id="zone" class="status" role="status"></div>
+        <!-- Windows with no French or English OCR reader: installs one, Windows asking the player first (lib.rs install_ocr) -->
+        <div id="ocr-fix" class="status ocr-fix" hidden><button type="button" id="ocr-install" class="pill" data-i18n="ocr.install">Installer la reconnaissance de texte</button> <span id="ocr-msg" role="status"></span></div>
         <!-- « Lecture de l'écran » off: one reading of the corner on demand (screen.rs, Reading's second field) -->
         <div id="scan" class="status scan" hidden><button type="button" id="scan-go" class="pill" data-i18n="scan.button" data-i18n-title="Met Dofus au premier plan et lit son coin en haut à gauche, une seule fois" title="Dofus passe au premier plan, puis Dofight lit le coin en haut à gauche, à ce moment-là seulement.">Scanner ma sous-zone</button> <span id="scan-msg" role="status"></span></div>
         <!-- « Songe » clicked with « Lecture de l'écran » cut by hand: Songe stays off and this says why -->

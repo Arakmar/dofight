@@ -621,6 +621,16 @@ pub fn ocr_engine() -> Result<OcrEngine, String> {
     Ok(OcrEngine)
 }
 
+/// What the engine reads with, for the log.
+pub fn ocr_language(_engine: &OcrEngine) -> String {
+    "Vision fr-FR, en-US".into()
+}
+
+/// Nothing to install on macOS: Vision reads French and English as it comes.
+pub fn install_ocr(_capability: &str) -> Result<(), String> {
+    Err("nothing to install on macOS".into())
+}
+
 /// Lines read in a BGRA image (`width * height * 4` bytes), in image pixels.
 pub fn recognize(_engine: &OcrEngine, bgra: &[u8], width: u32, height: u32) -> Result<Vec<OcrLine>, String> {
     use super::vision_box_to_frame;
