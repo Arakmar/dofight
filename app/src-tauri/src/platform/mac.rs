@@ -627,7 +627,7 @@ pub fn ocr_language(_engine: &OcrEngine) -> String {
 }
 
 /// Nothing to install on macOS: Vision reads French and English as it comes.
-pub fn install_ocr(_capability: &str) -> Result<(), String> {
+pub fn install_ocr(_capability: &str, _allowed: impl FnOnce()) -> Result<(), String> {
     Err("nothing to install on macOS".into())
 }
 

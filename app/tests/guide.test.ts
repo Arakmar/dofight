@@ -231,6 +231,37 @@ it("offers the same install inside the guide, which hides the button under the z
   await vi.waitFor(() => expect(document.getElementById("ocr-msg")!.textContent).toContain("installé"));
 });
 
+it("says each stage: Windows' prompt, the download with its time, then « installé » as soon as the screen is read", async () => {
+  const { invoke } = await import("@tauri-apps/api/core");
+  const mocked = vi.mocked(invoke);
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout", "Date"] });
+  try {
+    await handler("screen:tick")({ payload: { front: true, lines: [], error: "no-ocr", bar: null } });
+    let release: () => void = () => {};
+    mocked.mockImplementationOnce((() => new Promise<void>((r) => (release = r))) as never);
+    document.getElementById("ocr-install")!.click();
+    const msg = () => document.getElementById("ocr-msg")!;
+    expect(msg().textContent).toContain("réponds Oui");
+    expect(msg().classList.contains("busy")).toBe(true);
+    await handler("ocr:downloading")({ payload: null });
+    expect(msg().textContent).toContain("0 s");
+    vi.advanceTimersByTime(80_000);
+    expect(msg().textContent).toContain("1 min 20 s");
+    // Windows makes the reader usable before its install ends: the first reading says it is done
+    await handler("screen:tick")({ payload: { front: true, lines: [{ text: "Astrub", x: 0, y: 0, w: 10, h: 10 }], error: null, bar: null } });
+    expect(msg().textContent).toContain("lit de nouveau");
+    expect(msg().classList.contains("busy")).toBe(false);
+    expect(document.getElementById("ocr-fix")!.hidden).toBe(false); // left on screen a moment
+    release(); // the install's own end says nothing more
+    await vi.runOnlyPendingTimersAsync();
+    expect(msg().textContent).toContain("lit de nouveau");
+    vi.advanceTimersByTime(8000);
+    expect(document.getElementById("ocr-fix")!.hidden).toBe(true);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it("shows the install with the reading off too, when « Scanner ma sous-zone » finds no reader", async () => {
   await handler("screen:tick")({ payload: { front: true, lines: [{ text: "Astrub", x: 0, y: 0, w: 10, h: 10 }], error: null, bar: null } });
   expect(document.getElementById("ocr-fix")!.hidden).toBe(true);

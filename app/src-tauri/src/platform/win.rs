@@ -296,11 +296,12 @@ pub fn ocr_language(engine: &OcrEngine) -> String {
 }
 
 /// Installs Windows' OCR reader `capability` (`crate::ocr::ocr_capability`: one of two fixed names) with
-/// Add-WindowsCapability, which needs the administrator: Windows asks the player first (UAC). Blocks until done.
+/// Add-WindowsCapability, which needs the administrator: Windows asks the player first (UAC), and `allowed` runs once
+/// they said yes. Blocks until done (2 min 13 s on the owner's PC, the reader usable 6 s before the end).
 /// Err("cancelled") when the player said no, Err("restart") when Windows needs a restart to finish it,
 /// Err("timeout") after INSTALL_TIMEOUT, Err(anything else) when the install failed (no internet, a managed PC,
 /// Windows Update off). The reader loop picks the new reader up by itself (OCR_RETRY in screen.rs).
-pub fn install_ocr(capability: &str) -> Result<(), String> {
+pub fn install_ocr(capability: &str, allowed: impl FnOnce()) -> Result<(), String> {
     use windows::Win32::Foundation::{CloseHandle, ERROR_CANCELLED, WAIT_TIMEOUT};
     use windows::Win32::System::SystemInformation::GetSystemDirectoryW;
     use windows::Win32::System::Threading::{GetExitCodeProcess, WaitForSingleObject};
@@ -342,6 +343,8 @@ pub fn install_ocr(capability: &str) -> Result<(), String> {
         if info.hProcess.is_invalid() {
             return Err("no process".into());
         }
+        // the player said yes (Windows only starts the process then): the download begins
+        allowed();
         if WaitForSingleObject(info.hProcess, INSTALL_TIMEOUT_MS) == WAIT_TIMEOUT {
             let _ = CloseHandle(info.hProcess);
             return Err("timeout".into());

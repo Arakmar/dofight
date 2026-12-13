@@ -415,35 +415,79 @@ $("songe").addEventListener("click", () => {
   setSonge(!settings.songe, "player");
 });
 // « Installer la reconnaissance de texte » (under the zone line and in the guide): Windows asks the player, then
-// downloads the reader for the interface's language; the reader loop picks it up by itself (screen.rs OCR_RETRY)
-let installingOcr = false;
-/** The install's outcome under both buttons, kept as a key so a language switch translates it again; null clears it. */
-function ocrMessage(key: Key | null): void {
+// downloads the reader for the interface's language; the reader loop picks it up by itself (screen.rs OCR_RETRY).
+// What the player sees, stage by stage (owner's test, 2026-12-13: 2 min 13 s, the reader usable 6 s before the end):
+// waiting for Windows' prompt, then downloading with the time going, then « installé » as soon as the screen is read.
+type OcrStage = "idle" | "waiting" | "downloading";
+let ocrStage: OcrStage = "idle";
+let ocrSince = 0;
+let ocrTimer = 0;
+/** Until when the « installé » message stays on screen once the reading came back (ms). */
+let ocrKeepUntil = 0;
+/** How long the download has run: « 45 s », « 1 min 20 s ». */
+const ocrElapsed = (ms: number): string => {
+  const s = Math.floor(ms / 1000);
+  return s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${s % 60} s`;
+};
+/** The install's message under both buttons, kept as a key so a language switch translates it again; null clears it.
+ * `busy`: the little spinner beside it (something is under way). */
+function ocrMessage(key: Key | null, vars?: Record<string, string>, busy = false): void {
   document.querySelectorAll<HTMLElement>(".ocr-msg").forEach((el) => {
     if (key) el.setAttribute("data-i18n", key);
     else el.removeAttribute("data-i18n");
-    el.textContent = key ? t(key) : "";
+    el.textContent = key ? t(key, vars) : "";
+    el.classList.toggle("busy", busy);
   });
 }
+const ocrButtons = (): HTMLButtonElement[] => [...document.querySelectorAll<HTMLButtonElement>(".ocr-install")];
 /** Both install blocks shown or hidden (never on a Mac: nothing to install); an old outcome goes when they show again. */
 function showOcrFix(show: boolean): void {
   const on = show && getPlatform() !== "macos";
-  if (on && $("ocr-fix").hidden && !installingOcr) ocrMessage(null);
+  if (on && $("ocr-fix").hidden && ocrStage === "idle") ocrMessage(null);
   $("ocr-fix").hidden = !on;
   $("guide-ocr-fix").hidden = !on;
+}
+function stopOcrTimer(): void {
+  window.clearInterval(ocrTimer);
+  ocrTimer = 0;
+}
+const showDownloading = () => ocrMessage("ocr.downloading", { time: ocrElapsed(Date.now() - ocrSince) }, true);
+// the player said yes to Windows: the download runs, its time shown every second
+void listen("ocr:downloading", () => {
+  if (ocrStage !== "waiting") return;
+  ocrStage = "downloading";
+  ocrSince = Date.now();
+  showDownloading();
+  stopOcrTimer();
+  ocrTimer = window.setInterval(showDownloading, 1000);
+});
+/** The screen was read: a reader works. During an install that is the end for the player (Windows makes the reader
+ * usable a few seconds before its install ends), so « installé » shows now and stays a moment; else the blocks go. */
+function ocrReadingWorks(): void {
+  $("guide-ocr").hidden = true;
+  if (ocrStage !== "idle") {
+    stopOcrTimer();
+    ocrStage = "idle";
+    ocrMessage("ocr.reading");
+    ocrKeepUntil = Date.now() + 8000;
+    window.setTimeout(() => ((ocrKeepUntil = 0), showOcrFix(false)), 8000);
+  }
+  if (Date.now() >= ocrKeepUntil) showOcrFix(false);
 }
 const OCR_OUTCOME: Record<string, Key> = { ok: "ocr.installed", cancelled: "ocr.cancelled", restart: "ocr.restart", timeout: "ocr.timeout" };
 document.querySelectorAll<HTMLButtonElement>(".ocr-install").forEach((button) =>
   button.addEventListener("click", async () => {
-    if (installingOcr) return;
-    installingOcr = true;
-    const buttons = [...document.querySelectorAll<HTMLButtonElement>(".ocr-install")];
-    buttons.forEach((b) => ((b.disabled = true), b.setAttribute("aria-busy", "true")));
-    ocrMessage("ocr.installing");
+    if (ocrStage !== "idle" || ocrButtons().some((b) => b.disabled)) return;
+    ocrStage = "waiting";
+    ocrButtons().forEach((b) => ((b.disabled = true), b.setAttribute("aria-busy", "true")));
+    ocrMessage("ocr.waiting", undefined, true);
     const out = await invoke("install_ocr", { lang: settings.lang }).then(() => "ok", (e: unknown) => String(e));
     diag("screen", `OCR install: ${out}`);
-    installingOcr = false;
-    buttons.forEach((b) => ((b.disabled = false), b.removeAttribute("aria-busy")));
+    stopOcrTimer();
+    ocrButtons().forEach((b) => ((b.disabled = false), b.removeAttribute("aria-busy")));
+    // the reading already came back (« installé » is on screen): nothing more to say
+    if ((ocrStage as OcrStage) === "idle") return;
+    ocrStage = "idle";
     ocrMessage(OCR_OUTCOME[out] ?? "ocr.failed");
   }),
 );
@@ -2423,10 +2467,7 @@ void listen<{ front: boolean; lines: OcrLine[]; error: string | null; bar: BarSt
     return zoneStatus("noOcr", t("status.noOcr"));
   }
   // something was read: a reader works (installed meanwhile, or there all along), so what says it is missing goes
-  if (payload.lines.length || payload.bar) {
-    showOcrFix(false);
-    $("guide-ocr").hidden = true;
-  }
+  if (payload.lines.length || payload.bar) ocrReadingWorks();
   // macOS: « Enregistrement de l'écran » not granted yet (the system asked once)
   if (payload.error === "no-permission") {
     $("guide-permission").hidden = false;
