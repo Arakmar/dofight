@@ -100,7 +100,7 @@
      "param": "échange de place avec un monstre"
     }
    ],
-   "detail": "Après Nowel, pendant 1 tour, chaque coup que le Sapeur reçoit frappe Terre tous ceux collés à lui (croix de 1 case), monstres compris, et lui donne des Dommages : ne pas rester collé à lui. Lipopette aussi lui donne des Dommages cumulables.",
+   "detail": "Après Nowel, pendant 1 tour, chaque coup reçu par le Sapeur (2 par tour au plus) frappe Terre tous ceux collés à lui, monstres compris, et lui donne des Dommages : ne pas rester collé à lui. Lipopette lui donne des Dommages cumulables.",
    "deductions": [
     {
      "text": "ne pas rester collé à lui",

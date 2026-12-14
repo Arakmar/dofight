@@ -592,20 +592,6 @@
   ],
   "status": "draft"
  },
- "gen-6-3137": {
-  "title": "Aura de la Gorgouille",
-  "gist": "Au début du combat, il pose un glyphe-aura qui retire des PA à tes personnages loin de lui et lui permet de lancer Lourde Coopération.",
-  "points": [
-   "Au début du combat, il pose son glyphe-aura, pour tout le combat : toute la carte à partir de 4 cases de lui.",
-   "Un personnage qui commence son tour dans l'aura perd 4 PA pour ce tour.",
-   "Un monstre qui y commence son tour prend l'état Gorgouillis (1 tour), qui autorise Lourde Coopération.",
-   "Avec Gorgouillis, Lourde Coopération (toute portée) : échange avec sa cible (pas une invocation), repousse de 3 cases loin de la case visée, perd l'état.",
-   "Sans l'état Gorgouillis, il peut lancer Yotsu-Zumô (3 à 8 PO) : -4 portée pour 3 tours, en croix de 1 case.",
-   "Au CaC, Oshi-Zumô repousse de 4 cases et retire 5 Résistance Poussée pour tout le combat, jusqu'à 10 cumuls.",
-   "Être à 3 cases ou moins de lui au début de ton tour : l'aura ne retire pas de PA à moins de 4 cases."
-  ],
-  "status": "draft"
- },
  "gen-37-872": {
   "title": "Fragilisé et Séparé",
   "gist": "Une seule fois, Papa Nowel peut se soigner entièrement et prendre l'état Fragilisé ; dans cet état, il peut invoquer Demi Papa Nowel et prendre l'état Séparé.",
@@ -617,21 +603,6 @@
    "Dichotomie : il invoque Demi Papa Nowel, l'état Fragilisé est retiré, il prend l'état Séparé et perd 50 % de sa Vitalité pour tout le combat.",
    "Dans l'état Séparé, il peut de nouveau tuer au CaC et attirer, mais ne retire plus de PM ni n'invoque d'enfant : Demi Papa Nowel invoque, tous les 2 tours.",
    "Chaque tentative de lui retirer des PM, esquivée ou non, lui donne 5 PO pour 1 tour ; cela se cumule."
-  ],
-  "status": "draft"
- },
- "gen-39-1051": {
-  "title": "Tonneaux Pirates",
-  "gist": "Gourlo résiste à 200 % à tout ; seul le Rhum Fourbe d'un Tonneau Pirate collé à lui baisse une de ses résistances.",
-  "points": [
-   "Gourlo invoque un Tonneau Pirate par tour, entre 6 et 12 cases de lui, et gagne 200 Agilité pendant 1 tour.",
-   "Chaque Tonneau a un élément tiré au hasard : il résiste à 100 % dans cet élément, ce qui se lit sur sa ligne de résistances.",
-   "Le Tonneau ne se déplace pas. Il gagne 1 PA par tour (Motivation Naturelle) et ne lance Rhum Fourbe (4 PA) qu'après avoir gagné au moins 2 PA.",
-   "Rhum Fourbe : tous ceux en croix autour du Tonneau perdent 200 % de résistance dans son élément pendant 3 tours, personnages et Gourlo compris.",
-   "Le même sort soigne les autres monstres en croix autour du Tonneau et leur donne 25 Dommages pendant 2 tours.",
-   "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
-   "Un personnage collé au Tonneau perd aussi 200 % dans cet élément : si le Tonneau est Feu, les coups Feu de Gourlo le frappent sans ces 200 % de résistance.",
-   "Un gros boulet sur un autre boulet touche tous ceux de sa zone, autres monstres et Tonneaux compris."
   ],
   "status": "draft"
  },
@@ -660,20 +631,6 @@
   ],
   "status": "draft"
  },
- "gen-91-230": {
-  "title": "Malédiction Pirate",
-  "gist": "Au début de son tour, il vise sur toute la carte ceux en état Maudit et un personnage ou une invocation sans cet état, et change en pirate ceux sous 30 % de PV.",
-  "points": [
-   "Coup de Sabre Maudit, au CaC : met sa cible en état Maudit et lui retire 150 Puissance, pour 2 tours. En coup critique, l'état Maudit dure 3 tours.",
-   "Coup de Sabre Maudit sur un personnage sous 50 % de ses PV : il invoque un pirate au hasard (Boomba, Canondorf, Nakunbra, Ricanif ou Ivremor).",
-   "Au début de son tour, sur toute la carte, il vise un personnage ou une invocation sans l'état Maudit, et tous ceux en état Maudit.",
-   "Chaque cible a ses effets aléatoires minimisés pour 1 tour. Le Chouque lui vole des PV Eau si elle a au moins 30 % de ses PV.",
-   "Chaque cible sous 30 % de ses PV est tuée et remplacée par un pirate au hasard.",
-   "Garder tes personnages en état Maudit au-dessus de 30 % de leurs PV avant son tour : sinon ils sont tués et changés en pirates.",
-   "Téléportation Spectrale : il téléporte un autre monstre ou échange de place avec lui. Ce monstre gagne 200 Puissance pour 2 tours, désenvoûtable."
-  ],
-  "status": "draft"
- },
  "gen-126-room": {
   "title": "Jardin Zen",
   "gist": "Chaque monstre pose un glyphe-aura : les monstres dans sa zone, lui aussi s'il y est, prennent l'état Jardin Zen, immunisés aux dommages tant qu'ils y restent.",
@@ -686,22 +643,6 @@
    "L'état Jardin Zen dure tant que le monstre reste dans la zone, même si le monstre qui a posé le glyphe-aura meurt.",
    "Les Pierres Taillées et les Jarres Tanuki ne reçoivent jamais l'état Jardin Zen.",
    "En état Jardin Zen, un monstre frappé au CaC recule de 2 cases ; frappé à distance, il avance de 2 cases vers l'attaquant."
-  ],
-  "status": "draft"
- },
- "gen-93-4278": {
-  "title": "Mutations des Pougénitures",
-  "gist": "Le Pounicheur renvoie 200 % des dommages subis à toute l'équipe, sauf en état Poutrage, qu'il prend quand ses trois Pougénitures ont la même Mutation.",
-  "points": [
-   "Au début du combat, il invoque Tipoune (Mutation I), Tipoude (Mutation II) et Tipoutre (Mutation III), invulnérables tout le combat.",
-   "Frappée au CaC, une Pougéniture passe à l'état Mutation suivant (I, II, III, puis I). Les deux autres passent au précédent.",
-   "Ce coup repousse de 3 cases tes personnages en croix de 1 case autour de la Pougéniture frappée, le frappeur compris.",
-   "Depuis le début : deux coups sur Tipoude et un sur Tipoune, ou deux sur Tipoutre et un sur Tipoude, ou deux sur Tipoune et un sur Tipoutre.",
-   "Frapper les trois une fois chacune ne rapproche pas leurs Mutations : les trois changent ensemble.",
-   "Quand les trois ont la même Mutation, il prend l'état Poutrage et ne renvoie plus les dommages.",
-   "Dès que leurs Mutations diffèrent à nouveau, l'état Poutrage est retiré.",
-   "Au début de chaque tour du Pounicheur, une Pougéniture change de Mutation comme si elle était frappée au CaC : l'état Poutrage est alors retiré.",
-   "Si ce changement leur donne la même Mutation, le Pounicheur prend l'état Pourrification à la place : tous les effets sur tes personnages durent 1 tour de moins."
   ],
   "status": "draft"
  },
@@ -731,23 +672,6 @@
    "Sans l'état Invulnérable, il peut se téléporter (Riraule) et n'invoque plus de Sporakne.",
    "Le Sporakne perd 1 PM pour 1 tour à chaque dommage subi (3 cumuls au plus) : le frapper l'aide à rester sur un glyphe.",
    "Déplacé, le Sporakne repousse d'une case tout ce qui est en ligne avec lui."
-  ],
-  "status": "draft"
- },
- "gen-62-2942": {
-  "title": "Zombis et invulnérabilité",
-  "gist": "L'état Invulnérable de Grolloum n'est retiré que pendant 1 tour, quand un Zombi qu'il a boosté avec Gelée blanche meurt collé à lui.",
-  "points": [
-   "Au début du combat, Grolloum prend l'état Invulnérable pour tout le combat.",
-   "Cycle, tous les 2 tours (toute la carte) : le dernier monstre mort revient avec 25 % de ses propres PV, en état Zombi.",
-   "État Zombi : si Grolloum meurt, ses Zombis meurent aussi.",
-   "Gelée blanche, sur un monstre en état Zombi : +200 Dommages pendant 1 tour.",
-   "Quand ce Zombi meurt collé à Grolloum (croix de 1 case) avant le tour suivant de Grolloum, l'état Invulnérable de Grolloum est retiré 1 tour, puis revient.",
-   "Invulnérable, il peut lancer Banquise : au CaC, sur une ligne de 5 cases, dégâts Eau en vol de vie et -4 PO à tes personnages ; il se soigne.",
-   "Sans l'état Invulnérable, il peut lancer Frimas : dégâts Feu qui grandissent avec les PV qu'il a perdus, et il échange de place avec sa cible.",
-   "Toute tentative de lui retirer des PM, esquivée ou non, lui donne 8000 % de résistances pendant 1 tour.",
-   "Tuer le Zombi boosté quand il est collé à Grolloum : c'est ce qui retire l'état Invulnérable de Grolloum.",
-   "Ne pas lui retirer de PM pendant son tour vulnérable : sinon ses 8000 % de résistances annulent ce tour."
   ],
   "status": "draft"
  },
@@ -903,21 +827,6 @@
   ],
   "status": "draft"
  },
- "gen-15-232": {
-  "title": "Fureur du Meulou",
-  "gist": "Le Meulou amortit le premier coup de chaque tour, se renforce à chaque coup reçu par un monstre et change les morts en Mulous.",
-  "points": [
-   "Au début du tour de chaque personnage ou invocation, il prend l'état Meulou : la première attaque qu'il subit dans ce tour lui fait x50 % de dommages.",
-   "Une fois frappé, l'état Meulou est retiré : les attaques suivantes du même tour font leurs dommages entiers.",
-   "Seule la première attaque de chaque tour sur lui est réduite de moitié : l'ouvrir par une attaque secondaire, garder la principale pour après.",
-   "Quand lui ou un autre monstre subit des dommages, le Meulou gagne 30 Puissance (3 tours) par ligne de dommages, cumulable et désenvoûtable.",
-   "Étripage : un personnage ou une invocation tué pendant son tour devient un Mulou, sauf en état Porteur.",
-   "Il invoque un Milimeulou au contact (relance 8 tours). Le Milimeulou meurt avec lui ; à sa mort, il donne 200 Puissance et 2 PM aux monstres pour 2 tours.",
-   "Dès le tour 2, sous 80 % de ses PV : Rage Reconstituante le soigne et lui donne Tacle et 2 PM. Les lancers se cumulent sans limite.",
-   "Le Mergranlou peut le soigner et lui donner 200 Puissance et 4 PA, désenvoûtables, mais aussi -10 % de résistances."
-  ],
-  "status": "draft"
- },
  "gen-49-1188": {
   "title": "Les Blops Royaux",
   "gist": "Quatre Blops Royaux, chacun lié à un élément, protègent les monstres et invoquent des Blops au hasard, parfois un Gloutoblop qui tue.",
@@ -977,21 +886,6 @@
    "Sans l'état Invulnérable, il peut ressusciter le dernier monstre mort avec 10 % de ses PV, en état Zombi.",
    "Sans l'état Invulnérable, il peut lancer Scie licate : dommages Terre selon les PV qu'il a perdus, et il échange sa place avec sa cible.",
    "Au bout des 3 tours, l'état Invulnérable revient."
-  ],
-  "status": "draft"
- },
- "gen-82-3752": {
-  "title": "Toxmose et Poison volatile",
-  "gist": "Qui le frappe prend l'état Toxmose, qui fait payer chaque PM utilisé ; Poison volatile donne des PM à tes personnages et les blesse à chaque début de tour.",
-  "points": [
-   "Qui le frappe prend l'état Toxmose 2 tours : à la fin de son tour, 100 dommages Eau par PM utilisé.",
-   "Venin Salvateur, sur un personnage sans l'état Jouvence : ce personnage prend l'état Jouvence 2 tours.",
-   "Pendant 1 tour, ce personnage subit des dommages x150 %, et qui le frappe est soigné de 150 % des dommages infligés et voit ses effets raccourcis d'1 tour.",
-   "Poison volatile (dès son tour 6, relance 4 tours) : tes personnages perdent 2 PA non esquivables et gagnent 2 PM, pendant 2 tours.",
-   "Poison volatile inflige aussi 50 dommages Feu au début de chaque tour de tes personnages, pendant 2 tours ; se cumule sans limite.",
-   "En fin de tour, il pose une aura à 8 cases et plus de lui : des dommages de début ou fin de tour y rendent x150 % les dommages subis par tes personnages.",
-   "Ne pas utiliser les +2 PM en état Toxmose : chaque PM coûte 100 dommages Eau.",
-   "Rester à moins de 8 cases de lui : au-delà, les poisons rendent les dommages subis x150 %."
   ],
   "status": "draft"
  },
@@ -1108,20 +1002,6 @@
    "À la fin de son tour, pour 2 tours, le Brutapir gagne +50 dommages de poussée et le Gropotam +30 Tacle.",
    "L'Amphibouc gagne +50 Résistance Critiques pour 2 tours s'il subit des dommages au début ou à la fin de son tour.",
    "Un monstre à 3 cases du Vénérable Endormi qui perd des PV, meurt ou finit ses 2 tours Apathique lui donne l'état Alerté, ce qui le réveille."
-  ],
-  "status": "draft"
- },
- "gen-55-2848": {
-  "title": "Mansomure",
-  "gist": "Le Mansot Royal est en état Invulnérable tout le combat ; l'état lui est retiré pendant 6 tours quand un joueur en croix de 1 case autour de lui est soigné.",
-  "points": [
-   "Il est en état Invulnérable dès le début du combat, pour tout le combat.",
-   "Joueur soigné : dommages Eau à tes personnages en croix de 1 case autour de lui, pas lui ; si le Mansot Royal y est, l'état Invulnérable lui est retiré 6 tours.",
-   "Invulnérable, il peut lancer Mansoxygène : 2 PM et 30 Fuite pour 2 tours ; plusieurs lancers se cumulent.",
-   "Sans l'état Invulnérable, Mansoxygène lui donne un bouclier pour 2 tours, et il peut lancer Mansolénoïde : dommages Feu au CaC, 10 % des PV qui lui manquent.",
-   "Quand un monstre meurt (pas une invocation), il gagne 1000 Vitalité, 10 % de Dommages finaux et 1 PM pour tout le combat ; ces gains se cumulent.",
-   "Quand il est poussé ou attiré, pendant 1 tour, qui le frappe est soigné de 100 % des dommages infligés ; ses PV baissent quand même.",
-   "Soigner un joueur seul au contact du Mansot Royal : sinon les autres personnages autour du joueur soigné subissent aussi les dommages Eau."
   ],
   "status": "draft"
  },
@@ -1355,25 +1235,6 @@
   ],
   "status": "draft"
  },
- "gen-87-3835": {
-  "title": "Les Heures de Vortex",
-  "gist": "Un monstre tué revient avec le bonus de l'Heure de l'Auroraire, jusqu'à l'Action, où l'état Invulnérable de Vortex est retiré.",
-  "points": [
-   "Jusqu'à l'Action, Vortex a les états Invulnérable et Indéplaçable et -100 PM. Au début du combat, il invoque l'Auroraire sur la 12e Heure.",
-   "L'Auroraire avance d'une Heure au début du tour de chaque personnage, et quand un personnage déclenche le Glyphe téléporteur d'un monstre.",
-   "Un monstre tué revient au début du tour suivant en état Zombi, avec 20 % de ses PV : lui et Vortex gagnent le bonus de l'Heure en cours, une fois par Heure.",
-   "Heures I à VI : +10 % Critique et +200 Dommages Critiques ; Intaclable ; +400 Intelligence ; +2 PM ; dommages subis x70 % ; +400 Chance.",
-   "Heures VII à XII : +150 Résistances Critiques ; +4 PA ; +400 Force ; Inébranlable ; +30 % Vitalité ; +400 Agilité.",
-   "Un monstre tué de nouveau à la même Heure (état Même heure) n'est plus ressuscité. Si Vortex meurt, les monstres en état Zombi meurent aussi.",
-   "Avant l'Action, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent tant que Vortex vit.",
-   "Avant l'Action, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
-   "L'Action vient après 25 tours, quand plus aucun monstre n'accompagne Vortex : tout le monde est téléporté à sa position de début de combat.",
-   "À l'Action, les états Invulnérable et Indéplaçable et le malus de PM de Vortex sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
-   "Vortex reprend l'état Invulnérable 1 tour et passe son tour : on le frappe au tour suivant. Ensuite, Heurage le téléporte au corps à corps de l'Auroraire.",
-   "À l'Action, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."
-  ],
-  "status": "draft"
- },
  "gen-123-6256": {
   "title": "L'îlot de Nagate",
   "gist": "Nagate reste sur un îlot, invulnérable à distance : tes personnages, en état Pesanteur, l'atteignent en frappant au corps à corps une Bombombre à Eau.",
@@ -1443,25 +1304,6 @@
    "Un personnage en état Tyrannisé frappé par Météore perd aussi 50 % de ses PV actuels.",
    "Gravité de Grozilla attire de 4 cases : un personnage en état Météoroïde a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour).",
    "Magnétisme de Grasmera : il avance de 4 cases vers sa cible ; en état Tyrannisé, elle a son tour annulé ; sinon, ses effets aléatoires sont minimisés (1 tour)."
-  ],
-  "status": "draft"
- },
- "gen-74-3564": {
-  "title": "Ombre et Lumière",
-  "gist": "Ombre perd l'état Invulnérable quand la Silhouette entre dans l'aura de lumière du Globilum, et le reprend quand elle en sort ou quand il y entre.",
-  "points": [
-   "Au début du combat, il invoque un Globilum. Ombre et le Globilum prennent l'état Invulnérable ; celui du Globilum dure tout le combat.",
-   "Le Globilum invoque une Silhouette, une seule fois. Elle a l'état Invulnérable tout le combat.",
-   "À la fin de chacun de ses tours, le Globilum pose autour de lui une aura de lumière en cercle de 3 cases.",
-   "Quand la Silhouette entre dans l'aura, l'état Invulnérable d'Ombre est retiré, sauf si Ombre est lui-même dans l'aura.",
-   "Quand Ombre entre dans l'aura, ou quand la Silhouette en sort, Ombre reprend l'état Invulnérable.",
-   "Ombre et la Silhouette sont Lourds. Échangés de place, ils reviennent aussitôt à leur case.",
-   "Ombre ou la Silhouette, poussé ou attiré, devient Indéplaçable 1 tour et Ombre gagne 100 Puissance. Au tour du Globilum, l'état Indéplaçable leur est retiré.",
-   "Pour retirer l'état Invulnérable d'Ombre, amener la Silhouette dans l'aura du Globilum en la poussant ou en l'attirant, et garder Ombre hors de l'aura.",
-   "Tes personnages dans l'aura gagnent 20 % de Dommages finaux.",
-   "À chaque tour du Globilum, tes personnages à 6 cases ou plus de lui subissent des dommages Neutre et les monstres à 6 cases ou plus de lui gagnent des Dommages.",
-   "Rester à moins de 6 cases du Globilum.",
-   "Sans l'état Invulnérable, Ombre peut lancer Paranoïa : il se téléporte et tes personnages en croix de 1 case autour de lui perdent 100 % de Tacle et de Fuite."
   ],
   "status": "draft"
  },
@@ -1645,19 +1487,6 @@
    "Quand il est déplacé, visé par un retrait de PO ou par une tentative de retrait de PM (même esquivée), il prend l'état Résuglours pour 1 tour.",
    "En état Résuglours, il peut ressusciter le dernier monstre mort avec 100 % de ses PV, en état Zombi : ce monstre meurt quand Glourséleste meurt.",
    "Gloursombre inflige des dommages Eau égaux à 10 % des PV qui lui manquent : plus il est blessé, plus il tape."
-  ],
-  "status": "draft"
- },
- "gen-68-3384": {
-  "title": "Peau lisse et Peau de pêche",
-  "gist": "Tes personnages doivent garder l'état Peau lisse en finissant leur tour sur les glyphes des monstres, sinon ils passent en état Pacifiste.",
-  "points": [
-   "Au début du combat, Klime prend l'état Invulnérable et tes personnages l'état Peau lisse pour 2 tours (pas les invocations).",
-   "Au début du tour de chaque monstre, Klime compris : glyphe Peau de pêche (2 tours) sur sa case, et état Pacifiste (1 tour) à tes personnages sans Peau lisse.",
-   "Qui finit son tour sur un glyphe Peau de pêche : un personnage prend l'état Peau lisse pour 1 tour, un monstre gagne des dommages pour 2 tours (désenvoûtable).",
-   "À partir de son tour 3, des dommages de poussée subis sans être déplacé lui retirent l'état Invulnérable pour 1 tour, après ce coup : ce coup-là reste bloqué.",
-   "Sans l'état Invulnérable, il peut lancer Cuir à feu doux : lui et les autres monstres reviennent à leur case de début de tour et gagnent Tacle et dommages.",
-   "Un personnage téléfragué par ce retour perd 6 PM pour 1 tour (8 en coup critique)."
   ],
   "status": "draft"
  },
@@ -1895,21 +1724,6 @@
    "Ce sort donne aussi, pour 1 tour, 8000 Dommages, 63 PO et 1000 Vitalité à lui et aux autres monstres, et 2 PM à ces derniers : un coup d'un monstre peut tuer.",
    "Tous ces effets sont désenvoûtables, sa perte de résistances comprise : désenvoûter les autres monstres, pas lui, sinon il redevient invulnérable.",
    "Kracheau immobilisant désenvoûte sa cible ; si elle est soignée dans le tour, elle perd 6 PM (12 en coup critique)."
-  ],
-  "status": "draft"
- },
- "gen-27-2960": {
-  "title": "Poupée et état Maudit",
-  "gist": "Après Bouboule, frapper la Poupée Aycetroy renvoie les dommages aux personnages en état Maudit ; chaque monstre frappé soigne ses alliés proches.",
-  "points": [
-   "Bénédiction Moonesque : quand un monstre autre que la Poupée subit des dommages, ses alliés à 1 ou 2 cases de lui sont soignés de 50 % de ces dommages.",
-   "Il invoque une Poupée Aycetroy. Il ne peut en invoquer une autre qu'à la mort de la Poupée.",
-   "À la fin de chacun de ses tours, la Poupée gagne encore 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle, elle comprise.",
-   "Bouboule frappe un personnage et le met en état Maudit (1 tour).",
-   "Pendant 1 tour après Bouboule, chaque personnage en état Maudit, où qu'il soit, subit aussi 100 % des dommages que subit la Poupée, même ses propres coups.",
-   "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
-   "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
-   "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
   ],
   "status": "draft"
  },
@@ -2260,23 +2074,6 @@
   ],
   "status": "draft"
  },
- "gen-220-8378": {
-  "title": "Flux et reflux de Tiama",
-  "gist": "Au début de chacun de ses tours, Tiama déclenche ses runes et déplace tous tes personnages selon son état, qui change à chaque tour.",
-  "points": [
-   "Il commence le combat dans l'état Flux.",
-   "Flux : il attire tous tes personnages de 2 cases, puis passe dans l'état Jusant.",
-   "Jusant : il repousse tous tes personnages de 2 cases, puis passe dans l'état Reflet.",
-   "Reflet : il téléporte tous tes personnages à leur position de début de tour, puis passe dans l'état Remous.",
-   "Remous : ton personnage le plus proche et ton personnage le plus éloigné échangent leurs places, puis il revient dans l'état Flux.",
-   "Tiama pose des Échos (2 tours) et des runes Miroir brisé - Écho là où il inflige des dégâts.",
-   "Au début du tour de Tiama, les runes se déclenchent : le personnage au centre d'une rune subit des dommages Eau à 10 % de ses PV actuels.",
-   "Clairvoyance : à la fin du prochain tour de sa cible, un Écho et une rune Miroir brisé - Écho sont posés sur sa case.",
-   "Ressac : une fois par tour, il frappe et attire de 3 cases tous tes personnages en ligne de vue, où qu'ils soient.",
-   "En mode Aventure : ni Flux, ni Jusant, ni Reflet, ni Remous ; Tiama ne déplace plus tes personnages au début de son tour."
-  ],
-  "status": "draft"
- },
  "gen-x-antre-du-blop-multicolore-royal-7785": {
   "title": "Blops royaux",
   "gist": "Le Blop Multicolore Royal a 100 % de Résistance partout ; chaque Blop royal qui meurt lui retire la Résistance de son élément.",
@@ -2290,17 +2087,6 @@
    "Blopoutrage Royal frappe dans les quatre éléments et vole 2 PM ; ses dommages augmentent dans chaque élément où il a perdu sa Résistance.",
    "Tous les 3 tours, Blopacification donne 300 Puissance pour 2 tours aux quatre Blops royaux ; désenvoûtable.",
    "Tous les 3 tours, Blopagation rend toute l'équipe Insoignable 1 tour ; pendant 2 tours, chaque personnage subit ses dommages au début de son tour ; se cumule."
-  ],
-  "status": "draft"
- },
- "gen-x-cour-du-bouftou-royal-7835": {
-  "title": "Transhumance",
-  "gist": "Le Bouftou Royal se soigne entièrement à chacun de ses tours, et aussi chaque fois qu'il prend l'état Insoignable.",
-  "points": [
-   "Au début de chacun de ses tours, l'état Insoignable lui est retiré et il se soigne de 100 % de ses PV max.",
-   "Quand il prend l'état Insoignable, il se soigne aussitôt de 100 % de ses PV max et gagne 1000 Puissance pour tout le combat, cumulables à chaque fois.",
-   "Le tuer entre deux de ses tours : les dégâts qu'il a subis s'effacent au début de son tour.",
-   "Ne pas le rendre insoignable : cela le soigne entièrement et augmente sa Puissance."
   ],
   "status": "draft"
  },
@@ -4572,6 +4358,220 @@
    "Tant qu'un personnage est en état Goule, elle l'est aussi et peut lancer Coopération : elle se téléporte sur lui et attire de 2 cases tes personnages autour.",
    "Dès son tour 2, tous les 3 tours, Appétit sanguinaire : +50 % dommages finaux et +2 PM (1 tour) aux monstres (désenvoûtable) et aux personnages en état Goule.",
    "Pendant Chauffetage du Kérigoule, les dommages qu'elle subit sont partagés avec les autres monstres. Le Goultime la soigne si elle est près de sa cible."
+  ],
+  "status": "draft"
+ },
+ "gen-15-232": {
+  "title": "Fureur du Meulou",
+  "gist": "Le Meulou amortit le premier coup de chaque tour, gagne de la Puissance à chaque coup porté aux monstres et change les morts en Mulous.",
+  "points": [
+   "Au début du tour de chaque personnage ou invocation, il prend l'état Meulou : la première attaque qu'il subit dans ce tour lui fait x50 % de dommages.",
+   "Une fois frappé, l'état Meulou est retiré : les attaques suivantes du même tour font leurs dommages entiers.",
+   "Seule la première attaque de chaque tour sur lui est réduite de moitié : l'ouvrir par une attaque secondaire, garder la principale pour après.",
+   "Chaque fois que lui ou un autre monstre subit une ligne de dommages, le Meulou gagne 30 Puissance pour 3 tours : cela se cumule, désenvoûtable.",
+   "Étripage : un personnage ou une invocation tué pendant son tour devient un Mulou, sauf en état Porteur.",
+   "Il invoque un Milimeulou au contact (relance 8 tours). Le Milimeulou meurt avec lui ; à sa mort, il donne 200 Puissance et 2 PM aux monstres pour 2 tours.",
+   "Dès le tour 2, sous 80 % de ses PV : Rage Reconstituante le soigne et lui donne Tacle et 2 PM. Les lancers se cumulent sans limite.",
+   "Le Mergranlou peut le soigner et lui donner 200 Puissance et 4 PA, désenvoûtables, mais aussi -10 % de résistances."
+  ],
+  "status": "draft"
+ },
+ "gen-220-8378": {
+  "title": "Flux et reflux de Tiama",
+  "gist": "Au début de chacun de ses tours, Tiama déclenche ses runes et déplace tous tes personnages selon son état, qui change à chaque tour.",
+  "points": [
+   "Il commence le combat dans l'état Flux.",
+   "Flux : il attire tous tes personnages de 2 cases, puis passe dans l'état Jusant.",
+   "Jusant : il repousse tous tes personnages de 2 cases, puis passe dans l'état Reflet.",
+   "Reflet : il téléporte tous tes personnages à leur position de début de tour, puis passe dans l'état Remous.",
+   "Remous : ton personnage le plus proche et ton personnage le plus éloigné échangent leurs places, puis il revient dans l'état Flux.",
+   "Tiama pose des Échos (2 tours) et des runes Miroir brisé - Écho là où il inflige des dégâts.",
+   "Au début du tour de Tiama, les runes se déclenchent : le personnage au centre d'une rune subit des dommages Eau à 10 % de ses PV actuels.",
+   "Clairvoyance : à la fin du prochain tour de sa cible, un Écho et une rune Miroir brisé - Écho sont posés sur sa case.",
+   "Ressac : une fois par tour, il frappe et attire de 3 cases tous tes personnages en ligne de vue, où qu'ils soient.",
+   "En mode Aventure : ni Flux, ni Jusant, ni Reflet, ni Remous ; Tiama ne déplace plus tes personnages au début de son tour."
+  ],
+  "status": "draft"
+ },
+ "gen-27-2960": {
+  "title": "Poupée et état Maudit",
+  "gist": "Après Bouboule, frapper la Poupée Aycetroy renvoie les dommages aux personnages en état Maudit ; chaque monstre frappé soigne ses alliés proches.",
+  "points": [
+   "Bénédiction Moonesque : quand un monstre autre que la Poupée subit des dommages, ses alliés à 1 ou 2 cases de lui sont soignés de 50 % de ces dommages.",
+   "Il invoque une Poupée Aycetroy. Il ne peut en invoquer une autre qu'à la mort de la Poupée.",
+   "À la fin de chacun de ses tours, la Poupée gagne encore 50 Puissance pour tout le combat et frappe les personnages à 2 cases ou moins d'elle, elle comprise.",
+   "Bouboule frappe un personnage et le met en état Maudit (1 tour).",
+   "Pendant 1 tour après Bouboule, chaque personnage en état Maudit, où qu'il soit, subit aussi 100 % des dommages que subit la Poupée, même ses propres coups.",
+   "Ebilation attire de 2 cases les personnages en croix autour de lui ; ceux en état Maudit perdent aussi 20 % de Critique (1 tour).",
+   "Ne pas frapper la Poupée tant qu'un personnage est en état Maudit : il encaisserait les mêmes dommages.",
+   "Frapper un monstre isolé : frappé, il soigne de la moitié des dommages ses alliés à 1 ou 2 cases de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-6-3137": {
+  "title": "Aura de la Gorgouille",
+  "gist": "Au début du combat, il pose un glyphe-aura qui retire des PA à tes personnages loin de lui et lui permet de lancer Lourde Coopération.",
+  "points": [
+   "Au début du combat, il pose son glyphe-aura, pour tout le combat : toute la carte à partir de 4 cases de lui.",
+   "Un personnage qui commence son tour dans l'aura perd 4 PA pour ce tour.",
+   "Un monstre qui y commence son tour prend l'état Gorgouillis (1 tour), qui autorise Lourde Coopération.",
+   "Avec Gorgouillis, Lourde Coopération (toute portée) : échange avec sa cible (pas une invocation), repousse de 3 cases loin de la case visée, perd l'état.",
+   "Sans l'état Gorgouillis, il peut lancer Yotsu-Zumô (3 à 8 PO) : -4 portée pour 3 tours, en croix de 1 case.",
+   "Au CaC, Oshi-Zumô repousse de 4 cases et retire 5 Résistance Poussée pour tout le combat, jusqu'à 10 cumuls.",
+   "Être à 3 cases ou moins de lui au début de ton tour : l'aura ne retire pas de PA à moins de 4 cases."
+  ],
+  "status": "draft"
+ },
+ "gen-62-2942": {
+  "title": "Zombis et invulnérabilité",
+  "gist": "L'état Invulnérable de Grolloum n'est retiré que pendant 1 tour, quand un Zombi qu'il a boosté avec Gelée blanche meurt collé à lui.",
+  "points": [
+   "Au début du combat, Grolloum prend l'état Invulnérable pour tout le combat.",
+   "Cycle, tous les 2 tours (toute la carte) : le dernier monstre mort revient avec 25 % de ses propres PV, en état Zombi.",
+   "État Zombi : si Grolloum meurt, ses Zombis meurent aussi.",
+   "Gelée blanche, sur un monstre en état Zombi : +200 Dommages pendant 1 tour.",
+   "Quand ce Zombi meurt collé à Grolloum (croix de 1 case) avant le tour suivant de Grolloum, l'état Invulnérable de Grolloum est retiré 1 tour, puis revient.",
+   "Invulnérable, il peut lancer Banquise : au CaC, sur une ligne de 5 cases, dégâts Eau en vol de vie et -4 PO à tes personnages ; il se soigne.",
+   "Sans l'état Invulnérable, il peut lancer Frimas : dégâts Feu qui grandissent avec les PV qu'il a perdus, et il échange de place avec sa cible.",
+   "Toute tentative de lui retirer des PM, esquivée ou non, lui donne 8000 % de résistances pendant 1 tour.",
+   "Tuer le Zombi boosté quand il est collé à Grolloum : c'est ce qui retire l'état Invulnérable de Grolloum.",
+   "Ne pas lui retirer de PM pendant son tour vulnérable : sinon ses 8000 % de résistances annulent ce tour."
+  ],
+  "status": "draft"
+ },
+ "gen-68-3384": {
+  "title": "Peau lisse et Peau de pêche",
+  "gist": "Tes personnages doivent garder l'état Peau lisse en finissant leur tour sur les glyphes des monstres, sinon ils passent en état Pacifiste.",
+  "points": [
+   "Au début du combat, Klime prend l'état Invulnérable et tes personnages l'état Peau lisse pour 2 tours (pas les invocations).",
+   "Au début du tour de chaque monstre, Klime compris : glyphe Peau de pêche (2 tours) sur sa case, et état Pacifiste (1 tour) à tes personnages sans Peau lisse.",
+   "Qui finit son tour sur un glyphe Peau de pêche : un personnage prend l'état Peau lisse pour 1 tour, un monstre gagne des dommages pour 2 tours (désenvoûtable).",
+   "À partir de son tour 3, des dommages de poussée subis sans être déplacé lui retirent l'état Invulnérable pour 1 tour, après ce coup : ce coup-là reste bloqué.",
+   "Sans l'état Invulnérable, il peut lancer Cuir à feu doux : lui et les autres monstres reviennent à leur case de début de tour et gagnent Tacle et dommages.",
+   "Un personnage téléfragué par ce retour perd 6 PM pour 1 tour (8 en coup critique)."
+  ],
+  "status": "draft"
+ },
+ "gen-74-3564": {
+  "title": "Ombre et Lumière",
+  "gist": "Ombre perd l'état Invulnérable quand la Silhouette entre dans l'aura de lumière du Globilum, et le reprend quand elle en sort ou quand il y entre.",
+  "points": [
+   "Au début du combat, il invoque un Globilum. Ombre et le Globilum prennent l'état Invulnérable ; celui du Globilum dure tout le combat.",
+   "Le Globilum invoque une Silhouette, une seule fois. Elle a l'état Invulnérable tout le combat.",
+   "À la fin de chacun de ses tours, le Globilum pose autour de lui une aura de lumière en cercle de 3 cases.",
+   "Quand la Silhouette entre dans l'aura, l'état Invulnérable d'Ombre est retiré, sauf si Ombre est lui-même dans l'aura.",
+   "Quand Ombre entre dans l'aura, ou quand la Silhouette en sort, Ombre reprend l'état Invulnérable.",
+   "Ombre et la Silhouette sont Lourds. Échangés de place, ils reviennent aussitôt à leur case.",
+   "Ombre ou la Silhouette, poussé ou attiré, devient Indéplaçable 1 tour et Ombre gagne 100 Puissance. Au tour du Globilum, l'état Indéplaçable leur est retiré.",
+   "Pour retirer l'état Invulnérable d'Ombre, amener la Silhouette dans l'aura du Globilum en la poussant ou en l'attirant, et garder Ombre hors de l'aura.",
+   "Tes personnages dans l'aura gagnent 20 % de Dommages finaux.",
+   "À chaque tour du Globilum, tes personnages à 6 cases ou plus de lui subissent des dommages Neutre et les monstres à 6 cases ou plus de lui gagnent des Dommages.",
+   "Rester à moins de 6 cases du Globilum.",
+   "Sans l'état Invulnérable, Ombre peut lancer Paranoïa : il se téléporte et tes personnages en croix de 1 case autour de lui perdent 100 % de Tacle et de Fuite."
+  ],
+  "status": "draft"
+ },
+ "gen-82-3752": {
+  "title": "Toxmose et Poison volatile",
+  "gist": "Qui le frappe prend l'état Toxmose, qui fait payer chaque PM utilisé ; Poison volatile donne des PM à tes personnages et les blesse à chaque début de tour.",
+  "points": [
+   "Qui le frappe prend l'état Toxmose 2 tours : à la fin de son tour, 100 dommages Eau par PM utilisé.",
+   "Venin Salvateur, sur un personnage sans l'état Jouvence : ce personnage prend l'état Jouvence 2 tours.",
+   "Pendant 1 tour, ce personnage subit des dommages x150 %, et qui le frappe est soigné de 150 % des dommages infligés et voit ses effets raccourcis d'1 tour.",
+   "Poison volatile (dès son tour 6, relance 4 tours) : tes personnages perdent 2 PA non esquivables et gagnent 2 PM, pendant 2 tours.",
+   "Poison volatile inflige aussi 50 dommages Feu au début de chaque tour de tes personnages, pendant 2 tours ; se cumule sans limite.",
+   "En fin de tour, il pose une aura à 8 cases et plus de lui : des dommages de début ou fin de tour y rendent x150 % les dommages subis par tes personnages.",
+   "Ne pas utiliser les +2 PM en état Toxmose : chaque PM coûte 100 dommages Eau.",
+   "Rester à moins de 8 cases de lui : au-delà, les poisons rendent les dommages subis x150 %."
+  ],
+  "status": "draft"
+ },
+ "gen-87-3835": {
+  "title": "Les Heures de Vortex",
+  "gist": "Un monstre tué revient avec le bonus de l'Heure de l'Auroraire, jusqu'à l'Action, où l'état Invulnérable de Vortex est retiré.",
+  "points": [
+   "Jusqu'à l'Action, Vortex a les états Invulnérable et Indéplaçable et -100 PM. Au début du combat, il invoque l'Auroraire sur la 12e Heure.",
+   "L'Auroraire avance d'une Heure au début du tour de chaque personnage, et quand un personnage déclenche le Glyphe téléporteur d'un monstre.",
+   "Un monstre tué revient au début du tour suivant en état Zombi, avec 20 % de ses PV : lui et Vortex gagnent le bonus de l'Heure en cours, une fois par Heure.",
+   "Heures I à VI : +10 % Critique et +200 Dommages Critiques ; Intaclable ; +400 Intelligence ; +2 PM ; dommages subis x70 % ; +400 Chance.",
+   "Heures VII à XII : +150 Résistances Critiques ; +4 PA ; +400 Force ; Inébranlable ; +30 % Vitalité ; +400 Agilité.",
+   "Un monstre tué de nouveau à la même Heure (état Même heure) n'est plus ressuscité. Si Vortex meurt, les monstres en état Zombi meurent aussi.",
+   "Avant l'Action, tous les 3 tours dès son tour 4, Heurage donne aux autres monstres le bonus de l'Heure en cours ; ces bonus se cumulent tant que Vortex vit.",
+   "Avant l'Action, Vortex met en état Insoignable (1 tour) tes personnages à 2 cases ou moins du monstre en état Zombi qu'il vise.",
+   "L'Action vient après 25 tours, quand plus aucun monstre n'accompagne Vortex : tout le monde est téléporté à sa position de début de combat.",
+   "À l'Action, les états Invulnérable et Indéplaçable et le malus de PM de Vortex sont retirés, et les monstres encore en vie meurent (sauf l'Auroraire).",
+   "Vortex reprend l'état Invulnérable 1 tour et passe son tour : on le frappe au tour suivant. Ensuite, Heurage le téléporte au corps à corps de l'Auroraire.",
+   "À l'Action, si un monstre a été tué à chacune des 12 Heures, tes personnages subissent ensuite x75 % de dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-x-cour-du-bouftou-royal-7835": {
+  "title": "Transhumance",
+  "gist": "Le Bouftou Royal se soigne entièrement à chacun de ses tours, et aussi chaque fois qu'il prend l'état Insoignable.",
+  "points": [
+   "Au début de chacun de ses tours, l'état Insoignable lui est retiré et il se soigne de 100 % de ses PV max.",
+   "Quand il prend l'état Insoignable, il se soigne aussitôt de 100 % de ses PV max et gagne 1000 Puissance pour tout le combat, cumulables à chaque fois.",
+   "Le tuer entre deux de ses tours : les dégâts qu'il a subis s'effacent au début de son tour.",
+   "Ne pas le rendre insoignable : cela le soigne entièrement et augmente sa Puissance."
+  ],
+  "status": "draft"
+ },
+ "gen-39-1051": {
+  "title": "Tonneaux Pirates",
+  "gist": "Gourlo résiste à 200 % à tout ; seul le Rhum Fourbe d'un Tonneau Pirate collé à lui baisse une de ses résistances.",
+  "points": [
+   "Gourlo invoque un Tonneau Pirate par tour, entre 6 et 12 cases de lui, et gagne 200 Agilité pendant 1 tour.",
+   "Chaque Tonneau a un élément tiré au hasard : il résiste à 100 % dans cet élément, ce qui se lit sur sa ligne de résistances.",
+   "Le Tonneau ne se déplace pas. Il gagne 1 PA par tour (Motivation Naturelle) et ne lance Rhum Fourbe (4 PA) qu'après avoir gagné au moins 2 PA.",
+   "Rhum Fourbe : tous ceux en croix autour du Tonneau perdent 200 % de résistance dans son élément pendant 3 tours, personnages et Gourlo compris.",
+   "Le même sort soigne les autres monstres en croix autour du Tonneau et leur donne 25 Dommages pendant 2 tours.",
+   "Si Gourlo est collé au Tonneau quand celui-ci lance Rhum Fourbe, il tombe à 0 % dans cet élément pendant 3 tours : la fenêtre pour le frapper dans cet élément.",
+   "Un personnage collé au Tonneau perd aussi 200 % dans cet élément : si le Tonneau est Feu, les coups Feu de Gourlo le frappent sans ces 200 % de résistance.",
+   "Un gros boulet sur un autre boulet touche tous ceux de sa zone, autres monstres et Tonneaux compris."
+  ],
+  "status": "draft"
+ },
+ "gen-55-2848": {
+  "title": "Mansomure",
+  "gist": "Le Mansot Royal est en état Invulnérable tout le combat ; l'état lui est retiré pendant 6 tours quand un joueur en croix de 1 case autour de lui est soigné.",
+  "points": [
+   "Il est en état Invulnérable dès le début du combat, pour tout le combat.",
+   "Joueur soigné : dommages Eau à tes personnages en croix de 1 case autour de lui, pas lui ; si le Mansot Royal y est, l'état Invulnérable lui est retiré 6 tours.",
+   "Invulnérable, il peut lancer Mansoxygène : 2 PM et 30 Fuite pour 2 tours ; plusieurs lancers se cumulent.",
+   "Sans l'état Invulnérable, Mansoxygène lui donne un bouclier pour 2 tours, et il peut lancer Mansolénoïde : dommages Feu au CaC, 10 % des PV qui lui manquent.",
+   "Quand un monstre meurt (pas une invocation), il gagne 1000 Vitalité, 10 % de Dommages finaux et 1 PM pour tout le combat ; ces gains se cumulent.",
+   "Quand il est poussé ou attiré, pendant 1 tour, qui le frappe est soigné de 100 % des dommages infligés ; ses PV baissent quand même.",
+   "Soigner un joueur seul au contact du Mansot Royal : sinon les autres personnages autour du joueur soigné subissent aussi les dommages Eau."
+  ],
+  "status": "draft"
+ },
+ "gen-91-230": {
+  "title": "Malédiction Pirate",
+  "gist": "Au début de son tour, il vise sur toute la carte ceux en état Maudit et un personnage ou une invocation sans cet état, et change en pirate ceux sous 30 % de PV.",
+  "points": [
+   "Coup de Sabre Maudit, au CaC : met sa cible en état Maudit et lui retire 150 Puissance, pour 2 tours. En coup critique, l'état Maudit dure 3 tours.",
+   "Coup de Sabre Maudit sur un personnage sous 50 % de ses PV : il invoque un pirate au hasard (Boomba, Canondorf, Nakunbra, Ricanif ou Ivremor).",
+   "Au début de son tour, sur toute la carte, il vise un personnage ou une invocation sans l'état Maudit, et tous ceux en état Maudit.",
+   "Chaque cible a ses effets aléatoires minimisés pour 1 tour. Le Chouque lui vole des PV Eau si elle a au moins 30 % de ses PV.",
+   "Chaque cible sous 30 % de ses PV est tuée et remplacée par un pirate au hasard.",
+   "Garder tes personnages en état Maudit au-dessus de 30 % de leurs PV avant son tour : sinon ils sont tués et changés en pirates.",
+   "Téléportation Spectrale : il téléporte un autre monstre ou échange de place avec lui. Ce monstre gagne 200 Puissance pour 2 tours, désenvoûtable."
+  ],
+  "status": "draft"
+ },
+ "gen-93-4278": {
+  "title": "Mutations des Pougénitures",
+  "gist": "Le Pounicheur renvoie 200 % des dommages subis à toute l'équipe, sauf en état Poutrage, qu'il prend quand ses trois Pougénitures ont la même Mutation.",
+  "points": [
+   "Au début du combat, il invoque Tipoune (Mutation I), Tipoude (Mutation II) et Tipoutre (Mutation III), invulnérables tout le combat.",
+   "Frappée au CaC, une Pougéniture passe à l'état Mutation suivant (I, II, III, puis I). Les deux autres passent au précédent.",
+   "Ce coup repousse de 3 cases tes personnages en croix de 1 case autour de la Pougéniture frappée, le frappeur compris.",
+   "Depuis le début : deux coups sur Tipoude et un sur Tipoune, ou deux sur Tipoutre et un sur Tipoude, ou deux sur Tipoune et un sur Tipoutre.",
+   "Frapper les trois une fois chacune ne rapproche pas leurs Mutations : les trois changent ensemble.",
+   "Quand les trois ont la même Mutation, il prend l'état Poutrage et ne renvoie plus les dommages.",
+   "Dès que leurs Mutations diffèrent à nouveau, l'état Poutrage est retiré.",
+   "Au début de chaque tour du Pounicheur, une Pougéniture change de Mutation comme si elle était frappée au CaC : l'état Poutrage est alors retiré.",
+   "Si ce changement leur donne la même Mutation, le Pounicheur prend l'état Pourrification à la place : tous les effets sur tes personnages durent 1 tour de moins."
   ],
   "status": "draft"
  }
