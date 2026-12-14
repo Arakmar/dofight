@@ -872,7 +872,7 @@ dependencies = [
 
 [[package]]
 name = "dofight"
-version = "1.24.2"
+version = "1.24.3"
 dependencies = [
  "block2",
  "core-foundation 0.10.1",
