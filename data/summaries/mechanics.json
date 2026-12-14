@@ -617,20 +617,6 @@
   ],
   "status": "draft"
  },
- "gen-66-3306": {
-  "title": "Peste et Zombis",
-  "gist": "Halouine fait payer les dommages de sa cible à ses voisins et ressuscite les monstres morts, liés à sa vie.",
-  "points": [
-   "Peste Issyde : pendant 2 tours, quand sa cible subit des dommages, les personnages à 1 ou 2 cases autour de la cible en subissent aussi 50 %, en Air.",
-   "Râttirance attire de 5 cases et met en Pesanteur 1 tour (2 tours en coup critique).",
-   "Moissonnage frappe au CaC en vol de vie et repousse de 1 case. Halouine gagne 20 % de Vitalité 3 tours, cumulable 5 fois, désenvoûtable.",
-   "Dès le tour 3, elle ressuscite le dernier monstre mort avec 1 % de ses PV, en état Invulnérable 1 tour (2 tours en coup critique).",
-   "Le monstre ressuscité est en état Zombi : quand Halouine est achevée, il l'est aussi.",
-   "Citwouille Explosive frappe en Feu tout le monde en croix de 1 case, monstres compris.",
-   "Désenvoûter son bonus de Vitalité lui retire ces PV et peut l'achever."
-  ],
-  "status": "draft"
- },
  "gen-126-room": {
   "title": "Jardin Zen",
   "gist": "Chaque monstre pose un glyphe-aura : les monstres dans sa zone, lui aussi s'il y est, prennent l'état Jardin Zen, immunisés aux dommages tant qu'ils y restent.",
@@ -4572,6 +4558,20 @@
    "Dès que leurs Mutations diffèrent à nouveau, l'état Poutrage est retiré.",
    "Au début de chaque tour du Pounicheur, une Pougéniture change de Mutation comme si elle était frappée au CaC : l'état Poutrage est alors retiré.",
    "Si ce changement leur donne la même Mutation, le Pounicheur prend l'état Pourrification à la place : tous les effets sur tes personnages durent 1 tour de moins."
+  ],
+  "status": "draft"
+ },
+ "gen-66-3306": {
+  "title": "Peste et Zombis",
+  "gist": "Halouine fait payer les dommages de sa cible à ses voisins et ressuscite les monstres morts, liés à sa vie.",
+  "points": [
+   "Peste Issyde : pendant 2 tours, quand sa cible subit des dommages, les personnages à 1 ou 2 cases autour de la cible en subissent aussi 50 %, en Air.",
+   "Râttirance attire de 5 cases et met en Pesanteur 1 tour (2 tours en coup critique).",
+   "Moissonnage frappe au CaC en vol de vie et repousse de 1 case. Halouine gagne 20 % de Vitalité 3 tours, cumulable 5 fois, désenvoûtable.",
+   "Dès le tour 3, elle ressuscite le dernier monstre mort avec 1 % de ses PV, en état Invulnérable 1 tour (2 tours en coup critique), désenvoûtable.",
+   "Le monstre ressuscité est en état Zombi : quand Halouine est achevée, il l'est aussi.",
+   "Citwouille Explosive frappe en Feu tout le monde en croix de 1 case, monstres compris.",
+   "Désenvoûter son bonus de Vitalité lui retire ces PV et peut l'achever."
   ],
   "status": "draft"
  }
