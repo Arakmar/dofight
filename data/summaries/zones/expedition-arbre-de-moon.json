@@ -5,100 +5,242 @@
  "guide": "https://www.dofuspourlesnoobs.com/arbre-de-moon.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "",
+ "strategy": "Corps Gluant du Gloutovore : une tentative de retrait de PM sur un autre monstre, esquivée ou non, soigne ce monstre de 15 % de ses PV max.",
  "monsters": {
   "7802": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "placer 4 Totems sur leur glyphe"
+     "param": "sauf 4 totems sur leur glyphe"
     },
     {
-     "id": "one_shot",
-     "param": "début de tour sur glyphe noir"
+     "id": "moves",
+     "param": "échange avec un totem, téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "PA, PM et PO, se cumule"
     },
     {
      "id": "summons",
-     "param": "Darkli Moon",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM, PO",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "te téléporte",
-     "source": "spells"
+     "param": "Darkli Moon"
     }
    ],
-   "detail": "En fin de tour, on échange avec le Totem le plus proche, qui laisse un glyphe noir. Tuer les 4 Totems (500 PV) : plus d'échanges avant leur retour au tour 6 (puis tous les 5 tours). Taper un Totem en ligne dans son élément l'attire."
-  },
-  "7813": {
-   "tags": [
+   "detail": "Il a 200 % de résistances partout. En état Moon - 4 Totems, au début de chacun de ses tours, il perd 200 % de résistances Air, Eau, Feu et Terre pour 1 tour. Sa résistance Neutre reste à 200 %.",
+   "mechanics": [
+    "gen-x-arbre-de-moon-7802"
+   ],
+   "deductions": [
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "text": "sauf 4 totems sur leur glyphe",
+     "status": "validé"
     }
    ]
   },
-  "7812": {
+  "7803": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "swaps_on_hit",
+     "param": "et +300 Puissance au Moon"
+    },
+    {
+     "id": "summons",
+     "param": "les 4 totems"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place avec sa cible"
+    }
+   ],
+   "detail": "Qui le frappe échange sa place avec lui, et le Moon gagne 300 Puissance pour 1 tour, cumulable. Il invoque les 4 totems et pose leurs glyphes. Tous les 5 tours, il tue les totems et recommence."
+  },
+  "7804": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC",
-     "source": "spells"
+     "param": "début de tour sur Mort Moon"
     },
     {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "attiré si frappé (Feu)"
+    }
+   ],
+   "detail": "Statique. Frappé en Feu, il pose un glyphe Mort Moon sur sa case et est attiré en ligne au contact de celui qui l'a frappé. Quand il échange sa place, il en pose un aussi. Ce glyphe tue un personnage qui commence son tour dessus."
+  },
+  "7805": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "début de tour sur Mort Moon"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "attiré si frappé (Air)"
     }
-   ]
+   ],
+   "detail": "Statique. Frappé en Air, il pose un glyphe Mort Moon sur sa case et est attiré en ligne au contact de celui qui l'a frappé. Quand il échange sa place, il en pose un aussi. Ce glyphe tue un personnage qui commence son tour dessus."
   },
-  "7811": {
+  "7806": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PA, PO",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "début de tour sur Mort Moon"
+    },
+    {
+     "id": "moves_self",
+     "param": "attiré si frappé (Terre)"
     }
-   ]
+   ],
+   "detail": "Statique. Frappé en Terre, il pose un glyphe Mort Moon sur sa case et est attiré en ligne au contact de celui qui l'a frappé. Quand il échange sa place, il en pose un aussi. Ce glyphe tue un personnage qui commence son tour dessus."
   },
-  "7810": {
+  "7807": {
    "tags": [
     {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "début de tour sur Mort Moon"
+    },
+    {
+     "id": "moves_self",
+     "param": "attiré si frappé (Eau)"
     }
-   ]
+   ],
+   "detail": "Statique. Frappé en Eau, il pose un glyphe Mort Moon sur sa case et est attiré en ligne au contact de celui qui l'a frappé. Quand il échange sa place, il en pose un aussi. Ce glyphe tue un personnage qui commence son tour dessus."
   },
   "7809": {
    "tags": [
     {
      "id": "summons",
-     "param": "Dokachu, Dolbinos, Dolivar",
-     "source": "spells"
+     "param": "Dokachu, Dolbinos ou Dolivar"
     },
     {
      "id": "buffs_allies",
-     "param": "Dommages Poussée, PM",
-     "source": "spells"
+     "param": "Dommages Poussée et PM"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Poussée Dormone donne 200 Dommages Poussée et 2 PM pour 1 tour, sur toute la carte, à l'autre Domoizelle, au Dostrogo, au Dokachu, au Dolbinos et au Dolivar. Se cumule sans limite ; désenvoûtable."
+  },
+  "7814": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "50 % des PV max"
+    },
+    {
+     "id": "inflicts",
+     "param": "Affaibli"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Dorage met sa cible en état Affaibli pour 1 tour. Si elle n'était pas déjà en état Affaibli, il lui retire aussi 50 % de ses PV max pour 1 tour."
+  },
+  "7815": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Puissance, se cumule"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Coup de Bec Affaiblissant retire 200 Puissance à sa cible pour 1 tour, cumulable. Il minimise aussi ses effets aléatoires pour 1 tour."
+  },
+  "7816": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    }
+   ],
+   "detail": "Avec Dorémi, lui et chaque Domoizelle, Dostrogo, Dokachu et Dolbinos à 4 cases de lui frappent en vol de vie les personnages à 4 cases autour d'eux et les repoussent de 2 cases."
+  },
+  "7810": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    }
+   ],
+   "detail": "Dochirure frappe une ligne de 3 cases. Si un personnage touché subit des dommages de poussée pendant le tour, chaque personnage de cette ligne subit de nouveaux dommages Neutre."
+  },
+  "7811": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "aura : -63 PO et état Chassé"
+    },
+    {
+     "id": "removes",
+     "param": "PA, 6 PA en état Chassé"
+    }
+   ],
+   "detail": "L'Attaque du Chasseur pose pour 2 tours une aura de 2 cases autour de sa cible : dedans, un personnage perd 63 PO et a l'état Chassé. En état Chassé, Tir Embusqué lui fait environ deux fois plus de dommages et retire 6 PA au lieu de 2."
+  },
+  "7812": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "au CaC (Gobage)"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire de 3 cases vers lui"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "PM soigne les autres, PA +1 PM"
+    },
+    {
+     "id": "heals",
+     "param": "autres monstres si retrait PM"
+    }
+   ],
+   "detail": "Gobage tue un personnage au corps à corps ; le Gloutovore se soigne alors en entier et gagne 1 PM pour le combat. Crasse Piration attire de 3 cases, en ligne, à toute distance. Tenter de lui retirer des PA lui donne 1 PM pour le combat.",
+   "deductions": [
+    {
+     "text": "attire de 3 cases vers lui",
+     "status": "validé"
     }
    ]
+  },
+  "7813": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "anneau : -100 PM non esquivables"
+    },
+    {
+     "id": "moves",
+     "param": "attire vers toi qui te frappe"
+    }
+   ],
+   "detail": "Électromagnétisme marque pour 1 tour les personnages à 4 cases de lui : qui frappe l'un d'eux est attiré de 3 cases vers ce personnage. Virevoltage collant pose pour 1 tour un anneau à 3 cases de sa cible : dessus, -100 PM non esquivables."
   }
+ },
+ "bossSummons": {
+  "7802": [
+   7803,
+   7804,
+   7805,
+   7806,
+   7807
+  ],
+  "7809": [
+   7814,
+   7815,
+   7816
+  ]
  }
 }
