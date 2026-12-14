@@ -4,96 +4,103 @@
  "dungeon": "Bibliothèque du Maître Corbac",
  "guide": "https://www.dofuspourlesnoobs.com/bibliotheque-du-maitre-corbac.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Chaque sort de monstre pose une rune sous sa cible : ne pas finir son tour dessus, elle blesse les personnages et soigne les monstres. L'érosion limite ces soins.",
  "roomTags": [
   {
    "id": "glyphs",
    "param": "runes : blessent ou soignent"
   }
  ],
+ "status": "draft",
+ "strategy": "Presque chaque sort d'un monstre pose une rune Répétempête sur la case visée. Au début de son tour, chaque monstre déclenche les runes qu'il a posées : dégâts Air à tes personnages, soin de 25 % des PV max des monstres.",
  "monsters": {
   "7827": {
    "tags": [
     {
      "id": "reflect",
-     "param": "sous Carapace d'Ailes"
+     "param": "sous Carapace d'Ailes, 2 tours"
     },
     {
      "id": "team_damage",
-     "param": "Carapace d'Ailes, vol de vie"
+     "param": "vol de vie sous Carapace d'Ailes"
     },
     {
      "id": "buffs_allies",
-     "param": "50 % Rés. à ses alliés"
+     "param": "50 % résistances tant qu'il vit"
     },
     {
      "id": "summons",
-     "param": "Corbac",
-     "source": "spells"
+     "param": "Corbac"
     }
    ],
-   "detail": "Dès le tour 3, Carapace d'Ailes 2 tours : il ne joue plus, renvoie les dégâts et vole de la vie à tous. À son tour, il déclenche toutes les runes, pas seulement les siennes. Sa mort retire les 50 % de résistances de ses alliés."
-  },
-  "7831": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "100 % Rés. d'un élément"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PO",
-     "source": "spells"
-    }
-   ],
-   "detail": "Désenvoûter : le perso qui a perdu 100 % Rés.."
-  },
-  "7830": {
-   "tags": [
-    {
-     "id": "moves",
-     "param": "attire puis repousse de 12"
-    }
-   ]
-  },
-  "7829": {
-   "tags": [
-    {
-     "id": "dispels_you",
-     "source": "spells"
-    }
+   "detail": "Lien Volatile : tant qu'il est en vie, les autres monstres ont 50 % de résistances ; ils les perdent à sa mort. Au début de son tour, il déclenche toutes les runes Répétempête du combat, pas seulement les siennes.",
+   "mechanics": [
+    "gen-x-bibliotheque-du-maitre-corbac-7827"
    ]
   },
   "7828": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
      "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Résistance",
-     "source": "spells"
+     "param": "PA et PM en zone, à distance"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 5 autour de soi"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "75 % résistances autour de soi"
     }
    ],
-   "detail": "Désenvoûter : Buvette (75 % Rés.)."
+   "detail": "Daudoh (cercle de 5 cases, à distance) retire PA et PM à tes personnages et soigne les monstres. Parchotage repousse de 5 cases tes personnages en croix de 1 case autour de lui. Buvette (75 % de résistances) dure 3 tours ; désenvoûtable."
+  },
+  "7829": {
+   "tags": [
+    {
+     "id": "dispels_you",
+     "param": "sa cible"
+    }
+   ],
+   "detail": "Cri Déstabilisateur retire les envoûtements de sa cible, un personnage ou un monstre. Le Maître Corbac en invoque aussi pendant le combat."
+  },
+  "7830": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire puis repousse de 12 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Esquive PA et PM, se cumule"
+    }
+   ],
+   "detail": "Bousculade plumeuse attire sa cible de 12 cases puis la repousse de 12 cases : ne pas rester en ligne avec lui à 12 cases ou moins. Plumeau Déstabilisant retire les envoûtements à lui et aux autres monstres en croix de 1 case.",
+   "deductions": [
+    {
+     "text": "ne pas rester en ligne avec lui à 12 cases ou moins",
+     "status": "validé"
+    }
+   ]
+  },
+  "7831": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "100 % résistance d'un élément"
+    },
+    {
+     "id": "steals",
+     "param": "PA"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Portée autour de soi"
+    }
+   ],
+   "detail": "Croassement retire à sa cible 100 % de résistance d'un élément au hasard (Air, Eau, Feu ou Terre), 2 tours. Ramage : 4 PO à lui et aux monstres autour, 3 tours, désenvoûtable. Déplumage vole 1 à 2 PA et retire 60 Esquive PA, 1 tour."
   }
- }
+ },
+ "mechanics": [
+  "gen-x-bibliotheque-du-maitre-corbac-room"
+ ]
 }

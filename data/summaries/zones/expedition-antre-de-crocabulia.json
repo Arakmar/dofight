@@ -5,85 +5,115 @@
  "guide": "https://www.dofuspourlesnoobs.com/antre-de-crocabulia.html",
  "guideUpdated": "21/06/2026",
  "status": "draft",
- "strategy": "",
+ "strategy": "Le Dragmatique, le Dragacé et la Dragueuse déplacent tes personnages : attirance, échange de place, téléportation.",
  "monsters": {
   "7906": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf s'il tue 3 Coquilles"
+     "param": "avant 3 Coquilles alignées tuées"
     },
     {
      "id": "one_shot",
-     "param": "à 3 cases d'une Coquille"
-    },
-    {
-     "id": "heals",
-     "param": "ses alliés près d'une Coquille"
+     "param": "à 3 cases d'une Coquille alignée"
     },
     {
      "id": "summons",
-     "param": "Coquille Explosive",
-     "source": "spells"
+     "param": "Coquille Explosive"
     },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    }
-   ],
-   "detail": "Chaque début de tour, elle fait exploser les Coquilles en ligne ou en diagonale avec elle ; une Coquille à 3 cases d'une autre explose aussi, sans compter pour l'invulnérabilité. Rester à 4 cases des Coquilles, les éloigner des monstres."
-  },
-  "7912": {
-   "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
+     "param": "ses alliés, tous leurs PV"
     },
     {
      "id": "moves",
-     "param": "attire, échange de place",
-     "source": "spells"
+     "param": "pousse, échange de place"
     }
-   ]
-  },
-  "7910": {
-   "tags": [
+   ],
+   "detail": "Invulnérable dès le début du combat, elle invoque une Coquille Explosive par tour. Au début de son tour, chaque Coquille Explosive en ligne ou en diagonale avec elle explose : tes personnages et leurs invocations à 3 cases ou moins meurent.",
+   "mechanics": [
+    "gen-x-antre-de-crocabulia-7906"
+   ],
+   "deductions": [
     {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "text": "rien ne le lui redonne",
+     "status": "à vérifier"
     },
     {
-     "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
+     "text": "Une seule Coquille par tour : sa 3e Coquille explose au plus tôt au début de son 4e tour.",
+     "status": "validé"
+    },
+    {
+     "text": "Ne pas finir ton tour à 3 cases ou moins d'une Coquille alignée avec elle, ni d'une Coquille à 3 cases ou moins de celle-ci : l'explosion tue.",
+     "status": "validé"
+    },
+    {
+     "text": "Garder les monstres à plus de 3 cases des Coquilles qui vont exploser : sinon ils sont soignés de tous leurs PV.",
+     "status": "validé"
+    },
+    {
+     "text": "Pousser les Coquilles dans son alignement, à plus de 3 cases de tes personnages et des autres : une Coquille qui explose à cause d'une autre ne compte pas.",
+     "status": "à vérifier"
     }
    ]
   },
-  "7909": {
+  "7932": {
    "tags": [
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "si aligné avec Crocabulia"
     }
-   ]
+   ],
+   "detail": "Au début du tour de Crocabulia, elle explose si elle est en ligne ou en diagonale avec Crocabulia, et toute autre Coquille Explosive à 3 cases ou moins aussi. Tes personnages et leurs invocations y meurent, les monstres y sont soignés."
   },
   "7908": {
    "tags": [
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "attire vers sa cible"
     }
-   ]
+   ],
+   "detail": "Dragmaturge attire de 2 cases vers sa cible tous ceux en ligne avec cette cible, tes personnages comme les monstres. Magmorsure, au corps à corps, donne au Dragmatique 150 Puissance pendant 2 tours, désenvoûtable."
+  },
+  "7909": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "téléporte à la case précédente"
+    }
+   ],
+   "detail": "Passifagressif téléporte sa cible, un personnage ou un monstre, à sa position précédente."
+  },
+  "7910": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "bouclier cumulable"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    }
+   ],
+   "detail": "Cuit Rasse donne au Dragnarok et à un autre monstre un bouclier de 2 tours, cumulable sans limite et désenvoûtable. Steune lui donne 100 Tacle pendant 2 tours, cumulable sans limite et désenvoûtable. Dragtaïe vole 1 PM."
+  },
+  "7912": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire, échange de place"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    }
+   ],
+   "detail": "Drague attire sa cible de 4 cases et la met dans l'état Insoignable 1 tour. Tohu-bohu échange sa place avec sa cible, personnage ou monstre, et soigne un monstre ciblé ; la Dragueuse gagne 1 PM pendant 3 tours, cumulable sans limite."
   }
+ },
+ "bossSummons": {
+  "7906": [
+   7932
+  ]
  }
 }

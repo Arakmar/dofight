@@ -4103,5 +4103,90 @@
    "Ne pas le rendre insoignable : cela le soigne entièrement et augmente sa Puissance."
   ],
   "status": "draft"
+ },
+ "gen-x-antre-de-crocabulia-7906": {
+  "title": "Coquilles Explosives",
+  "gist": "L'état Invulnérable de Crocabulia est retiré quand 3 Coquilles Explosives alignées avec elle ont explosé au début de ses tours, sur tout le combat.",
+  "points": [
+   "Crocabulia a l'état Invulnérable dès le début du combat.",
+   "Elle invoque une Coquille Explosive par tour, de 2 à 10 cases d'elle. La Coquille Explosive a 8 PM, 0 PA et -200 Résistance Poussée.",
+   "Au début de son tour, chaque Coquille Explosive en ligne ou en diagonale avec elle, à toute distance, explose.",
+   "L'explosion tue tes personnages et leurs invocations à 3 cases ou moins, et soigne de tous leurs PV les monstres dans cette zone.",
+   "Toute autre Coquille à 3 cases ou moins de celle qui explose explose aussi, en chaîne.",
+   "Chaque Coquille alignée qu'elle fait exploser compte, sur tout le combat ; une Coquille qui explose à cause d'une autre ne compte pas.",
+   "Elle passe à l'état 1 Coquille, puis 2 Coquilles, puis 3 Coquilles : à l'état 3 Coquilles, l'état Invulnérable lui est retiré, et rien ne le lui redonne.",
+   "Une seule Coquille par tour : sa 3e Coquille explose au plus tôt au début de son 4e tour.",
+   "Ne pas finir ton tour à 3 cases ou moins d'une Coquille alignée avec elle, ni d'une Coquille à 3 cases ou moins de celle-ci : l'explosion tue.",
+   "Garder les monstres à plus de 3 cases des Coquilles qui vont exploser : sinon ils sont soignés de tous leurs PV.",
+   "Pousser les Coquilles dans son alignement, à plus de 3 cases de tes personnages et des autres : une Coquille qui explose à cause d'une autre ne compte pas."
+  ],
+  "status": "draft"
+ },
+ "gen-x-bibliotheque-du-maitre-corbac-7827": {
+  "title": "Carapace d'Ailes",
+  "gist": "Tous les 4 tours, il cesse de jouer 2 tours, renvoie les dommages et vole de la vie à tous tes personnages.",
+  "points": [
+   "Il peut lancer Carapace d'Ailes dès son tour 3, puis tous les 4 tours.",
+   "Pendant 2 tours, il perd 12 PA et 5 PM : il ne joue plus.",
+   "Pendant ces 2 tours, il renvoie des dommages à qui le frappe.",
+   "Au début de son tour, pendant 2 tours, il vole de la vie en Air à tous tes personnages, sur toute la carte.",
+   "Le renvoi et la perte de PA et de PM sont désenvoûtables : le désenvoûter retire le renvoi, mais lui rend ses PA et ses PM."
+  ],
+  "status": "draft"
+ },
+ "gen-x-bibliotheque-du-maitre-corbac-room": {
+  "title": "Runes Répétempête",
+  "gist": "Les sorts des monstres posent des runes qui, au début du tour de chaque monstre, blessent tes personnages et soignent les monstres.",
+  "points": [
+   "Chaque sort des monstres, sauf Carapace d'Ailes et l'invocation de Corbac, pose une rune Répétempête sur la case visée, pour tout le combat.",
+   "Sa cible, personnage ou monstre, gagne aussi un cumul de l'état Répétempête, sans limite.",
+   "Au début de son tour, chaque monstre déclenche les runes qu'il a posées, et seulement celles-là.",
+   "Au début de son tour, le Maître Corbac déclenche toutes les runes du combat.",
+   "Une rune déclenchée inflige des dégâts Air à tes personnages et soigne les monstres de 25 % de leurs PV max.",
+   "Une fois déclenchée, la rune se repose : elle resservira."
+  ],
+  "status": "draft"
+ },
+ "gen-x-centre-du-labyrinthe-du-minotoror-7925": {
+  "title": "Emplafonnage",
+  "gist": "Frappé par un personnage en ligne, le Minotoror est attiré jusqu'à lui, frappe et repousse les personnages collés, perd des résistances et gagne des dommages.",
+  "points": [
+   "Quand un personnage frappe le Minotoror, ce personnage lance Emplafonnage sur le Minotoror.",
+   "Tout le reste exige aussi qu'il soit en ligne avec ce personnage : il est attiré jusqu'à lui, puis Emplafonnage frappe autour de lui.",
+   "Les personnages en croix de 1 case autour du Minotoror subissent des dommages Neutre et sont repoussés de 2 cases.",
+   "Le Minotoror perd 10 % de Résistance (tous éléments) et gagne 10 % de Dommages finaux, pour 2 tours.",
+   "Il a 100 % de résistances dans chaque élément : le frapper en ligne pour les baisser.",
+   "Thésévou retire 100 Résistances Poussée à sa cible, cumulable, et Ruade repousse de 4 cases : les dommages de poussée montent.",
+   "Toromachine donne Puissance et Vitalité à lui et aux monstres dans un carré de 2 cases, cumulable et désenvoûtable.",
+   "L'éloigner des autres monstres : Toromachine ne les booste que dans un carré de 2 cases autour de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-x-chateau-ensable-7872": {
+  "title": "Pichoune",
+  "gist": "Ses résistances sont à 100 % : seuls les dommages subis par les Pichons l'atteignent, et chaque coup reçu par un Pichon baisse sa résistance.",
+  "points": [
+   "Au début du combat, il rend les Pichons Vert, Orange, Bleu et Blanc invulnérables pour tout le combat, puis invoque un Pichon Kloune à côté de lui.",
+   "Ses résistances sont à 100 % dans les cinq éléments.",
+   "Il subit ce que subit le Pichon Vert, Orange, Bleu ou Blanc, en Terre, Feu, Eau ou Air, et perd 1 % de résistance dans cet élément, tout le combat (70 cumuls).",
+   "Chaque coup reçu par un Pichon compte : plusieurs coups baissent les résistances du Mob l'Éponge plus vite qu'un seul.",
+   "Joué par un personnage, le Pichon Kloune double avec Klounerie ce que les Pichons à 2 cases de sa cible renvoient au Mob l'Éponge.",
+   "Régénération Spontanée : il se soigne de 10 % de ses PV max, puis au tour suivant de 10 % par autre monstre en ligne de vue.",
+   "À sa mort, tous les autres monstres meurent."
+  ],
+  "status": "draft"
+ },
+ "gen-x-chateau-ensable-7878": {
+  "title": "Pichon Kloune des joueurs",
+  "gist": "Le Pichon Kloune tué par un personnage revient dans le camp des joueurs et aide à atteindre le Mob l'Éponge.",
+  "points": [
+   "Il apparaît dans le camp des joueurs quand un personnage tue le Pichon Kloune ; celui qui l'a tué le joue à son tour.",
+   "Klounerie : pendant 2 tours, ce que les Pichons à 2 cases de sa cible renvoient au Mob l'Éponge est doublé.",
+   "Blag repousse de 6 cases ; si sa cible subit des dommages de poussée, les monstres à 4 cases ou moins d'elle subissent des dommages Terre, Feu, Eau et Air.",
+   "Poti Blagueur érode de 10 % et réduit les soins reçus par les monstres touchés.",
+   "Il meurt avec le personnage qui le joue.",
+   "Tué par un monstre, il passe sous le contrôle de ce monstre, et le Mob l'Éponge invoque un autre Pichon Kloune."
+  ],
+  "status": "draft"
  }
 }

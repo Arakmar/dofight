@@ -5,41 +5,121 @@
  "guide": "https://www.dofuspourlesnoobs.com/centre-du-labyrinthe-du-minotoror.html",
  "guideUpdated": "06/05/2024",
  "status": "draft",
- "strategy": "Ne pas finir son tour au contact d'un ennemi : le Mominotor tape tous les personnages qui le sont.",
+ "strategy": "Les monstres poussent, attirent et téléportent. Le Mominotor frappe et retire 4 PO à tout personnage collé à un monstre, sur toute la carte. Ne pas finir son tour collé à un monstre : En bandelette organisée le frappe.",
  "monsters": {
   "7925": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "le taper en ligne : -10 % Rés."
-    },
-    {
-     "id": "removes",
-     "param": "Résistances Poussée",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance, Vitalité",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "attiré si frappé en ligne"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances Poussée, cumulable"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Puissance et Vitalité"
     }
    ],
-   "detail": "Tapé en ligne : il fonce, frappe autour de lui, -10 % de rés., +10 % de dommages finaux. Seuls 10 coups comptent par tour, même hors ligne : un tank tape en ligne juste après son tour. Toromachine se cumule : l'éloigner de ses alliés."
+   "detail": "Quand un personnage en ligne avec lui le frappe, il est attiré jusqu'à ce personnage (Emplafonnage). Toromachine donne Puissance et Vitalité à lui et aux monstres dans un carré de 2 cases, cumulable et désenvoûtable : le désenvoûter.",
+   "mechanics": [
+    "gen-x-centre-du-labyrinthe-du-minotoror-7925"
+   ],
+   "deductions": [
+    {
+     "text": "L'éloigner des autres monstres : Toromachine ne les booste que dans un carré de 2 cases autour de lui.",
+     "status": "validé"
+    },
+    {
+     "text": "Thésévou retire 100 Résistances Poussée à sa cible, cumulable, et Ruade repousse de 4 cases : les dommages de poussée montent.",
+     "status": "validé"
+    },
+    {
+     "text": "Il a 100 % de résistances dans chaque élément : le frapper en ligne pour les baisser.",
+     "status": "validé"
+    },
+    {
+     "text": "le désenvoûter",
+     "status": "validé"
+    },
+    {
+     "text": "Ne pas finir son tour collé à un monstre : En bandelette organisée le frappe.",
+     "status": "validé"
+    }
+   ]
+  },
+  "7926": {
+   "tags": [
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "moves",
+     "param": "téléportation symétrique"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances, cumulable 2 fois"
+    },
+    {
+     "id": "erodes"
+    }
+   ],
+   "detail": "Boulet Magique : il se téléporte sur la case visée, frappe en cercle de 2 cases et retire 10 % de résistances. Déboulonnage téléporte le personnage visé symétriquement à lui. Minorage lui donne du Critique, cumulable, désenvoûtable."
+  },
+  "7927": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PO autour de chaque monstre"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
+    }
+   ],
+   "detail": "En bandelette organisée : tout personnage en croix de 1 case autour de lui ou d'un autre monstre, sur toute la carte, subit des dommages Air et perd 4 PO (1 tour). Embaumement vole 2 PM, cumulable."
+  },
+  "7928": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PA, cumulable"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Critique"
+    },
+    {
+     "id": "moves",
+     "param": "repousse"
+    }
+   ],
+   "detail": "Torokiri vole 2 PA (2 tours), cumulable. Minitoror donne 20 % de Critique aux monstres en croix de 1 case autour de la case visée, désenvoûtable. Gaminerie repousse de 1 case et soigne un autre monstre."
   },
   "7929": {
    "tags": [
     {
      "id": "reflect",
-     "param": "2 tours sur 4"
+     "param": "Cuticule Scintillante, 2 tours"
     },
     {
      "id": "heals",
-     "param": "soi-même, 20 % de ses PV"
+     "param": "soi-même"
     },
     {
      "id": "removes",
@@ -47,67 +127,14 @@
     },
     {
      "id": "moves",
-     "param": "te téléporte",
-     "source": "spells"
+     "param": "téléportation symétrique"
     }
-   ]
-  },
-  "7928": {
-   "tags": [
+   ],
+   "detail": "Cuticule Scintillante, tous les 4 tours : il se soigne de 20 % de ses PV max. Pendant 2 tours, qui le frappe perd 2 PO, cumulable. Le désenvoûter avant de le frapper : il renvoie 400 dommages.",
+   "deductions": [
     {
-     "id": "heals",
-     "param": "ses alliés"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "7927": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "7926": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Résistance",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte jusqu'à 10 PO"
+     "text": "Le désenvoûter avant de le frapper : il renvoie 400 dommages.",
+     "status": "validé"
     }
    ]
   }
