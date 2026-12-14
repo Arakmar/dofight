@@ -69,9 +69,11 @@ export function renderMonster(
   const stats = renderStats(m, at, songe, icon, show, summary, controls);
   if (stats) parts.push(stats);
   // the states it keeps the whole fight (Indéplaçable, Lourd…), from the game data: a line of their own before the
-  // badges, the game's icon and name, its description on hover (owner, 2026-11-27)
+  // badges, the game's icon and name, its description on hover (owner, 2026-11-27); none when the name already is the
+  // text, as for what the game forbids doing to it, « Ne peut pas être porté » (owner, 2026-12-14)
   if (m.states?.length) {
-    parts.push(`<div class="states">${m.states.map((s) => `<span class="st" title="${esc(frenchSpaces(s.text))}">${img(icon, `states/${s.icon}.webp`)}${esc(s.name)}</span>`).join("")}</div>`);
+    const hover = (s: { name: string; text: string }) => (s.text && s.text !== s.name ? ` title="${esc(frenchSpaces(s.text))}"` : "");
+    parts.push(`<div class="states">${m.states.map((s) => `<span class="st"${hover(s)}>${img(icon, `states/${s.icon}.webp`)}${esc(s.name)}</span>`).join("")}</div>`);
   }
   // (the « Change de phase » badge stays as well: owner, 2026-11-19)
   const tags =renderTags(summary?.tags ?? [], vocab, show, icon);

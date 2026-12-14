@@ -118,6 +118,15 @@ describe("renderMonster", () => {
     expect(dom(renderMonster(m, s.spells, { tags }, ALL, everyIcon, true, VOCAB)).querySelector(".states")).toBeNull();
   });
 
+  it("gives no hover text to an entry whose name already is its text (the game's move flags, owner, 2026-12-14)", () => {
+    // the Wa Wobot: no state as such, but the game forbids carrying it; its line says so in the game's own words
+    const waWobot = monster({ id: 3460, name: "Wa Wobot", states: [
+      { name: "Ne peut pas être porté", text: "Ne peut pas être porté", icon: "stateImmovable" }] });
+    const chip = dom(renderMonster(waWobot, s.spells, { tags }, ALL, everyIcon, true, VOCAB)).querySelector(".states .st");
+    expect(chip?.textContent).toBe("Ne peut pas être porté");
+    expect(chip?.hasAttribute("title")).toBe(false);
+  });
+
   it("lists the spell it casts as the fight begins first, as « Passif », when it says more than its states", () => {
     // the Ravalame's Fanatisme (owner, 2026-11-27: the player should understand it from the card)
     const fanatisme = spell({ id: 15341, name: "Fanatisme", rangeMin: 0, rangeMax: 0, effects: [
