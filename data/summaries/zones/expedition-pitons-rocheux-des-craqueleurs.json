@@ -4,8 +4,6 @@
  "dungeon": "Pitons Rocheux des Craqueleurs",
  "guide": "https://www.dofuspourlesnoobs.com/pitons-rocheux-des-craqueleurs.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Les monstres posent en fin de tour un glyphe noir qui met en Craqueboulisation. Frapper l'allié touché au CaC ou en poussée la lui retire et ôte la Couche Rocailleuse des monstres proches.",
  "roomTags": [
   {
    "id": "glyphs",
@@ -16,90 +14,115 @@
    "param": "Rocailleuse : Rés. et Esquive"
   }
  ],
+ "status": "draft",
+ "strategy": "À la fin de son tour, chaque monstre pose une aura : un personnage dedans prend l'état Craqueboulisation (PM à 0, dommages subis doublés). Le frapper au CaC ou le pousser retire la Couche rocailleuse des monstres autour.",
  "monsters": {
   "7842": {
    "tags": [
     {
      "id": "team_damage",
-     "param": "à 20 PA, retire 6 PA à tous"
+     "param": "Pierre Étourdissante, à 20 PA"
     },
     {
-     "id": "no_ap_mp_removal",
-     "param": "inutile, 500 Esquive PA"
-    },
-    {
-     "id": "summons",
-     "param": "Craquelope, Craqueboule",
-     "source": "spells"
-    }
-   ],
-   "detail": "16 PA au départ, +1 PA par tour pendant 5 tours : le désenvoûter chaque tour. À 20 PA, il lance chaque tour Pierre Étourdissante (gros dégâts, -6 PA et Craqueboulisation à tous). Le taper en Neutre donne un gros bouclier à ses alliés."
-  },
-  "7846": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Indéplaçable",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "removes",
+     "param": "6 PA et les PM, toute l'équipe"
     },
     {
      "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
+     "param": "Peau de Topaze et bouclier"
+    },
+    {
+     "id": "summons",
+     "param": "un des 4 monstres, au hasard"
+    },
+    {
+     "id": "state",
+     "param": "Couche rocailleuse, +50 % rés."
     }
-   ]
-  },
-  "7845": {
-   "tags": [
+   ],
+   "detail": "Il gagne 1 PA au début de chacun de ses tours (désenvoûtable). Dès 20 PA, il lance Pierre Étourdissante : dommages Feu, -6 PA et état Craqueboulisation sur toute l'équipe. Le désenvoûter retire ces PA et repousse ce sort.",
+   "mechanics": [
+    "gen-x-pitons-rocheux-des-craqueleurs-7842"
+   ],
+   "deductions": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
-    }
-   ]
-  },
-  "7844": {
-   "tags": [
-    {
-     "id": "reflect",
-     "param": "autour de soi (Manteau)",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "Chance",
-     "source": "spells"
+     "text": "Le désenvoûter retire ces PA et repousse ce sort.",
+     "status": "validé"
     }
    ]
   },
   "7843": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "id": "moves",
+     "param": "pousse de 2 cases"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "param": "se téléporte en ligne"
+    },
+    {
+     "id": "removes",
+     "param": "PO"
+    }
+   ],
+   "detail": "Au début de son tour, il gagne 1 PA et 1 PM par autre monstre. Percussion le téléporte en ligne et repousse sa cible de 2 cases, un personnage ou un autre monstre. Pierrade frappe sa cible de nouveau à la fin du tour de celle-ci."
+  },
+  "7844": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "Chance"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    },
+    {
+     "id": "state",
+     "param": "Manteau Tellurique"
+    }
+   ],
+   "detail": "Manteau Tellurique, 2 tours : frappé par un personnage, il répercute 200 % du coup en Terre à tes personnages à 2-4 cases ; rester au contact ou plus loin. Martèlement : -1 PA, 2 tours. Motivation Tellurique : 3 PM, plus de Martèlement.",
+   "deductions": [
+    {
+     "text": "rester au contact ou plus loin.",
+     "status": "validé"
     }
    ]
+  },
+  "7845": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA et PM"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés, 4 tours"
+    }
+   ],
+   "detail": "Frappe Sismique retire 2 PA pour 4 tours à tes personnages à 5 cases de lui. Elle le soigne, lui et les autres monstres de la zone, de 10 % de leurs PV max à chaque tour pendant 4 tours. Jet de pierre retire 2 PM."
+  },
+  "7846": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier, désenvoûtable"
+    },
+    {
+     "id": "inflicts",
+     "param": "Indéplaçable"
+    }
+   ],
+   "detail": "Pierrekiroul attire un personnage de 4 cases, en ligne et sans ligne de vue. Gratin de gravier donne un bouclier de 10 % de ses PV max pour 2 tours, à lui et aux autres monstres à 5 cases ; désenvoûtable."
   }
- }
+ },
+ "mechanics": [
+  "gen-x-pitons-rocheux-des-craqueleurs-room"
+ ]
 }

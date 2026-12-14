@@ -4,14 +4,14 @@
  "dungeon": "Tofulailler Royal",
  "guide": "https://www.dofuspourlesnoobs.com/tofulailler-royal.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Chaque coup que tu portes au CaC retire 1 PM au monstre touché pour tout le combat (5 par tour au plus). Les monstres se boostent tous les 2 tours, en cycle : +50 % de dommages (tour 2), bouclier, Intaclable, soin.",
  "roomTags": [
   {
    "id": "state",
    "param": "boost des monstres 1 tour sur 2"
   }
  ],
+ "status": "draft",
+ "strategy": "Un coup au CaC subi par un monstre lui retire 1 PM pour le combat, 5 par tour au plus. S'il finit son tour sans utiliser de PM, il subit x200 % de dommages 1 tour et récupère ses PM ; le Tofu Royal perd Invulnérable.",
  "monsters": {
   "7852": {
    "tags": [
@@ -20,106 +20,142 @@
      "param": "sauf s'il n'utilise aucun PM"
     },
     {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "id": "one_shot",
+     "param": "si un Feu atteint son 3e tour"
     },
     {
      "id": "summons",
-     "param": "Feu",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "soigne et protège les monstres",
-     "source": "spells"
-    }
-   ],
-   "detail": "L'entourer hors de son glyphe (qui le soigne et réduit les dégâts à distance) : s'il n'utilise aucun PM, il devient vulnérable 2 tours. Le tacler : l'entourer (il pousse)."
-  },
-  "7857": {
-   "tags": [
-    {
-     "id": "redirects",
-     "param": "ses alliés proches",
-     "source": "spells"
-    }
-   ]
-  },
-  "7856": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Tacle",
-     "source": "spells"
-    }
-   ]
-  },
-  "7855": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Affaibli",
-     "source": "spells"
-    },
-    {
-     "id": "removes",
-     "param": "Puissance",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "crée des illusions",
-     "source": "spells"
-    }
-   ]
-  },
-  "7854": {
-   "tags": [
-    {
-     "id": "erodes",
-     "source": "spells"
+     "param": "Feu"
     },
     {
      "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
+     "param": "Galliformation Royale"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "glyphs",
+     "param": "soin et résistance distance"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Un coup au CaC subi lui retire 1 PM pour tout le combat (5 par tour au plus). S'il finit son tour sans utiliser de PM, il perd l'état Invulnérable 2 tours. Son Feu tue au début de son 3e tour chaque personnage ou invocation en ligne de vue.",
+   "mechanics": [
+    "gen-x-tofulailler-royal-7852"
+   ],
+   "deductions": [
+    {
+     "text": "Intaclables, les monstres ne peuvent pas être taclés ce tour-là : il est plus dur de les empêcher d'utiliser leurs PM.",
+     "status": "validé"
     }
    ]
   },
   "7853": {
    "tags": [
     {
+     "id": "moves",
+     "param": "repousse de 6 cases"
+    },
+    {
      "id": "removes",
-     "param": "Rés. Poussée autour de soi",
-     "source": "spells"
+     "param": "Résistances Poussée"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "dommages subis x90 %"
+    }
+   ],
+   "detail": "Tofurnée Générale, jusqu'à 4 fois par tour, lui donne 200 Dommages Poussée qui se cumulent (désenvoûtable). Tofurbu retire 80 Résistances Poussée 2 tours à tes personnages à 3 cases et les repousse de 2. Coup de Bidodu repousse de 6 cases."
+  },
+  "7854": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Plumidification"
+    },
+    {
+     "id": "erodes",
+     "param": "10 %"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "2 PM"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "téléporte un autre monstre"
+    }
+   ],
+   "detail": "Plumidification fait des dommages Eau au personnage touché à la fin de ses 2 prochains tours. Tofudroiement sur un personnage en Plumidification fait des dommages Terre à tes personnages à 4 cases ou moins de lui et lui retire l'état."
+  },
+  "7855": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PM et Puissance"
     },
     {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "Affaibli"
     }
-   ]
+   ],
+   "detail": "Tofumigène crée 5 illusions de lui, lui donne 200 Tacle pour 1 tour et termine son tour. Tofurbine, jusqu'à 4 fois par tour, vole 1 PM et 40 Puissance et augmente les dommages de sa Bécollision."
+  },
+  "7856": {
+   "tags": [
+    {
+     "id": "no_summon",
+     "param": "plus de dommages aux invocations"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle"
+    }
+   ],
+   "detail": "À la fin de son tour, il fait des dommages Feu à tes personnages en cercle de 3 cases autour de lui. Chaque autre Tofutoflamme à 3 cases ou moins de lui fait de même aussitôt. Touflame fait plus de dommages aux invocations des joueurs."
+  },
+  "7857": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "x175 % de dommages à son tueur"
+    },
+    {
+     "id": "redirects",
+     "param": "à 2 cases de la case visée"
+    }
+   ],
+   "detail": "Celui qui le tue subit x175 % de dommages pendant 2 tours. Ergothique : pendant 3 tours, il prend les dommages des autres monstres à 2 cases ou moins de la case visée, et gagne un bouclier. Vilain petit coup réduit les dommages qu'il subit."
+  },
+  "7858": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "à son 3e tour, en ligne de vue"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "4 PA et 200 Puissance"
+    }
+   ],
+   "detail": "Statique. Tant qu'il vit, lui et les autres monstres gagnent 4 PA et 200 Puissance, qui se cumulent d'un Feu à l'autre. Au début de son 3e tour, il meurt et tue chaque personnage ou invocation en ligne de vue, sauf s'il est tué avant."
   }
- }
+ },
+ "bossSummons": {
+  "7852": [
+   7858
+  ]
+ },
+ "mechanics": [
+  "gen-x-tofulailler-royal-room"
+ ]
 }

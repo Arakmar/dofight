@@ -4449,5 +4449,59 @@
    "Ne pas le frapper de nouveau tant qu'un personnage transformé reste aligné avec lui : ce personnage serait tué."
   ],
   "status": "draft"
+ },
+ "gen-x-pitons-rocheux-des-craqueleurs-7842": {
+  "title": "Craqueleur Légendaire",
+  "gist": "Il protège les autres monstres et prépare Pierre Étourdissante en gagnant des PA.",
+  "points": [
+   "État Couche rocailleuse : +50 % et +200 résistances, +500 Esquive PA et PM tant qu'il l'a.",
+   "Quand il subit des dommages Neutre en état Couche rocailleuse, les autres monstres gagnent un bouclier de 15 % de ses PV max (2 tours), cumulable.",
+   "Au début de chacun de ses tours, il gagne 1 PA pour 5 tours, cumulable et désenvoûtable.",
+   "Dès 20 PA, il lance Pierre Étourdissante : dommages Feu, -6 PA et état Craqueboulisation (1 tour) sur toute l'équipe, sur toute la carte.",
+   "Peau de Topaze : lui ou un autre monstre subit environ 12000 dommages de moins à chaque coup pendant 3 tours ; désenvoûtable.",
+   "Tous les 3 tours, il invoque au hasard un Craquelope, une Craqueboule, un Craqueleur des Plaines ou un Craqueleur."
+  ],
+  "status": "draft"
+ },
+ "gen-x-pitons-rocheux-des-craqueleurs-room": {
+  "title": "Craqueboulisation",
+  "gist": "Les monstres mettent tes personnages en Craqueboulisation ; frapper au CaC ou pousser un tel personnage retire la Couche rocailleuse aux monstres autour de lui.",
+  "points": [
+   "Chaque monstre a l'état Couche rocailleuse : +20 % et +100 résistances, +200 Esquive PA et PM (Craqueleur Légendaire : +50 %, +200 et +500).",
+   "À la fin de son tour, chaque monstre pose une aura sur sa case pour 1 tour : un personnage dedans prend l'état Craqueboulisation pour tout le combat.",
+   "En état Craqueboulisation, un personnage a -100 PM non esquivables, subit x200 % de dommages et gagne un bouclier de 30 % de ses PV max.",
+   "Frappé au CaC par un personnage, il perd l'état ; les monstres à son contact perdent la Couche rocailleuse 3 tours et subissent 200 % des dommages qu'il subit.",
+   "Poussé par un personnage, il perd l'état ; les monstres autour de lui (carré de 3 cases) perdent la Couche rocailleuse 2 tours.",
+   "Seuls les dommages venus de ton camp comptent : un monstre qui pousse un personnage en Craqueboulisation ne retire rien."
+  ],
+  "status": "draft"
+ },
+ "gen-x-tofulailler-royal-7852": {
+  "title": "Galliformation Royale",
+  "gist": "Un cycle de 8 tours en quatre paliers qui renforce le Tofu Royal et les autres monstres, sur toute la carte.",
+  "points": [
+   "Au tour qui suit le début du combat : lui et les autres monstres gagnent 50 % de dommages finaux pendant 1 tour.",
+   "2 tours plus tard : lui et les autres monstres gagnent un bouclier de 10 % des PV max du Tofu Royal pendant 1 tour.",
+   "2 tours plus tard : lui et les autres monstres prennent l'état Intaclable pour 1 tour ; l'état reste même si le Tofu Royal meurt.",
+   "Intaclables, les monstres ne peuvent pas être taclés ce tour-là : il est plus dur de les empêcher d'utiliser leurs PM.",
+   "2 tours plus tard : lui et les autres monstres sont soignés de 10 % de leurs PV max.",
+   "Le cycle recommence tous les 8 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-x-tofulailler-royal-room": {
+  "title": "Tofulcamp",
+  "gist": "Chaque monstre de l'expédition est puni s'il finit son tour sans avoir utilisé de PM.",
+  "points": [
+   "Un coup au CaC subi par un monstre lui retire 1 PM non esquivable pour tout le combat, 5 fois par tour au plus ; les retraits se cumulent.",
+   "Pour chaque PM qu'il utilise, il prend l'état Tofulcamp pour 1 tour.",
+   "S'il finit son tour sans l'état Tofulcamp (aucun PM utilisé) : x200 % de dommages subis et -4 PA 1 tour ; il récupère ses PM retirés, prend l'état Tofulcamp CD.",
+   "L'état Tofulcamp CD dure 2 tours (désenvoûtable) : tant qu'il l'a, finir son tour sans utiliser de PM ne lui fait rien.",
+   "Un monstre vidé de ses PM par les coups au CaC ne peut plus en utiliser : sans l'état Tofulcamp CD, il subit x200 % de dommages à la fin de son tour.",
+   "La Bécooptation du Tofuzmo donne 2 PM à un autre monstre.",
+   "Tous les 8 tours, la Galliformation Royale du Tofu Royal rend tous les monstres Intaclables pendant 1 tour.",
+   "Le Tofu Royal a sa propre version : il est invulnérable, et l'état Invulnérable lui est retiré 2 tours s'il finit son tour sans utiliser de PM (voir sa fiche)."
+  ],
+  "status": "draft"
  }
 }
