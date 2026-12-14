@@ -43,6 +43,10 @@
     {
      "text": "Mettre le Boubourse à 0 PV avant son tour prive le Roi Nidas de ses bonus pendant 2 tours.",
      "status": "à vérifier"
+    },
+    {
+     "text": "Au début de son tour, il tue les invocations de son camp en croix de 1 case autour de lui : les tiennes quand il est dans ton camp.",
+     "status": "à vérifier"
     }
    ]
   },

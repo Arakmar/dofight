@@ -108,14 +108,14 @@
      "param": "repousse"
     }
    ],
-   "detail": "Chaque fois qu'elle subit des dommages, les Trégénaires prennent l'état Dévoué, 2 PM et 50 Puissance. Dévoué, un Trégénaire frappe tes personnages autour d'une case à son contact et se tue ; sinon, il la soigne.",
+   "detail": "Frappée, elle donne aux Trégénaires l'état Dévoué et 2 PM (une fois par tour), et 50 Puissance (4 fois par tour au plus). Dévoué, un Trégénaire frappe tes personnages autour d'une case à son contact et se tue ; sinon, il la soigne.",
    "mechanics": [
     "gen-89-3996"
    ],
    "deductions": [
     {
-     "text": "Frapper la Reine Nyée quand aucun Trégénaire n'est en jeu : sinon chaque fois qu'elle subit des dommages, ils gagnent 2 PM et 50 Puissance, cumulés.",
-     "status": "validé"
+     "text": "Frapper la Reine Nyée quand aucun Trégénaire n'est en jeu : sinon, frappée, elle leur donne 2 PM (une fois par tour) et 50 Puissance (4 fois par tour), cumulés.",
+     "status": "à vérifier"
     },
     {
      "text": "Si un autre personnage le frappe, la Prison de soie est enlevée : sinon l'Arapex peut le tuer.",
@@ -147,7 +147,7 @@
      "param": "Dévoué : se sacrifie"
     }
    ],
-   "detail": "Sans l'état Dévoué, il soigne la Reine Nyée à toute distance. Chaque fois qu'elle subit des dommages, il prend l'état Dévoué, 2 PM et 50 Puissance. Dévoué, il frappe tes personnages autour d'une case à son contact et se tue."
+   "detail": "Sans l'état Dévoué, il soigne la Reine Nyée à toute distance. Frappée, elle lui donne l'état Dévoué et 2 PM (une fois par tour), et 50 Puissance (4 fois par tour). Dévoué, il frappe tes personnages autour d'une case à son contact et se tue."
   }
  },
  "bossSummons": {

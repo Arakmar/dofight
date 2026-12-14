@@ -51,7 +51,7 @@
    ],
    "detail": "Il est invulnérable. Pendant le tour d'un personnage à 2 cases ou moins de lui, l'état Invulnérable est retiré. Au début de son tour, il tue chaque personnage ou invocation à 2 cases ou moins et gagne des dommages finaux pour le combat.",
    "mechanics": [
-    "gen--101-7222"
+    "gen-206-7222"
    ],
    "deductions": [
     {

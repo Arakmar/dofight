@@ -87,7 +87,7 @@
      "param": "ceux qui frappent sa cible"
     }
    ],
-   "detail": "Une fois Ailurophilie lancé, chaque fois qu'il subit des dommages, il soigne celui qui l'a frappé et les monstres à 4 cases de lui. Pendant 1 tour, frapper le personnage touché par Léchouille soigne l'attaquant."
+   "detail": "Une fois Ailurophilie lancé, quand il subit des dommages, une fois par tour au plus, il soigne celui qui l'a frappé et les monstres à 4 cases de lui. Pendant 1 tour, frapper le personnage touché par Léchouille soigne l'attaquant."
   },
   "4297": {
    "tags": [

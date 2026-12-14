@@ -143,7 +143,7 @@
      "param": "poison Feu 3 tours"
     }
    ],
-   "detail": "Après Braise, chaque coup qu'il reçoit au corps à corps dans le tour lance Brûlis : vol de vie Feu sur tes personnages et les monstres, en croix de 6 cases autour de lui. Le frapper à distance : un coup au corps à corps déclenche Brûlis.",
+   "detail": "Après Braise, jusqu'à 5 coups reçus au CaC dans le tour lancent chacun Brûlis : vol de vie Feu sur tes personnages et les monstres, en croix de 6 cases autour de lui. Le frapper à distance : un coup au corps à corps déclenche Brûlis.",
    "deductions": [
     {
      "text": "Le frapper à distance : un coup au corps à corps déclenche Brûlis",
@@ -166,7 +166,7 @@
      "param": "repousse de 4, attire de 7 cases"
     }
    ],
-   "detail": "Après Iceberg, un coup d'arme qu'il reçoit dans le tour retire tous leurs PM (non esquivables) à tes personnages et les met en état Pesanteur, pour 1 tour."
+   "detail": "Après Iceberg, le premier coup d'arme qu'il reçoit dans le tour retire tous leurs PM (non esquivables) à tes personnages et les met en état Pesanteur, pour 1 tour."
   }
  }
 }

@@ -68,7 +68,7 @@
      "param": "PA, se cumule"
     }
    ],
-   "detail": "Il renvoie 50 % des dommages qu'il subit à qui le frappe en état Insoignable (donné par la Poulpée). Enlacement met en état Pacifiste. La Poussette Mortelle du Diondin ne tue qu'en état Pacifiste."
+   "detail": "Il renvoie 50 % des dommages qu'il subit à qui le frappe en état Insoignable (donné par la Poulpée). Enlacement met en état Pacifiste, ce qu'exige la Poussette Mortelle du Diondin pour tuer."
   },
   "4440": {
    "tags": [
@@ -137,7 +137,7 @@
      "param": "avance de 4 cases"
     }
    ],
-   "detail": "Harpon-éclair tue un personnage en état Affaibli. Chaque Harpon-éclair ou Charge Frontale laisse sur la case du Rilur un glyphe qui met en Pesanteur (tout le combat) et un glyphe-aura qui inflige des dommages Feu (tant qu'il vit)."
+   "detail": "Harpon-éclair tue un personnage en état Affaibli. Chaque Harpon-éclair ou Charge Frontale laisse sur la case du Rilur, tant qu'il vit, un glyphe qui met en Pesanteur et un glyphe-aura qui inflige des dommages Feu."
   },
   "4443": {
    "tags": [

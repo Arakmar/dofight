@@ -133,7 +133,7 @@
     },
     {
      "id": "glyphs",
-     "param": "dommages Terre, 2 tours"
+     "param": "Terre en y entrant, 2 tours"
     },
     {
      "id": "buffs_allies",
@@ -239,7 +239,7 @@
     },
     {
      "id": "glyphs",
-     "param": "Intacleur, dommages Eau"
+     "param": "Intacleur, Eau en y passant"
     },
     {
      "id": "removes",

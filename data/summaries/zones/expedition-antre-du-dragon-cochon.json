@@ -10,6 +10,9 @@
    "param": "2 vagues, la 2e au tour 10 max"
   }
  ],
+ "mechanics": [
+  "gen-x-antre-du-dragon-cochon-room"
+ ],
  "status": "draft",
  "strategy": "Les Cochons de Farle, invoqués par les Gorgouilles et le Don Dorgan, peuvent se tuer dès leur 4e tour pour lancer Parasite de Farle sur un personnage au CaC ; un soin reçu par ce personnage avant son tour l'annule.",
  "monsters": {
@@ -175,7 +178,7 @@
      "param": "Portée et Dommages"
     }
    ],
-   "detail": "Flèche Renifleuse attire de 4 cases, vers celui qu'elle touche, tes personnages et les monstres de toute la carte. Pendant 1 tour, celui que touche Flèche Douloureuse subit des dégâts Eau en plus à chaque coup reçu."
+   "detail": "Flèche Renifleuse attire de 4 cases, vers celui qu'elle touche, tes personnages et les monstres de toute la carte. Pendant 1 tour, celui que touche Flèche Douloureuse subit des dégâts Eau en plus à chaque coup reçu, 5 fois par tour au plus."
   },
   "7869": {
    "tags": [
@@ -195,8 +198,5 @@
   "7860": [
    7869
   ]
- },
- "mechanics": [
-  "gen-x-antre-du-dragon-cochon-room"
- ]
+ }
 }

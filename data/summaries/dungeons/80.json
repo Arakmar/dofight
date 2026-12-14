@@ -144,7 +144,7 @@
      "param": "1 PA si frappé au CaC"
     }
    ],
-   "detail": "Sans l'état Invulnérable et avec 12 PA, il peut lancer Survie de l'espèce : chaque Truchon prend l'état Invulnérable pour 1 tour ; les autres monstres gagnent 20 % de résistances et un bouclier de 10 % de leurs PV max."
+   "detail": "Sans l'état Invulnérable et avec 12 PA, il peut lancer Survie de l'espèce : chaque Truchon prend l'état Invulnérable pour 1 tour ; les autres monstres gagnent 20 % de résistances et un bouclier de 10 % des PV max du Truchon."
   }
  }
 }

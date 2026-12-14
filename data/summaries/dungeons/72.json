@@ -171,10 +171,10 @@
     },
     {
      "id": "buffs_allies",
-     "param": "bouclier 10 % PV max"
+     "param": "bouclier 10 % de ses PV max"
     }
    ],
-   "detail": "Clef plate soigne lui et les autres monstres en cercle de 2 cases, et leur donne 2 tours un bouclier de 10 % de leurs PV max ; le bouclier est désenvoûtable."
+   "detail": "Clef plate soigne lui et les autres monstres en cercle de 2 cases, et leur donne 2 tours un bouclier égal à 10 % des PV max de la Molette ; le bouclier est désenvoûtable. Clef à pipe lui donne 40 Fuite et 100 Intelligence 2 tours."
   },
   "3486": {
    "tags": [

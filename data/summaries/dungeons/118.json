@@ -37,7 +37,7 @@
      "param": "bouclier de 1000 et 1 PM"
     }
    ],
-   "detail": "Frappé par un personnage sans état Traître, il lui renvoie 200 % des dommages ; chaque coup lui retire aussi un cumul de l'état Traître. Sous 50 % de ses PV, phase 2. À 0 PV, il se soigne de 25 % de ses PV max et replace tout le monde.",
+   "detail": "Chaque ligne de dommages sur lui retire un cumul de l'état Traître à celui qui frappe ; sans aucun cumul, il lui renvoie 200 % des dommages. Sous 50 % de ses PV, phase 2. À 0 PV, il se soigne de 25 % de ses PV max et replace tout le monde.",
    "mechanics": [
     "gen-118-5955"
    ],

@@ -138,7 +138,7 @@
      "param": "bouclier et 3 PM"
     }
    ],
-   "detail": "Parasitysme donne la maladie Parasityte : dommages Feu fixes au début de chaque tour du porteur, à lui seul. Quand Tentaclaque subit des dommages de poussée, il retire 3 PO à tes personnages en cercle de 2 cases."
+   "detail": "Parasitysme donne la maladie Parasityte : dommages Feu fixes au début des tours du porteur, à lui seul ; il la reprend s'il invoque. Quand Tentaclaque subit des dommages de poussée, il retire 3 PO à tes personnages en cercle de 2 cases."
   },
   "6031": {
    "tags": [

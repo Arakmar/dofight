@@ -3166,7 +3166,7 @@
      "param": "Immunité jusqu'à son tour 31"
     }
    ],
-   "detail": "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui y commence son tour. Chaque joueur invoque cinq Globes au début : si le dernier meurt, toute l'équipe meurt.",
+   "detail": "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui s'y trouve. Chaque joueur invoque cinq Globes au début : si le dernier meurt, toute l'équipe meurt.",
    "mechanics": [
     "gen-z-05-4074"
    ]

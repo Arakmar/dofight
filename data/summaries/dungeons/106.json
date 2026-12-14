@@ -40,7 +40,7 @@
      "param": "5 PM autour de soi"
     }
    ],
-   "detail": "À partir de son tour 2, tous les 3 tours, Chauffetage lie le Kérigoule et les autres monstres pendant 2 tours (désenvoûtable) : les dommages subis par l'un d'eux sont partagés avec les autres, et le Kérigoule échange sa place avec lui.",
+   "detail": "Dès son tour 2, tous les 3 tours, Chauffetage le lie aux autres monstres pendant 2 tours (désenvoûtable) : les dommages subis par l'un d'eux sont partagés avec les autres, et le Kérigoule échange sa place avec lui, une fois par tour.",
    "deductions": [
     {
      "text": "pendant Chauffetage",

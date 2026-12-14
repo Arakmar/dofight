@@ -92,7 +92,7 @@
      "param": "tous à 5 cases ou plus de lui"
     }
    ],
-   "detail": "Le tour après Campeur et sans reproches, il a -10 PM, Moule Chote +210 dégâts de base et lui 1000 Dommages Poussée (désenvoûtable). Pendant 1 tour dès ce sort, s'il subit des dommages de poussée, il soigne de 10 % ceux à 5 cases ou plus.",
+   "detail": "Le tour après Campeur et sans reproches : -10 PM, Moule Chote +210 dégâts de base, 1000 Dommages Poussée (désenvoûtable). Pendant 1 tour dès ce sort, chaque dommage de poussée subi (2 par tour au plus) soigne de 10 % ceux à 5 cases ou plus.",
    "mechanics": [
     "gen-73-3538"
    ],
@@ -122,7 +122,7 @@
      "param": "Pesanteur"
     }
    ],
-   "detail": "Pendant 2 tours après Flou de mer, qui le frappe à distance est téléporté à sa case de début de tour et mis en état Indéplaçable pour 1 tour. Les dommages de ce coup sont répercutés en Neutre sur tous ceux à exactement 4 cases de lui.",
+   "detail": "Pendant 2 tours après Flou de mer, qui le frappe à distance (5 fois par tour au plus) est téléporté à sa case de début de tour, Indéplaçable 1 tour. Les dommages du coup sont répercutés en Neutre sur ceux à exactement 4 cases.",
    "deductions": [
     {
      "text": "à ta case de début de tour",
@@ -145,7 +145,7 @@
      "param": "si frappé à distance"
     }
    ],
-   "detail": "Glycol Roulé pose pour 3 tours un glyphe en croix de 6 cases : un personnage qui finit son tour dessus meurt. Pendant 2 tours après Prédateur de gloire, chaque coup à distance reçu donne 100 Dommages et 1 PM aux monstres à 8 cases ou plus."
+   "detail": "Le glyphe de Glycol Roulé (croix de 6 cases, 3 tours) tue qui y finit son tour. Pendant 2 tours après Prédateur de gloire, chaque coup à distance reçu (3 par tour au plus) donne 100 Dommages et 1 PM aux monstres à 8 cases ou plus."
   },
   "3544": {
    "tags": [

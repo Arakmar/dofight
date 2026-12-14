@@ -57,11 +57,11 @@
     },
     {
      "id": "invisible",
-     "param": "1 tour si frappé"
+     "param": "1 tour, au 1er coup reçu du tour"
     },
     {
      "id": "moves_self",
-     "param": "recule de 2 à 6 cases si frappé"
+     "param": "2 à 6 cases au 1er coup du tour"
     },
     {
      "id": "erodes",

@@ -179,10 +179,10 @@
      "id": "erodes"
     }
    ],
-   "detail": "Son Glyphe des protecteurs (2 tours) frappe tes personnages en ligne et en diagonale de sa case. Finir ton tour hors de ces lignes : sinon tu perds tous tes PM tant que tu restes dans l'aura.",
+   "detail": "Son Glyphe des protecteurs (2 tours), en ligne et en diagonale de sa case, frappe un personnage chaque fois qu'il y entre. Y finir ton tour : tu perds tous tes PM pour 2 tours, et tes autres personnages en ligne ou diagonale de toi aussi.",
    "deductions": [
     {
-     "text": "Finir ton tour hors de ces lignes : sinon tu perds tous tes PM tant que tu restes dans l'aura",
+     "text": "Y finir ton tour : tu perds tous tes PM pour 2 tours, et tes autres personnages en ligne ou diagonale de toi aussi",
      "status": "validé"
     }
    ]

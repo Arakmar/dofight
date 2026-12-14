@@ -147,7 +147,7 @@
      "param": "PO, se cumule sans limite"
     }
    ],
-   "detail": "Déclenché, le piège Chôjû Giga pose une aura de 2 cases pendant 2 tours : tes personnages qui y sont subissent des dommages Eau et l'état Intacleur tant qu'ils y restent."
+   "detail": "Déclenché, le piège Chôjû Giga pose une aura de 2 cases pendant 2 tours : tes personnages qui y passent subissent des dommages Eau, et l'état Intacleur tant qu'ils y restent."
   },
   "6477": {
    "tags": [

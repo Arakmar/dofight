@@ -40,7 +40,7 @@
      "param": "4 PO"
     }
    ],
-   "detail": "Baudruche donne à un autre monstre un bouclier de 20 % des PV max pour 1 tour, puis 100 Puissance au tour suivant. Les deux sont désenvoûtables."
+   "detail": "Baudruche donne à un autre monstre un bouclier de 20 % des PV max du Bozoteur pour 1 tour, puis 100 Puissance au tour suivant. Les deux sont désenvoûtables."
   },
   "4862": {
    "tags": [

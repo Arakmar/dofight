@@ -18,7 +18,7 @@
   "gen-135-room"
  ],
  "status": "draft",
- "strategy": "Plusieurs sorts des monstres mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage le frappe. Leurs poussées et attirances peuvent t'envoyer dans l'aura d'un Bras, qui frappe qui y entre.",
+ "strategy": "Plusieurs sorts des monstres mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage le frappe. Poussées et attirances peuvent t'envoyer dans l'aura d'un Bras, qui frappe qui y entre.",
  "monsters": {
   "6654": {
    "tags": [
@@ -77,7 +77,7 @@
      "status": "validé"
     },
     {
-     "text": "Leurs poussées et attirances peuvent t'envoyer dans l'aura d'un Bras, qui frappe qui y entre",
+     "text": "Poussées et attirances peuvent t'envoyer dans l'aura d'un Bras, qui frappe qui y entre",
      "status": "validé"
     }
    ]
@@ -130,7 +130,7 @@
      "id": "flees"
     }
    ],
-   "detail": "Dard Corrompu met l'état Cible Bras Démoniaque : le Bras démoniaque le plus proche de ce personnage le frappe alors. Tir Dévastateur repousse de 4 cases : de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre.",
+   "detail": "Dard Corrompu met l'état Cible Bras Démoniaque : le Bras démoniaque le plus proche de ce personnage le frappe. Tir Dévastateur repousse de 4 cases : de quoi t'envoyer dans l'aura d'un Bras démoniaque, qui frappe qui y entre.",
    "deductions": [
     {
      "text": "pousse dans l'aura des Bras",
