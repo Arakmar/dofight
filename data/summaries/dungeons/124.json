@@ -16,6 +16,10 @@
      "param": "l'équipe si aucun Feu éteint"
     },
     {
+     "id": "one_shot",
+     "param": "resté au CaC entre ses tours"
+    },
+    {
      "id": "invulnerable",
      "param": "jusqu'à tous les Feux éteints"
     },
@@ -44,6 +48,10 @@
     {
      "text": "Garder un personnage en Extinction des feux loin des monstres jusqu'au Feu de Bengale : il subit x120 % de dommages.",
      "status": "validé"
+    },
+    {
+     "text": "resté au CaC entre ses tours",
+     "status": "à vérifier"
     }
    ]
   },
@@ -75,7 +83,7 @@
      "param": "Extincteur : Extinction des feux"
     }
    ],
-   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
+   "detail": "Statique. Une fois par tour au plus : frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux ; frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
   },
   "6310": {
    "tags": [
@@ -92,7 +100,7 @@
      "param": "Extincteur : Extinction des feux"
     }
    ],
-   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
+   "detail": "Statique. Une fois par tour au plus : frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux ; frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
   },
   "6311": {
    "tags": [
@@ -109,7 +117,7 @@
      "param": "Extincteur : Extinction des feux"
     }
    ],
-   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
+   "detail": "Statique. Une fois par tour au plus : frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux ; frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
   },
   "6312": {
    "tags": [
@@ -126,7 +134,7 @@
      "param": "Extincteur : Extinction des feux"
     }
    ],
-   "detail": "Statique. Frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux. Frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
+   "detail": "Statique. Une fois par tour au plus : frappé au corps à corps, il repousse l'attaquant de 3 cases et lui donne +10 % de dommages finaux ; frappé à distance, il l'attire de 1 case et lui donne un bouclier et un soin de 10 % de ses PV max."
   },
   "6265": {
    "tags": [],
@@ -217,7 +225,7 @@
      "param": "Fuite"
     }
    ],
-   "detail": "Feu d'artifice : pendant 2 tours, il se met en Pesanteur, perd 3 PM et gagne 20 % de dommages finaux. Son Obus aveuglant gagne 6 PO, sans ligne de vue, deux fois par tour. Tout est désenvoûtable, Pesanteur comprise."
+   "detail": "Feu d'artifice : pendant 2 tours, il se met en Pesanteur et perd 3 PM. Son Obus aveuglant gagne alors 6 PO, ne demande plus de ligne de vue et se lance deux fois par tour."
   },
   "6254": {
    "tags": [

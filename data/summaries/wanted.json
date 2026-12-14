@@ -402,11 +402,11 @@
    "tags": [
     {
      "id": "heals",
-     "param": "tous, complet au bout de 6 tours"
+     "param": "tous, complet à son tour 7"
     },
     {
      "id": "no_summon",
-     "param": "tuées au bout de 6 tours"
+     "param": "tuées à son tour 7"
     },
     {
      "id": "dodges_melee",
@@ -418,14 +418,14 @@
     },
     {
      "id": "dispels_you",
-     "param": "au bout de 6 tours"
+     "param": "à son tour 7"
     },
     {
      "id": "removes",
-     "param": "4 PA au bout de 6 tours"
+     "param": "4 PA à son tour 7"
     }
    ],
-   "detail": "Au bout de 6 tours, tout repart à zéro : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, lui compris, -4 PA 2 tours pour tes personnages. Le tuer avant : sinon il récupère tous ses PV.",
+   "detail": "Au début de son tour 7, tout repart à zéro : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, lui compris, -4 PA 2 tours pour tes personnages. Le tuer avant : sinon il récupère tous ses PV.",
    "mechanics": [
     "gen-wh-02-2909"
    ],
@@ -450,13 +450,17 @@
     {
      "id": "state",
      "param": "Résiste à l'élément subi"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés, à sa mort"
     }
    ],
    "detail": "Chaque coup subi lui donne 30 % de résistance dans son élément pendant 2 tours, cumulable sans limite. Statue de Miel retire tous les PA et PM d'un personnage pendant 3 tours. Désenvoûté, il perd 30 % de résistances 2 tours.",
    "deductions": [
     {
      "text": "Résiste à l'élément subi",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-viti-glourson.html"
@@ -476,7 +480,7 @@
      "param": "Dommages et soins autour de soi"
     }
    ],
-   "detail": "Progéniture tue sa cible au CaC et la remplace par un Givrefoux au hasard (Maho, Soryo, Yokaï, Yomi ou Kami). Quand un monstre meurt, elle et le Tengu Givrefoux gagnent 1000 Dommages pendant 1 tour, les autres monstres 1 PM.",
+   "detail": "Progéniture tue sa cible au CaC et la remplace par un Givrefoux au hasard (Maho, Soryo, Yokaï, Yomi ou Kami). Quand un monstre (pas une invocation) meurt, elle et le Tengu Givrefoux gagnent 1000 Dommages 1 tour, les autres monstres 1 PM.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-fuji-givrefoux.html"
   },
   "2971": {
@@ -537,7 +541,7 @@
    "deductions": [
     {
      "text": "s'il finit son tour collé à Glourdorak, l'état Invulnérable de Glourdorak est retiré",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-glourdorak.html"
@@ -609,7 +613,7 @@
      "param": "2 PM tout le combat"
     }
    ],
-   "detail": "Tes personnages perdent 2 PM tout le combat et tout le monde est Inébranlable. Un personnage qui échange de place perd 50 % de résistances pendant 2 tours. Va te faire cuire un œuf met en état Pesanteur.",
+   "detail": "Tes personnages perdent 2 PM tout le combat et tous sauf les invocations sont Inébranlables. Quand un de tes personnages échange de place, les monstres perdent 50 % de résistances 2 tours. Va te faire cuire un œuf met en état Pesanteur.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-culbutoeuf.html"
   },
   "3403": {
@@ -632,37 +636,26 @@
   "3413": {
    "tags": [
     {
-     "id": "one_shot",
-     "param": "Sentence, puis soin sous 2 tours"
-    },
-    {
      "id": "invulnerable",
-     "param": "sauf 1 tour si retrait PM tenté"
+     "param": "sauf tentative de retrait de PM"
     },
     {
-     "id": "reflect",
-     "param": "sorts, 1 tour, désenvoûtable"
-    },
-    {
-     "id": "steals",
-     "param": "4 PO"
+     "id": "one_shot",
+     "param": "soigné après Sentence"
     },
     {
      "id": "inflicts",
      "param": "Affaibli"
-    }
-   ],
-   "detail": "Sentence tue ceux qu'elle touche s'ils reçoivent un soin dans les 2 tours. Ne pas coller tes personnages : au début du tour de l'un d'eux, ceux en croix de 1 case autour de lui sont frappés. Renvoi : un coup d'arme n'est pas un sort.",
-   "mechanics": [
-    "gen-wh-02-3413"
-   ],
-   "deductions": [
-    {
-     "text": "Ne pas coller tes personnages : au début du tour de l'un d'eux, ceux en croix de 1 case autour de lui sont frappés",
-     "status": "validé"
     },
     {
-     "text": "un coup d'arme n'est pas un sort",
+     "id": "reflect",
+     "param": "sorts, lui et voisins, 1 tour"
+    }
+   ],
+   "detail": "Tenter de lui retirer des PM : l'état Invulnérable lui est retiré 1 tour et il gagne 63 PO 2 tours. Au début du tour d'un personnage, ses voisins en croix sont frappés. Un personnage touché par Sentence et soigné dans les 2 tours meurt.",
+   "deductions": [
+    {
+     "text": "Un personnage touché par Sentence et soigné dans les 2 tours meurt.",
      "status": "validé"
     }
    ],
@@ -826,32 +819,20 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf Petite Sœur sur un Rivet"
+     "param": "sauf Petite Sœur sur Rivet"
     },
     {
      "id": "moves",
      "param": "attire, repousse"
     },
     {
-     "id": "erodes",
-     "param": "50 % si dommages de poussée"
-    },
-    {
      "id": "glyphs",
-     "param": "Rivet : Grand Frère, Petite Sœur"
-    },
-    {
-     "id": "removes",
-     "param": "PM non esquivables"
-    },
-    {
-     "id": "dispels_you",
-     "param": "réduit la durée des effets"
+     "param": "Rivet"
     }
    ],
-   "detail": "Invulnérable. Il devient vulnérable 1 tour quand, au début de son tour, un personnage en état Petite Sœur est sur un glyphe Rivet. La Pesanteur lui rend l'état Invulnérable : ne pas le mettre en Pesanteur.",
+   "detail": "Les glyphes Rivet agissent sur tes personnages qui y finissent leur tour : état Indéplaçable, 200 soins, -200 Puissance, état Grand Frère ou Petite Sœur. Rupture repousse de 4 cases ceux collés à lui, ou retire 2 PM aux Indéplaçables.",
    "mechanics": [
-    "gen-wh-02-3533"
+    "gen-w-04-3533"
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-l-hyperscampe.html"
   },
@@ -874,7 +855,7 @@
    "deductions": [
     {
      "text": "échange avec le marqué",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-voldelor.html"
@@ -1001,7 +982,7 @@
    "deductions": [
     {
      "text": "Silencieux à 2 cases de lui",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-panteroz.html"
@@ -1074,26 +1055,25 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "s'il tacle, à son contact"
+     "param": "tout son CaC quand il tacle"
     },
     {
      "id": "no_summon",
-     "param": "tuées par Agression"
-    },
-    {
-     "id": "glyphs",
-     "param": "Glyphe téléporteur : échange"
-    },
-    {
-     "id": "removes",
-     "param": "PM non esquivables"
+     "param": "toutes tuées (Agression)"
     },
     {
      "id": "inflicts",
-     "param": "x110 % de dommages, cumulable"
+     "param": "dommages subis x110 % cumulés"
+    },
+    {
+     "id": "moves_you",
+     "param": "échange via glyphes téléporteurs"
     }
    ],
-   "detail": "Quand il tacle un personnage, il tue tes personnages à son contact. Qui le déplace termine son tour. Un personnage qui entre dans son Glyphe téléporteur échange sa place avec lui : +400 Puissance pour les deux et fin du tour du personnage.",
+   "detail": "Quand il tacle, tes personnages collés à lui meurent. Le déplacer termine le tour de celui qui l'a déplacé. Agression tue toutes les invocations des joueurs. Superpuissance donne 400 Puissance et 4 PA à lui et aux autres monstres (1 tour).",
+   "mechanics": [
+    "gen-w-04-3851"
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-sicogne.html"
   },
   "4014": {
@@ -1221,15 +1201,15 @@
      "param": "Cocolune"
     },
     {
-     "id": "moves",
-     "param": "repousse de 10 ou 20 cases"
+     "id": "phase",
+     "param": "état Super Singe"
     },
     {
-     "id": "state",
-     "param": "Super Singe si Cocolune en vie"
+     "id": "moves",
+     "param": "repousse de 10 ou 20 cases"
     }
    ],
-   "detail": "Tant que la Cocolune vit, il est en état Super Singe : Uppercut magistral repousse de 20 cases, et Rayonnement lunaire lui fait cumuler 500 Puissance et 5000 Vitalité. Tuée, elle lui retire ces bonus ; il peut la réinvoquer au tour suivant.",
+   "detail": "Tant que la Cocolune vit, il est en état Super Singe et cumule Puissance et Vitalité. Tuer la Cocolune lui retire les bonus de Rayonnement lunaire ; il peut la réinvoquer dès le tour suivant.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-grand-kongoku.html"
   },
   "4041": {
@@ -1461,22 +1441,24 @@
    "tags": [
     {
      "id": "one_shot",
-     "param": "début ou fin de tour sur glyphe"
+     "param": "tour commencé ou fini sur glyphe"
+    },
+    {
+     "id": "moves_you",
+     "param": "attire dans son glyphe"
     },
     {
      "id": "glyphs",
-     "param": "mortel, invisible, rayon 2"
-    },
-    {
-     "id": "moves",
-     "param": "attire de 3 cases"
-    },
-    {
-     "id": "removes",
-     "param": "3 PM"
+     "param": "tue, cercle de 2 cases"
     }
    ],
-   "detail": "Son glyphe Savoir du Krosmonomicon (rayon 2), invisible et pas autour de lui, tue tes personnages qui y commencent ou y finissent leur tour. Le glyphe apparaît quand un piège est déclenché ; chaque piège déclenché lui donne 100 Puissance.",
+   "detail": "Au début de son tour, il attire de 3 cases tes personnages en ligne de vue et pose un glyphe invisible, pas autour de lui, qui tue ceux qui y commencent ou y finissent leur tour. Ses pièges font de même et lui donnent 100 Puissance.",
+   "deductions": [
+    {
+     "text": "attire dans son glyphe",
+     "status": "validé"
+    }
+   ],
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-buldalazred.html"
   },
   "4507": {
@@ -1583,6 +1565,10 @@
     {
      "id": "steals",
      "param": "caractéristiques et PA"
+    },
+    {
+     "id": "area_damage",
+     "param": "Roulé-bousé, ligne sans limite"
     }
    ],
    "detail": "Frappé, il prend l'état Bousier ; au début de son tour suivant, l'état Invulnérable lui est retiré 3 tours, il prend l'état Scarabouse et invoque une Boule Puante. En Scarabouse, tes personnages à 6 cases ou plus perdent 3 PA et 6 PO.",
@@ -1737,8 +1723,8 @@
      "param": "75 %"
     },
     {
-     "id": "phase",
-     "param": "sous 50 % PV : 3 Images Miroir"
+     "id": "summons",
+     "param": "3 Images Miroir sous 50 % PV"
     },
     {
      "id": "inflicts",
@@ -1747,17 +1733,9 @@
     {
      "id": "moves",
      "param": "repousse"
-    },
-    {
-     "id": "removes",
-     "param": "PM"
-    },
-    {
-     "id": "dispels_you",
-     "param": "Paléolitige"
     }
    ],
-   "detail": "Sous 50 % de ses PV, il invoque 3 Images Miroir d'un coup, réinvoquées à leur mort. Au début de son tour, il tue les Images Miroir à son contact, repousse d'une case tout ce qui y est et se met en Pesanteur 1 tour avec tes personnages.",
+   "detail": "Au début de son tour, il met lui et tes personnages en état Pesanteur, repousse d'une case ceux collés à lui et tue les Images Miroir collées à lui. Sous 50 % de ses PV, il invoque 3 Images Miroir d'un coup, réinvoquées à leur mort.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-le-fantome-braideur.html"
   },
   "5073": {
@@ -1934,10 +1912,6 @@
   "8063": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "après un seuil, jusqu'à son tour"
-    },
-    {
      "id": "phase",
      "param": "à 70 % et 40 % PV"
     },
@@ -1946,18 +1920,19 @@
      "param": "repousse de 20 cases"
     },
     {
-     "id": "steals",
-     "param": "PM et Vitalité"
-    },
-    {
      "id": "state",
      "param": "Ganorage, un cumul par tour"
+    },
+    {
+     "id": "steals",
+     "param": "PM, Vitalité"
+    },
+    {
+     "id": "invulnerable",
+     "param": "après un seuil, jusqu'à son tour"
     }
    ],
-   "detail": "À 70 % et 40 % de ses PV, il change de saison (Naissance, Chasse, Repos, dans cet ordre) et ne peut plus être frappé jusqu'au début de son tour suivant. Au début de son tour, l'état Ganorage gagne un cumul et augmente ses dommages finaux.",
-   "mechanics": [
-    "gen-wh-02-8063"
-   ],
+   "detail": "À 70 % puis 40 % de ses PV, il passe à l'état suivant du cycle Naissance, Chasse, Repos, et change de sorts. À chacun de ses tours, il gagne un cumul de l'état Ganorage (plus de dommages finaux, PM, Tacle, Fuite), jusqu'à Ganorage Ultime.",
    "guide": "https://www.dofuspourlesnoobs.com/on-recherche-ganos.html"
   },
   "2922": {

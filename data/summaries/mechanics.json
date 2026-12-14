@@ -813,21 +813,6 @@
   ],
   "status": "draft"
  },
- "gen-92-226": {
-  "title": "Totems du Darkli Moon",
-  "gist": "Le Moon a 200 % de résistance dans chaque élément. Seuls les totems du Darkli Moon, amenés sur leur glyphe, la retirent, élément par élément.",
-  "points": [
-   "Le Moon invoque le Darkli Moon une seule fois. Le Darkli Moon a l'état Invulnérable tout le combat.",
-   "Le Darkli Moon invoque un totem par tour pendant 4 tours : Feu, Eau, Air et Terre, dans un ordre au hasard.",
-   "Le Darkli Moon pose un glyphe de la couleur de chaque totem.",
-   "Un totem sur son glyphe retire au Moon 200 % de résistance dans son élément, tant que ce totem est en vie.",
-   "Frappé dans son élément, un totem est attiré en ligne vers l'attaquant. Il a 100 % de résistance dans cet élément.",
-   "Tous les 5 tours, le Darkli Moon tue tous les totems et recommence, dans un nouvel ordre.",
-   "Frappé, le Darkli Moon échange sa place avec l'attaquant. Le Moon gagne alors 100 Puissance pour 1 tour, cumulable.",
-   "Aucun totem n'est Neutre : le Moon garde 200 % de résistance Neutre tout le combat."
-  ],
-  "status": "draft"
- },
  "gen-14-room": {
   "title": "États Bwork",
   "gist": "Chaque Bwork Élémental met à tes personnages l'état Bwork de son élément ; sur cet état, le sort de l'élément suivant ajoute un effet à la place.",
@@ -1110,62 +1095,6 @@
   ],
   "status": "draft"
  },
- "gen-122-6204": {
-  "title": "Shihan et Hanshi",
-  "gist": "Les deux boss partagent les dommages, résistent chacun à une forme de dommages et gagnent des PM sous des seuils de PV.",
-  "points": [
-   "Le Shihan (état Souffle du Wukin) résiste à 50 % aux dommages à distance ; le Hanshi (état Souffle du Wukang) à 50 % aux dommages en mêlée.",
-   "Les dommages subis par l'un sont partagés avec l'autre, dans les deux sens.",
-   "Sous 75 % puis sous 25 % de ses PV, le Shihan gagne 2 PM pendant 2 tours.",
-   "Sous 50 % puis sous 25 % de ses PV, le Hanshi gagne 4 PM et 20 % de dommages en mêlée pendant 2 tours.",
-   "Uniquement en Songes : à chaque seuil, les autres monstres reçoivent un bouclier de 100 % de leurs PV max pendant 3 tours (désenvoûtable).",
-   "Uniquement en Songes : à chaque seuil, le boss gagne aussi 2, 4, 6 ou 8 PA et PM et 20, 40, 60 ou 80 % de dommages finaux pendant 3 tours, selon un palier.",
-   "Frapper le Shihan en mêlée et le Hanshi à distance : chacun résiste à 50 % à l'autre forme de dommages."
-  ],
-  "status": "draft"
- },
- "gen-122-6212": {
-  "title": "Source des vents",
-  "gist": "Le Shihan, l'Ino-Naru ou le Kurookin qui frappe le personnage touché par Source des vents est soigné.",
-  "points": [
-   "Source des vents téléporte sa cible symétriquement par rapport au Hanshi et lui retire 1 PM pendant 2 tours.",
-   "Pendant 2 tours, le Shihan, l'Ino-Naru ou le Kurookin qui frappe ce personnage est soigné de 75 % des dommages qu'il lui inflige, à chaque coup."
-  ],
-  "status": "draft"
- },
- "gen-124-6249": {
-  "title": "Feux de Bengale et Extincteurs",
-  "gist": "Il tue toute l'équipe si aucun Feu de Bengale n'est éteint à la fin de son tour, et reste invulnérable tant qu'ils n'ont pas tous été éteints.",
-  "points": [
-   "Au début du combat, il invoque 8 Feux de Bengale et 4 Tonneaux anti-incendie, statiques et invulnérables. Lui et les autres monstres ont l'état Invulnérable.",
-   "À la fin de son tour, les Tonneaux posent des glyphes Extincteur au hasard parmi 10 cases fixes : 1 au 1er tour, 4 au plus ensuite. Ils partent si on y entre.",
-   "Un personnage sur un glyphe Extincteur prend l'état Extinction des feux : -3 PO, -20 Esquive PA et PM, dommages subis x120 %, soins reçus x130 %.",
-   "Un personnage en état Extinction des feux subit 21 à 25 dommages Feu au début de chacun de ses tours, et il est dévoilé s'il est invisible.",
-   "Un personnage en Extinction des feux qui entre dans le glyphe d'un Feu de Bengale l'éteint pour 8 tours. Il perd l'état, prend -10 % de résistances (4 tours).",
-   "Chaque Feu de Bengale éteint donne au Founoroshi +1 PO, +1 PM et +10 % de dommages finaux pendant 4 tours.",
-   "À la fin de son tour, si aucun Feu de Bengale n'est éteint, il tue toute l'équipe. Il épargne l'équipe à son premier tour.",
-   "Au début de son tour, quand tous les Feux de Bengale ont été éteints, l'état Invulnérable est retiré de lui et des autres monstres.",
-   "Sans l'état Invulnérable, il lance d'autres sorts (Fumée aveuglante, Fumée brûlante, Pétards volants) et chaque Feu éteint lui fait subir x110 % de dommages.",
-   "Sans l'état Invulnérable, au début de chacun de ses tours, tes personnages gagnent +15 % de dommages finaux pour tout le combat (jusqu'à 10 cumuls).",
-   "À la fin de son tour, il marque les personnages en croix de 1 case autour de lui. Ceux qui y sont encore au début de son tour suivant sont tués.",
-   "Garder un personnage en Extinction des feux loin des monstres jusqu'au Feu de Bengale : il subit x120 % de dommages."
-  ],
-  "status": "draft"
- },
- "gen-139-107": {
-  "title": "Colère d'Hell Mina",
-  "gist": "Chaque personnage a une Rage élémentaire : un sort de dommages de son élément évite ses dommages et cumule la Rage d'Hell Mina, jusqu'à lui ôter Invulnérable.",
-  "points": [
-   "Au début de chaque tour d'Hell Mina, chaque personnage (pas les invocations) reçoit au hasard l'état Rage Feu, Rage Eau, Rage Air ou Rage Terre pour 1 tour.",
-   "Si ce personnage lance un sort de dommages de cet élément pendant son tour, même dans le vide, son état Rage lui est retiré.",
-   "Sinon, à la fin de son tour, il subit des dommages de l'élément de son état Rage.",
-   "À chaque sort lancé ainsi, la Rage d'Hell Mina gagne un cumul (I, II, III, IV, V).",
-   "Au sort suivant le cumul V, Hell Mina passe en état Rage d'Hell Mina : les états Invulnérable et Lourd lui sont retirés.",
-   "Elle gagne alors 3 PM, 40 % de dommages finaux et 50 % de critique pour tout le combat.",
-   "Garder un sort de dommages de chaque élément : c'est le seul moyen d'éviter les dommages de fin de tour et de faire retirer l'état Invulnérable d'Hell Mina."
-  ],
-  "status": "draft"
- },
  "gen-28-1045": {
   "title": "Glyphes pair et impair",
   "gist": "L'élément des dommages que subit le Kimbo choisit les cases où le Disciple pose un glyphe qui tue tes personnages et ouvre les résistances des monstres.",
@@ -1194,22 +1123,6 @@
    "Sans l'état Invulnérable, il peut ressusciter le dernier monstre mort avec 10 % de ses PV, en état Zombi.",
    "Sans l'état Invulnérable, il peut lancer Scie licate : dommages Terre selon les PV qu'il a perdus, et il échange sa place avec sa cible.",
    "Au bout des 3 tours, l'état Invulnérable revient."
-  ],
-  "status": "draft"
- },
- "gen-86-3849": {
-  "title": "L'horloge de l'Auroraire",
-  "gist": "L'heure de l'Auroraire avance au début du tour de chaque personnage et règle les dégâts subis et infligés par les monstres.",
-  "points": [
-   "Au début du combat, il invoque l'Auroraire : statique, invulnérable et indéplaçable, dans l'état Douzième heure.",
-   "Au début du tour de chaque personnage (pas des invocations), l'heure avance d'une heure : Douzième, Première… Onzième, puis de nouveau Douzième.",
-   "À chaque heure, l'Auroraire se téléporte sur une case fixe de la carte et échange sa place avec qui s'y trouve.",
-   "Dégâts subis par les monstres, de la Douzième heure (puis Première…) à la Onzième : x40, x50, x60, x70, x80, x90, x100, x110, x120, x130, x140, x150 %.",
-   "Dommages finaux des monstres, dans le même ordre : -60, -50, -40, -30, -20, -10, +10, +20, +30, +40, +50, +60 %.",
-   "Frapper les monstres à la Dixième et la Onzième heure : ils y subissent x140 et x150 % des dégâts.",
-   "Frapper l'Auroraire téléporte l'attaquant en symétrie par rapport à elle.",
-   "Frappée une fois téléfraguée, l'Auroraire répercute sur les monstres 100 % des dommages initiaux qu'elle subit, et l'heure avance d'une heure de plus.",
-   "Éviter de déplacer XLII : déplacé, il prend l'état Feinte pour 1 tour et peut alors échanger sa place avec un autre monstre, à toute distance."
   ],
   "status": "draft"
  },
@@ -1305,42 +1218,6 @@
    "Mort en Sursis : la Reine des Voleurs échange de place avec sa cible, qui meurt 6 tours plus tard si rien ne lui retire ce sort.",
    "Aligner un personnage sous Mort en Sursis avec une Bonbombe désamorcée : son explosion lui retire le sort.",
    "À la mort de la Reine des Voleurs, tes personnages subissent 150 % des dommages jusqu'à la fin du combat."
-  ],
-  "status": "draft"
- },
- "gen-134-6478": {
-  "title": "Paliers de la Reine",
-  "gist": "À 75, 50 et 25 % PV, Reine Amirukam prend l'état Invulnérable 5 tours et se soigne à ses 4 tours suivants ; un de tes personnages invoque un Roi Imagami.",
-  "points": [
-   "Sous 75 %, 50 % puis 25 % de ses PV, elle prend les états Invulnérable et Enraciné pendant 5 tours et perd tous ses PA et PM.",
-   "Au début de chacun de ses tours, pendant 4 tours, elle se soigne d'une part de ses PV max : 10 % au premier palier, jusqu'à 30 % au troisième.",
-   "Un seul de tes personnages invoque un Roi Imagami dans ton camp : tu le joues à son tour.",
-   "Le Roi Imagami donne PA, dommages finaux, bouclier et soin à tes personnages.",
-   "Ses dommages Neutre fixes et son érosion touchent la Reine et les Imushin, Imetsu, Imafugo, Imiyama et Imorok.",
-   "Ses 5312 dommages fixes tuent d'un coup un Imushin, Imetsu, Imafugo, Imiyama ou Imorok (4500 PV).",
-   "Après 4 de ses tours, le palier prend fin : le Roi Imagami est tué et les effets du palier sur elle sont retirés.",
-   "Si le Roi Imagami meurt avant, même tué par son sort Extinction du Wukang, le palier prend fin tout de suite, Invulnérable compris.",
-   "À la fin du palier, les Imushin, Imetsu, Imafugo, Imiyama et Imorok restés dans l'étoile autour d'elle (3, puis 2, puis 1 case selon le palier) sont tués.",
-   "Chaque Rupture d'encre invoquée par ses runes lui donne +100 Puissance pendant 2 tours ; ces bonus se cumulent sans limite.",
-   "Quand elle meurt, le Roi Imagami meurt aussi."
-  ],
-  "status": "draft"
- },
- "gen-103-4744": {
-  "title": "Sceaux de la pyramide",
-  "gist": "Tal Kasha a l'état Invulnérable jusqu'à ce que les glyphes de trois monstres ressuscités différents lui donnent trois Sceaux.",
-  "points": [
-   "Tal Kasha commence le combat en état Invulnérable.",
-   "Quand un monstre meurt, Tal Kasha le ressuscite sur sa case, si elle est libre, à la fin du tour du combattant suivant, avec 50 % de ses PV, en état Zombi.",
-   "À la fin de son tour, elle ressuscite aussi le dernier monstre mort, avec 50 à 58 % de ses PV. Les invocations ne reviennent pas.",
-   "Un monstre ressuscité perd 1 PM pour tout le combat et passe son prochain tour.",
-   "Chaque monstre ressuscité pose un glyphe : si Tal Kasha y commence son tour, elle reçoit un Sceau, le glyphe disparaît et ce monstre n'en pose plus.",
-   "Il faut donc les glyphes de trois monstres différents : l'état Sceau 1/3, puis 2/3, puis 3/3.",
-   "Au troisième Sceau, l'état Invulnérable de Tal Kasha est retiré ; elle peut alors lancer Cheveux partir de là, qui la téléporte.",
-   "Si un personnage tente de lui retirer des PM, que le retrait soit esquivé ou non, elle échange sa place avec lui, une fois par tour.",
-   "Tenter de lui retirer des PM depuis le glyphe d'un monstre ressuscité la place dessus : si elle y commence son tour, elle reçoit un Sceau.",
-   "Elle fait lancer Filature à un autre monstre : il attire de 4 cases le personnage le plus proche en croix de 5 cases. Transe-Perse frappe celui à son contact.",
-   "Si Tal Kasha est achevée, les monstres en état Zombi meurent aussi."
   ],
   "status": "draft"
  },
@@ -1557,37 +1434,6 @@
   ],
   "status": "draft"
  },
- "gen-43-939": {
-  "title": "Terre, Neutre et soins",
-  "gist": "Les dommages Terre ou Neutre tuent les personnages sous Kackitu et soignent les monstres sous Kackisoigne ; soigné, un personnage sous Peste Noire est frappé.",
-  "points": [
-   "Kackitu marque pour 1 tour les personnages en croix de 1 case autour de lui.",
-   "Un personnage marqué par Kackitu qui subit des dommages Terre ou Neutre, de qui que ce soit, est tué.",
-   "Rafale, au CaC, frappe Air, Eau, Feu, Neutre et Terre : un personnage collé à lui et marqué par Kackitu en meurt.",
-   "Le Rat Li, le Rat Plapla, la Rate Iboisée et le Rat Sio infligent aussi des dommages Terre ou Neutre.",
-   "Kackisoigne (jusqu'à 3 fois par tour) marque d'autres monstres pour 3 tours : des dommages Terre ou Neutre sur un monstre marqué le soignent de 2001 à 2500 PV.",
-   "Kackisoigne est désenvoûtable : désenvoûter le monstre marqué retire ce soin.",
-   "Peste Noire (jusqu'à 2 fois par tour) marque un personnage pour 6 tours : soigné, il subit des dommages Air égaux à 50 % des PV actuels du Rat Noir.",
-   "Ne pas soigner un personnage sous Peste Noire : le coup vaut la moitié des PV actuels du Rat Noir et peut le tuer.",
-   "Radar du Rat Plapla lui donne +10 % de dommages finaux et -5 % de résistances ; Rapiat de la Rate Atinée le soigne."
-  ],
-  "status": "draft"
- },
- "gen-43-937": {
-  "title": "Rançon",
-  "gist": "Un état à trois cumuls, sur le Rat Sio et sur les personnages qu'il touche au CaC, qui explose en dommages Neutre au tour qui suit Rançon III.",
-  "points": [
-   "Au début de chacun de ses tours, le Rat Sio passe en Rançon I, puis II, puis III ; dans ces états, il a -10 % de résistances.",
-   "Au tour qui suit Rançon III, l'état est retiré et il inflige des dommages Neutre fixes en cercle de 2 cases autour de lui ; le cycle reprend.",
-   "Ratissage, en croix de 1 case autour de lui : dommages Neutre et -1 PM (2 tours) ; un personnage touché sans l'état Rançon prend l'état Rançon I.",
-   "Un personnage en état Rançon a -10 % de résistances ; au début de chacun de ses propres tours, il passe en Rançon II, puis III.",
-   "Au tour qui suit son Rançon III, l'état lui est retiré : dommages Neutre fixes à tes personnages en cercle de 2 cases autour de lui, puis l'explosion rebondit.",
-   "Les dommages de Ratissage et Rayonnage et le retrait de PO de Rapace baissent de Rançon I à Rançon III.",
-   "À la mort du Rat Sio, l'état Rançon est retiré de tous les personnages.",
-   "Éloigner un personnage en Rançon III de tes autres personnages : l'explosion touche ceux en cercle de 2 cases autour de lui."
-  ],
-  "status": "draft"
- },
  "gen-72-3476": {
   "title": "Les Marionnettes",
   "gist": "Le Maître des Pantins reste invulnérable tant qu'une de ses cinq Marionnettes est en vie.",
@@ -1757,35 +1603,6 @@
   ],
   "status": "draft"
  },
- "gen-131-6394": {
-  "title": "Kitsounebi et phase 2",
-  "gist": "Le Koumiho reste invulnérable tant que ses 2 Kitsounebi ne meurent pas entre deux de ses tours, puis il change de sorts.",
-  "points": [
-   "Au début du combat : état Invulnérable et phase 1 ; il invoque 2 Kitsounebi.",
-   "Quand un Kitsounebi meurt, seul le personnage qui l'a tué reçoit l'état Komihoz tu.",
-   "Au début de son tour, un seul Kitsounebi mort : 35 % des PV actuels en Air à chaque personnage en état Komihoz tu, qui le perd, puis il réinvoque ce Kitsounebi.",
-   "Tuer les 2 Kitsounebi entre deux tours du Koumiho : sinon le Kitsounebi mort revient et le personnage qui l'a tué est frappé.",
-   "Les 2 Kitsounebi morts avant son tour : l'état Invulnérable est retiré, il passe en phase 2 et gagne 20 % de dommages mêlée.",
-   "Phase 1 : Hoshi no tama soigne un monstre de 20 %, et de 10 % tout le monde à 2 cases de chaque Kitsounebi ; No raj retire 4 PM et 3 PO.",
-   "Phase 2 : il invoque au hasard un monstre du donjon (Kaonashi 40 %, Onigori 30 %, Madura, Bakazako ou Tsume-bozu 10 % chacun), invulnérable 1 tour.",
-   "Supāku : il invoque un Kitsounebi qui frappe en Air à 2 cases puis meurt ; le Koumiho se soigne de 50 % des dommages subis par les personnages touchés.",
-   "Kaiyo : en plus, 15 % des PV actuels de la cible en Terre, sauf si elle est en état Lueur d'Externam.",
-   "Retraite, sous 50 % de ses PV : invisible, +3 PM, état Pacifiste ; au tour suivant, soin de 15 %, bouclier de 30 % de ses PV max et +250 Puissance 2 tours."
-  ],
-  "status": "draft"
- },
- "gen-131-6393": {
-  "title": "Kimon",
-  "gist": "À la fin de chacun de ses tours, l'Onigori tire une des quatre directions Kimon, qui décide de ce qu'il fait au début de son tour suivant.",
-  "points": [
-   "Kimon - NE : il frappe tout le monde en ligne avec lui, gagne 3 PM et 25 % de dommages finaux.",
-   "Kimon - SE : bouclier à ses alliés en ligne avec lui, +200 Chance et +200 Force à tout le monde.",
-   "Kimon - SO : +2 PA et +2 PM aux personnages en ligne avec lui ; il subit 15 % de dommages en plus.",
-   "Kimon - NO : soin de 15 % à ses alliés en ligne avec lui, +200 Intelligence et +200 Chance à tout le monde.",
-   "Quand il gagne l'état Lueur d'Externam, il tire au hasard une nouvelle direction."
-  ],
-  "status": "draft"
- },
  "gen-131-room": {
   "title": "Lanterne des Spiritueurs",
   "gist": "Un sort de personnage facultatif dont la lueur (l'état Lueur d'Externam) affaiblit chaque monstre du donjon à sa façon.",
@@ -1795,7 +1612,7 @@
    "Tsume-bozu : chaque effet de la Lanterne lui retire 2 cumuls. Un personnage en état Lueur d'Externam ne lui donne pas de cumul.",
    "Tsume-bozu : Bozoeil ne soigne pas un monstre en état Lueur d'Externam.",
    "Bakaza kopi : il meurt dès qu'il gagne l'état Lueur d'Externam.",
-   "Kitsounebi : il perd son passif (glyphe, invisibilité) et 25 % de ses PV actuels.",
+   "Kitsounebi : il perd 25 % de ses PV actuels en Eau.",
    "Kaonashi : il n'est pas invisible en état Lueur d'Externam. Noroi ne touche pas un personnage dans cet état, Kaonashi no numa le frappe moins.",
    "Onigori : il tire au hasard une nouvelle direction Kimon.",
    "Koumiho : Kaiyo ne frappe pas de 15 % des PV actuels un personnage en état Lueur d'Externam ; gagné juste après Retraite, l'état en enlève les effets."
@@ -1939,25 +1756,6 @@
   ],
   "status": "draft"
  },
- "gen-163-8052": {
-  "title": "Zœuf'd",
-  "gist": "Le Supervizœuf est invulnérable jusqu'à ce que quatre Zœufs tués aient explosé sur lui ; il passe alors en phase 2.",
-  "points": [
-   "Chaque monstre du donjon a un état de saison : Naissance, Chasse ou Repos. Cet état fixe le délai d'éclosion des Zœufs et ce que fait leur explosion.",
-   "Balebz, Toubibz, Kamikabz et Quadrabz invoquent chacun un Zœuf statique (1700 PV).",
-   "Le Zœuf prend l'état Prêt à éclore ! à son 2e tour en Chasse, 3e en Naissance, 4e en Repos, ou dès que le Supervizœuf lui lance Bzovolution (dès son 2e tour).",
-   "Il éclot à l'état Bébé au tour de son invocateur, qu'il rejoint : -50 % PV, -10 % résistances et dommages finaux, bonus de saison 1 tour, puis malus cumulable.",
-   "Un Zœuf tué, ou dont l'invocateur meurt, explose sur toute sa zone : celui de Balebz échange de place avec le plus proche, les autres touchent autour d'eux.",
-   "Si le Supervizœuf est dans cette zone (s'il est le plus proche, pour le Zœuf de Balebz), il gagne un cumul de Zœuf'd (I à IV).",
-   "À l'état Zœuf'd IV, l'état Invulnérable lui est retiré pour tout le combat : c'est la phase 2.",
-   "Phase 2 : au début de son tour, il se téléporte au contact d'un personnage. Il gagne 10 % de dommages finaux et 20 % de Critique.",
-   "Phase 2 : l'état Pesanteur lui est retiré dès qu'il le reçoit. Il n'invoque plus de monstres. Tué, il frappe en Terre, Feu, Eau et Air tous ceux à 3 cases.",
-   "Phase 2 : Bzélan attire de 2 cases vers lui, Abzlation retire 1 PO, Carapabz lui donne un bouclier de plus et les monstres à l'état Bébé le rejoignent.",
-   "Phase 2 : Bzovolution se relance à chaque tour et réduit d'un tour la relance des sorts qui invoquent les Zœufs.",
-   "Phase 2 : Clonabz crée son double (-50 % PV, 4 PM, 1000 Tacle), qui explose 2 tours après en cercle de 3 cases ; tué, il fait subir 20 % de plus au boss 1 tour."
-  ],
-  "status": "draft"
- },
  "gen-135-6654": {
   "title": "Rituel de Kabahal",
   "gist": "Kabahal est invulnérable : seuls les Bras démoniaques le blessent, et tes personnages peuvent les contrôler.",
@@ -1974,25 +1772,6 @@
    "Les sorts de Kabahal mettent l'état Cible Bras Démoniaque : le Bras le plus proche de ce personnage le frappe ; Ratafia Putride l'attire jusqu'au Bras.",
    "Si 5 Bras démoniaques sont en jeu au début du tour de Kabahal, l'Incarnation du Ch'Tyx est invoquée : elle tue toute l'équipe à son tour.",
    "Tuer des Bras avant qu'ils soient 5 : sinon l'Incarnation du Ch'Tyx tue toute l'équipe. Se placer sur une rune : c'est ce qui donne le contrôle des Bras."
-  ],
-  "status": "draft"
- },
- "gen-108-5110": {
-  "title": "Contrat Indicible",
-  "gist": "Bethel Akarna est Invulnérable : tuer le Monolithe donne à tes personnages un Dagon Insoumis, seul à pouvoir le toucher. Il doit être achevé en état Nécronyx.",
-  "points": [
-   "Au début du combat, il invoque un Monolithe (Invulnérable à Distance) et un Dagon des Profondeurs (Invulnérable et Intaclable).",
-   "Une aura couvre 70 cases des bords de la carte : un personnage dedans est à 0 PM, en Pesanteur, et chaque coup qu'il y subit multiplie ses dommages subis x1,2.",
-   "Dès son 2e tour, au début de son tour, sauf en état Nécronyx, il repousse de 20 cases tes personnages et invocations à 6 cases ou moins (pas le Dagon Insoumis).",
-   "Quand il subit des dommages, tes personnages dans un carré de 1 case autour de lui en subissent 50 % en Feu, sauf s'il est en état Nécronyx.",
-   "Quand le Monolithe meurt, le Dagon des Profondeurs meurt aussi. Un personnage invoque alors un Dagon Insoumis, qu'il joue à son tour.",
-   "Le Souffle Chaud du Dagon Insoumis retire l'état Invulnérable de Bethel Akarna ; s'il vise sa case, il lui fait aussi des dommages Feu et lui retire 2 PA.",
-   "Quand le Dagon Insoumis meurt, Bethel Akarna réinvoque un Monolithe et un Dagon des Profondeurs. Quand il gagne l'état Nécronyx, il le perd 3 tours plus tard.",
-   "S'il meurt sans l'état Nécronyx, il tue tous tes personnages. Le mettre en état Nécronyx avant de l'achever : sinon l'équipe meurt.",
-   "Vindicte, sur lui ou un autre monstre, 2 tours : frappé, ce monstre avance d'1 case vers l'attaquant et tes personnages à 2 ou 3 cases de lui en subissent 20 %.",
-   "Vindicte : quand un personnage tente de retirer des PM à ce monstre, ceux à son contact perdent 2 PM ; des PA, ceux à 4 ou 5 cases de lui perdent 2 PA.",
-   "Offrande Monolithique (dès son 2e tour) : +300 Puissance aux monstres au contact du Monolithe, +200 aux autres ; tes personnages en perdent autant.",
-   "Étoile de Mer : il se téléporte à 3 cases ou moins et pose un glyphe de 53 cases : dommages Eau en début de tour dessus, -4 PA et -2 PM non esquivables dedans."
   ],
   "status": "draft"
  },
@@ -2264,59 +2043,6 @@
   ],
   "status": "draft"
  },
- "gen-109-5100": {
-  "title": "Cycle Solaire",
-  "gist": "Solar change d'état tous les 3 tours, avec ses sorts, ses glyphes et ses effets sur les monstres et tes personnages ; seul l'état Nadir le rend vulnérable.",
-  "points": [
-   "Il commence en état Aurore, passe en Zénith à son tour 4, en Crépuscule au 7, en Nadir au 10, et le cycle recommence tous les 12 tours.",
-   "Aurore, Zénith et Crépuscule le protègent de tous les dommages. En état Nadir, il peut être tué.",
-   "À chaque changement d'état, il remplace ses glyphes sur 52 cases fixes au bord : dégâts à qui y commence son tour, et une aura tant qu'on y reste.",
-   "Aurore : soigne les monstres au début de son tour, +1 PA à tes personnages. Glyphes Terre, aura -300 Puissance. Aube Saine : il avance de 5 cases vers sa cible.",
-   "Zénith : +200 Puissance aux monstres, +2 PA à tes personnages. Glyphes Feu, aura 20 % d'Érosion. Éruption Solaire : Feu et -6 PO à toute ton équipe.",
-   "Crépuscule : les monstres renvoient 20 % des dommages subis à qui les frappe ; -1 PA non esquivable à tes personnages. Glyphes Air, aura -2 PA.",
-   "Nadir : +2 PM aux monstres, -2 PA non esquivables à tes personnages. Glyphes Eau, aura -4 PO. Ses poisons blessent par PA ou PM utilisé.",
-   "En état Nécronyx, il passe à l'état suivant au début de son prochain tour, et l'état Nécronyx lui est retiré.",
-   "À partir de son 2e tour, à la fin de son tour, il repousse de 12 cases tes personnages à 7 cases ou plus de lui, sauf en état Nécronyx.",
-   "Au début de son tour, il ressuscite deux monstres morts, avec tous leurs PV, entre 3 et 5 cases de lui.",
-   "S'il meurt sans l'état Nécronyx, il tue tous tes personnages.",
-   "Lui mettre l'état Nécronyx en Nadir après son tour, et le tuer avant le suivant : à son tour, il passerait en Aurore, protégé des dommages."
-  ],
-  "status": "draft"
- },
- "gen-112-5664": {
-  "title": "Les quatre Pépites",
-  "gist": "Frappé dans un élément puis déplacé, le Croqueleur invulnérable invoque tour à tour quatre Pépites : chaque mort change son état, celle de la quatrième le tue.",
-  "points": [
-   "Il commence dans l'état Entier et reste invulnérable tout le combat.",
-   "Élément attendu : Feu dans l'état Entier, Air dans Enrobage Fondu, Eau dans Morceaux Soufflés, Terre dans Mousse Lavée.",
-   "Frappé dans cet élément, il prend pour 1 tour l'état Fondu, Soufflé, Lavé ou Brisé.",
-   "Poussé, attiré ou échangé de place pendant ce tour, il invoque une Pépite statique à exactement 2 cases de lui. Une seule Pépite à la fois.",
-   "À chaque Pépite invoquée, il gagne 1 PA et 1 PM, perd 20 Puissance et 25 % de ses PV max, pour tout le combat.",
-   "Pépite 1 invulnérable à distance, puis 70, 40 et 10 % de résistance à distance.",
-   "La Pépite a 25, 35, 45 puis 55 % des PV max du Croqueleur.",
-   "Sa mort le fait passer à l'état suivant : Entier, puis Enrobage Fondu, Morceaux Soufflés, Mousse Lavée.",
-   "Encore en vie après 1 tour (Pépite 1), 2 tours (Pépites 2 et 3) ou 3 tours (Pépite 4), la Pépite meurt : il perd le bonus de cette Pépite et garde son état.",
-   "Attraction gourmande : -20 Fuite (Entier), -50 % dommages mêlée (Enrobage Fondu) ; en Mousse Lavée, frappe et rend Indéplaçable tes personnages au contact.",
-   "Dans l'état Mousse Lavée, Total Impwâkt soigne la Pépite et Croustichoc donne un bouclier à la Pépite, une fois pour chaque cible touchée.",
-   "La mort de la quatrième Pépite tue le Croqueleur."
-  ],
-  "status": "draft"
- },
- "gen-133-6472": {
-  "title": "Paliers du Roi Imagami",
-  "gist": "À 75, 50 puis 25 % de ses PV, il ne joue plus et se soigne ; un de tes personnages invoque alors la Reine Amirukam, dont la mort abrège la phase.",
-  "points": [
-   "À 75, 50 puis 25 % de ses PV, il prend les états Invulnérable et Enraciné et perd tous ses PA et PM jusqu'à la fin de la phase.",
-   "Pendant 4 tours, au début de chacun de ses tours, il se soigne de 10 % de ses PV max au premier palier, jusqu'à 30 % au troisième.",
-   "Un de tes personnages invoque alors la Reine Amirukam : elle est dans ton camp et ce personnage la joue à son tour.",
-   "Expiration du Wukin (Reine Amirukam) inflige des dommages fixes aux monstres, sauf à Imushin, Imorok, Imiyama, Imetsu et Imafugo.",
-   "La phase s'arrête au bout de 4 tours, ou plus tôt quand la Reine Amirukam meurt (Extinction du Wukin la tue).",
-   "À la fin de la phase, les glyphes autour de lui sont dissipés et les créatures de papier à 3, 2 puis 1 case de lui (selon le palier) meurent.",
-   "La Reine Amirukam meurt à la fin de la phase, et quand le Roi Imagami meurt.",
-   "Tuer la Reine Amirukam avant la fin des 4 tours arrête plus tôt ses soins de chaque tour."
-  ],
-  "status": "draft"
- },
  "gen-70-3397": {
   "title": "Mélange Instable",
   "gist": "Nileza change les règles du combat selon ses PV, punit les coups à distance et réduit tour après tour la zone où l'on peut attaquer.",
@@ -2523,20 +2249,6 @@
   ],
   "status": "draft"
  },
- "gen-141-7219": {
-  "title": "Clochecuivre",
-  "gist": "Il met l'état Clochecuivre sur un personnage touché, puis échange de place avec lui et lui retire ses PM ; dès Nimpatience III, Nindécence tue au corps à corps.",
-  "points": [
-   "Au début de son tour, pour 1 tour : le premier coup qui touche tes personnages leur met l'état Clochecuivre (1 tour), à tous ceux touchés si c'est une zone.",
-   "Si Barbéryl Clochecuivre subit des dommages au corps à corps pendant ce tour, l'état Clochecuivre est retiré à tous.",
-   "Au début de son tour suivant, il échange de place avec chaque personnage dans l'état Clochecuivre, un par un ; chacun perd tous ses PM pour 1 tour.",
-   "Un personnage Indéplaçable, Enraciné, porté ou qui porte n'est pas échangé et garde ses PM.",
-   "Dès Nimpatience III, il peut lancer Nindécence, qui tue un personnage à 1 PO ; en Nimpatience V, il peut la lancer à chaque tour.",
-   "Ninvasion le fait avancer de 4 cases vers sa cible ; Ninfernal le téléporte, à partir de son 2e tour.",
-   "Chaque cumul de Nimpatience lui donne +20 % dommages finaux, pour tout le combat."
-  ],
-  "status": "draft"
- },
  "gen-38-1194": {
   "title": "Jouets cassés",
   "gist": "Il invoque des Poutch Ingball ; sa Parade des vieux jouets change chacun en Marionnette ou lui donne 2 PA. À 3 PA, un Poutch Ingball tue toute l'équipe.",
@@ -2664,33 +2376,6 @@
    "Au même moment, si Ali Grothor est à 2 cases de ce personnage, son état Invulnérable est retiré.",
    "Un soin reçu retire l'état Foudroyé.",
    "Sur un personnage Foudroyé : Ture frappe plus, Hida met en Pesanteur, Risation retire 15 % de résistances 2 tours."
-  ],
-  "status": "draft"
- },
- "gen-w-04-3373": {
-  "title": "Bienjouay Noube",
-  "gist": "Glourdorak est invulnérable ; le personnage qu'il vise avec Gloursofulgur peut lui retirer cet état.",
-  "points": [
-   "Gloursofulgur met le personnage visé en état Fonso Cacnoob pour 1 tour, puis Pacette Foinoube pour 2 tours.",
-   "Si ce personnage finit son tour collé à Glourdorak (croix de 1 case), l'état Invulnérable de Glourdorak est retiré pendant 1 tour.",
-   "Au début du tour suivant de ce personnage, Glourdorak redevient invulnérable.",
-   "Un personnage en état Pacette Foinoube ne peut plus être visé ainsi.",
-   "Au début de son tour 5, il tue toutes les invocations des joueurs.",
-   "À son tour 5, toute l'équipe est désenvoûtée."
-  ],
-  "status": "draft"
- },
- "gen-w-04-4507": {
-  "title": "Folie",
-  "gist": "Takotak fait monter l'état Folie de sa cible, cumul par cumul, jusqu'à la tuer.",
-  "points": [
-   "Chaque Takotak ajoute un cumul de l'état Folie à sa cible (Folie 1/10 au premier).",
-   "Dès Folie 4/10 : soins reçus x50 %.",
-   "Dès Folie 6/10 : dommages subis x125 %.",
-   "Un Takotak sur un personnage déjà en Folie 9/10 le tue.",
-   "Un tour sans nouveau Takotak retire un cumul.",
-   "Être frappé par un autre de tes personnages retire aussi un cumul.",
-   "Il gagne 1 PM à chaque tour ; Takotak frappe selon ses PM restants."
   ],
   "status": "draft"
  },
@@ -3139,127 +2824,6 @@
   ],
   "status": "draft"
  },
- "gen-z-05-2452": {
-  "title": "Coquilles",
-  "gist": "Dragobert invoque une Coquille au plus tous les 4 tours : elle renforce les monstres, puis se tue seule, ou explose si on la tue avant.",
-  "points": [
-   "Au début de son tour, s'il n'a pas l'état Coquille en vie, il invoque une Coquille au hasard ; elle lui donne cet état pour 4 tours.",
-   "Au début de chaque tour de la Coquille, tous les monstres reçoivent selon son type : un soin, des dommages finaux, des PM ou un bouclier.",
-   "La Coquille prend l'état Passe Khal 4, puis perd un cumul à chacun de ses tours ; à l'état Passe Khal 0, elle se tue sans exploser.",
-   "Tuée avant, elle explose sur tes personnages jusqu'à 8 cases : dommages et malus selon son type, plus longs plus son état Passe Khal est haut.",
-   "Si Dragobert meurt, sa Coquille meurt aussi et explose."
-  ],
-  "status": "draft"
- },
- "gen-z-05-4074": {
-  "title": "Rituel de sacrifice",
-  "gist": "Furye garde l'état Immunité 30 tours pendant que des invocations arrivent à heures fixes ; tes Globes doivent rester en vie.",
-  "points": [
-   "Au début du combat, une Invocation Ventrue arrive sur une de 5 cases fixes, et des glyphes sur 6 cases fixes tuent tout personnage ou invocation qui y reste.",
-   "Chaque joueur invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; un Globe meurt avec son joueur.",
-   "Quand un Globe meurt, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent.",
-   "Puis arrivent une Invocation Ventrue dans 2 tours, une Dévorante dans 4, une Piquante dans 10 et une Osseuse dans 20.",
-   "Exécution des Esprits tue un personnage au contact, 2 fois par tour.",
-   "Dans 30 tours, il se téléporte sur une de 5 cases fixes et donne +100 Puissance à tous les monstres ; à son tour 31, l'état Immunité lui est retiré."
-  ],
-  "status": "draft"
- },
- "gen-z-05-5394": {
-  "title": "Attributs de Crocoburio",
-  "gist": "À 75, 50 et 25 % de ses PV, Crocoburio perd une phase, son aura grandit et un Attribut invulnérable le rend invulnérable tant qu'il vit.",
-  "points": [
-   "Au début de son tour, une aura de 1 à 5 cases autour de lui : dommages Eau, Pesanteur et -2 PM, et +25 % de résistance à distance à tous ceux qui y sont.",
-   "Au début du tour de chacun de tes personnages, un Bourbier apparaît sous lui : y finir son tour inflige des dommages Eau et l'état Enraciné 2 tours.",
-   "Entre 75 et 50 % de ses PV : il invoque la Force de Crocoburio à 15 cases ou plus, gagne 4 PM et l'état Indéplaçable 1 tour.",
-   "Entre 50 et 25 % : la Puissance de Crocoburio, et +100 % de dommages finaux 1 tour. Sous 25 % : l'Esprit, 1000 Esquive PA et PM, Crocoryza sans ligne de vue.",
-   "À chaque seuil, ses glyphes et les Bourbiers disparaissent, et une Âme de Guerrier Crocodaille apparaît à 2 ou 3 cases de lui.",
-   "L'Attribut (Force, Puissance ou Esprit de Crocoburio) est invulnérable et le rend invulnérable tant qu'il vit.",
-   "Si l'Attribut finit son tour collé à lui, il est soigné de 25 % de ses PV max, reprend sa phase, +200 Puissance, perd l'état Invulnérable ; l'Attribut meurt.",
-   "Phase par phase : aura de 5, 8 puis 11 cases ; Fuite -50, -75, -100 ; soins reçus x75 %, x50 %, puis l'état Insoignable ; Érosion 10, 20, 30 %.",
-   "Sous 25 % de ses PV, sans l'état Esprit de Crocoburio : plus d'aura ni de Bourbier, et ses sorts n'ont plus leurs malus de Fuite, de soins ni d'Érosion.",
-   "Si l'Esprit de Crocoburio meurt après la fin de son premier tour, Crocoburio meurt aussi."
-  ],
-  "status": "draft"
- },
- "gen-z-05-5476": {
-  "title": "Glutins",
-  "gist": "Gronchon résiste à 200 % ; ses quatre Glutins font baisser, chacun dans son élément, la résistance de tout ce qui les touche.",
-  "points": [
-   "Au début du combat, il invoque quatre Glutins : colérique (Feu), acariâtre (Eau), morose (Air) et boudeur (Terre).",
-   "Chaque Glutin résiste à 100 % partout sauf dans son élément, à 0 %.",
-   "Au début de son propre tour, chaque Glutin retire 40 % de résistance dans son élément à tout ce qui l'entoure en croix de 1 case, pour tout le combat, en cumul.",
-   "Gronchon et tes personnages collés à un Glutin perdent cette résistance aussi.",
-   "Un Glutin qui meurt donne à Gronchon un état (Colérique, Acâriatre, Morose, Boudeur) avec lequel Ralliement Glutin le réinvoque.",
-   "Dès son tour 2, Vive Nowel met l'état Gelé (ni sort ni arme) 1 tour à tes personnages à 2 cases ou moins de lui, et à 7 cases ou plus.",
-   "Sur un personnage Gelé, Coup de Froid annule son tour, et les sorts des Glutins et Sabot Résonnant font des dommages Neutre ou Eau en plus."
-  ],
-  "status": "draft"
- },
- "gen-z-06-2819": {
-  "title": "Cadeaux de Nowel",
-  "gist": "Chaque coup qu'il subit renforce ses Cadeaux animés et retire des résistances à tes personnages proches d'eux ; un Cadeau qui meurt tue ceux collés à lui.",
-  "points": [
-   "Il invoque un Cadeau animé avec Lancer de Cadeau animé, une fois par tour.",
-   "Chaque coup qu'il subit donne 300 Vitalité et 300 Dommages pendant 7 tours à chaque Cadeau animé, et 600 Vitalité au Sapik (désenvoûtable).",
-   "Au même coup, tes personnages à 4 cases ou moins d'un Cadeau animé perdent 50 % de résistances et 30 Fuite pendant 1 tour.",
-   "Un Cadeau animé renvoie 100 dommages par coup et gagne 20 % de résistance pendant 2 tours dans chaque élément qui le frappe.",
-   "Frappé en Neutre, un Cadeau animé désenvoûte tes personnages en croix de 1 case autour de lui.",
-   "Un Cadeau animé qui meurt tue tes personnages en croix de 1 case autour de lui. Les Cadeaux animés meurent avec le Minotoboule de Nowel.",
-   "Écarter tes personnages des Cadeaux animés avant de tuer un Cadeau ou le Minotoboule : leur mort tue ceux collés à eux.",
-   "Chaleur Polaire (dès son tour 4, tous les 3 tours) le désenvoûte, le soigne et tue les invocations des deux camps en croix de 1 case autour de lui."
-  ],
-  "status": "draft"
- },
- "gen-z-06-4974": {
-  "title": "Phylactère et Pylônes",
-  "gist": "Hyrkul reste invulnérable jusqu'à ce que son Phylactère soit frappé ; les Pylônes frappent alors en ligne.",
-  "points": [
-   "Au début du combat, il invoque un Phylactère d'Hyrkul et 16 Pylônes sur des cases fixes : statiques, indéplaçables et invulnérables.",
-   "Un coup sur le Phylactère le tue ; l'état Invulnérable d'Hyrkul est retiré au début du tour suivant.",
-   "Chaque Pylône porte un état de direction (Haut, Droite, Bas ou Gauche) qui dépend de sa case.",
-   "Une fois le Phylactère frappé, des Pylônes prennent à chaque tour un compte à rebours (états Trois, Deux, Un), puis lancent Frappe d'Externam.",
-   "Frappe d'Externam : 1000 dommages fixes et -10 % de résistances pour tout le combat (cumulable) à tous sur 4 cases en ligne, monstres compris.",
-   "L'élément de Frappe d'Externam est tiré au hasard et dépend de la direction. Elle revient tous les 1, 2 ou 3 tours et dévoile les invisibles à 2 cases.",
-   "Un coup sur un Pylône attire de 3 cases (forcé) celui qui frappe ; sa Frappe d'Externam en cours est retirée et son compte repart du début.",
-   "Frapper un Pylône en état Un retire la Frappe d'Externam qu'il allait lancer au tour suivant."
-  ],
-  "status": "draft"
- },
- "gen-z-06-5388": {
-  "title": "Épreuve du Dragon Noir",
-  "gist": "Le Dofus Ébène décide du combat : un Crocoburio à son CaC tue Grougalorasalar, Grougalorasalar à son CaC tue toute l'équipe.",
-  "points": [
-   "Au début du combat, chaque personnage invoque un Crocoburio dans son camp ; tes personnages et Grougalorasalar sont téléportés sur des cases fixes.",
-   "Il invoque aussi 4 Totems, 4 Curseurs, le Dofus Ébène et des Piliers sur des cases fixes, en dispositions tirées au hasard.",
-   "Dès son tour 2, un glyphe est posé sous chaque personnage pour 1 tour : finir son tour dessus donne l'état Etat Y.",
-   "Les Piliers donnent aussi l'état Etat Y aux personnages autour d'eux : croix de 1 case, diagonales de 1, croix de 2 à 3, diagonales de 2 à 3, en boucle.",
-   "À son tour, selon qu'il a l'état Etat Y ou non en fin de tour, des téléportations déplacent Grougalorasalar ou tes personnages sur la frise.",
-   "À chacun de ses tours, il tue les Piliers et en invoque de nouveaux, tirés au hasard.",
-   "Les Curseurs fixent la relance d'Indécision, Reflet, Rejet et Attrait : 63 si le Dofus Ébène prend l'état Etat 0 stack, 0 s'il prend Etat 1-2-3-4 stack.",
-   "Un Crocoburio au CaC du Dofus Ébène lui donne l'état Etat 1-2-3-4 stack : Grougalorasalar meurt.",
-   "Grougalorasalar au CaC du Dofus Ébène lui donne l'état Etat 0 stack : toute l'équipe meurt."
-  ],
-  "status": "draft"
- },
- "gen-z-06-8252": {
-  "title": "Poissons Lanternes",
-  "gist": "Le Light Count de Willorque, réglé par les Poissons Lanternes allumés ou éteints, décide de ses dommages, de ses PM et de ses résistances.",
-  "points": [
-   "Il commence à l'état Light Count 40 %. Chaque Poisson Lanterne commence allumé (état Light ON) ou éteint (état Light OFF).",
-   "Écholok frappe sa cible en Feu puis bascule un Poisson Lanterne et jusqu'à 4 autres en ligne. C'est assez bascule les Poissons de la même façon.",
-   "Un Poisson qui s'allume monte le Light Count de 10 % ; un Poisson qui s'éteint le baisse de 10 %.",
-   "Un Poisson qui s'allume soigne de 20 % de leurs PV max les monstres à 3 cases ou moins de lui.",
-   "Un Poisson qui s'éteint retire 20 % de leurs PV actuels aux personnages à 3 cases ou moins de lui.",
-   "Sombre Chant frappe en Feu en cercle de 10 cases autour de lui ; ses dommages montent à chaque palier de 10 % perdu, de 100 % à 0 %.",
-   "C'est assez lui donne des PM pour 1 tour : 1 à 90 %, 2 à 80 %, et 1 de plus par palier perdu, jusqu'à 10 à 0 % (désenvoûtable).",
-   "À 30 % ou moins, C'est assez le rend aussi invisible 1 tour.",
-   "Chaque fois qu'il passe à 100 %, il perd 20 % de résistances pendant 1 tour, cumulable, désenvoûtable.",
-   "Sous 70 % de ses PV, une seule fois, tous les Poissons allumés s'éteignent : le Light Count baisse de 10 % par Poisson.",
-   "À sa mort, les Poissons Lanternes meurent.",
-   "Rester à plus de 3 cases des Poissons allumés quand Willorque peut les éteindre : en s'éteignant, ils retirent 20 % de PV actuels autour d'eux."
-  ],
-  "status": "draft"
- },
  "gen-216-room": {
   "title": "Formes et Syncrise",
   "gist": "Les Mandragons changent de forme ; deux monstres de même forme déclenchent une Syncrise, et l'état Invulnérable est retiré à celui dont la Syncrise touche.",
@@ -3276,23 +2840,6 @@
    "Un Mandragon qui commence son tour seul et avec l'état Invulnérable invoque un Mandragon de forme au hasard.",
    "Lui retirer PA, PM ou PO pour lui donner la forme d'un autre monstre : il lance alors une Syncrise, et si elle touche, l'état Invulnérable lui est retiré.",
    "En mode Aventure, les monstres ont le niveau du plus fort personnage ; toute Syncrise fait des dommages Terre en croix de 10 cases sans changer la forme."
-  ],
-  "status": "draft"
- },
- "gen-114-5806": {
-  "title": "Lunorbe et Anti-lune",
-  "gist": "La Lunorbe rend tous les monstres immunisés aux dommages ; seul un personnage dans son aura (état Anti-lune) peut les frapper.",
-  "points": [
-   "Au début du combat, il invoque la Lunorbe sur une case fixe. Tant qu'elle vit, elle et les monstres ont l'état Protégé d'Ixchélonia : immunisés aux dommages.",
-   "La Lunorbe pose une aura en ligne : un personnage qui s'y tient a l'état Anti-lune, et les monstres qui s'y tiennent sont soignés de 10 % de leurs PV max.",
-   "Un personnage en état Anti-lune qui frappe un monstre lui retire l'état Protégé d'Ixchélonia jusqu'à la fin de son tour ou jusqu'à la perte de l'état Anti-lune.",
-   "Le coup qui retire l'état ne fait pas de dégâts : le monstre est encore immunisé quand il le reçoit. Seuls les coups suivants le touchent.",
-   "Chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase de lune (voir Cycle lunaire).",
-   "La Lunorbe avance d'une phase par tour. Chaque fois qu'elle quitte Dernier croissant, tes personnages perdent 1 PA ou 1 PM au hasard, cumulé tout le combat.",
-   "Faisceau lunaire : en diagonale en croissant et en gibbeuse, en croix en quartier, les deux en Nouvelle et Pleine lune. Goutte lunaire : croix, cône, carré.",
-   "Carapace lunaire (2 tours, désenvoûtable) : il subit des dommages x75 %, et qui le frappe en état Cible lunaire revient à sa case précédente.",
-   "Sur un personnage en état Cible lunaire, Ricochet sacré retire 2 PA à chaque rebond et Goutte lunaire l'érode de 10 %.",
-   "À sa mort, Torkélonia tue celui qui l'a tué, sauf si Torkélonia est en Nouvelle lune ou en Pleine lune : le tuer dans l'une de ces deux phases."
   ],
   "status": "draft"
  },
@@ -3862,98 +3409,6 @@
   ],
   "status": "draft"
  },
- "gen-wh-02-2909": {
-  "title": "Remise à zéro",
-  "gist": "Six tours après le début du combat, tout revient à l'état de départ, ses PV compris.",
-  "points": [
-   "Il esquive les coups d'arme au corps à corps en reculant d'une case.",
-   "Poussé, il gagne 2 PM pour 1 tour ; une tentative de retrait de PM lui donne 2 PM pour 2 tours.",
-   "Une tentative de retrait de PA, esquivée ou non, lui donne 300 Dommages pendant 2 tours.",
-   "Courant d'air retire 3 PO et 20 Fuite à tes personnages autour de lui pendant 2 tours.",
-   "Vibration moléculaire échange sa place avec une invocation statique de tes personnages et la frappe en vol de vie.",
-   "S'il est en état Pacifiste, il peut lancer Amende : il perd l'état, désenvoûte tes personnages, les frappe tous en vol de vie et soigne ses alliés.",
-   "Au bout de 6 tours : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, -4 PA non esquivables 2 tours à tes personnages."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-3413": {
-  "title": "Tourment et Retour à l'envoyeur",
-  "gist": "Il est invulnérable, punit les soins et renvoie les sorts.",
-  "points": [
-   "Il est invulnérable tout le combat.",
-   "Une tentative de retrait de PM, esquivée ou non, retire l'état Invulnérable pendant 1 tour et lui donne 63 PO pendant 2 tours.",
-   "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de lui subissent des dommages d'un élément au hasard.",
-   "Sentence : un personnage touché qui reçoit un soin dans les 2 tours meurt.",
-   "Retour à l'envoyeur (dès le tour 2) : pendant 1 tour, lui et les monstres en croix de 1 case autour de la case visée renvoient tous les sorts, dès le premier.",
-   "Ce renvoi est désenvoûtable ; un coup d'arme n'est pas un sort.",
-   "Bondage met sa cible en état Affaibli et maximise ses effets aléatoires 2 tours."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-3533": {
-  "title": "Rivets",
-  "gist": "Un personnage en état Petite Sœur sur un glyphe Rivet le rend vulnérable 1 tour.",
-  "points": [
-   "Il est invulnérable tout le combat.",
-   "Riveteuse retire les effets de Rivet et Plasmide à tes personnages, puis pose un glyphe Rivet de 1 tour, de forme au hasard.",
-   "Le premier personnage qui finit son tour sur un Rivet met l'état Grand Frère à tous les autres ; le second met l'état Petite Sœur à ceux qui ont Grand Frère.",
-   "Si un de tes personnages meurt, toute l'équipe prend l'état Grand Frère pour tout le combat, puis l'état Petite Sœur à la mort suivante.",
-   "Le personnage sur le Rivet est aussi mis en état Indéplaçable 1 tour, soigné, dévoilé, et perd 200 Puissance pendant 2 tours.",
-   "Si, au début de son tour, un personnage en état Petite Sœur est sur un Rivet, l'état Invulnérable lui est retiré 1 tour.",
-   "La Pesanteur lui rend l'état Invulnérable : ne pas le mettre en Pesanteur.",
-   "Rupture repousse de 4 cases tes personnages à son contact, ou leur retire 2 PM non esquivables s'ils sont Indéplaçables.",
-   "Percussion attire sa cible de 3 cases et la repousse de 5 cases ; des dommages de poussée l'érodent alors de 50 % pendant 1 tour.",
-   "Forage le téléporte et réduit de 1 tour la durée de tous les effets de tes personnages en croix de 1 case autour de la case visée."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-3761": {
-  "title": "Feux des âmes perdues",
-  "gist": "Gein n'est vulnérable que par ses Feux des âmes perdues, avant que l'équipe meure au tour 11.",
-  "points": [
-   "À la fin du tour de chaque personnage, les invocations de tes personnages sont tuées et changées en Feu des âmes perdues.",
-   "Gein est invulnérable et reprend l'état Invulnérable au début de son tour.",
-   "Frapper un Feu quand Gein est à 2 cases ou moins de ce Feu le rend visible et vulnérable pendant le tour de ce personnage.",
-   "Quand l'état Invulnérable lui est retiré, il gagne 100 Puissance pour 1 tour.",
-   "Le frapper vulnérable érode de 10 % celui qui frappe, pendant 1 tour.",
-   "Frapper un Feu donne 5 PA pour 1 tour à celui qui frappe.",
-   "Substitution Funèbre attire de 3 cases tes personnages en croix de 4 cases vers la case visée ; si un Feu y est, Gein échange sa place avec lui.",
-   "Dès le tour 3, il peut lancer Éveil des âmes perdues : chaque Feu frappe tes personnages à 2 cases ou moins de lui.",
-   "Paralysie frappe à la fin du tour de sa cible pour chaque PA et PM qu'elle a utilisé.",
-   "Au tour 11, toute l'équipe meurt."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-5086": {
-  "title": "Baks et Voyage de Rohichi",
-  "gist": "Ses Baks frappent l'équipe et le soignent, et il se renforce à chaque tour de tes personnages.",
-  "points": [
-   "Il peut invoquer un Bak par tour ; le Bak est statique, invulnérable à distance, avec un bouclier.",
-   "Au début de son tour, chaque Bak attire d'une case tes personnages en ligne avec lui.",
-   "Puis chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique 1 tour, et meurt.",
-   "Au début de son tour, Voyage de Rohichi le rend invisible et Enraciné 1 tour, réduit ses dommages subis et retire 6 PO à tes personnages à 2 cases ou moins.",
-   "À la fin du tour de chacun de tes personnages, il gagne 10 % de Vitalité, de l'Esquive PA et PM, des dommages et de la portée, tout le combat.",
-   "Quand il lance Rage Avide, il gagne 2 tours 400 Puissance, 3 PM, un bouclier, les états Intaclable, Lourd, Inébranlable, Pesanteur, et perd Voyage de Rohichi.",
-   "Il peut alors lancer Rage Foudroyante (vol de vie, -4 PM) au lieu d'Air Électrifiant."
-  ],
-  "status": "draft"
- },
- "gen-wh-02-8063": {
-  "title": "Saisons et Ganorage",
-  "gist": "Ses sorts suivent sa saison, qui change à 70 % et 40 % de ses PV, et ses dommages montent à chaque tour.",
-  "points": [
-   "Il commence dans la saison du combat ; à 70 % puis 40 % de ses PV, Naissance passe à Chasse, Chasse à Repos, Repos à Naissance.",
-   "Quand il passe un seuil de PV, il ne peut plus être frappé jusqu'au début de son tour suivant.",
-   "Au début de son tour, il repousse de 20 cases un de tes personnages en ligne et en ligne de vue avec lui.",
-   "Au début de son tour, l'état Ganorage gagne un cumul (1 à 9), puis devient Ganorage Ultime.",
-   "Dommages finaux du tour selon le cumul : Ganorage 1 à 4 : +5, +10, +20, +30 % ; Ganorage 7 : +70 % ; Ultime : +150 %.",
-   "Naissance : Matatak frappe selon ses PV manquants et attire ; Sanglinglin lui donne un bouclier et 100 Puissance ; Sabotage vole 1 PM tout le combat.",
-   "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
-   "Chasse : Taure Ture frappe à nouveau sa cible chaque fois qu'elle est déplacée.",
-   "Repos : Rugibier le soigne et lui donne 10 % Critique ; Groincision retire 50 Dommages Critiques à ceux touchés et les lui donne."
-  ],
-  "status": "draft"
- },
  "gen-210-8394": {
   "title": "Amalgâme de l'Amertume",
   "gist": "En visant une Ombrâme, l'Amertume prend l'état Amalgâme, qui renforce ses sorts, puis le consomme pour invoquer une nouvelle Ombrâme.",
@@ -4024,25 +3479,6 @@
    "2 tours plus tard, il repasse dans le camp des monstres et se téléporte à côté du Roi Nidas.",
    "Mon précieux (dès le tour 3, au plus tous les 2 tours, sans ligne de vue) : le Roi Nidas peut échanger de place avec le Boubourse.",
    "Mettre le Boubourse à 0 PV avant son tour prive le Roi Nidas de ses bonus pendant 2 tours."
-  ],
-  "status": "draft"
- },
- "gen-208-8427": {
-  "title": "Cycle de Zuhul",
-  "gist": "Zuhul lance cinq sorts scriptés dans l'ordre, chacun sur des cases marquées un tour à l'avance, et reste invulnérable tant que le Dard d'Ivoire vit.",
-  "points": [
-   "Au début du combat et de chaque cycle, Matrice Turquoise met le personnage qui a le moins de PV en état Encoquillé : il ne joue plus et subit 10 % des dommages.",
-   "Un personnage dans l'état Encoquillé est libéré quand tes autres personnages l'ont frappé 5 fois ; sinon il est tué au début du tour suivant de Zuhul.",
-   "À la fin de chacun de ses tours, Zuhul marque des cases ; à son tour suivant, ceux qui y sont subissent le sort : Pourpre, Émeraude, Ocre, puis Ébène.",
-   "Éruption Pourpre : dommages Feu et l'état Brûlure Pourpre, qui augmente les dommages de Calcination.",
-   "Ouragan Émeraude : dommages Air et repousse de 10 cases ceux qui sont sur les cases marquées. Geyser Ocre : dommages Terre sur les cases marquées.",
-   "Rupture Ébène tue ceux qui sont sur les cases marquées, désactive ces cases, tue les Morceaux de dard et invoque deux Vestiges Ébène.",
-   "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui s'y trouve, y commence ou y finit son tour ; pas de Vortex.",
-   "Le Dard d'Ivoire mort, Zuhul perd l'état Invulnérable jusqu'à Rupture Ébène, qui le lui rend ; le Dard, s'il vit, y est Invulnérable et ne joue plus.",
-   "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes, son état Invulnérable et le seuil à 20 % des PV de Zuhul sont retirés ; le cycle reprend.",
-   "Typhon : 2 personnages au hasard prennent Bourrasque Émeraude ; au tour suivant de Zuhul, ceux à 3 cases ou moins de chacun subissent des dommages Air.",
-   "Vortex : poison sur les 3 personnages qui ont le plus de Fuite ; il repousse de 4 cases ceux à moins de 15 PO et attire de 4 cases ceux à 15 PO ou plus.",
-   "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
   ],
   "status": "draft"
  },
@@ -4501,6 +3937,623 @@
    "La Bécooptation du Tofuzmo donne 2 PM à un autre monstre.",
    "Tous les 8 tours, la Galliformation Royale du Tofu Royal rend tous les monstres Intaclables pendant 1 tour.",
    "Le Tofu Royal a sa propre version : il est invulnérable, et l'état Invulnérable lui est retiré 2 tours s'il finit son tour sans utiliser de PM (voir sa fiche)."
+  ],
+  "status": "draft"
+ },
+ "gen-141-7219": {
+  "title": "Clochecuivre",
+  "gist": "Il met l'état Clochecuivre sur un personnage touché, puis échange de place avec lui et lui retire ses PM ; dès Nimpatience III, Nindécence tue au corps à corps.",
+  "points": [
+   "Au début de son tour, pour 1 tour : le premier coup qui touche tes personnages leur met l'état Clochecuivre (1 tour), à tous ceux touchés si c'est une zone.",
+   "Si Barbéryl Clochecuivre subit des dommages au corps à corps pendant ce tour, l'état Clochecuivre est retiré à tous.",
+   "Au début de son tour suivant, il échange de place avec chaque personnage dans l'état Clochecuivre, un par un ; chacun perd tous ses PM pour 1 tour.",
+   "Un personnage Indéplaçable, Enraciné, porté ou qui porte n'est pas échangé et garde ses PM.",
+   "Dès Nimpatience III, il peut lancer Nindécence, qui tue un personnage à 1 PO ; en Nimpatience V, il peut la lancer à chaque tour.",
+   "Ninvasion le fait avancer de 4 cases vers sa cible ; Ninfernal le téléporte, à partir de son 2e tour.",
+   "Chaque cumul de Nimpatience lui donne +20 % dommages finaux, pour tout le combat."
+  ],
+  "status": "draft"
+ },
+ "gen-134-6478": {
+  "title": "Paliers de la Reine",
+  "gist": "À 75, 50 et 25 % PV, Reine Amirukam prend l'état Invulnérable 5 tours et se soigne à ses 4 tours suivants ; un de tes personnages invoque un Roi Imagami.",
+  "points": [
+   "Sous 75 %, 50 % puis 25 % de ses PV, elle prend les états Invulnérable et Enraciné pendant 5 tours et perd tous ses PA et PM.",
+   "Au début de chacun de ses tours, pendant 4 tours, elle se soigne de 10 %, 20 % puis 30 % de ses PV max selon le palier.",
+   "Un seul de tes personnages invoque un Roi Imagami dans ton camp : tu le joues à son tour.",
+   "Le Roi Imagami donne PA, dommages finaux, bouclier et soin à tes personnages.",
+   "Ses dommages Neutre fixes et son érosion touchent la Reine et les Imushin, Imetsu, Imafugo, Imiyama et Imorok.",
+   "Ses 5312 dommages fixes tuent d'un coup un Imushin, Imetsu, Imafugo, Imiyama ou Imorok (4500 PV).",
+   "Après 4 de ses tours, le palier prend fin : le Roi Imagami est tué et les effets du palier sur elle sont retirés.",
+   "Si le Roi Imagami meurt avant, même tué par son sort Extinction du Wukang, le palier prend fin tout de suite, Invulnérable compris.",
+   "À la fin du palier, les Imushin, Imetsu, Imafugo, Imiyama et Imorok restés dans l'étoile autour d'elle (3, puis 2, puis 1 case selon le palier) sont tués.",
+   "Chaque Rupture d'encre invoquée par ses runes lui donne +100 Puissance pendant 2 tours ; ces bonus se cumulent sans limite.",
+   "Quand elle meurt, le Roi Imagami meurt aussi."
+  ],
+  "status": "draft"
+ },
+ "gen-133-6472": {
+  "title": "Paliers du Roi Imagami",
+  "gist": "À 75, 50 puis 25 % de ses PV, il ne joue plus et se soigne ; un de tes personnages invoque alors la Reine Amirukam, dont la mort abrège la phase.",
+  "points": [
+   "À 75, 50 puis 25 % de ses PV, il prend les états Invulnérable et Enraciné et perd tous ses PA et PM jusqu'à la fin de la phase.",
+   "Pendant 4 tours, au début de chacun de ses tours, il se soigne de 10 % de ses PV max au premier palier, jusqu'à 30 % au troisième.",
+   "Un de tes personnages invoque alors la Reine Amirukam : elle est dans ton camp et ce personnage la joue à son tour.",
+   "Expiration du Wukin (Reine Amirukam) inflige des dommages fixes aux monstres, sauf à Imushin, Imorok, Imiyama, Imetsu et Imafugo.",
+   "La phase s'arrête au bout de 4 tours, ou plus tôt quand la Reine Amirukam meurt (Extinction du Wukin la tue).",
+   "À la fin de la phase, les glyphes autour de lui sont dissipés et les créatures de papier à 3, 2 puis 1 case de lui (selon le palier) meurent.",
+   "La Reine Amirukam meurt à la fin de la phase, et quand le Roi Imagami meurt.",
+   "Tuer la Reine Amirukam avant la fin des 4 tours arrête plus tôt ses soins de chaque tour."
+  ],
+  "status": "draft"
+ },
+ "gen-124-6249": {
+  "title": "Feux de Bengale et Extincteurs",
+  "gist": "Il tue toute l'équipe si aucun Feu de Bengale n'est éteint à la fin de son tour, et reste invulnérable tant qu'ils n'ont pas tous été éteints.",
+  "points": [
+   "Au début du combat, il invoque 8 Feux de Bengale et 4 Tonneaux anti-incendie, statiques et invulnérables. Lui et les autres monstres ont l'état Invulnérable.",
+   "À la fin de son tour, les Tonneaux posent des glyphes Extincteur au hasard parmi 10 cases fixes : 1 au 1er tour, 4 au plus ensuite. Ils partent si on y entre.",
+   "Un personnage sur un glyphe Extincteur prend l'état Extinction des feux : -3 PO, -20 Esquive PA et PM, dommages subis x120 %, soins reçus x130 %.",
+   "Un personnage en état Extinction des feux subit 21 à 25 dommages Feu au début de chacun de ses tours, et il est dévoilé s'il est invisible.",
+   "Un personnage en Extinction des feux qui entre dans le glyphe d'un Feu de Bengale l'éteint pour 8 tours. Il perd l'état, prend -10 % de résistances (4 tours).",
+   "Chaque Feu de Bengale éteint donne au Founoroshi +1 PO, +1 PM et +10 % de dommages finaux pendant 4 tours.",
+   "À la fin de son tour, si aucun Feu de Bengale n'est éteint, il tue toute l'équipe. Il épargne l'équipe à son premier tour.",
+   "Au début de son tour, quand tous les Feux de Bengale ont été éteints, l'état Invulnérable est retiré de lui et des autres monstres.",
+   "Sans l'état Invulnérable, il lance d'autres sorts (Fumée aveuglante, Fumée brûlante, Pétards volants) et chaque Feu éteint lui fait subir x110 % de dommages.",
+   "Sans l'état Invulnérable, au début de chacun de ses tours, tes personnages gagnent +15 % de dommages finaux pour tout le combat (jusqu'à 10 cumuls).",
+   "À la fin de son tour, il marque les personnages en croix de 1 case autour de lui. Ceux qui y sont encore au début de son tour suivant sont tués.",
+   "Garder un personnage en Extinction des feux loin des monstres jusqu'au Feu de Bengale : il subit x120 % de dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-86-3849": {
+  "title": "L'horloge de l'Auroraire",
+  "gist": "L'heure de l'Auroraire avance au début du tour de chaque personnage et règle les dégâts subis et infligés par les monstres.",
+  "points": [
+   "Au début du combat, il invoque l'Auroraire : statique, invulnérable et indéplaçable, dans l'état Douzième heure.",
+   "Au début du tour de chaque personnage (pas des invocations), l'heure avance d'une heure : Douzième, Première… Onzième, puis de nouveau Douzième.",
+   "À chaque heure, l'Auroraire se téléporte sur une case fixe de la carte et échange sa place avec qui s'y trouve.",
+   "Dégâts subis par les monstres, de la Douzième heure (puis Première…) à la Onzième : x40, x50, x60, x70, x80, x90, x100, x110, x120, x130, x140, x150 %.",
+   "Dommages finaux des monstres, dans le même ordre : -60, -50, -40, -30, -20, -10, +10, +20, +30, +40, +50, +60 %.",
+   "Frapper les monstres à la Dixième et la Onzième heure : ils y subissent x140 et x150 % des dégâts.",
+   "Frapper l'Auroraire téléporte l'attaquant en symétrie par rapport à elle.",
+   "Frappée une fois téléfraguée, l'Auroraire répercute sur les monstres 100 % des dommages initiaux qu'elle subit, et l'heure avance d'une heure de plus.",
+   "Éviter de déplacer XLII : déplacé, il prend l'état Feinte pour 1 tour et peut alors échanger sa place avec un autre monstre, à toute distance."
+  ],
+  "status": "draft"
+ },
+ "gen-131-6394": {
+  "title": "Kitsounebi et phase 2",
+  "gist": "Le Koumiho reste invulnérable tant que ses 2 Kitsounebi ne meurent pas entre deux de ses tours, puis il change de sorts.",
+  "points": [
+   "Au début du combat : état Invulnérable et phase 1 ; il invoque 2 Kitsounebi.",
+   "Quand un Kitsounebi meurt, seul le personnage qui l'a tué reçoit l'état Komihoz tu.",
+   "Au début de son tour, un seul Kitsounebi mort : 35 % des PV actuels en Air à chaque personnage en état Komihoz tu, qui le perd, puis il réinvoque ce Kitsounebi.",
+   "Tuer les 2 Kitsounebi entre deux tours du Koumiho : sinon le Kitsounebi mort revient et le personnage qui l'a tué est frappé.",
+   "Les 2 Kitsounebi morts avant son tour : l'état Invulnérable est retiré, il passe en phase 2 et gagne 20 % de dommages mêlée.",
+   "Phase 1 : Hoshi no tama soigne un monstre de 20 %, et de 10 % tout le monde à 2 cases de chaque Kitsounebi ; No raj retire 4 PM et 3 PO.",
+   "Phase 2 : il invoque au hasard un monstre du donjon (Kaonashi 40 %, Onigori 30 %, Madura, Bakazako ou Tsume-bozu 10 % chacun), invulnérable 1 tour.",
+   "Supāku : il invoque un Kitsounebi qui frappe en Air à 2 cases puis meurt ; le Koumiho se soigne de 50 % des dommages subis par les personnages touchés.",
+   "Kaiyo : en plus, 15 % des PV actuels de la cible en Terre, sauf si elle est en état Lueur d'Externam.",
+   "Retraite, sous 50 % de ses PV : invisible, +3 PM, état Pacifiste ; au tour suivant, soin de 15 %, bouclier de 30 % de ses PV max et +250 Puissance 2 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-131-6393": {
+  "title": "Kimon",
+  "gist": "À la fin de chacun de ses tours, l'Onigori tire une des quatre directions Kimon, qui décide de ce qu'il fait au début de son tour suivant.",
+  "points": [
+   "Kimon - NE : il frappe tout le monde en ligne avec lui, gagne 3 PM et 25 % de dommages finaux.",
+   "Kimon - SE : bouclier à ses alliés en ligne avec lui, +200 Chance et +200 Force à tout le monde.",
+   "Kimon - SO : +2 PA et +2 PM aux personnages en ligne avec lui ; il subit 15 % de dommages en plus.",
+   "Kimon - NO : soin de 15 % à ses alliés en ligne avec lui, +200 Intelligence et +200 Chance à tout le monde.",
+   "Quand il gagne l'état Lueur d'Externam, il tire au hasard une nouvelle direction."
+  ],
+  "status": "draft"
+ },
+ "gen-163-8052": {
+  "title": "Zœuf'd",
+  "gist": "Le Supervizœuf est invulnérable jusqu'à ce que quatre Zœufs tués aient explosé sur lui ; il passe alors en phase 2.",
+  "points": [
+   "Chaque monstre du donjon a un état de saison : Naissance, Chasse ou Repos. Cet état fixe le délai d'éclosion des Zœufs et ce que fait leur explosion.",
+   "Balebz, Toubibz, Kamikabz et Quadrabz invoquent chacun un Zœuf statique (1700 PV).",
+   "Le Zœuf prend l'état Prêt à éclore ! à son 2e tour en Chasse, 3e en Naissance, 4e en Repos, ou dès que le Supervizœuf lui lance Bzovolution (dès son 2e tour).",
+   "Il éclot à l'état Bébé au tour de son invocateur, qu'il rejoint : -50 % PV, -10 % résistances et dommages finaux, bonus de saison 1 tour, puis malus cumulable.",
+   "Un Zœuf tué, ou dont l'invocateur meurt, explose sur toute sa zone : celui de Balebz échange de place avec le plus proche, les autres touchent autour d'eux.",
+   "Si le Supervizœuf est dans cette zone (s'il est le plus proche, pour le Zœuf de Balebz), il gagne un cumul de Zœuf'd (I à IV).",
+   "À l'état Zœuf'd IV, l'état Invulnérable lui est retiré pour tout le combat : c'est la phase 2.",
+   "Phase 2 : au début de son tour, il se téléporte au contact d'un personnage. Il gagne 10 % de dommages finaux et 20 % de Critique.",
+   "Phase 2 : l'état Pesanteur lui est retiré dès qu'il le reçoit. Il n'invoque plus de monstres. Tué, il frappe 4 fois tous ceux à 3 cases (Terre, Feu, Eau, Air).",
+   "Phase 2 : Bzélan attire de 2 cases vers lui, Abzlation retire 1 PO, Carapabz lui donne un bouclier de plus et les monstres à l'état Bébé le rejoignent.",
+   "Phase 2 : Bzovolution se relance à chaque tour et réduit d'un tour la relance des sorts qui invoquent les Zœufs.",
+   "Phase 2 : Clonabz crée son double (-50 % PV, 4 PM, 1000 Tacle), qui explose 2 tours après en cercle de 3 cases ; tué, il fait subir 20 % de plus au boss 1 tour."
+  ],
+  "status": "draft"
+ },
+ "gen-43-939": {
+  "title": "Terre, Neutre et soins",
+  "gist": "Les dommages Terre ou Neutre tuent les personnages sous Kackitu et soignent les monstres sous Kackisoigne ; soigné, un personnage sous Peste Noire est frappé.",
+  "points": [
+   "Kackitu marque pour 1 tour les personnages en croix de 1 case autour de lui.",
+   "Un personnage marqué par Kackitu qui subit des dommages Terre ou Neutre, de qui que ce soit, est tué.",
+   "Rafale, au CaC, frappe Air, Eau, Feu, Neutre et Terre : un personnage collé à lui et marqué par Kackitu en meurt.",
+   "Le Rat Li, le Rat Plapla, la Rate Iboisée et le Rat Sio infligent aussi des dommages Terre ou Neutre.",
+   "Kackisoigne (jusqu'à 3 fois par tour) marque d'autres monstres pour 3 tours : des dommages Terre ou Neutre sur un monstre marqué le soignent de 2001 à 2500 PV.",
+   "Kackisoigne est désenvoûtable : désenvoûter le monstre marqué retire ce soin.",
+   "Peste Noire (jusqu'à 2 fois par tour) marque un personnage pour 6 tours : soigné, il subit des dommages Air égaux à 50 % des PV actuels du Rat Noir.",
+   "Ne pas soigner un personnage sous Peste Noire : le coup vaut la moitié des PV actuels du Rat Noir et peut le tuer.",
+   "Radar du Rat Plapla lui donne +10 % de dommages finaux et -5 % de résistances ; Rapiat de la Rate Atinée le soigne."
+  ],
+  "status": "draft"
+ },
+ "gen-43-937": {
+  "title": "Rançon",
+  "gist": "Un état à trois cumuls, sur le Rat Sio et sur les personnages qu'il touche au CaC, qui explose en dommages Neutre au tour qui suit Rançon III.",
+  "points": [
+   "Au début de chacun de ses tours, le Rat Sio passe en Rançon I, puis II, puis III ; chaque cumul lui retire 10 % de résistances (-30 % en III).",
+   "Au tour qui suit Rançon III, l'état est retiré et il inflige des dommages Neutre fixes en cercle de 2 cases autour de lui ; le cycle reprend.",
+   "Ratissage, en croix de 1 case autour de lui : dommages Neutre et -1 PM (2 tours) ; un personnage touché sans l'état Rançon prend l'état Rançon I.",
+   "Chaque cumul de l'état Rançon retire 10 % de résistances à un personnage (-30 % en III) ; au début de ses propres tours, il passe en Rançon II, puis III.",
+   "Au tour qui suit son Rançon III, l'état lui est retiré : dommages Neutre fixes à tes personnages en cercle de 2 cases autour de lui, puis l'explosion rebondit.",
+   "Les dommages de Ratissage et Rayonnage et le retrait de PO de Rapace baissent de Rançon I à Rançon III.",
+   "À la mort du Rat Sio, l'état Rançon est retiré de tous les personnages.",
+   "Éloigner un personnage en Rançon III de tes autres personnages : l'explosion touche ceux en cercle de 2 cases autour de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-114-5806": {
+  "title": "Lunorbe et Anti-lune",
+  "gist": "La Lunorbe rend tous les monstres immunisés aux dommages ; seul un personnage dans son aura (état Anti-lune) peut les frapper.",
+  "points": [
+   "Au début du combat, il invoque la Lunorbe sur une case fixe. Tant qu'elle vit, elle et les monstres ont l'état Protégé d'Ixchélonia : immunisés aux dommages.",
+   "La Lunorbe pose une aura en ligne : un personnage qui s'y tient a l'état Anti-lune ; un monstre qui y commence son tour est soigné de 10 % de ses PV max.",
+   "Un personnage en état Anti-lune qui frappe un monstre lui retire l'état Protégé d'Ixchélonia jusqu'à la fin de son tour ou jusqu'à la perte de l'état Anti-lune.",
+   "Le coup qui retire l'état ne fait pas de dégâts : le monstre est encore immunisé quand il le reçoit. Seuls les coups suivants le touchent.",
+   "Chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase de lune (voir Cycle lunaire).",
+   "La Lunorbe avance d'une phase par tour. Chaque fois qu'elle quitte Dernier croissant, tes personnages perdent 1 PA ou 1 PM au hasard, cumulé tout le combat.",
+   "Faisceau lunaire : en diagonale en croissant et en gibbeuse, en croix en quartier, les deux en Nouvelle et Pleine lune. Goutte lunaire : croix, cône, carré.",
+   "Carapace lunaire (2 tours, désenvoûtable) : il subit des dommages x75 %, et qui le frappe en état Cible lunaire revient à sa case précédente.",
+   "Sur un personnage en état Cible lunaire, Ricochet sacré retire 2 PA à chaque rebond et Goutte lunaire l'érode de 10 %.",
+   "À sa mort, Torkélonia tue celui qui l'a tué, sauf si Torkélonia est en Nouvelle lune ou en Pleine lune : le tuer dans l'une de ces deux phases."
+  ],
+  "status": "draft"
+ },
+ "gen-92-226": {
+  "title": "Totems du Darkli Moon",
+  "gist": "Le Moon a 200 % de résistance dans chaque élément. Seuls les totems du Darkli Moon, amenés sur leur glyphe, la retirent, élément par élément.",
+  "points": [
+   "Le Moon invoque le Darkli Moon une seule fois. Le Darkli Moon a l'état Invulnérable tout le combat.",
+   "Le Darkli Moon invoque un totem par tour pendant 4 tours : Feu, Eau, Air et Terre, dans un ordre au hasard.",
+   "Le Darkli Moon pose un glyphe de la couleur de chaque totem.",
+   "Un totem sur son glyphe retire au Moon 200 % de résistance dans son élément, tant que ce totem est en vie.",
+   "Frappé dans son élément, un totem est attiré en ligne vers l'attaquant. Il a 100 % de résistance dans cet élément.",
+   "Tous les 5 tours, le Darkli Moon tue tous les totems et recommence, dans un nouvel ordre.",
+   "Frappé, le Darkli Moon échange sa place avec l'attaquant. Le Moon gagne alors 100 Puissance pour 1 tour, cumulable.",
+   "Aucun totem n'est Neutre : le Moon garde 200 % de résistance Neutre tout le combat."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-2909": {
+  "title": "Remise à zéro",
+  "gist": "Au début de son tour 7, tout revient à l'état de départ, ses PV compris.",
+  "points": [
+   "Il esquive les coups d'arme au corps à corps en reculant d'une case.",
+   "Poussé, il gagne 2 PM pour 1 tour ; une tentative de retrait de PM lui donne 2 PM pour 2 tours.",
+   "Une tentative de retrait de PA, esquivée ou non, lui donne 300 Dommages pendant 2 tours.",
+   "Courant d'air retire 3 PO et 20 Fuite à tes personnages autour de lui pendant 2 tours.",
+   "Vibration moléculaire échange sa place avec une invocation statique de tes personnages et la frappe en vol de vie.",
+   "S'il est en état Pacifiste, il peut lancer Amende : il perd l'état, désenvoûte tes personnages, les frappe tous en vol de vie et soigne ses alliés.",
+   "Au début de son tour 7 : invocations tuées, retour aux cases de départ, désenvoûtement, soin complet de tous, -4 PA non esquivables 2 tours à tes personnages."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-3413": {
+  "title": "Tourment et Retour à l'envoyeur",
+  "gist": "Il est invulnérable, punit les soins et renvoie les sorts.",
+  "points": [
+   "Il est invulnérable tout le combat.",
+   "Une tentative de retrait de PM, esquivée ou non, retire l'état Invulnérable pendant 1 tour et lui donne 63 PO pendant 2 tours.",
+   "Au début du tour de chacun de tes personnages, ceux en croix de 1 case autour de lui subissent des dommages d'un élément au hasard.",
+   "Sentence : un personnage touché qui reçoit un soin dans les 2 tours meurt.",
+   "Retour à l'envoyeur (dès le tour 2) : pendant 1 tour, lui et les monstres en croix de 1 case autour de la case visée renvoient tous les sorts, dès le premier.",
+   "Ce renvoi est désenvoûtable ; un coup d'arme n'est pas un sort.",
+   "Bondage met sa cible en état Affaibli et maximise ses effets aléatoires 2 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-3533": {
+  "title": "Rivets",
+  "gist": "Un personnage en état Petite Sœur sur un glyphe Rivet le rend vulnérable 1 tour.",
+  "points": [
+   "Il est invulnérable tout le combat.",
+   "Riveteuse retire les effets de Rivet et Plasmide à tes personnages, puis pose un glyphe Rivet de 1 tour, de forme au hasard.",
+   "Le premier personnage qui finit son tour sur un Rivet met l'état Grand Frère à tous les autres ; le second met l'état Petite Sœur à ceux qui ont Grand Frère.",
+   "Si un de tes personnages meurt, toute l'équipe prend l'état Grand Frère pour tout le combat, puis l'état Petite Sœur à la mort suivante.",
+   "Le personnage sur le Rivet est aussi mis en état Indéplaçable 1 tour, soigné, dévoilé, et perd 200 Puissance pendant 2 tours.",
+   "Si, au début de son tour, un personnage en état Petite Sœur est sur un Rivet, l'état Invulnérable lui est retiré 1 tour.",
+   "La Pesanteur lui rend l'état Invulnérable : ne pas le mettre en Pesanteur.",
+   "Rupture repousse de 4 cases tes personnages à son contact, ou leur retire 2 PM non esquivables s'ils sont Indéplaçables.",
+   "Percussion attire sa cible de 3 cases et la repousse de 5 cases ; des dommages de poussée l'érodent alors de 50 % pendant 1 tour.",
+   "Forage le téléporte et réduit de 1 tour la durée de tous les effets de tes personnages en croix de 1 case autour de la case visée."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-3761": {
+  "title": "Feux des âmes perdues",
+  "gist": "Gein n'est vulnérable que par ses Feux des âmes perdues, avant que l'équipe meure au tour 11.",
+  "points": [
+   "À la fin du tour de chaque personnage, les invocations de tes personnages sont tuées et changées en Feu des âmes perdues.",
+   "Gein est invulnérable et reprend l'état Invulnérable au début de son tour.",
+   "Frapper un Feu quand Gein est à 2 cases ou moins de ce Feu le rend visible et vulnérable pendant le tour de ce personnage.",
+   "Quand l'état Invulnérable lui est retiré, il gagne 100 Puissance pour 1 tour.",
+   "Le frapper vulnérable érode de 10 % celui qui frappe, pendant 1 tour.",
+   "Frapper un Feu donne 5 PA pour 1 tour à celui qui frappe.",
+   "Substitution Funèbre attire de 3 cases tes personnages en croix de 4 cases vers la case visée ; si un Feu y est, Gein échange sa place avec lui.",
+   "Dès le tour 3, il peut lancer Éveil des âmes perdues : chaque Feu frappe tes personnages à 2 cases ou moins de lui.",
+   "Paralysie frappe à la fin du tour de sa cible pour chaque PA et PM qu'elle a utilisé.",
+   "Au tour 11, toute l'équipe meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-5086": {
+  "title": "Baks et Voyage de Rohichi",
+  "gist": "Ses Baks frappent l'équipe et le soignent, et il se renforce à chaque tour de tes personnages.",
+  "points": [
+   "Il peut invoquer un Bak par tour ; le Bak est statique, invulnérable à distance, avec un bouclier.",
+   "Au début de son tour, chaque Bak attire d'une case tes personnages en ligne avec lui.",
+   "Puis chaque Bak frappe tous tes personnages, le soigne, lui donne 4 PA et 40 % Critique 1 tour, et meurt.",
+   "Au début de son tour, Voyage de Rohichi le rend invisible et Enraciné 1 tour, réduit ses dommages subis et retire 6 PO à tes personnages à 2 cases ou moins.",
+   "À la fin du tour de chacun de tes personnages, il gagne 10 % de Vitalité, de l'Esquive PA et PM, des dommages et de la portée, tout le combat.",
+   "Quand il lance Rage Avide, il gagne 2 tours 400 Puissance, 3 PM, un bouclier, les états Intaclable, Lourd, Inébranlable, Pesanteur, et perd Voyage de Rohichi.",
+   "Il peut alors lancer Rage Foudroyante (vol de vie, -4 PM) au lieu d'Air Électrifiant."
+  ],
+  "status": "draft"
+ },
+ "gen-wh-02-8063": {
+  "title": "Saisons et Ganorage",
+  "gist": "Ses sorts suivent sa saison, qui change à 70 % et 40 % de ses PV, et ses dommages montent à chaque tour.",
+  "points": [
+   "Il commence dans la saison du combat ; à 70 % puis 40 % de ses PV, Naissance passe à Chasse, Chasse à Repos, Repos à Naissance.",
+   "Quand il passe un seuil de PV, il ne peut plus être frappé jusqu'au début de son tour suivant.",
+   "Au début de son tour, il repousse de 20 cases un de tes personnages en ligne et en ligne de vue avec lui.",
+   "Au début de son tour, l'état Ganorage gagne un cumul (1 à 9), puis devient Ganorage Ultime.",
+   "Dommages finaux du tour selon le cumul : Ganorage 1 à 4 : +5, +10, +20, +30 % ; Ganorage 7 : +70 % ; Ultime : +150 %.",
+   "Naissance : Matatak frappe selon ses PV manquants et attire ; Sanglinglin lui donne un bouclier et 100 Puissance ; Sabotage vole 1 PM tout le combat.",
+   "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
+   "Chasse : Taure Ture frappe à nouveau sa cible chaque fois qu'elle est déplacée.",
+   "Repos : Rugibier le soigne et lui donne 10 % Critique ; Groincision retire 50 Dommages Critiques à ceux touchés et les lui donne."
+  ],
+  "status": "draft"
+ },
+ "gen-w-04-2967": {
+  "title": "Floutage et Fulguration",
+  "gist": "Le Tengu Givrefoux n'est vulnérable que s'il porte les deux états que ses invocations lui donnent.",
+  "points": [
+   "À partir de son 2e tour, il invoque un Yokaï ou un Yomi Givrefoux, puis l'autre.",
+   "Quand le Yokaï Givrefoux est déplacé dans une diagonale du Tengu, celui-ci prend l'état Floutage (2 tours).",
+   "Quand le Yomi Givrefoux est frappé à l'arme, tous ceux en ligne avec lui prennent l'état Fulguration (2 tours).",
+   "Floutage seul : il peut lancer Torgnole givrée, qui érode toute l'équipe de 30 %.",
+   "Fulguration seul : il peut lancer Mornifle, qui tue sa cible au CaC.",
+   "Les deux états : il peut lancer Toison givrée ; l'état Invulnérable lui est retiré pendant 4 tours."
+  ],
+  "status": "draft"
+ },
+ "gen-w-04-3373": {
+  "title": "Bienjouay Noube",
+  "gist": "Glourdorak est invulnérable ; le personnage qu'il vise avec Gloursofulgur peut lui retirer cet état.",
+  "points": [
+   "Gloursofulgur met le personnage visé en état Fonso Cacnoob pour 1 tour, puis Pacette Foinoube pour 2 tours.",
+   "Si ce personnage finit son tour collé à Glourdorak (croix de 1 case), l'état Invulnérable de Glourdorak est retiré pendant 1 tour.",
+   "Au début du tour suivant de ce personnage, Glourdorak redevient invulnérable.",
+   "Un personnage en état Pacette Foinoube ne peut plus être visé ainsi.",
+   "Au début de son tour 5, il tue toutes les invocations des joueurs.",
+   "À son tour 5, toute l'équipe est désenvoûtée."
+  ],
+  "status": "draft"
+ },
+ "gen-w-04-3533": {
+  "title": "Rivet",
+  "gist": "Des personnages en chaîne sur les glyphes Rivet lui retirent l'état Invulnérable.",
+  "points": [
+   "Le premier personnage qui finit son tour sur un glyphe Rivet met l'état Grand Frère à tes autres personnages.",
+   "Le suivant, en état Grand Frère, qui finit son tour sur un glyphe Rivet met l'état Petite Sœur à ceux qui ont Grand Frère.",
+   "Si, au début du tour de l'Hyperscampe, un personnage en état Petite Sœur est sur un glyphe Rivet, l'état Invulnérable lui est retiré 1 tour.",
+   "L'état Pesanteur lui rend l'état Invulnérable : ne pas le mettre en Pesanteur."
+  ],
+  "status": "draft"
+ },
+ "gen-w-04-4507": {
+  "title": "Folie",
+  "gist": "Takotak fait monter l'état Folie de sa cible, cumul par cumul, jusqu'à la tuer.",
+  "points": [
+   "Chaque Takotak ajoute un cumul de l'état Folie à sa cible (Folie 1/10 au premier).",
+   "Dès Folie 2/10 : les dommages qu'un personnage inflige touchent aussi ses alliés à 2 cases ou moins.",
+   "Dès Folie 4/10 : soins reçus x50 %.",
+   "Dès Folie 6/10 : dommages subis x125 %.",
+   "Un Takotak sur un personnage déjà en Folie 9/10 le tue.",
+   "Un tour sans nouveau Takotak retire un cumul.",
+   "Être frappé par un autre de tes personnages retire aussi un cumul.",
+   "Il gagne 1 PM à chaque tour ; Takotak frappe selon ses PM restants."
+  ],
+  "status": "draft"
+ },
+ "gen-w-04-3851": {
+  "title": "Glyphe téléporteur",
+  "gist": "Chaque monstre pose sous lui un glyphe qui échange ta place avec la sienne.",
+  "points": [
+   "Chaque monstre pose sous lui un glyphe ; un personnage qui y entre échange sa place avec ce monstre.",
+   "Sur celui du Sicogne : +400 Puissance pour lui et le personnage, et fin du tour du personnage."
+  ],
+  "status": "draft"
+ },
+ "gen-109-5100": {
+  "title": "Cycle Solaire",
+  "gist": "Solar change d'état tous les 3 tours, avec ses sorts, ses glyphes et ses effets sur les monstres et tes personnages ; seul l'état Nadir le rend vulnérable.",
+  "points": [
+   "Il commence en état Aurore, passe en Zénith à son tour 4, en Crépuscule au 7, en Nadir au 10, et le cycle recommence tous les 12 tours.",
+   "Aurore, Zénith et Crépuscule le protègent de tous les dommages. En état Nadir, il peut être tué.",
+   "À chaque changement d'état, il remplace ses glyphes sur 52 cases fixes au bord : dégâts à qui y commence son tour, et une aura tant qu'on y reste.",
+   "Aurore : soigne les monstres au début de son tour, +1 PA à tes personnages. Glyphes Terre, aura -300 Puissance. Aube Saine : il avance de 5 cases vers sa cible.",
+   "Zénith : +200 Puissance aux monstres, +2 PA à tes personnages. Glyphes Feu, aura 20 % d'Érosion. Éruption Solaire : Feu et -6 PO à toute ton équipe.",
+   "Crépuscule : les monstres renvoient 20 % des dommages subis à qui les frappe ; -1 PA non esquivable à tes personnages. Glyphes Air, aura -2 PA.",
+   "Nadir : +2 PM aux monstres, -2 PA non esquivables à tes personnages. Glyphes Eau, aura -4 PO. Ses poisons blessent par PA ou PM utilisé.",
+   "En état Nécronyx, il passe à l'état suivant au début de son prochain tour, et l'état Nécronyx lui est retiré.",
+   "À partir de son 2e tour, à la fin de son tour, il repousse de 12 cases tes personnages à 7 cases ou plus de lui, sauf en état Nécronyx.",
+   "Au début de son tour, il ressuscite deux monstres morts, avec tous leurs PV, entre 3 et 5 cases de lui.",
+   "S'il meurt sans l'état Nécronyx, il tue tous tes personnages.",
+   "Lui mettre l'état Nécronyx en Nadir après son tour, et le tuer avant le suivant : à son tour, il passerait en Aurore, protégé des dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-139-107": {
+  "title": "Colère d'Hell Mina",
+  "gist": "Chaque personnage a une Rage élémentaire : un sort de dommages de son élément évite ses dommages et cumule la Rage d'Hell Mina, jusqu'à lui ôter Invulnérable.",
+  "points": [
+   "Au début de chaque tour d'Hell Mina, chaque personnage (pas les invocations) reçoit au hasard l'état Rage Feu, Rage Eau, Rage Air ou Rage Terre pour 1 tour.",
+   "Si ce personnage lance un sort de dommages de cet élément pendant son tour, même dans le vide, son état Rage lui est retiré.",
+   "Sinon, à la fin de son tour, il subit des dommages de l'élément de son état Rage.",
+   "À chaque sort lancé ainsi, la Rage d'Hell Mina gagne un cumul (I, II, III, IV, V).",
+   "Au sort suivant le cumul V, Hell Mina passe en état Rage d'Hell Mina : les états Invulnérable et Lourd lui sont retirés.",
+   "Elle gagne alors 3 PM, 40 % de dommages finaux et 50 % de critique pour tout le combat, et perd la Colère d'Hell Mina : plus d'état Rage sur les personnages.",
+   "Garder un sort de dommages de chaque élément : c'est le seul moyen d'éviter les dommages de fin de tour et de faire retirer l'état Invulnérable d'Hell Mina."
+  ],
+  "status": "draft"
+ },
+ "gen-208-8427": {
+  "title": "Cycle de Zuhul",
+  "gist": "Zuhul lance cinq sorts scriptés dans l'ordre, chacun sur des cases marquées un tour à l'avance, et reste invulnérable tant que le Dard d'Ivoire vit.",
+  "points": [
+   "Au début du combat et de chaque cycle, Matrice Turquoise met le personnage qui a le moins de PV en état Encoquillé : il ne joue plus et subit 10 % des dommages.",
+   "Un personnage dans l'état Encoquillé est libéré quand tes autres personnages l'ont frappé 5 fois ; sinon il est tué au début du tour suivant de Zuhul.",
+   "À la fin de chacun de ses tours, Zuhul marque des cases ; à son tour suivant, ceux qui y sont subissent le sort : Pourpre, Émeraude, Ocre, puis Ébène.",
+   "Éruption Pourpre : dommages Feu et l'état Brûlure Pourpre, qui augmente les dommages de Calcination.",
+   "Ouragan Émeraude : dommages Air et repousse de 10 cases ceux qui sont sur les cases marquées. Geyser Ocre : dommages Terre sur les cases marquées.",
+   "Rupture Ébène tue ceux qui sont sur les cases marquées, désactive ces cases, tue les Morceaux de dard et invoque deux Vestiges Ébène.",
+   "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui s'y trouve, y commence ou y finit son tour ; pas de Vortex.",
+   "Le Dard d'Ivoire mort, Zuhul perd l'état Invulnérable jusqu'à Rupture Ébène, qui le lui rend ; le Dard, s'il vit, y est Invulnérable et ne joue plus.",
+   "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes, son état Invulnérable et le seuil à 20 % des PV de Zuhul sont retirés ; le cycle reprend.",
+   "Typhon : 2 personnages au hasard prennent Bourrasque Émeraude ; au tour suivant de Zuhul, ceux à 3 cases ou moins de chacun subissent des dommages Air.",
+   "Vortex : poison sur les 3 personnages qui ont le plus de Fuite ; il repousse de 4 cases ceux à moins de 15 PO et attire de 4 cases ceux à 15 PO ou plus.",
+   "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
+  ],
+  "status": "draft"
+ },
+ "gen-z-06-2819": {
+  "title": "Cadeaux de Nowel",
+  "gist": "Chaque coup qu'il subit renforce ses Cadeaux animés et retire des résistances à tes personnages proches d'eux ; un Cadeau qui meurt tue ceux collés à lui.",
+  "points": [
+   "Il invoque un Cadeau animé avec Lancer de Cadeau animé, une fois par tour.",
+   "Chaque coup qu'il subit donne 300 Vitalité et 300 Dommages pendant 7 tours à chaque Cadeau animé, et 600 Vitalité au Sapik (désenvoûtable).",
+   "Au même coup, tes personnages à 4 cases ou moins d'un Cadeau animé perdent 50 % de résistances et 30 Fuite pendant 1 tour.",
+   "Un Cadeau animé renvoie 100 dommages par coup et gagne 20 % de résistance pendant 2 tours dans chaque élément qui le frappe.",
+   "Frappé en Neutre, un Cadeau animé désenvoûte tes personnages en croix de 1 case autour de lui.",
+   "Un Cadeau animé qui meurt tue tes personnages en croix de 1 case autour de lui. Les Cadeaux animés meurent avec le Minotoboule de Nowel.",
+   "Écarter tes personnages des Cadeaux animés avant de tuer un Cadeau ou le Minotoboule : leur mort tue ceux collés à eux.",
+   "Chaleur Polaire (dès son tour 4, tous les 3 tours) le désenvoûte, le soigne et tue les invocations des deux camps en croix de 1 case autour de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-z-06-4974": {
+  "title": "Phylactère et Pylônes",
+  "gist": "Hyrkul reste invulnérable jusqu'à ce que son Phylactère soit frappé ; les Pylônes frappent alors en ligne.",
+  "points": [
+   "Au début du combat, il invoque un Phylactère d'Hyrkul et 16 Pylônes sur des cases fixes : statiques, indéplaçables et invulnérables.",
+   "Un coup sur le Phylactère le tue ; l'état Invulnérable d'Hyrkul est retiré au début du tour suivant.",
+   "Chaque Pylône porte un état de direction (Haut, Droite, Bas ou Gauche) qui dépend de sa case.",
+   "Une fois le Phylactère frappé, des Pylônes prennent à chaque tour un compte à rebours (états Trois, Deux, Un), puis lancent Frappe d'Externam.",
+   "Frappe d'Externam : 1000 dommages fixes et -10 % de résistances pour tout le combat (cumulable) à tous sur 4 cases en ligne, monstres compris.",
+   "L'élément de Frappe d'Externam est tiré au hasard et dépend de la direction. Elle revient tous les 1, 2 ou 3 tours et dévoile les invisibles à 2 cases.",
+   "Un coup sur un Pylône, une fois par tour, attire de 3 cases (forcé) celui qui frappe ; sa Frappe d'Externam en cours est retirée et son compte repart du début.",
+   "Frapper un Pylône en état Un retire la Frappe d'Externam qu'il allait lancer au tour suivant."
+  ],
+  "status": "draft"
+ },
+ "gen-z-06-5388": {
+  "title": "Épreuve du Dragon Noir",
+  "gist": "Le Dofus Ébène décide du combat : un Crocoburio à son CaC tue Grougalorasalar, Grougalorasalar à son CaC tue toute l'équipe.",
+  "points": [
+   "Au début du combat, chaque personnage invoque un Crocoburio dans son camp ; tes personnages et Grougalorasalar sont téléportés sur des cases fixes.",
+   "Il invoque aussi 4 Totems, 4 Curseurs, le Dofus Ébène et des Piliers sur des cases fixes, en dispositions tirées au hasard.",
+   "Dès son tour 2, un glyphe est posé sous chaque personnage pour 1 tour : finir son tour dessus donne l'état Etat Y.",
+   "Les Piliers donnent aussi l'état Etat Y aux personnages autour d'eux : croix de 1 case, diagonales de 1, croix de 2 à 3, diagonales de 2 à 3, en boucle.",
+   "À son tour, selon qu'il a l'état Etat Y ou non en fin de tour, des téléportations déplacent Grougalorasalar ou tes personnages sur la frise.",
+   "À chacun de ses tours, il tue les Piliers et en invoque de nouveaux, tirés au hasard.",
+   "Les Curseurs fixent la relance d'Indécision, Reflet, Rejet et Attrait : 63 si le Dofus Ébène prend l'état Etat 0 stack, 0 s'il prend Etat 1-2-3-4 stack.",
+   "Un Crocoburio au CaC du Dofus Ébène lui donne l'état Etat 1-2-3-4 stack : Grougalorasalar meurt.",
+   "Grougalorasalar au CaC du Dofus Ébène lui donne l'état Etat 0 stack : toute l'équipe meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-z-06-8252": {
+  "title": "Poissons Lanternes",
+  "gist": "Le Light Count de Willorque, réglé par les Poissons Lanternes allumés ou éteints, décide de ses dommages, de ses PM et de ses résistances.",
+  "points": [
+   "Il commence à l'état Light Count 40 %. Chaque Poisson Lanterne commence allumé (état Light ON) ou éteint (état Light OFF).",
+   "Écholok frappe sa cible en Feu puis bascule un Poisson Lanterne et jusqu'à 4 autres en ligne. C'est assez bascule les Poissons de la même façon.",
+   "Un Poisson qui s'allume monte le Light Count de 10 % ; un Poisson qui s'éteint le baisse de 10 %.",
+   "Un Poisson qui s'allume soigne de 20 % de leurs PV max les monstres à 3 cases ou moins de lui.",
+   "Un Poisson qui s'éteint retire 20 % de leurs PV actuels aux personnages à 3 cases ou moins de lui.",
+   "Sombre Chant frappe en Feu en cercle de 10 cases autour de lui ; ses dommages montent à chaque palier de 10 % perdu, de 100 % à 0 %.",
+   "C'est assez lui donne des PM pour 1 tour : 1 à 90 %, 2 à 80 %, et 1 de plus par palier perdu, jusqu'à 10 à 0 % (désenvoûtable).",
+   "À 30 % ou moins, C'est assez le rend aussi invisible 1 tour.",
+   "Chaque fois qu'il passe à 100 %, il perd 20 % de résistances pendant 1 tour, cumulable, désenvoûtable.",
+   "Sous 70 % de ses PV, une seule fois, tous les Poissons allumés s'éteignent : le Light Count baisse de 10 % par Poisson.",
+   "À sa mort, les Poissons Lanternes meurent.",
+   "Rester à plus de 3 cases des Poissons allumés quand Willorque peut les éteindre : en s'éteignant, ils retirent 20 % de PV actuels autour d'eux."
+  ],
+  "status": "draft"
+ },
+ "gen-112-5664": {
+  "title": "Les quatre Pépites",
+  "gist": "Frappé dans un élément puis déplacé, le Croqueleur invulnérable invoque tour à tour quatre Pépites : chaque mort change son état, celle de la quatrième le tue.",
+  "points": [
+   "Il commence dans l'état Entier et reste invulnérable tout le combat.",
+   "Élément attendu : Feu dans l'état Entier, Air dans Enrobage Fondu, Eau dans Morceaux Soufflés, Terre dans Mousse Lavée.",
+   "Frappé dans cet élément, il prend pour 1 tour l'état Fondu, Soufflé, Lavé ou Brisé.",
+   "Poussé, attiré ou échangé de place pendant ce tour, il invoque une Pépite statique à exactement 2 cases de lui. Une seule Pépite à la fois.",
+   "À chaque Pépite invoquée, il gagne 1 PA et 1 PM, perd 20 Puissance et 25 % de ses PV max, pour tout le combat.",
+   "Pépite 1 invulnérable à distance, puis 70, 40 et 10 % de résistance à distance.",
+   "La Pépite a 25, 35, 45 puis 55 % des PV max du Croqueleur.",
+   "Sa mort le fait passer à l'état suivant : Entier, puis Enrobage Fondu, Morceaux Soufflés, Mousse Lavée.",
+   "Encore en vie après 1 tour (Pépite 1), 2 tours (Pépites 2 et 3) ou 3 tours (Pépite 4), la Pépite meurt : il perd le bonus de cette Pépite et garde son état.",
+   "Attraction gourmande : -20 Fuite (Entier), -50 % dommages mêlée (Enrobage Fondu) ; en Mousse Lavée, frappe et rend Indéplaçable tes personnages au contact.",
+   "Dans l'état Mousse Lavée, Total Impwâkt soigne la Pépite et Croustichoc donne un bouclier à la Pépite, une fois pour chaque cible touchée.",
+   "La mort de la quatrième Pépite tue le Croqueleur."
+  ],
+  "status": "draft"
+ },
+ "gen-108-5110": {
+  "title": "Contrat Indicible",
+  "gist": "Bethel Akarna est Invulnérable : tuer le Monolithe donne à tes personnages un Dagon Insoumis, seul à pouvoir le toucher. Il doit être achevé en état Nécronyx.",
+  "points": [
+   "Au début du combat, il invoque un Monolithe (Invulnérable à Distance) et un Dagon des Profondeurs (Invulnérable et Intaclable).",
+   "Une aura couvre 70 cases des bords de la carte : un personnage dedans est à 0 PM, en Pesanteur, et chaque coup qu'il y subit multiplie ses dommages subis x1,2.",
+   "Dès son 2e tour, au début de son tour, sauf en état Nécronyx, il repousse de 20 cases tes personnages et invocations à 6 cases ou moins (pas le Dagon Insoumis).",
+   "Quand il subit des dommages, tes personnages dans un carré de 1 case autour de lui en subissent 50 % en Feu, sauf s'il est en état Nécronyx.",
+   "Quand le Monolithe meurt, le Dagon des Profondeurs meurt aussi. Un personnage invoque alors un Dagon Insoumis, qu'il joue à son tour.",
+   "Le Souffle Chaud du Dagon Insoumis retire l'état Invulnérable de Bethel Akarna ; s'il vise sa case, il lui fait aussi des dommages Feu et lui retire 2 PA.",
+   "Quand le Dagon Insoumis meurt, Bethel Akarna réinvoque un Monolithe et un Dagon des Profondeurs. Quand il gagne l'état Nécronyx, il le perd 3 tours plus tard.",
+   "S'il meurt sans l'état Nécronyx, il tue tous tes personnages. Le mettre en état Nécronyx avant de l'achever : sinon l'équipe meurt.",
+   "Vindicte, sur lui ou un autre monstre, 2 tours : frappé, ce monstre avance d'1 case vers l'attaquant et tes personnages à 2 ou 3 cases de lui en subissent 20 %.",
+   "Vindicte : quand un personnage tente de retirer des PM à ce monstre, ceux à son contact perdent 2 PM ; des PA, ceux à 4 ou 5 cases de lui perdent 2 PA.",
+   "Offrande Monolithique (dès son 2e tour) : +300 Puissance aux monstres au contact du Monolithe, +200 aux autres ; tes personnages en perdent autant.",
+   "Étoile de Mer : il se téléporte à 3 cases ou moins et pose un glyphe de 53 cases : dommages Eau en début de tour dessus, -4 PA et -2 PM non esquivables dedans."
+  ],
+  "status": "draft"
+ },
+ "gen-207-8062": {
+  "title": "Phases de Gargandyas",
+  "gist": "Quatre phases : en phases I et II, la mort de monstres de son camp le rend vulnérable 2 tours ; en phase III, elle le fait passer dans ton camp.",
+  "points": [
+   "Au début du combat, il est en phase I avec l'état Invulnérable, et dans un état de saison : Naissance, Chasse ou Repos.",
+   "Rituel Primordial : le personnage visé prend l'état Bénidyas ; son aura le donne à ceux qui s'y tiennent. Au tour suivant, tout personnage sans Bénidyas meurt.",
+   "Rester dans l'aura du personnage visé par Rituel Primordial : sans l'état Bénidyas qu'elle donne, un personnage meurt au tour suivant.",
+   "Tous les 2 tours, en Feu, Impact Sauvagial (phase I, bande fixe de 5 × 64 cases) et Impact Primobestial (phase II, 2 bandes de 127 × 5) : y finir son tour tue.",
+   "Tous les 2 tours dès le tour 2, Rafale Bestiale repousse tes personnages de 7 cases, même Indéplaçables (forcé), sur 5 × 64 : Air, -20 % résistances 3 tours.",
+   "Phase III : tous les 3 tours, Souffle Cataclysmique repousse tes personnages de 6 cases, puis les attire de 6 cases au tour suivant.",
+   "Quand un monstre de son camp meurt, un compteur baisse : 3 morts en phase I, 4 en phase II retirent l'état Invulnérable 2 tours ; il lui est ensuite rendu.",
+   "Vulnérable (phases I et II), il ne joue pas et subit des dommages doublés. Tout combattant sur 6 cases fixes meurt ; glyphes et état Bénidyas sont retirés.",
+   "Sous 50 % de ses PV en phase I, puis 1 % en phase II, il change de phase. Sinon, il en change après 2 tours ; Éboulement frappe et réduit de 3 tours tes effets.",
+   "Frapper pendant les 2 tours où il est vulnérable : passer sous le seuil de PV évite l'Éboulement.",
+   "Phase III, 5 morts : tout combattant sur 9 et 8 cases fixes meurt. Il passe dans ton camp, invulnérable, et ne joue plus tant que la Corruption du graogarm vit.",
+   "Phase IV : il se bat dans ton camp ; l'aura de son Rituel Primordial donne +10 % de dommages finaux à tes personnages."
+  ],
+  "status": "draft"
+ },
+ "gen-z-05-2452": {
+  "title": "Coquilles",
+  "gist": "Dragobert invoque une Coquille au plus tous les 4 tours : elle renforce les monstres, puis se tue seule, ou explose si on la tue avant.",
+  "points": [
+   "Au début de son tour, s'il n'a pas l'état Coquille en vie, il invoque une Coquille au hasard ; elle lui donne cet état pour 4 tours.",
+   "Au début de chaque tour de la Coquille, tous les monstres reçoivent selon son type : un soin, des dommages finaux, des PM ou un bouclier.",
+   "La Coquille prend l'état Passe Khal 4, puis perd un cumul à chacun de ses tours ; à l'état Passe Khal 0, elle se tue sans exploser.",
+   "Tuée avant, elle explose sur tes personnages jusqu'à 8 cases : dommages et malus selon son type, plus longs plus son état Passe Khal est haut.",
+   "Si Dragobert meurt, sa Coquille meurt aussi et explose."
+  ],
+  "status": "draft"
+ },
+ "gen-z-05-4074": {
+  "title": "Rituel de sacrifice",
+  "gist": "Furye garde l'état Immunité 30 tours pendant que des invocations arrivent à heures fixes ; tes Globes doivent rester en vie.",
+  "points": [
+   "Au début du combat, une Invocation Ventrue arrive sur une de 5 cases fixes, et des glyphes sur 6 cases fixes tuent qui y commence son tour.",
+   "Chaque joueur invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; un Globe meurt avec son joueur.",
+   "Quand un Globe meurt, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent.",
+   "Puis arrivent une Invocation Ventrue dans 2 tours, une Dévorante dans 4, une Piquante dans 10 et une Osseuse dans 20.",
+   "Exécution des Esprits tue un personnage au contact, 2 fois par tour.",
+   "Dans 30 tours, il se téléporte sur une de 5 cases fixes et donne +100 Puissance à tous les monstres ; à son tour 31, l'état Immunité lui est retiré."
+  ],
+  "status": "draft"
+ },
+ "gen-z-05-5394": {
+  "title": "Attributs de Crocoburio",
+  "gist": "À 75, 50 et 25 % de ses PV, Crocoburio perd une phase, son aura grandit et un Attribut invulnérable le rend invulnérable tant qu'il vit.",
+  "points": [
+   "Au début de son tour, une aura de 1 à 5 cases autour de lui : Pesanteur et -2 PM, +25 % de résistance à distance à tous, dommages Eau à qui y commence son tour.",
+   "Au début du tour de chacun de tes personnages, un Bourbier apparaît sous lui : y finir son tour inflige des dommages Eau et l'état Enraciné 2 tours.",
+   "Entre 75 et 50 % de ses PV : il invoque la Force de Crocoburio à 15 cases ou plus, gagne 4 PM et l'état Indéplaçable 1 tour.",
+   "Entre 50 et 25 % : la Puissance de Crocoburio, et +100 % de dommages finaux 1 tour. Sous 25 % : l'Esprit, 1000 Esquive PA et PM, Crocoryza sans ligne de vue.",
+   "À chaque seuil, ses glyphes et les Bourbiers disparaissent, et une Âme de Guerrier Crocodaille apparaît à 2 ou 3 cases de lui.",
+   "L'Attribut (Force, Puissance ou Esprit de Crocoburio) est invulnérable et le rend invulnérable tant qu'il vit.",
+   "Si l'Attribut finit son tour collé à lui, il est soigné de 25 % de ses PV max, reprend sa phase, +200 Puissance, perd l'état Invulnérable ; l'Attribut meurt.",
+   "Phase par phase : aura de 5, 8 puis 11 cases ; Fuite -50, -75, -100 ; soins reçus x75 %, x50 %, puis l'état Insoignable ; Érosion 10, 20, 30 %.",
+   "Sous 25 % de ses PV, sans l'état Esprit de Crocoburio : plus d'aura ni de Bourbier, et ses sorts n'ont plus leurs malus de Fuite, de soins ni d'Érosion.",
+   "Si l'Esprit de Crocoburio meurt après la fin de son premier tour, Crocoburio meurt aussi."
+  ],
+  "status": "draft"
+ },
+ "gen-z-05-5476": {
+  "title": "Glutins",
+  "gist": "Gronchon résiste à 200 % ; ses quatre Glutins font baisser, chacun dans son élément, la résistance de tout ce qui les touche.",
+  "points": [
+   "Au début du combat, il invoque quatre Glutins : colérique (Feu), acariâtre (Eau), morose (Air) et boudeur (Terre).",
+   "Chaque Glutin résiste à 100 % partout sauf dans son élément, à 0 %.",
+   "Au début de son propre tour, chaque Glutin retire 40 % de résistance dans son élément à tout ce qui l'entoure en croix de 1 case, pour tout le combat, en cumul.",
+   "Gronchon et tes personnages collés à un Glutin perdent cette résistance aussi.",
+   "Un Glutin qui meurt donne à Gronchon un état (Colérique, Acâriatre, Morose, Boudeur) avec lequel Ralliement Glutin le réinvoque.",
+   "Dès son tour 2, Vive Nowel met l'état Gelé (ni sort ni arme) 1 tour à tes personnages à 2 cases ou moins de lui, et à 7 cases ou plus.",
+   "Sur un personnage Gelé, Coup de Froid annule son tour, et les sorts des Glutins et Sabot Résonnant font des dommages Neutre ou Eau en plus."
+  ],
+  "status": "draft"
+ },
+ "gen-103-4744": {
+  "title": "Sceaux de la pyramide",
+  "gist": "Tal Kasha a l'état Invulnérable jusqu'à ce que les glyphes de trois monstres ressuscités différents lui donnent trois Sceaux.",
+  "points": [
+   "Tal Kasha commence le combat en état Invulnérable.",
+   "Quand un monstre meurt, Tal Kasha le ressuscite sur sa case, si elle est libre, à la fin du tour du combattant suivant, avec 50 % de ses PV, en état Zombi.",
+   "À la fin de son tour, elle ressuscite aussi le dernier monstre mort, avec 50 à 58 % de ses PV. Les invocations ne reviennent pas.",
+   "Un monstre ressuscité perd 1 PM pour tout le combat et passe son prochain tour.",
+   "Chaque monstre ressuscité pose un glyphe : si Tal Kasha y commence son tour, elle reçoit un Sceau, le glyphe disparaît et ce monstre n'en pose plus.",
+   "Il faut donc les glyphes de trois monstres différents : l'état Sceau 1/3, puis 2/3, puis 3/3.",
+   "Au troisième Sceau, l'état Invulnérable de Tal Kasha est retiré ; elle peut alors lancer Cheveux partir de là, qui la téléporte.",
+   "Si un personnage tente de lui retirer des PM, que le retrait soit esquivé ou non, elle échange sa place avec lui, une fois par tour.",
+   "Tenter de lui retirer des PM depuis le glyphe d'un monstre ressuscité la place dessus : si elle y commence son tour, elle reçoit un Sceau.",
+   "Elle fait lancer Filature à un autre monstre : il attire de 4 cases le personnage le plus proche en croix de 5 cases. Transe-Perse frappe celui à son contact.",
+   "Si Tal Kasha est achevée, les monstres en état Zombi meurent aussi."
+  ],
+  "status": "draft"
+ },
+ "gen-122-6204": {
+  "title": "Shihan et Hanshi",
+  "gist": "Les deux boss partagent les dommages, résistent chacun à une forme de dommages et gagnent des PM sous des seuils de PV.",
+  "points": [
+   "Le Shihan (état Souffle du Wukin) résiste à 50 % aux dommages à distance ; le Hanshi (état Souffle du Wukang) à 50 % aux dommages en mêlée.",
+   "Les dommages subis par l'un sont partagés avec l'autre, dans les deux sens.",
+   "Sous 75 % puis sous 25 % de ses PV, le Shihan gagne 2 PM pendant 2 tours.",
+   "Sous 50 % puis sous 25 % de ses PV, le Hanshi gagne 4 PM et 20 % de dommages en mêlée pendant 2 tours.",
+   "Uniquement en Songes : à chaque seuil, les autres monstres reçoivent un bouclier égal à 100 % des PV max du boss pendant 3 tours (désenvoûtable).",
+   "Uniquement en Songes : à chaque seuil, le boss gagne aussi 2, 4, 6 ou 8 PA et PM et 20, 40, 60 ou 80 % de dommages finaux pendant 3 tours, selon un palier.",
+   "Frapper le Shihan en mêlée et le Hanshi à distance : chacun résiste à 50 % à l'autre forme de dommages."
+  ],
+  "status": "draft"
+ },
+ "gen-122-6212": {
+  "title": "Source des vents",
+  "gist": "Le Shihan, l'Ino-Naru ou le Kurookin qui frappe le personnage touché par Source des vents est soigné.",
+  "points": [
+   "Source des vents téléporte sa cible symétriquement par rapport au Hanshi et lui retire 1 PM pendant 2 tours.",
+   "Pendant 2 tours, le Shihan, l'Ino-Naru ou le Kurookin qui frappe ce personnage est soigné de 75 % des dommages qu'il lui inflige, à chaque coup."
   ],
   "status": "draft"
  }

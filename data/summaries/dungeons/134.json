@@ -13,7 +13,7 @@
   "dimension-waves"
  ],
  "status": "draft",
- "strategy": "Sous 10 % de ses PV, chaque monstre autre que Reine Amirukam prend l'état Invulnérable 4 tours, perd PA et PM et se soigne de 25 % puis 50 % de ses PV max. Leurs soins reçus montent de ×1,2 à ×3 quand leurs PV baissent.",
+ "strategy": "Sous 10 % de ses PV, chaque monstre autre que Reine Amirukam prend l'état Invulnérable 4 tours, perd PA et PM et se soigne de 25 % puis 50 % de ses PV max.",
  "monsters": {
   "6478": {
    "tags": [
@@ -46,7 +46,7 @@
      "param": "repousse"
     }
    ],
-   "detail": "Brouillard d'encre pose une rune sous chaque personnage et monstre. À son tour suivant, les runes éclatent : dommages Terre à tes personnages, soin de 20 % des PV max aux monstres, et chaque rune inoccupée invoque une Rupture d'encre.",
+   "detail": "Brouillard d'encre pose une rune sous chaque combattant. À son tour suivant, les runes éclatent : dommages Terre à tes personnages et soin de 20 % des PV max aux monstres restés dessus ; chaque rune inoccupée invoque une Rupture d'encre.",
    "mechanics": [
     "gen-134-6478"
    ]
@@ -80,7 +80,7 @@
      "param": "recule de 3 cases"
     }
    ],
-   "detail": "Encrépulsion inflige des dommages Air au personnage visé à la fin de chaque tour de ce personnage, pendant 3 tours, et Shinlam recule de 3 cases."
+   "detail": "Encrépulsion inflige des dommages Air au personnage visé à la fin de chaque tour de ce personnage, pendant 3 tours, et Shinlam recule de 3 cases. Ses dommages finaux montent à chaque tour, jusqu'à +60 % pour tout le combat."
   },
   "6474": {
    "tags": [
@@ -101,7 +101,7 @@
      "param": "Dommages"
     }
    ],
-   "detail": "Gakuya donne un bouclier et de la Fuite à un autre monstre pendant 2 tours ; ces effets sont désenvoûtables."
+   "detail": "Gakuya donne un bouclier et de la Fuite à un autre monstre pendant 2 tours ; ces effets sont désenvoûtables. Rokoram se donne un bouclier à chaque tour : 5 % de ses PV max, jusqu'à 20 %."
   },
   "6475": {
    "tags": [
@@ -120,6 +120,14 @@
     {
      "id": "moves_self",
      "param": "avance vers sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "soins reçus ×1,2 à ×3"
+    },
+    {
+     "id": "summons",
+     "param": "Kinkutsubram, qui explose"
     }
    ],
    "detail": "Entracte aux papillons : pendant 1 tour, qui frappe le personnage touché se soigne de 20 % des dommages faits. Chant du Grand Cerf : les monstres à 2 cases du personnage touché se soignent de 100 % des dommages qu'il subit."
