@@ -4,8 +4,6 @@
  "dungeon": "Donjon des Squelettes",
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-squelettes.html",
  "guideUpdated": "12/11/2024",
- "status": "draft",
- "strategy": "Toute entité devient Tas d'Os à 1 % PV : un monstre revit après 2 tours, un personnage meurt à son tour. Sur un glyphe noir (les taper les attire), l'allié revit et l'ennemi reste figé. Tous figés : victoire.",
  "roomTags": [
   {
    "id": "state",
@@ -16,106 +14,117 @@
    "param": "noirs : y placer les Tas d'Os"
   }
  ],
+ "status": "draft",
+ "strategy": "Frapper un monstre en Tas d'Os pour l'amener dans un glyphe Ossuaire avant son tour : sinon il revient avec tous ses PV. Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt.",
  "monsters": {
   "7879": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "sauf s'il débute sur glyphe noir"
-    },
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "désactivé par un glyphe Ossuaire"
     },
     {
      "id": "moves",
-     "param": "échange de place, pousse",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "crée des illusions"
-    }
-   ],
-   "detail": "Taper le vrai Chafer Rōnin fait disparaître ses illusions."
-  },
-  "7884": {
-   "tags": [
-    {
-     "id": "one_shot",
-     "param": "Rip au CaC si poussée bloquée"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ],
-   "detail": "Rip bloqué par un obstacle retire 99 % des PV et passe la cible en Tas d'Os."
-  },
-  "7883": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
-    },
-    {
-     "id": "invisible",
-     "source": "spells"
-    }
-   ]
-  },
-  "7882": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM, Puissance",
-     "source": "spells"
+     "param": "repousse et échange les Tas d'Os"
     },
     {
      "id": "erodes",
-     "source": "spells"
+     "param": "30 % autour des Tas d'Os"
     }
-   ]
-  },
-  "7881": {
-   "tags": [
+   ],
+   "detail": "Il est en état Invulnérable tout le combat. Quand il commence son tour dans un glyphe Ossuaire, son état Invulnérable est désactivé pendant 2 tours. Bunshin crée 4 illusions de lui ; frapper le vrai Chafer Rōnin les fait toutes disparaître.",
+   "mechanics": [
+    "gen-x-donjon-des-squelettes-7879"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "text": "Frapper un monstre en Tas d'Os pour l'amener dans un glyphe Ossuaire avant son tour : sinon il revient avec tous ses PV.",
+     "status": "validé"
     },
     {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
+     "text": "Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt.",
+     "status": "validé"
     }
    ]
   },
   "7880": {
    "tags": [
     {
-     "id": "removes",
-     "param": "Critique",
-     "source": "spells"
-    },
-    {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse de 2 à 5 cases"
     },
     {
      "id": "erodes",
-     "source": "spells"
+     "param": "10 %"
+    }
+   ],
+   "detail": "Mjöllnir repousse tes personnages de 2 cases en cercle de 4 cases ; Do Fus Rah ! repousse sa cible de 5 cases. Hel lui donne des Dommages Poussée (2 tours, désenvoûtable, cumulable 3 fois)."
+  },
+  "7881": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable 2 tours"
+    }
+   ],
+   "detail": "Curare frappe Eau au début des 2 tours suivants de sa cible. Si la cible d'Élancé de Couteau subit des dommages de poussée dans les 2 tours, elle reprend des dommages Air et -20 % de résistances. Robustesse : -50 % de dommages subis 1 tour."
+  },
+  "7882": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM et Puissance, cumulable"
+    },
+    {
+     "id": "erodes",
+     "param": "20 %, cumulable"
+    }
+   ],
+   "detail": "Ossatorture : -4 PM, -200 Puissance et 20 % d'érosion pendant 2 tours à tes personnages en cercle de 2 cases ; se cumule sans limite. Fantassassinat frappe plus fort une cible sous 50 % de ses PV."
+  },
+  "7883": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "2 tours"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "Invisible, il vole de la vie en carré de 1 case autour de sa cible. Pantalonnade échange sa place avec sa cible ; avec un Tas d'Os, il frappe Eau tes personnages en cercle de 2 cases autour de lui et leur vole de la Fuite."
+  },
+  "7884": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "Rip puis dommages de poussée"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Rip repousse sa cible de 1 case. Si ce personnage subit des dommages de poussée dans le tour, il perd 99 % de ses PV max pour tout le combat et passe en état Tas d'Os.",
+   "deductions": [
+    {
+     "text": "Rip puis dommages de poussée",
+     "status": "validé"
     }
    ]
+  },
+  "7885": {
+   "tags": [],
+   "detail": "Il prend la place d'un personnage qui meurt en état Tas d'Os hors d'un glyphe Ossuaire. Chafer du Coup frappe au corps à corps dans un élément au hasard."
   }
- }
+ },
+ "bossSummons": {
+  "7879": [
+   7885
+  ]
+ },
+ "mechanics": [
+  "gen-x-donjon-des-squelettes-room"
+ ]
 }

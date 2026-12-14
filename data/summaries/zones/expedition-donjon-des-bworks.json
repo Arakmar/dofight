@@ -4,8 +4,6 @@
  "dungeon": "Donjon des Bworks",
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-bworks.html",
  "guideUpdated": "22/04/2025",
- "status": "draft",
- "strategy": "Durakuir : les monstres se renforcent en perdant leurs PV. Taper un monstre à la fois, sans sorts de zone, et garder les autres loin (retrait PM). Tuer un monstre booste son tueur 2 tours (« Kopin ? ») : enchaîner.",
  "roomTags": [
   {
    "id": "state",
@@ -16,59 +14,81 @@
    "param": "Kopin ? : boost du tueur 2 tours"
   }
  ],
+ "status": "draft",
+ "strategy": "Durakuir : chaque monstre gagne des résistances et un bonus de dommages par palier de 20 % de PV perdus. Qui tue un monstre prend l'état Kopin ? et des bonus 2 tours. Des dommages de poussée retirent un second Durakuir.",
  "monsters": {
   "7847": {
    "tags": [
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "un autre monstre, 50 % PV"
     },
     {
      "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "param": "4 PM"
     },
     {
      "id": "buffs_allies",
-     "param": "Critique, Bouclier",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "te téléporte de l'autre côté"
+     "param": "Critique et bouclier"
     }
-   ]
-  },
-  "7850": {
-   "tags": [
-    {
-     "id": "erodes",
-     "source": "spells"
-    }
-   ]
-  },
-  "7849": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Tofu Maléfique",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Koudpiéoku soigne un autre monstre de 50 % de ses PV max et donne 30 % Critique 1 tour, désenvoûtable, à tous les monstres. Katapultage donne un bouclier 1 tour aux monstres dans un cercle de 4 cases autour de sa cible."
   },
   "7848": {
    "tags": [
     {
      "id": "erodes",
-     "source": "spells"
+     "param": "cumulable 4 fois"
     }
-   ]
+   ],
+   "detail": "Rage lui donne 3 PM, 25 % Critique et un bouclier 2 tours, désenvoûtable, et se cumule sans limite. Quand il fait un coup critique, Kasskrane gagne 20 dommages de base 2 tours, jusqu'à 4 cumuls, désenvoûtable."
+  },
+  "7849": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    },
+    {
+     "id": "summons",
+     "param": "Tofu Maléfique"
+    }
+   ],
+   "detail": "Éclair en Série pose une rune sur la case visée : elle explose au tour suivant sur tes personnages dans un cercle de 4 cases autour de la rune. Tornade repousse de 4 cases tes personnages dans un rectangle 3 × 6."
+  },
+  "7851": {
+   "tags": [
+    {
+     "id": "dodges_melee",
+     "param": "en reculant de 1 case"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle"
+    }
+   ],
+   "detail": "Punksnotdède lui fait esquiver tous les coups au corps à corps 1 tour, désenvoûtable. Maléfice donne à tes personnages l'état Insoignable et 20 % d'Érosion 1 tour en croix de 1 case. Béco Maléfique retire 25 Tacle et se cumule sans limite."
+  },
+  "7850": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "cumulable sans limite"
+    }
+   ],
+   "detail": "Flèche Trouveuse tire sans ligne de vue jusqu'à 10 PO. Œil de Bwork lui donne 6 PO, 20 % Critique et 200 Puissance 2 tours, désenvoûtable. Danlmile frappe plus fort une cible à 51 % de ses PV ou plus."
   }
- }
+ },
+ "bossSummons": {
+  "7849": [
+   7851
+  ]
+ },
+ "mechanics": [
+  "gen-x-donjon-des-bworks-room"
+ ]
 }

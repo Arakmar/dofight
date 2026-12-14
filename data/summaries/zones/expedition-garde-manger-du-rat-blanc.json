@@ -5,78 +5,101 @@
  "guide": "https://www.dofuspourlesnoobs.com/garde-manger-du-rat-blanc.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "",
+ "strategy": "Le Capoei Rat, la Scélée Rate et le Chak Rat touchent aussi les autres monstres pris dans leurs zones. Les PA retirés par Collapserat se cumulent d'un lancer à l'autre.",
  "monsters": {
   "7913": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "avant 3 coups de ses alliés"
+     "param": "jusqu'à 3 coups de monstres"
     },
     {
-     "id": "reflect"
-    },
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "id": "reflect",
+     "param": "100 % sur qui le frappe"
     },
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM en ligne"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite au CaC"
     },
     {
      "id": "buffs_allies",
-     "param": "Résistances",
-     "source": "spells"
+     "param": "résistance à l'élément subi"
     }
    ],
-   "detail": "Il annule et renvoie les dégâts tant que ses alliés ne l'ont pas tapé 3 fois. Le Chak Rat tape autour de lui au début de son tour : le coller au Rat Blanc 3 tours de suite, et ne pas tuer tous les monstres avant."
-  },
-  "7918": {
-   "tags": [
+   "detail": "Avec En garde !, il ne subit aucun dommage et renvoie 100 % des dommages initiaux à qui le frappe. Les dommages de poussée le blessent quand même. Au 3e coup qu'un autre monstre lui inflige, il perd En garde ! pour le reste du combat.",
+   "mechanics": [
+    "gen-x-garde-manger-du-rat-blanc-7913"
+   ],
+   "deductions": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    }
-   ]
-  },
-  "7916": {
-   "tags": [],
-   "detail": "Il tape en croix autour de lui au début de son tour, alliés compris : collé au Rat Blanc 3 tours de suite, il lui retire son renvoi. Ne pas le tuer avant."
-  },
-  "7915": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA, Résistance, Critique",
-     "source": "spells"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
+     "text": "Placer le Rat Blanc dans les zones du Capoei Rat, de la Scélée Rate ou du Chak Rat : chaque coup d'un autre monstre le rapproche de la perte d'En garde !.",
+     "status": "validé"
     }
    ]
   },
   "7914": {
    "tags": [
     {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "id": "moves",
+     "param": "ramène à la case précédente"
     },
     {
      "id": "glyphs",
-     "param": "renvoie à la case précédente"
+     "param": "Confinerat"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
     }
-   ]
+   ],
+   "detail": "Déchiquetterat touche toute sa ligne, autres monstres compris. Stabiliserat peut viser un monstre. Le glyphe Confinerat, sur les 4 cases autour de la case visée, ramène un personnage à sa position précédente et touche tout le monde."
+  },
+  "7915": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA, cumulables"
+    },
+    {
+     "id": "removes",
+     "param": "résistances et Critique"
+    },
+    {
+     "id": "dispels_you",
+     "param": "réduit la durée des effets"
+    }
+   ],
+   "detail": "Collapserat touche en croix diagonale de 1 case, autres monstres compris, et retire 2 PA aux personnages touchés ; ce retrait se cumule sans limite. Freinerat réduit d'1 tour tous les effets de sa cible, bonus comme malus."
+  },
+  "7916": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "PM"
+    }
+   ],
+   "detail": "Préciserat donne 2 PM à un autre monstre et à lui-même. Affinerat touche en croix de 1 case autour de lui, autres monstres compris, et lui donne 5 % de Critique pour tout le combat, cumulable sans limite. Assoifferat lui donne un bouclier."
+  },
+  "7918": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "monstres, cercle de 2 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "moves",
+     "param": "pousse"
+    }
+   ],
+   "detail": "Soignerat soigne de 20 % de leurs PV max les monstres en cercle de 2 cases et rend Insoignables les personnages de la zone. Pousserat pousse un personnage de 2 cases et soigne de 10 % de leurs PV max tous ceux en ligne avec ce personnage."
   }
  }
 }

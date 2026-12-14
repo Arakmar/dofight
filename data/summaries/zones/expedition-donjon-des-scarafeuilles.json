@@ -5,139 +5,251 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-scarafeuilles.html",
  "guideUpdated": "17/06/2024",
  "status": "draft",
- "strategy": "",
+ "strategy": "Un Scarafeuille de couleur mort laisse une Flammèche de son élément : elle attire un personnage de 1 case et frappe autour d'elle à 150 % de ses PV actuels. Un Scarafeuille Immature devient un Scarafeuille après 2 tours.",
  "monsters": {
   "7808": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "élément : tuer son Scarafeuille"
-    },
-    {
      "id": "team_damage",
-     "param": "poison selon Scarafeuilles morts"
+     "param": "poison par élément perdu"
     },
     {
      "id": "removes",
-     "param": "PA, PM, PO",
-     "source": "spells"
+     "param": "PA, PM et PO à toute l'équipe"
     },
     {
-     "id": "summons",
-     "param": "Scarafeuille Immature",
-     "source": "spells"
+     "id": "state",
+     "param": "Scarafeuille Terre/Feu/Eau/Air"
     },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "repousse autour de soi"
+    },
+    {
+     "id": "summons",
+     "param": "Scarafeuille Immature"
     }
    ],
+   "detail": "Brouillard Empoisonné retire à tes personnages, sur toute la carte, 3 PA, 3 PM et 4 PO (3 tours), cumulable sans limite. Libération frappe dans les quatre éléments et repousse tes personnages de 4 cases en croix de 1 case autour de lui.",
    "mechanics": [
-    "golden-scarabugly-leaves"
+    "gen-x-donjon-des-scarafeuilles-7808"
    ],
-   "detail": "Désenvoûter : Brouillard Empoisonné."
-  },
-  "7822": {
-   "tags": [
+   "deductions": [
     {
-     "id": "steals",
-     "param": "toutes les caractéristiques",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "sa mort : boss perd Rés. Feu"
+     "text": "Se tenir loin des obstacles près de lui : Libération repousse de 4 cases, et il gagne des Dommages Poussée quand un Scarafeuille de couleur meurt.",
+     "status": "à vérifier"
     }
    ]
   },
-  "7821": {
+  "7817": {
    "tags": [
     {
-     "id": "steals",
-     "param": "toutes les caractéristiques",
-     "source": "spells"
+     "id": "phase",
+     "param": "se transforme après 2 tours"
     },
     {
-     "id": "state",
-     "param": "sa mort : boss perd Rés. Eau"
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM, Intaclable et Critique"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances Poussée, cumulable"
     }
-   ]
-  },
-  "7820": {
-   "tags": [
+   ],
+   "detail": "Au bout de 2 tours, il devient le Scarafeuille d'un élément que le Scarabosse Doré a perdu, ou un Scarafeuille Noir si aucun n'est perdu. Le tuer avant ses 2 tours empêche qu'il rende une résistance au Scarabosse Doré.",
+   "deductions": [
     {
-     "id": "steals",
-     "param": "toutes les caractéristiques",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "sa mort : boss perd Rés. Terre"
-    }
-   ]
-  },
-  "7819": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "toutes les caractéristiques",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "sa mort : boss perd Rés. Air"
+     "text": "Le tuer avant ses 2 tours empêche qu'il rende une résistance au Scarabosse Doré.",
+     "status": "validé"
     }
    ]
   },
   "7818": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "toutes les caractéristiques",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "state",
+     "param": "donne Scarafeuille Noir au boss"
     },
     {
      "id": "invisible",
-     "param": "soi et ses alliés proches",
-     "source": "spells"
-    }
-   ],
-   "detail": "Ne pas le tuer tant que le Scarabosse Doré vit : sa mort lui donne un gros bonus de dommages."
-  },
-  "7817": {
-   "tags": [
+     "param": "soi et ses alliés, 2 tours"
+    },
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "moves",
+     "param": "attire de 2 cases"
     },
     {
      "id": "removes",
-     "param": "Résistances Poussée",
-     "source": "spells"
+     "param": "PM"
     },
     {
-     "id": "buffs_allies",
-     "param": "PM, Critique, Intaclable",
-     "source": "spells"
-    },
-    {
-     "id": "phase",
-     "param": "devient Scarafeuille en 2 tours"
+     "id": "steals",
+     "param": "une caractéristique au hasard"
     }
    ],
-   "detail": "S'il prend la couleur d'un Scarafeuille déjà tué, le Scarabosse Doré regagne cette résistance. Envolupté rend le Scarabosse Doré Intaclable avec 4 PM, 1 tour : le désenvoûter s'il est taclé."
+   "detail": "Tant qu'il vit, le Scarabosse Doré a l'état Scarafeuille Noir : 150 résistances fixes de plus. Quand il meurt, le Scarabosse Doré gagne 250 Dommages Terre, Feu, Eau et Air. Il n'est dans le combat de départ qu'à partir du butin 6."
+  },
+  "7819": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "donne Scarafeuille Air au boss"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Air à sa mort"
+    },
+    {
+     "id": "removes",
+     "param": "15 % de résistance Terre"
+    },
+    {
+     "id": "steals",
+     "param": "Agilité"
+    }
+   ],
+   "detail": "Tant qu'il vit, le Scarabosse Doré a l'état Scarafeuille Air : 100 % de résistance Air. Quand il meurt, une Flammèche Air prend sa place. Scaraforce frappe dans les quatre éléments."
+  },
+  "7820": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "donne Scarafeuille Terre au boss"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Terre à sa mort"
+    },
+    {
+     "id": "removes",
+     "param": "15 % de résistance Air"
+    },
+    {
+     "id": "steals",
+     "param": "Force"
+    }
+   ],
+   "detail": "Tant qu'il vit, le Scarabosse Doré a l'état Scarafeuille Terre : 100 % de résistance Terre. Quand il meurt, une Flammèche Terre prend sa place. Scaraforce frappe dans les quatre éléments."
+  },
+  "7821": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "donne Scarafeuille Eau au boss"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Eau à sa mort"
+    },
+    {
+     "id": "removes",
+     "param": "15 % de résistance Feu"
+    },
+    {
+     "id": "steals",
+     "param": "Chance"
+    }
+   ],
+   "detail": "Tant qu'il vit, le Scarabosse Doré a l'état Scarafeuille Eau : 100 % de résistance Eau. Quand il meurt, une Flammèche Eau prend sa place. Scaraforce frappe dans les quatre éléments."
+  },
+  "7822": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "donne Scarafeuille Feu au boss"
+    },
+    {
+     "id": "summons",
+     "param": "Flammèche Feu à sa mort"
+    },
+    {
+     "id": "removes",
+     "param": "15 % de résistance Eau"
+    },
+    {
+     "id": "steals",
+     "param": "Intelligence"
+    }
+   ],
+   "detail": "Tant qu'il vit, le Scarabosse Doré a l'état Scarafeuille Feu : 100 % de résistance Feu. Quand il meurt, une Flammèche Feu prend sa place. Scaraforce frappe dans les quatre éléments."
+  },
+  "7826": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "attire dans sa zone de dégâts"
+    }
+   ],
+   "detail": "Elemental Spear attire un personnage de 1 case. Bomball inflige autour d'elle, en cercle de 1 case, des dommages Air égaux à 150 % de ses PV actuels.",
+   "deductions": [
+    {
+     "text": "attire dans sa zone de dégâts",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "7823": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "attire dans sa zone de dégâts"
+    }
+   ],
+   "detail": "Elemental Spear attire un personnage de 1 case. Bomball inflige autour d'elle, en cercle de 1 case, des dommages Terre égaux à 150 % de ses PV actuels.",
+   "deductions": [
+    {
+     "text": "attire dans sa zone de dégâts",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "7825": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "attire dans sa zone de dégâts"
+    }
+   ],
+   "detail": "Elemental Spear attire un personnage de 1 case. Bomball inflige autour d'elle, en cercle de 1 case, des dommages Eau égaux à 150 % de ses PV actuels.",
+   "deductions": [
+    {
+     "text": "attire dans sa zone de dégâts",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "7824": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "attire dans sa zone de dégâts"
+    }
+   ],
+   "detail": "Elemental Spear attire un personnage de 1 case. Bomball inflige autour d'elle, en cercle de 1 case, des dommages Feu égaux à 150 % de ses PV actuels.",
+   "deductions": [
+    {
+     "text": "attire dans sa zone de dégâts",
+     "status": "à vérifier"
+    }
+   ]
   }
+ },
+ "bossSummons": {
+  "7820": [
+   7823
+  ],
+  "7822": [
+   7824
+  ],
+  "7821": [
+   7825
+  ],
+  "7819": [
+   7826
+  ]
  }
 }

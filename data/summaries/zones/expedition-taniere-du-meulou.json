@@ -14,25 +14,82 @@
      "param": "au CaC au début de son tour"
     },
     {
-     "id": "erodes",
-     "source": "spells"
+     "id": "moves_you",
+     "param": "attire au CaC"
     },
     {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    },
-    {
-     "id": "phase",
-     "param": "à 30 % PV : PM et Dommages"
+     "id": "no_summon",
+     "param": "changées en Mulou au CaC"
     },
     {
      "id": "summons",
-     "param": "Mulou",
-     "source": "spells"
+     "param": "Mulou"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même, en tuant ses Mulous"
+    },
+    {
+     "id": "phase",
+     "param": "à 30 % PV"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "erodes",
+     "param": "autour de soi"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 2 cases"
+    },
+    {
+     "id": "moves_self",
+     "param": "avance de 2 cases"
     }
    ],
-   "detail": "Il change ce qu'il tue en Mulou. Tous les 3 tours, il tue ses Mulous pour se soigner ; sans Mulou, il perd des résistances : les tuer chaque tour. Coincé par 2 invocations, il les change en Mulous qui le bloquent : les tuer, en remettre 2."
+   "detail": "Ne pas rester en croix de 1 case autour de lui quand son tour commence : il tue chaque personnage ou invocation qui s'y trouve et le remplace par un Mulou. Étripage repousse sa cible de 2 cases et avance lui-même de 2 cases vers elle.",
+   "mechanics": [
+    "gen-x-taniere-du-meulou-7790"
+   ],
+   "deductions": [
+    {
+     "text": "attire au CaC",
+     "status": "validé"
+    },
+    {
+     "text": "Tuer les Mulous avant ce tour : sinon il se soigne et gagne des dommages finaux. S'il n'y en a aucun, il perd 30 % de résistances.",
+     "status": "validé"
+    },
+    {
+     "text": "Ne pas rester en croix de 1 case autour de lui quand son tour commence",
+     "status": "validé"
+    }
+   ]
+  },
+  "7791": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, toute la carte"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur, en ligne de vue"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle et Fuite"
+    }
+   ],
+   "detail": "Cri du Mulou donne de la Puissance à ses alliés sur toute la carte, le Meulou compris ; elle se cumule jusqu'à 10 fois. Il met en état Pesanteur tes personnages en ligne de vue. Tous les 3 tours, le Meulou tue les Mulous et se soigne."
   }
+ },
+ "bossSummons": {
+  "7790": [
+   7791
+  ]
  }
 }

@@ -4204,5 +4204,233 @@
    "Tous les 5 tours, le Darkli Moon tue les 4 totems et le Moon perd ses états Moon - 1 Totem à Moon - 4 Totems ; puis les totems et leurs glyphes reviennent."
   ],
   "status": "draft"
+ },
+ "gen-x-de-l-audace-ventre-de-la-baleine-3828": {
+  "title": "Déphasage",
+  "gist": "Invulnérable tout le combat, il ne meurt qu'au bout de 6 tours passés en état Infection, qu'il prend en entrant dans un Protoglyphe infectieux.",
+  "points": [
+   "Quand un de tes personnages subit des dommages, un Protoglyphe infectieux (1 tour) est posé sous lui, une fois par personnage et par tour.",
+   "Ce glyphe inflige des dommages Air à tes personnages qui s'y trouvent ; le Protozorreur qui y est prend l'état Infection pour 3 tours.",
+   "Hors état Infection, il peut être poussé, attiré, porté et jeté.",
+   "Chaque fois qu'un personnage le déplace, ce personnage reçoit un poison Air qui le blesse au début de son tour suivant ; il se cumule à chaque déplacement.",
+   "Frappé en ligne, il est attiré au contact de celui qui le frappe, à chaque coup, même en état Infection.",
+   "En état Infection (Déphasage), il est Indéplaçable, gagne 2 PM et perd sa Puissance accumulée (il en gagne 100 au début de chacun de ses tours, sans limite).",
+   "En état Infection, il meurt au bout de 6 tours. Ce délai est relancé s'il n'est plus en état Infection à la fin de son tour.",
+   "L'état Infection ne dure que 3 tours : il faut le remettre dans un Protoglyphe infectieux avant qu'il ne tombe, pour tenir les 6 tours.",
+   "En état Infection, ses sorts changent : Jet Proto attire de 10 cases, Électrocution retire 6 PA au lieu de 6 PM.",
+   "Son sort Infection, dès son tour 3 puis tous les 3 tours : hors état Infection, 20 % d'érosion sur toute la carte et repousse de 3 cases autour de lui.",
+   "En état Infection, ce sort inflige des dommages Eau de 50 % des PV érodés à tous tes personnages et attire de 3 cases autour de lui.",
+   "Ce sort tue aussi les invocations de tes personnages à son contact."
+  ],
+  "status": "draft"
+ },
+ "gen-x-de-l-audace-ventre-de-la-baleine-room": {
+  "title": "Délais des Krobes",
+  "gist": "Aucun monstre ne peut être blessé : chacun meurt seul quand son délai arrive au bout, et chacun a sa propre condition qui relance ce délai.",
+  "points": [
+   "Chaque monstre invoque une Malamibe au début de son tour s'il n'y en a aucune en vie ; elle tue toute ton équipe 2 tours après son invocation.",
+   "Quand un monstre subit des dommages, la Malamibe subit 200 % des dommages initiaux ; frappée directement, elle n'en subit que 50 %.",
+   "Tabacille : meurt au début de son tour 4 ; soigner un de tes personnages (pas une invocation) relance son délai.",
+   "Verminocule : meurt au début de son tour 4 ; son délai est relancé à son tour si aucun de tes personnages n'est à son contact, ou si elle est portée.",
+   "Bacterrib : meurt au début de son tour 4 ; son délai est relancé à son tour si un de tes personnages est à 5 cases ou moins d'elle.",
+   "Virustine : meurt au début de son tour 4 ; le déplacer, le porter ou tenter de lui retirer des PM relance son délai.",
+   "Pataugerme : meurt au début de son tour 4 ; délai relancé à son tour s'il n'a pas été frappé en Feu, Eau, Air et Terre au tour précédent, ou s'il est porté.",
+   "Protozorreur : meurt après 6 tours en état Infection, qu'il prend dans un Protoglyphe infectieux (voir sa fiche)."
+  ],
+  "status": "draft"
+ },
+ "gen-x-de-la-bravoure-ventre-de-la-baleine-3828": {
+  "title": "Déphasage",
+  "gist": "Le Protozorreur ne meurt qu'en restant 6 tours en état Infection, pris dans les Protoglyphes infectieux posés sous les personnages qui subissent des dommages.",
+  "points": [
+   "Au début du combat, il invoque la Malamibe.",
+   "Sa Puissance monte de 100 au début de chacun de ses tours ; hors état Infection, Jet Proto gagne 5 dommages de base à chaque lancer.",
+   "Quand un personnage subit des dommages (une fois par tour pour chacun), un Protoglyphe infectieux est posé sous lui pour 1 tour.",
+   "Le glyphe fait des dommages Air aux personnages dedans ; le Protozorreur qui s'y trouve prend l'état Infection (3 tours).",
+   "Pendant le tour où il lance Infection, un personnage qui subit des dommages ne reçoit aucun glyphe.",
+   "Quand un attaquant aligné avec lui le frappe (une fois par tour), il est attiré vers cet attaquant, malgré l'état Indéplaçable.",
+   "Pour lui donner l'état Infection : le frapper en étant aligné avec lui, sur la case voisine d'un Protoglyphe infectieux, pour qu'il soit attiré dessus.",
+   "Quand il prend l'état Infection, il entre en Déphasage : son bonus de Puissance repart de zéro, il gagne 2 PM et il se tue au bout de 6 tours.",
+   "S'il n'a plus l'état Infection à la fin de son tour, le Déphasage s'arrête et ce délai repart de zéro.",
+   "En état Infection, Jet Proto attire de 10 cases et Électrocution retire 6 PA au lieu de 6 PM.",
+   "Le sort Infection (dès le tour 3, tous les 3 tours) érode toute l'équipe et repousse ; en état Infection, il attire et frappe en Eau selon les PV érodés.",
+   "Le sort Infection tue les invocations des joueurs en croix de 1 case autour de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-x-de-la-bravoure-ventre-de-la-baleine-room": {
+  "title": "Krobes et Malamibe",
+  "gist": "Les Krobes sont invulnérables : on tue la Malamibe en les frappant, et ils se tuent seuls si leur délai ne repart pas.",
+  "points": [
+   "Au début du combat, le Protozorreur invoque la Malamibe.",
+   "Au début de son tour, un Krobe invoque une Malamibe s'il n'y en a aucune en vie.",
+   "Tant qu'elle vit, le Krobe qui l'a invoquée a 2 PM de plus et l'état Intaclable.",
+   "La Malamibe a 4 000 PV par personnage en vie, et en perd 4 000 quand un personnage meurt.",
+   "Elle ne subit que 50 % des dommages qui la visent ; quand un Krobe est frappé, il lui répercute 200 % des dommages initiaux.",
+   "2 tours après son invocation, elle tue toute l'équipe : la tuer avant, en frappant les Krobes.",
+   "Chaque Krobe sauf le Protozorreur se tue au début de son 4e tour ; son délai repart si sa condition est remplie (voir sa fiche).",
+   "Le délai repart pour le Tabacille si un personnage est soigné, la Verminocule si personne n'est à son contact, la Bacterrib si quelqu'un est à 5 cases ou moins.",
+   "Il repart pour le Virustine s'il est déplacé ou visé par un retrait de PM, le Pataugerme s'il n'a pas subi les 4 éléments, le Protozorreur hors état Infection."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-bworks-room": {
+  "title": "Durakuir",
+  "gist": "Les quatre monstres de l'expédition se renforcent en perdant des PV, et celui qui tue l'un d'eux reçoit une part de leur force pendant 2 tours.",
+  "points": [
+   "Quand les PV d'un monstre changent, il prend le bonus de Durakuir de son palier : 80 % de ses PV ou plus, 60 à 80 %, 40 à 60 %, 20 à 40 %, moins de 20 %.",
+   "Résistances par palier, pour les quatre : 14, 28, 42, 56, 70 % dans tous les éléments, plus 20, 40, 60, 80, 100 Résistances fixes.",
+   "Bworkette : Dommages 40, 80, 120, 160, 200 et Soins finaux 20, 40, 60, 80, 100 %.",
+   "Bwork : Dommages mêlée 25, 50, 75, 75, 100 %.",
+   "Bwork Mage : Puissance 100, 200, 300, 400, 500.",
+   "Bwork Archer : Dommages distance 25, 50, 75, 75, 100 %.",
+   "Un monstre peut porter deux bonus de Durakuir à la fois ; des dommages de poussée lui retirent le second. Aucun des quatre ne résiste aux dommages de poussée.",
+   "Quand un monstre meurt, son tueur prend 2 tours l'état Kopin ?, +42 % de Résistance et +60 Résistances (cumul sans limite) et le bonus du mort ci-dessous.",
+   "Bonus du mort, 2 tours : Bworkette 120 Dommages et 40 % Soins finaux, Bwork 50 % mêlée, Bwork Mage 300 Puissance, Bwork Archer 50 % distance.",
+   "Koudpiéoku de la Bworkette soigne de 15 % de ses PV max et donne +30 % Critique à chaque personnage en état Kopin ?, sur toute la carte."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-forgerons-7795": {
+  "title": "Avarice",
+  "gist": "Le Coffre des Forgerons punit qui achève un monstre et reste invulnérable tant qu'un autre monstre vit.",
+  "points": [
+   "Au début du combat, il est en état Invulnérable.",
+   "Quand un personnage achève un autre monstre, le Coffre se téléporte sur lui et le tue. Si c'est une invocation qui achève le monstre, aucun personnage ne meurt.",
+   "Achever les autres monstres avec une invocation, pour ne perdre aucun personnage.",
+   "Au début de son tour, il tue les autres monstres sous 10 % de PV (aucun personnage ne meurt) ; chacun lui donne 1 PM et 5 % de dommages finaux, tout le combat.",
+   "Tchaiste frappe tes personnages sur toute la carte et retire 100 Puissance à chacun pendant 1 tour.",
+   "Tant qu'un autre monstre vit, Tchaiste donne aux monstres 100 Puissance par personnage ou invocation de ton équipe, pendant 1 tour ; c'est désenvoûtable.",
+   "Quand il est seul, l'état Invulnérable est retiré à la fin de son tour, et Tchaiste ne donne plus la Puissance qu'à lui.",
+   "Escroquerie attire sa cible de 4 cases et lui vole 2 PA. Avidité frappe en vol de vie et retire 2 PA."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-scarafeuilles-7808": {
+  "title": "Scararmure",
+  "gist": "Les Scarafeuilles en vie protègent le Scarabosse Doré ; quand l'un d'eux meurt, il perd cette protection mais se renforce.",
+  "points": [
+   "Tant que le Scarafeuille Vert, Rouge, Bleu ou Blanc vit, le Scarabosse Doré a l'état Scarafeuille Terre, Feu, Eau ou Air : 100 % de résistance dans cet élément.",
+   "Sa mort retire l'état au Scarabosse Doré : sa résistance dans cet élément redescend à 50 %.",
+   "Au même moment, le Scarabosse Doré gagne pour tout le combat 1 PM, 100 Dommages Poussée et 400 Force, Intelligence, Chance ou Agilité selon l'élément.",
+   "Une Flammèche de son élément prend alors la place du Scarafeuille mort.",
+   "Tant que le Scarafeuille Noir vit, le Scarabosse Doré a l'état Scarafeuille Noir : 150 résistances fixes de plus.",
+   "Sa mort retire l'état et donne au Scarabosse Doré pour tout le combat 250 Dommages Terre, Feu, Eau et Air.",
+   "Brouillard Empoisonné met à tes personnages un poison par élément dont le Scarafeuille est mort : il frappe au début du tour de chacun, pendant 3 tours.",
+   "Il invoque un Scarafeuille Immature tous les 5 tours au plus. Après 2 tours, celui-ci devient le Scarafeuille d'un élément perdu et en rend l'état au boss.",
+   "Si le Scarabosse Doré a les quatre états, l'Immature devient un Scarafeuille Noir ; sinon, il a une petite chance de le devenir.",
+   "Se tenir loin des obstacles près de lui : Libération repousse de 4 cases, et il gagne des Dommages Poussée quand un Scarafeuille de couleur meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-squelettes-7879": {
+  "title": "Chafer Rōnin",
+  "gist": "En état Invulnérable sauf grâce aux glyphes Ossuaire, il déplace les Tas d'Os et crée des illusions de lui.",
+  "points": [
+   "Il est en état Invulnérable tout le combat.",
+   "Quand il commence son tour dans un glyphe Ossuaire, son état Invulnérable est désactivé pendant 2 tours.",
+   "Dès son tour 2, un tour sur 2, Ostracisme : dommages Terre et 30 % d'érosion à tes personnages en croix de 1 case autour de chaque monstre en Tas d'Os.",
+   "Ostracisme repousse ensuite tous les Tas d'Os, monstres et personnages, de 2 cases.",
+   "Kikoha échange sa place avec un Tas d'Os qui n'est pas Indéplaçable ; ce Tas d'Os devient Indéplaçable 1 tour.",
+   "Après cet échange, il gagne un bouclier de 25 % de ses PV max et 500 Puissance (2 tours, désenvoûtable).",
+   "Bunshin crée 4 illusions de lui et termine son tour. Frapper le vrai Chafer Rōnin fait disparaître toutes les illusions ; une illusion frappée disparaît.",
+   "En état Tas d'Os, il garde ses PA : il peut encore lancer Ostracisme et Bunshin, mais plus Bushido ni Kikoha."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-squelettes-room": {
+  "title": "Ossuaire",
+  "gist": "Un monstre ou un personnage sous 1 % de PV ne meurt pas : il passe en état Tas d'Os, et seuls les glyphes Ossuaire décident s'il revient, reste ou meurt.",
+  "points": [
+   "Au début du combat, chaque monstre lance Ossuaire : monstres et personnages ne descendent pas sous 1 % de leurs PV.",
+   "Un monstre ou un personnage sous 1 % de PV passe en état Tas d'Os : Invulnérable, -100 PA et -100 PM, il ne regagne plus de vie. Il garde son tacle.",
+   "Un Tas d'Os frappé au CaC recule de 1 case ; frappé à distance, il avance de 1 case vers celui qui le frappe. Le premier coup après sa chute ne le déplace pas.",
+   "Des glyphes Ossuaire, sur des cases fixes de la carte, mettent en état Tombe le monstre ou le personnage qui s'y tient.",
+   "Un monstre en Tas d'Os dans un glyphe Ossuaire devient Indéplaçable et ne joue plus de tout le combat.",
+   "Un monstre en Tas d'Os hors d'un glyphe Ossuaire au début de son tour suivant sort du Tas d'Os avec tous ses PV.",
+   "Un personnage en Tas d'Os hors d'un glyphe Ossuaire au début de son tour suivant meurt, et un Chaferfu prend sa place.",
+   "Un personnage en Tas d'Os dans un glyphe Ossuaire devient Indéplaçable ; au début de son tour, il sort du Tas d'Os avec 50 % de ses PV.",
+   "Quand tous les monstres sont en Tas d'Os dans un glyphe Ossuaire, le combat est gagné.",
+   "Frapper un monstre en Tas d'Os pour l'amener dans un glyphe Ossuaire avant son tour : sinon il revient avec tous ses PV.",
+   "Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt."
+  ],
+  "status": "draft"
+ },
+ "gen-x-garde-manger-du-rat-blanc-7913": {
+  "title": "En garde !",
+  "gist": "Le Rat Blanc ne subit aucun dommage et renvoie 100 % des dommages à qui le frappe, jusqu'à ce que d'autres monstres l'aient touché trois fois.",
+  "points": [
+   "Au début du combat, il prend l'état Parade d'Arat'mis et le passif En garde ! : dommages subis x0 %.",
+   "Qui le frappe subit 100 % des dommages initiaux qu'il lui a infligés.",
+   "Les dommages de poussée le blessent quand même : il n'a aucune résistance aux dommages de poussée.",
+   "Au premier coup qu'un autre monstre lui inflige, l'état Parade d'Arat'mis devient l'état Contre de Rathos.",
+   "Au deuxième coup d'un autre monstre, l'état Contre de Rathos devient l'état Exécution d'Artrat'gnan.",
+   "Au troisième coup d'un autre monstre, il prend l'état RB Delock et perd tout En garde ! pour le reste du combat : plus de réduction ni de renvoi.",
+   "Placer le Rat Blanc dans les zones du Capoei Rat, de la Scélée Rate ou du Chak Rat : chaque coup d'un autre monstre le rapproche de la perte d'En garde !.",
+   "Le touchent aussi : Déchiquetterat, Stabiliserat et le glyphe Confinerat du Capoei Rat, Collapserat de la Scélée Rate, Affinerat du Chak Rat.",
+   "Soignerat de l'Aloevée Rate le soigne de 20 % de ses PV max (30 % en coup critique)."
+  ],
+  "status": "draft"
+ },
+ "gen-x-grange-du-tournesol-affame-7796": {
+  "title": "Ecodigestion",
+  "gist": "Il est en état Invulnérable à Distance et se téléporte près d'un personnage à 3 cases ou moins d'un autre monstre, qu'il peut tuer au CaC.",
+  "points": [
+   "Il a l'état Invulnérable à Distance tout le combat : seuls les dommages au CaC le touchent.",
+   "Au début de son tour, si un personnage est à 3 cases ou moins d'un autre monstre, il se téléporte sur ce monstre ou échange sa place avec lui.",
+   "Ne pas finir son tour à 3 cases ou moins d'un monstre : au début de son tour, il se téléporte près de toi et peut te tuer au CaC avec Goinfrage.",
+   "S'il ne s'est pas téléporté ainsi, il peut lancer Ecodigestion : il se téléporte ou échange sa place avec un autre monstre, à toute distance, une fois par tour.",
+   "Goinfrage tue au CaC un personnage ou une invocation, deux fois par tour, sur deux cibles différentes.",
+   "Quand Goinfrage tue une invocation d'un personnage, il gagne aussi un bouclier de 20 % de ses PV max et 4 PM pour 4 tours, désenvoûtables.",
+   "Soin Feuillu le soigne, lui et les monstres à 4 cases ou moins, de 10 % de leurs PV max et leur donne 4 PM pour 1 tour.",
+   "Dès son tour 2, tous les 2 tours, il invoque au hasard une Gardienne Champêtre, un Épouvanteur, un Pissenlit Diabolique ou une Rose Démoniaque.",
+   "Le frapper au CaC puis s'éloigner de lui avant la fin de ton tour : à son tour, il tue au CaC avec Goinfrage."
+  ],
+  "status": "draft"
+ },
+ "gen-x-sousouriciere-du-rat-noir-7899": {
+  "title": "Sorts en deux temps",
+  "gist": "Rafale et Kackitu frappent en deux temps : une frappe quand le Rat Noir les lance, la seconde au début de son tour suivant.",
+  "points": [
+   "Peste Noire : poison Air au début du tour de la cible, 3 tours, jusqu'à 6 cumuls. Un soin reçu par la cible retire le poison.",
+   "Rafale : 20 % d'érosion et dommages Terre à tes personnages en croix de 1 case autour de lui.",
+   "À son tour suivant, dans la même croix autour de lui : -50 % PA, vol de vie Neutre et Peste Noire ; les invocations des joueurs y sont tuées.",
+   "Après Rafale, quitter son contact avant son tour suivant : la seconde frappe retire la moitié des PA et tue les invocations.",
+   "Kackitu : vol de vie Air et état Rappel de la mort (1 tour) sur sa cible.",
+   "Au tour suivant, sauf s'il est Enraciné ou Indéplaçable, il se téléporte contre la cible, la frappe en Terre et repousse de 2 cases tes personnages à 4 cases.",
+   "Cette seconde frappe de Kackitu met aussi sa cible en état Insoignable 2 tours, et cet état ne peut pas être désenvoûté.",
+   "Krade-griffe pose un piège en ligne : un personnage qui le déclenche subit des dommages Eau, -50 % PM, l'état Indéplaçable et dommages subis x150 %, 2 tours.",
+   "Le piège déclenché laisse un glyphe de 2 cases autour de sa case, 2 tours : un personnage qui y commence son tour est attiré de 2 cases vers le centre."
+  ],
+  "status": "draft"
+ },
+ "gen-x-sousouriciere-du-rat-noir-7900": {
+  "title": "Rançon",
+  "gist": "L'état Rançon fait perdre des résistances à chaque tour, puis éclate en dommages Neutre fixes autour de celui qui le porte.",
+  "points": [
+   "Au début de chacun de ses tours, le Rat Sio passe en état Rançon I, II puis III : -10 % de résistances à chaque cumul, qui s'additionnent.",
+   "Au tour suivant, l'état Rançon et ses malus lui sont retirés, il frappe en Neutre fixe tes personnages à 2 cases autour de lui, puis le cycle reprend.",
+   "Ses dommages et son retrait de portée baissent à chaque cumul, de Rançon I à Rançon III.",
+   "Ratissage retire 2 PM à tes personnages en croix de 1 case autour de lui ; s'il est en état Rançon, il met en état Rançon I ceux qui ne l'ont pas déjà.",
+   "Au début de ses tours suivants, ce personnage passe en état Rançon II puis III : -10 % de résistances à chaque cumul, qui s'additionnent.",
+   "Au tour d'après, l'état Rançon et ses malus lui sont retirés et tes personnages à 2 cases de lui subissent des dommages Neutre fixes, qui rebondissent.",
+   "Écarter le personnage en état Rançon III des autres avant son tour : les dommages touchent tes personnages à 2 cases de lui."
+  ],
+  "status": "draft"
+ },
+ "gen-x-taniere-du-meulou-7790": {
+  "title": "Fureur du Meulou",
+  "gist": "Son passif Fureur tue ce qui est en croix de 1 case autour de lui au début de son tour, et lui fait tuer ses Mulous tous les 3 tours.",
+  "points": [
+   "Au début de son tour, chaque personnage ou invocation en croix de 1 case autour de lui est tué et remplacé par un Mulou.",
+   "Koudgueule attire de 4 cases tes personnages en croix de 4 cases autour de lui et les met en état Insoignable pendant 2 tours.",
+   "À la fin de son tour, il gagne 500 de bouclier pour 1 tour par Mulou présent.",
+   "Tous les 3 tours dès son 3e, il tue chaque Mulou de la carte : par Mulou, il se soigne de 1 000 PV et gagne 10 % de dommages finaux (2 tours).",
+   "S'il n'en tue aucun ce tour-là, il perd 30 % de résistances dans tous les éléments pendant 2 tours.",
+   "Tuer les Mulous avant ce tour : sinon il se soigne et gagne des dommages finaux. S'il n'y en a aucun, il perd 30 % de résistances.",
+   "Quand ses PV passent sous 30 %, une seule fois : +30 % de dommages finaux et +2 PM pour tout le combat.",
+   "Il n'invoque pas de Mulou quand tes personnages sont loin de lui (à 10 cases environ ou plus)."
+  ],
+  "status": "draft"
  }
 }

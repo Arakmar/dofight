@@ -5,42 +5,24 @@
  "guide": "https://www.dofuspourlesnoobs.com/donjon-des-forgerons.html",
  "guideUpdated": "12/11/2024",
  "status": "draft",
- "strategy": "Les monstres sont inoffensifs à distance mais tapent très fort au CaC : les garder à distance.",
+ "strategy": "Un personnage qui achève un monstre est tué : le Coffre des Forgerons se téléporte sur lui. Si c'est une invocation qui achève le monstre, aucun personnage ne meurt.",
  "monsters": {
-  "7795": {
+  "7792": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "tant qu'un monstre vit"
-    },
-    {
-     "id": "one_shot",
-     "param": "le perso qui tue un monstre"
+     "id": "buffs_allies",
+     "param": "Retrait PA, toute la carte"
     },
     {
      "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "Esquive PA"
     }
    ],
-   "detail": "Au début de son tour, il tue les monstres à 10 % PV ou moins (même loin) et gagne PM et dommages : les descendre à 10 % sans les achever. Une invocation peut achever un monstre sans risque."
-  },
-  "7794": {
-   "tags": [
+   "detail": "Moulage augmente le Retrait PA des monstres sur toute la carte pendant 2 tours ; c'est désenvoûtable. Lancer de Pain baisse l'Esquive PA de sa cible pendant 1 tour. Les retraits de PA des autres monstres passent alors plus facilement.",
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PA autour de soi",
-     "source": "spells"
+     "text": "Les retraits de PA des autres monstres passent alors plus facilement.",
+     "status": "validé"
     }
    ]
   },
@@ -48,17 +30,59 @@
    "tags": [
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
+     "param": "pousse de 2 cases"
     }
-   ]
+   ],
+   "detail": "Embrochement pousse sa cible de 2 cases. Protection Magique réduit les dommages qu'il subit pendant 2 tours ; elle se cumule sans limite et est désenvoûtable."
   },
-  "7792": {
+  "7794": {
    "tags": [
     {
+     "id": "removes",
+     "param": "PA autour de soi"
+    }
+   ],
+   "detail": "Gaucherie de Masse retire 2 PA pendant 2 tours à tes personnages dans un cercle de 4 cases autour de lui. Rage lui donne des Dommages pendant 2 tours ; elle se cumule sans limite et est désenvoûtable."
+  },
+  "7795": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "personnage qui achève un monstre"
+    },
+    {
+     "id": "invulnerable",
+     "param": "tant qu'un autre monstre vit"
+    },
+    {
+     "id": "team_damage",
+     "param": "Tchaiste, toute la carte"
+    },
+    {
      "id": "buffs_allies",
-     "param": "Retrait PA",
-     "source": "spells"
+     "param": "Puissance par personnage"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance à tes personnages"
+    },
+    {
+     "id": "steals",
+     "param": "PA"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 4 cases"
+    }
+   ],
+   "detail": "Invulnérable tant qu'un autre monstre vit. Il se téléporte sur le personnage qui achève un autre monstre et le tue. Au début de son tour, il tue les autres monstres sous 10 % de leurs PV ; chacun lui donne 1 PM et 5 % de dommages finaux.",
+   "mechanics": [
+    "gen-x-donjon-des-forgerons-7795"
+   ],
+   "deductions": [
+    {
+     "text": "Achever les autres monstres avec une invocation, pour ne perdre aucun personnage.",
+     "status": "validé"
     }
    ]
   }

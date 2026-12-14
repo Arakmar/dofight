@@ -5,47 +5,83 @@
  "guide": "https://www.dofuspourlesnoobs.com/grange-du-tournesol-affame.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "",
+ "strategy": "Tous les monstres ont -200 Résistance Poussée.",
  "monsters": {
   "7796": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "à distance (le taper au CaC)"
-    },
-    {
      "id": "one_shot",
-     "param": "au CaC"
+     "param": "au CaC, jusqu'à 2 par tour"
     },
     {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "monstres des champs",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "à distance : frapper au CaC"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte sur un allié",
-     "source": "spells"
+     "param": "échange de place avec un monstre"
     },
     {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
+     "id": "no_summon",
+     "param": "il les tue, gagne bouclier et PM"
+    },
+    {
+     "id": "summons",
+     "param": "un monstre au hasard"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable"
     }
    ],
-   "detail": "Il se téléporte sur ses alliés : rester loin de tout ennemi. Le tuer en un tour, ou taper au CaC puis s'éloigner. Manger une invocation lui donne bouclier et PM 4 tours (désenvoûtable). Le retrait PM le garde à distance."
+   "detail": "Il ne subit que les dommages au CaC. Au début de son tour, si un personnage est à 3 cases ou moins d'un autre monstre, il se téléporte sur ce monstre ou échange sa place avec lui, puis peut tuer ce personnage avec Goinfrage.",
+   "mechanics": [
+    "gen-x-grange-du-tournesol-affame-7796"
+   ],
+   "deductions": [
+    {
+     "text": "Ne pas finir son tour à 3 cases ou moins d'un monstre : au début de son tour, il se téléporte près de toi et peut te tuer au CaC avec Goinfrage.",
+     "status": "validé"
+    },
+    {
+     "text": "Le frapper au CaC puis s'éloigner de lui avant la fin de ton tour : à son tour, il tue au CaC avec Goinfrage.",
+     "status": "validé"
+    }
+   ]
   },
-  "7800": {
+  "7797": {
    "tags": [
     {
+     "id": "buffs_allies",
+     "param": "Puissance, désenvoûtable"
+    },
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Engrais donne 200 Puissance (1 tour, désenvoûtable) à la Gardienne Champêtre et aux monstres à 3 cases ou moins d'elle, et les soigne de 8 % de leurs PV max. Il se cumule sans limite."
+  },
+  "7798": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire, téléporte en symétrique"
+    },
+    {
      "id": "removes",
-     "param": "PA, PM",
-     "source": "spells"
+     "param": "Puissance autour de soi"
+    }
+   ],
+   "detail": "Protection des Champs attire de 5 cases. Fuyez ! Pauvres fous ! retire 100 Puissance aux personnages en croix de 1 case autour de lui et les téléporte en symétrique. Attiré près de lui, un personnage est à 3 cases ou moins d'un monstre.",
+   "deductions": [
+    {
+     "text": "Attiré près de lui, un personnage est à 3 cases ou moins d'un monstre.",
+     "status": "validé"
     }
    ]
   },
@@ -53,38 +89,25 @@
    "tags": [
     {
      "id": "removes",
-     "param": "PM, Fuite",
-     "source": "spells"
+     "param": "PM en zone, Fuite au CaC"
+    }
+   ],
+   "detail": "Herbe Sauvage retire 4 PM (2 tours) aux personnages dans un cercle de 2 cases, cumulable 3 fois. Zizou retire 50 Fuite (2 tours) au CaC et se cumule sans limite. Sans PM ni Fuite, il est dur de s'éloigner des monstres.",
+   "deductions": [
+    {
+     "text": "Sans PM ni Fuite, il est dur de s'éloigner des monstres.",
+     "status": "validé"
     }
    ]
   },
-  "7798": {
+  "7800": {
    "tags": [
     {
      "id": "removes",
-     "param": "Puissance autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire, te téléporte",
-     "source": "spells"
+     "param": "PA et PM au CaC"
     }
-   ]
-  },
-  "7797": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    }
-   ]
+   ],
+   "detail": "Pétale Empoisonné inflige des dommages Feu au début de chacun des 3 tours suivants de sa cible et se cumule 5 fois. Rose Épineuse retire 2 PA et 2 PM au CaC pour 1 tour."
   }
  }
 }

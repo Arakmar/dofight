@@ -5,100 +5,164 @@
  "guide": "https://www.dofuspourlesnoobs.com/sousouriciere-du-rat-noir.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Ne pas rester groupés face au Rate Atinée : il tape en zone jusqu'à 3 fois par tour et soigne ses alliés dans la zone.",
+ "strategy": "Le Rat Li attire, met en Pesanteur et repousse. Le Rat Plapla rend Insoignable et donne aux monstres, sauf au Rat Molo, +10 % de dommages finaux et -5 % de résistances (désenvoûtable) ; la Rate Atinée les soigne.",
  "monsters": {
   "7899": {
    "tags": [
     {
+     "id": "inflicts",
+     "param": "dommages subis x150 % (piège)"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable non désenvoûtable"
+    },
+    {
+     "id": "no_summon",
+     "param": "tue celles autour de soi"
+    },
+    {
+     "id": "removes",
+     "param": "50 % PA autour de soi, 50 % PM"
+    },
+    {
      "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "state",
-     "param": "Rappel de la mort"
-    },
-    {
-     "id": "glyphs",
-     "param": "attire vers le centre",
-     "source": "spells"
-    }
-   ],
-   "detail": "Peu de PV, pas d'invulnérabilité. Kackitu met Rappel de la mort : au tour suivant, il se téléporte sur ce personnage, le tape et le rend Insoignable : le protéger. Soigner un personnage lui retire le poison Air (Peste Noire)."
-  },
-  "7904": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Dommages finaux, -Résistances",
-     "source": "spells"
-    }
-   ]
-  },
-  "7903": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "autour de soi"
     },
     {
      "id": "moves",
-     "param": "attire, te téléporte",
-     "source": "spells"
-    }
-   ]
-  },
-  "7902": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    }
-   ]
-  },
-  "7901": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
+     "param": "repousse, attire (glyphe)"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
+     "param": "se téléporte au contact"
+    }
+   ],
+   "detail": "Rafale et Kackitu frappent en deux temps : la seconde frappe tombe à son tour suivant. Un soin reçu retire la Peste Noire. Un personnage qui déclenche le piège de Krade-griffe subit des dommages x150 % pendant 2 tours.",
+   "mechanics": [
+    "gen-x-sousouriciere-du-rat-noir-7899"
+   ],
+   "deductions": [
     {
-     "id": "glyphs",
-     "param": "augmente les Dommages mêlée",
-     "source": "spells"
+     "text": "Après Rafale, quitter son contact avant son tour suivant : la seconde frappe retire la moitié des PA et tue les invocations.",
+     "status": "validé"
     }
    ]
   },
   "7900": {
    "tags": [
     {
+     "id": "inflicts",
+     "param": "Rançon au CaC"
+    },
+    {
+     "id": "state",
+     "param": "Rançon : -10 % rés. par cumul"
+    },
+    {
      "id": "removes",
-     "param": "PA, PM, PO",
-     "source": "spells"
+     "param": "PM au CaC, PA et portée"
+    }
+   ],
+   "detail": "Il passe de l'état Rançon I à III, un cumul par tour, et perd 10 % de résistances à chacun. Au tour suivant, il frappe en Neutre fixe tes personnages à 2 cases autour de lui et le cycle reprend. Ses dommages baissent de Rançon I à III.",
+   "mechanics": [
+    "gen-x-sousouriciere-du-rat-noir-7900"
+   ],
+   "deductions": [
+    {
+     "text": "Écarter le personnage en état Rançon III des autres avant son tour : les dommages touchent tes personnages à 2 cases de lui.",
+     "status": "validé"
     }
    ]
+  },
+  "7901": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "+30 % dommages mêlée, à tous"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "Fuite"
+    }
+   ],
+   "detail": "Son glyphe Raffinage donne +30 % de dommages mêlée à tous ceux qui s'y tiennent, tes personnages compris. Rapprochement la téléporte et la met en état Indéplaçable 1 tour (désenvoûtable)."
+  },
+  "7902": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    },
+    {
+     "id": "summons",
+     "param": "Rat Molo"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier et PM au Rat Molo"
+    }
+   ],
+   "detail": "Rapiat frappe en Feu tes personnages et soigne les monstres dans un carré de 1 case autour de la case visée, jusqu'à 3 fois par tour. Ratatouille donne un bouclier et 3 PM aux Rats Molo, sur toute la carte."
+  },
+  "7905": {
+   "tags": [
+    {
+     "id": "invisible"
+    },
+    {
+     "id": "erodes",
+     "param": "au CaC"
+    }
+   ],
+   "detail": "Rajusteur le rend invisible 1 tour, puis lui donne 200 Puissance à son tour suivant (désenvoûtable). Raclerie frappe dans un élément au hasard."
+  },
+  "7903": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire, repousse"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "removes",
+     "param": "2 PA en zone"
+    }
+   ],
+   "detail": "Rappel à l'ordre attire de 3 cases et met en état Pesanteur 1 tour. Rapport le téléporte, puis repousse de 3 cases tes personnages à son contact."
+  },
+  "7904": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "dommages finaux, désenvoûtable"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "removes",
+     "param": "portée"
+    }
+   ],
+   "detail": "Radar : +10 % de dommages finaux et -5 % de résistances à lui et aux autres monstres sauf le Rat Molo, 2 tours, cumulable. Raclage : au début du tour de sa cible, tes personnages au contact de celle-ci subissent des dommages Air."
   }
+ },
+ "bossSummons": {
+  "7902": [
+   7905
+  ]
  }
 }
