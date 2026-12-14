@@ -45,6 +45,37 @@
         232
       ],
       "why": "Meulou: the client lists the Tanière du Meulou's boss in Montagne basse des Craqueleurs too, both ways (the monster's sub-areas and the sub-area's monsters), the only dungeon boss in an open zone outside the « Invasion de l'Éveil » events; never met there (owner, 2026-11-27)"
+    },
+    "1066": {
+      "zone": "Expédition - Caverne du Koulosse",
+      "removeMonsters": [
+        746,
+        747,
+        755,
+        763
+      ],
+      "why": "Warko Marron, Dok Alako, Mama Koalak, Drakoalak: the client lists the normal dungeon's monsters (levels 70–98) in the guild expedition's sub-area too; the expedition is fought with its own level-200 monsters only, and the guide never meets these there (owner, 2026-12-13)"
+    },
+    "1069": {
+      "zone": "Expédition - Donjon des Scarafeuilles",
+      "removeMonsters": [
+        194,
+        198,
+        240,
+        241,
+        795,
+        798
+      ],
+      "why": "Scarafeuilles Rouge, Bleu, Vert, Blanc, Noir and Immature: the client lists the normal dungeon's monsters (levels 30–44) in the guild expedition's sub-area too; the expedition is fought with its own level-200 monsters only, and the guide never meets these there (owner, 2026-12-13)"
+    },
+    "1060": {
+      "zone": "Expédition - Sousouricière du Rat Noir",
+      "removeMonsters": [
+        6739,
+        6742,
+        936
+      ],
+      "why": "Rate Atinée, Rate Iboisée, Rat Li: the client lists the normal dungeon's monsters (levels 102–110) in the guild expedition's sub-area too; the expedition is fought with its own level-200 monsters only, and the guide never meets these there (owner, 2026-12-13)"
     }
   },
   "notZones": {

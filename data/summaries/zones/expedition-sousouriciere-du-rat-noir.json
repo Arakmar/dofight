@@ -99,58 +99,6 @@
      "source": "spells"
     }
    ]
-  },
-  "6742": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "Fuite",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "glyphs",
-     "param": "augmente les Dommages mêlée",
-     "source": "spells"
-    }
-   ]
-  },
-  "6739": {
-   "tags": [
-    {
-     "id": "summons",
-     "param": "Rat Molo",
-     "source": "spells"
-    },
-    {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
-    }
-   ]
-  },
-  "936": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire, te téléporte",
-     "source": "spells"
-    }
-   ]
   }
  }
 }
