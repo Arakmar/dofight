@@ -1,6 +1,6 @@
 [package]
 name = "dofight"
-version = "1.24.1"
+version = "1.24.2"
 description = "Dofight"
 authors = ["Dofight"]
 edition = "2024"
