@@ -14,6 +14,9 @@
    "param": "Kopin ? : boost du tueur 2 tours"
   }
  ],
+ "mechanics": [
+  "gen-x-donjon-des-bworks-room"
+ ],
  "status": "draft",
  "strategy": "Durakuir : chaque monstre gagne des résistances et un bonus de dommages par palier de 20 % de PV perdus. Qui tue un monstre prend l'état Kopin ? et des bonus 2 tours. Des dommages de poussée retirent un second Durakuir.",
  "monsters": {
@@ -32,7 +35,7 @@
      "param": "Critique et bouclier"
     }
    ],
-   "detail": "Koudpiéoku soigne un autre monstre de 50 % de ses PV max et donne 30 % Critique 1 tour, désenvoûtable, à tous les monstres. Katapultage donne un bouclier 1 tour aux monstres dans un cercle de 4 cases autour de sa cible."
+   "detail": "Koudpiéoku soigne un autre monstre de 50 % de ses PV max et donne 30 % Critique 1 tour, désenvoûtable, à tous les monstres. Katapultage donne un bouclier 1 tour aux monstres dans un cercle de 4 cases autour d'elle."
   },
   "7848": {
    "tags": [
@@ -87,8 +90,5 @@
   "7849": [
    7851
   ]
- },
- "mechanics": [
-  "gen-x-donjon-des-bworks-room"
- ]
+ }
 }

@@ -4274,23 +4274,6 @@
   ],
   "status": "draft"
  },
- "gen-x-donjon-des-bworks-room": {
-  "title": "Durakuir",
-  "gist": "Les quatre monstres de l'expédition se renforcent en perdant des PV, et celui qui tue l'un d'eux reçoit une part de leur force pendant 2 tours.",
-  "points": [
-   "Quand les PV d'un monstre changent, il prend le bonus de Durakuir de son palier : 80 % de ses PV ou plus, 60 à 80 %, 40 à 60 %, 20 à 40 %, moins de 20 %.",
-   "Résistances par palier, pour les quatre : 14, 28, 42, 56, 70 % dans tous les éléments, plus 20, 40, 60, 80, 100 Résistances fixes.",
-   "Bworkette : Dommages 40, 80, 120, 160, 200 et Soins finaux 20, 40, 60, 80, 100 %.",
-   "Bwork : Dommages mêlée 25, 50, 75, 75, 100 %.",
-   "Bwork Mage : Puissance 100, 200, 300, 400, 500.",
-   "Bwork Archer : Dommages distance 25, 50, 75, 75, 100 %.",
-   "Un monstre peut porter deux bonus de Durakuir à la fois ; des dommages de poussée lui retirent le second. Aucun des quatre ne résiste aux dommages de poussée.",
-   "Quand un monstre meurt, son tueur prend 2 tours l'état Kopin ?, +42 % de Résistance et +60 Résistances (cumul sans limite) et le bonus du mort ci-dessous.",
-   "Bonus du mort, 2 tours : Bworkette 120 Dommages et 40 % Soins finaux, Bwork 50 % mêlée, Bwork Mage 300 Puissance, Bwork Archer 50 % distance.",
-   "Koudpiéoku de la Bworkette soigne de 15 % de ses PV max et donne +30 % Critique à chaque personnage en état Kopin ?, sur toute la carte."
-  ],
-  "status": "draft"
- },
  "gen-x-donjon-des-forgerons-7795": {
   "title": "Avarice",
   "gist": "Le Coffre des Forgerons punit qui achève un monstre et reste invulnérable tant qu'un autre monstre vit.",
@@ -4320,39 +4303,6 @@
    "Il invoque un Scarafeuille Immature tous les 5 tours au plus. Après 2 tours, celui-ci devient le Scarafeuille d'un élément perdu et en rend l'état au boss.",
    "Si le Scarabosse Doré a les quatre états, l'Immature devient un Scarafeuille Noir ; sinon, il a une petite chance de le devenir.",
    "Se tenir loin des obstacles près de lui : Libération repousse de 4 cases, et il gagne des Dommages Poussée quand un Scarafeuille de couleur meurt."
-  ],
-  "status": "draft"
- },
- "gen-x-donjon-des-squelettes-7879": {
-  "title": "Chafer Rōnin",
-  "gist": "En état Invulnérable sauf grâce aux glyphes Ossuaire, il déplace les Tas d'Os et crée des illusions de lui.",
-  "points": [
-   "Il est en état Invulnérable tout le combat.",
-   "Quand il commence son tour dans un glyphe Ossuaire, son état Invulnérable est désactivé pendant 2 tours.",
-   "Dès son tour 2, un tour sur 2, Ostracisme : dommages Terre et 30 % d'érosion à tes personnages en croix de 1 case autour de chaque monstre en Tas d'Os.",
-   "Ostracisme repousse ensuite tous les Tas d'Os, monstres et personnages, de 2 cases.",
-   "Kikoha échange sa place avec un Tas d'Os qui n'est pas Indéplaçable ; ce Tas d'Os devient Indéplaçable 1 tour.",
-   "Après cet échange, il gagne un bouclier de 25 % de ses PV max et 500 Puissance (2 tours, désenvoûtable).",
-   "Bunshin crée 4 illusions de lui et termine son tour. Frapper le vrai Chafer Rōnin fait disparaître toutes les illusions ; une illusion frappée disparaît.",
-   "En état Tas d'Os, il garde ses PA : il peut encore lancer Ostracisme et Bunshin, mais plus Bushido ni Kikoha."
-  ],
-  "status": "draft"
- },
- "gen-x-donjon-des-squelettes-room": {
-  "title": "Ossuaire",
-  "gist": "Un monstre ou un personnage sous 1 % de PV ne meurt pas : il passe en état Tas d'Os, et seuls les glyphes Ossuaire décident s'il revient, reste ou meurt.",
-  "points": [
-   "Au début du combat, chaque monstre lance Ossuaire : monstres et personnages ne descendent pas sous 1 % de leurs PV.",
-   "Un monstre ou un personnage sous 1 % de PV passe en état Tas d'Os : Invulnérable, -100 PA et -100 PM, il ne regagne plus de vie. Il garde son tacle.",
-   "Un Tas d'Os frappé au CaC recule de 1 case ; frappé à distance, il avance de 1 case vers celui qui le frappe. Le premier coup après sa chute ne le déplace pas.",
-   "Des glyphes Ossuaire, sur des cases fixes de la carte, mettent en état Tombe le monstre ou le personnage qui s'y tient.",
-   "Un monstre en Tas d'Os dans un glyphe Ossuaire devient Indéplaçable et ne joue plus de tout le combat.",
-   "Un monstre en Tas d'Os hors d'un glyphe Ossuaire au début de son tour suivant sort du Tas d'Os avec tous ses PV.",
-   "Un personnage en Tas d'Os hors d'un glyphe Ossuaire au début de son tour suivant meurt, et un Chaferfu prend sa place.",
-   "Un personnage en Tas d'Os dans un glyphe Ossuaire devient Indéplaçable ; au début de son tour, il sort du Tas d'Os avec 50 % de ses PV.",
-   "Quand tous les monstres sont en Tas d'Os dans un glyphe Ossuaire, le combat est gagné.",
-   "Frapper un monstre en Tas d'Os pour l'amener dans un glyphe Ossuaire avant son tour : sinon il revient avec tous ses PV.",
-   "Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt."
   ],
   "status": "draft"
  },
@@ -4430,6 +4380,56 @@
    "Tuer les Mulous avant ce tour : sinon il se soigne et gagne des dommages finaux. S'il n'y en a aucun, il perd 30 % de résistances.",
    "Quand ses PV passent sous 30 %, une seule fois : +30 % de dommages finaux et +2 PM pour tout le combat.",
    "Il n'invoque pas de Mulou quand tes personnages sont loin de lui (à 10 cases environ ou plus)."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-bworks-room": {
+  "title": "Durakuir",
+  "gist": "Les quatre monstres de l'expédition se renforcent en perdant des PV, et celui qui tue l'un d'eux reçoit une part de leur force pendant 2 tours.",
+  "points": [
+   "Quand les PV d'un monstre changent, il prend le bonus de Durakuir de son palier : 80 % de ses PV ou plus, 60 à 80 %, 40 à 60 %, 20 à 40 %, moins de 20 %.",
+   "Résistances par palier, pour les quatre : 14, 28, 42, 56, 70 % dans tous les éléments, plus 20, 40, 60, 80, 100 Résistances fixes.",
+   "Bworkette : Dommages 40, 80, 120, 160, 200 et Soins finaux 20, 40, 60, 80, 100 %.",
+   "Bwork : Dommages mêlée 25, 50, 75, 75, 100 %.",
+   "Bwork Mage : Puissance 100, 200, 300, 400, 500.",
+   "Bwork Archer : Dommages distance 25, 50, 75, 75, 100 %.",
+   "Un monstre peut porter deux bonus de Durakuir à la fois ; des dommages de poussée lui retirent le second. Aucun des quatre ne résiste aux dommages de poussée.",
+   "Quand un monstre meurt, son tueur prend 2 tours l'état Kopin ?, +42 % de Résistance et +60 Résistances (cumul sans limite) et le bonus du mort ci-dessous.",
+   "Bonus du mort, 2 tours : Bworkette 120 Dommages et 40 % Soins finaux, Bwork 50 % mêlée, Bwork Mage 300 Puissance, Bwork Archer 50 % distance.",
+   "Koudpiéoku de la Bworkette soigne de 15 % de ses PV max et donne +30 % Critique à chaque personnage en état Kopin ?, sur toute la carte."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-squelettes-7879": {
+  "title": "Chafer Rōnin",
+  "gist": "En état Invulnérable sauf grâce aux glyphes Ossuaire, il déplace les Tas d'Os et crée des illusions de lui.",
+  "points": [
+   "Il est en état Invulnérable tout le combat.",
+   "Quand il commence son tour dans un glyphe Ossuaire, son état Invulnérable est désactivé pendant 2 tours.",
+   "Dès son tour 2, un tour sur 2, Ostracisme : dommages Terre et 30 % d'érosion à tes personnages en croix de 1 case autour de chaque monstre en Tas d'Os.",
+   "Ostracisme repousse ensuite tous les Tas d'Os, monstres et personnages, de 2 cases.",
+   "Kikoha échange sa place avec un Tas d'Os qui n'est pas Indéplaçable ; ce Tas d'Os devient Indéplaçable 1 tour.",
+   "Après cet échange, il gagne un bouclier de 25 % de ses PV max et 500 Puissance (2 tours, désenvoûtable).",
+   "Bunshin crée 4 illusions de lui et termine son tour. Frapper le vrai Chafer Rōnin fait disparaître toutes les illusions ; une illusion frappée disparaît.",
+   "En état Tas d'Os, il garde ses PA : il peut encore lancer Ostracisme et Bunshin, mais plus Bushido ni Kikoha."
+  ],
+  "status": "draft"
+ },
+ "gen-x-donjon-des-squelettes-room": {
+  "title": "Ossuaire",
+  "gist": "Un monstre ou un personnage sous 1 % de PV ne meurt pas : il passe en état Tas d'Os, et seuls les glyphes Ossuaire décident s'il revient, reste ou meurt.",
+  "points": [
+   "Au début du combat, chaque monstre lance Ossuaire : monstres et personnages ne descendent pas sous 1 % de leurs PV.",
+   "Un monstre ou un personnage sous 1 % de PV passe en état Tas d'Os : Invulnérable, -100 PA et -100 PM, il ne regagne plus de vie. Il garde son tacle.",
+   "Un Tas d'Os frappé au CaC recule de 1 case ; frappé à distance, il avance de 1 case vers celui qui le frappe. Le premier coup après sa chute ne le déplace pas.",
+   "Des glyphes Ossuaire, sur des cases fixes de la carte, mettent en état Tombe le monstre ou le personnage qui s'y tient.",
+   "Un monstre en Tas d'Os dans un glyphe Ossuaire devient Indéplaçable et ne joue plus de tout le combat.",
+   "Un monstre en Tas d'Os hors d'un glyphe Ossuaire se relève avec tous ses PV à la fin de son deuxième tour en Tas d'Os.",
+   "Un personnage en Tas d'Os hors d'un glyphe Ossuaire au début de son tour suivant meurt, et un Chaferfu prend sa place.",
+   "Un personnage en Tas d'Os dans un glyphe Ossuaire devient Indéplaçable ; au début de son tour, il sort du Tas d'Os avec 50 % de ses PV.",
+   "Quand tous les monstres sont en Tas d'Os dans un glyphe Ossuaire, le combat est gagné.",
+   "Frapper un monstre en Tas d'Os jusqu'à un glyphe Ossuaire avant la fin de son 2e tour : sinon il se relève avec tous ses PV.",
+   "Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt."
   ],
   "status": "draft"
  }

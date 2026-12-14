@@ -10138,7 +10138,11 @@
   "S'il n'en tue aucun ce tour-là, il perd 30 % de résistances dans tous les éléments pendant 2 tours.": "If he kills none that turn, he loses 30% resistance in all elements for 2 turns.",
   "Tuer les Mulous avant ce tour : sinon il se soigne et gagne des dommages finaux. S'il n'y en a aucun, il perd 30 % de résistances.": "Kill the Boowolves before that turn: otherwise he heals and gains final damage. If there are none, he loses 30% resistance.",
   "Quand ses PV passent sous 30 %, une seule fois : +30 % de dommages finaux et +2 PM pour tout le combat.": "When his HP drops below 30%, once only: +30% final damage and +2 MP for the whole fight.",
-  "Il n'invoque pas de Mulou quand tes personnages sont loin de lui (à 10 cases environ ou plus).": "He doesn't summon a Boowolf when your characters are far from him (about 10 cells or more)."
+  "Il n'invoque pas de Mulou quand tes personnages sont loin de lui (à 10 cases environ ou plus).": "He doesn't summon a Boowolf when your characters are far from him (about 10 cells or more).",
+  "Koudpiéoku soigne un autre monstre de 50 % de ses PV max et donne 30 % Critique 1 tour, désenvoûtable, à tous les monstres. Katapultage donne un bouclier 1 tour aux monstres dans un cercle de 4 cases autour d'elle.": "Footabooty heals another monster for 50% of its max HP and gives 30% Critical for 1 turn, dispellable, to all monsters. Katapulting gives a 1-turn shield to monsters in a 4-cell circle around her.",
+  "Frapper un monstre en Tas d'Os jusqu'à un glyphe Ossuaire avant la fin de son 2e tour : sinon il se relève avec tous ses PV. Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt.": "Hit a monster in Pile of Bones until it reaches an Ossuary glyph before the end of its 2nd turn: otherwise it gets up with all its HP. Bring a character in Pile of Bones into an Ossuary glyph before its turn: otherwise it dies.",
+  "Un monstre en Tas d'Os hors d'un glyphe Ossuaire se relève avec tous ses PV à la fin de son deuxième tour en Tas d'Os.": "A monster in Pile of Bones outside an Ossuary glyph gets up with all its HP at the end of its second turn in Pile of Bones.",
+  "Frapper un monstre en Tas d'Os jusqu'à un glyphe Ossuaire avant la fin de son 2e tour : sinon il se relève avec tous ses PV.": "Hit a monster in Pile of Bones until it reaches an Ossuary glyph before the end of its 2nd turn: otherwise it gets up with all its HP."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",

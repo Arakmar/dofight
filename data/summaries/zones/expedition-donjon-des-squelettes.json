@@ -14,8 +14,11 @@
    "param": "noirs : y placer les Tas d'Os"
   }
  ],
+ "mechanics": [
+  "gen-x-donjon-des-squelettes-room"
+ ],
  "status": "draft",
- "strategy": "Frapper un monstre en Tas d'Os pour l'amener dans un glyphe Ossuaire avant son tour : sinon il revient avec tous ses PV. Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt.",
+ "strategy": "Frapper un monstre en Tas d'Os jusqu'à un glyphe Ossuaire avant la fin de son 2e tour : sinon il se relève avec tous ses PV. Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt.",
  "monsters": {
   "7879": {
    "tags": [
@@ -38,8 +41,8 @@
    ],
    "deductions": [
     {
-     "text": "Frapper un monstre en Tas d'Os pour l'amener dans un glyphe Ossuaire avant son tour : sinon il revient avec tous ses PV.",
-     "status": "validé"
+     "text": "Frapper un monstre en Tas d'Os jusqu'à un glyphe Ossuaire avant la fin de son 2e tour : sinon il se relève avec tous ses PV.",
+     "status": "à vérifier"
     },
     {
      "text": "Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt.",
@@ -123,8 +126,5 @@
   "7879": [
    7885
   ]
- },
- "mechanics": [
-  "gen-x-donjon-des-squelettes-room"
- ]
+ }
 }
