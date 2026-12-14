@@ -4432,5 +4432,22 @@
    "Amener un personnage en Tas d'Os dans un glyphe Ossuaire avant son tour : sinon il meurt."
   ],
   "status": "draft"
+ },
+ "gen-x-caverne-du-koulosse-7896": {
+  "title": "Métamorphine",
+  "gist": "Frappé, le Koulosse met en état Kewlitude ce qui lui est aligné : monstres boostés, personnages sans PA, toute entité transformée baisse les résistances autour.",
+  "points": [
+   "Aux tours impairs (dès le tour 1), les dommages qu'il subit transforment les entités en diagonale de lui ; aux tours pairs, celles en ligne avec lui.",
+   "Un monstre transformé prend l'état Kewlitude 1 tour : +3 PA, +3 PM, +100 % de dommages finaux, et il est soigné de 10 % de ses PV max.",
+   "Transformé, un personnage ou une invocation prend l'état Kewlitude 1 tour : -100 PA non esquivables et les états Pacifiste, Intaclable et Intacleur.",
+   "Au début de son tour, toute entité transformée baisse de 20 % les résistances de tous à 1 ou 2 cases (2 tours) ; un personnage est soigné de 8 % de ses PV max.",
+   "Un personnage ou une invocation déjà en état Kewlitude et encore aligné avec le Koulosse quand celui-ci est frappé est tué.",
+   "Un monstre déjà en état Kewlitude prend l'état Kewlitude maximale 3 tours, reprend le bonus et baisse les résistances autour de lui à ses 3 prochains tours.",
+   "Les baisses de 20 % se cumulent sans limite : c'est ce qui fait tomber ses 100 % de résistances. Les dommages de poussée le blessent aussi.",
+   "Chaque fois qu'une entité est transformée, la relance de son Invocation de Bouftou des cavernes baisse de 1 tour.",
+   "Placer des invocations alignées avec lui, à 2 cases au plus, puis le frapper une fois : transformées, elles baissent ses résistances au début de leur tour.",
+   "Ne pas le frapper de nouveau tant qu'un personnage transformé reste aligné avec lui : ce personnage serait tué."
+  ],
+  "status": "draft"
  }
 }
