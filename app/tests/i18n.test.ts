@@ -26,7 +26,7 @@ const vocab: Vocabulary = {
 };
 
 /** Texts a Mac never shows: the install of Windows' OCR reader (its button is hidden on a Mac, main.ts). */
-const WINDOWS_ONLY = new Set(["ocr.install", "ocr.waiting", "ocr.downloading", "ocr.installed", "ocr.reading", "ocr.cancelled", "ocr.restart", "ocr.timeout", "ocr.failed"]);
+const WINDOWS_ONLY = new Set(["ocr.install", "ocr.waiting", "ocr.downloading", "ocr.installed", "ocr.reading", "ocr.cancelled", "ocr.restart", "ocr.timeout", "ocr.failed", "ocr.notGiven"]);
 
 describe("dictionaries", () => {
   it("on a Mac, no text names Windows or the PC (a .mac variant takes over), in both languages", () => {

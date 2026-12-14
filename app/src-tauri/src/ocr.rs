@@ -30,6 +30,22 @@ pub fn pick_ocr_language(user: &[String], available: &[String]) -> Option<String
     None
 }
 
+/// The log's line when Windows gives Dofight no reader: the readers it listed (or the error it gave instead of a
+/// list), the player's Windows languages, and what it answered when each reader was then asked for by name. A player
+/// had both readers installed and still « readers: none » (2026-12-14): the line has to tell those cases apart.
+pub fn no_reader_message(listed: &Result<Vec<String>, String>, user: &[String], by_name: &[(&str, String)]) -> String {
+    let join = |l: &[String]| if l.is_empty() { "none".to_string() } else { l.join(", ") };
+    let mut parts = vec![
+        match listed {
+            Ok(l) => format!("readers: {}", join(l)),
+            Err(e) => format!("readers: error {e}"),
+        },
+        format!("Windows languages: {}", join(user)),
+    ];
+    parts.extend(by_name.iter().map(|(tag, answer)| format!("{tag}: {answer}")));
+    format!("no French or English OCR reader in Windows ({})", parts.join("; "))
+}
+
 /// The reader Dofight offers to install when Windows has none it can use: the one for the interface's language
 /// (`fr` or `en`), anything else being French. Only these two names ever go into the install command.
 pub fn ocr_capability(ui_lang: &str) -> &'static str {
@@ -78,6 +94,27 @@ mod tests {
     fn no_french_or_english_reader_is_none() {
         assert_eq!(pick_ocr_language(&v(&["fr-FR"]), &v(&["de-DE"])), None);
         assert_eq!(pick_ocr_language(&v(&["fr-FR"]), &[]), None);
+    }
+
+    #[test]
+    fn the_log_says_what_windows_answered_not_just_none() {
+        // the player of 2026-12-14: both readers installed, Windows lists none and says neither is supported;
+        // « readers: none » alone could not tell an empty list from an error
+        let by_name = [("fr-FR", "not supported".to_string()), ("en-US", "not supported".to_string())];
+        assert_eq!(
+            no_reader_message(&Ok(vec![]), &v(&["fr-FR", "en-US"]), &by_name),
+            "no French or English OCR reader in Windows (readers: none; Windows languages: fr-FR, en-US; \
+             fr-FR: not supported; en-US: not supported)"
+        );
+        assert_eq!(
+            no_reader_message(&Err("0x80070005 Access is denied.".into()), &[], &[]),
+            "no French or English OCR reader in Windows (readers: error 0x80070005 Access is denied.; \
+             Windows languages: none)"
+        );
+        assert_eq!(
+            no_reader_message(&Ok(v(&["de-DE"])), &v(&["de-DE"]), &[]),
+            "no French or English OCR reader in Windows (readers: de-DE; Windows languages: de-DE)"
+        );
     }
 
     #[test]

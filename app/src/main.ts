@@ -424,6 +424,9 @@ let ocrSince = 0;
 let ocrTimer = 0;
 /** Until when the « installé » message stays on screen once the reading came back (ms). */
 let ocrKeepUntil = 0;
+/** How long after an install reported done Dofight waits for a reading before saying Windows still gives no reader. */
+const OCR_NOT_GIVEN = 30_000;
+let ocrNotGivenTimer = 0;
 /** How long the download has run: « 45 s », « 1 min 20 s ». */
 const ocrElapsed = (ms: number): string => {
   const s = Math.floor(ms / 1000);
@@ -465,6 +468,7 @@ void listen("ocr:downloading", () => {
  * usable a few seconds before its install ends), so « installé » shows now and stays a moment; else the blocks go. */
 function ocrReadingWorks(): void {
   $("guide-ocr").hidden = true;
+  window.clearTimeout(ocrNotGivenTimer);
   if (ocrStage !== "idle") {
     stopOcrTimer();
     ocrStage = "idle";
@@ -489,6 +493,15 @@ document.querySelectorAll<HTMLButtonElement>(".ocr-install").forEach((button) =>
     if ((ocrStage as OcrStage) === "idle") return;
     ocrStage = "idle";
     ocrMessage(OCR_OUTCOME[out] ?? "ocr.failed");
+    // Windows can report the install done and still give Dofight no reader (a player, 2026-12-14: both readers
+    // installed, none listed, even after a restart). The reader loop asks again every 5 s (OCR_RETRY): no reading
+    // after OCR_NOT_GIVEN, and the player is told instead of being left with « installé ».
+    if (out === "ok") {
+      window.clearTimeout(ocrNotGivenTimer);
+      ocrNotGivenTimer = window.setTimeout(() => {
+        if (!$("ocr-fix").hidden && $("ocr-msg").getAttribute("data-i18n") === "ocr.installed") ocrMessage("ocr.notGiven");
+      }, OCR_NOT_GIVEN);
+    }
   }),
 );
 $("songe-off-go").addEventListener("click", () => {

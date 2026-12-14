@@ -247,8 +247,13 @@ pub fn cursor_in(id: WindowId, width: u32, height: u32) -> Option<(i32, i32)> {
 /// Windows' OCR engine, and the language of its reader (« fr-FR », « en-US »).
 pub struct OcrEngine(WinOcrEngine, String);
 
-/// The language tags Windows has an OCR reader for.
-pub fn ocr_languages() -> Vec<String> {
+/// What Windows' error says: its code and its message, for the log.
+fn win_error(e: &windows::core::Error) -> String {
+    format!("{:#010X} {}", e.code().0, e.message()).trim().to_string()
+}
+
+/// The language tags Windows has an OCR reader for, or Windows' error when it gave no list.
+pub fn ocr_languages() -> Result<Vec<String>, String> {
     let list = || -> windows::core::Result<Vec<String>> {
         let mut out = Vec::new();
         for lang in WinOcrEngine::AvailableRecognizerLanguages()? {
@@ -256,7 +261,28 @@ pub fn ocr_languages() -> Vec<String> {
         }
         Ok(out)
     };
-    list().unwrap_or_default()
+    list().map_err(|e| win_error(&e))
+}
+
+/// The French, then the English reader asked for by name, when Windows listed neither: the engine of the first one
+/// Windows gives, and what it answered for each, for the log.
+fn ocr_engine_by_name() -> (Option<OcrEngine>, Vec<(&'static str, String)>) {
+    let mut answers = Vec::new();
+    for tag in ["fr-FR", "en-US"] {
+        let ask = || -> windows::core::Result<Option<WinOcrEngine>> {
+            let lang = Language::CreateLanguage(&HSTRING::from(tag))?;
+            if !WinOcrEngine::IsLanguageSupported(&lang)? {
+                return Ok(None);
+            }
+            WinOcrEngine::TryCreateFromLanguage(&lang).map(Some)
+        };
+        match ask() {
+            Ok(Some(e)) => return (Some(OcrEngine(e, tag.to_string())), answers),
+            Ok(None) => answers.push((tag, "not supported".to_string())),
+            Err(e) => answers.push((tag, format!("error {}", win_error(&e)))),
+        }
+    }
+    (None, answers)
 }
 
 /// The player's Windows languages, in their order.
@@ -269,10 +295,11 @@ fn user_languages() -> Vec<String> {
 /// An OCR engine with a French or English reader (`crate::ocr::pick_ocr_language`), or an error naming the
 /// readers Windows has.
 pub fn ocr_engine() -> Result<OcrEngine, String> {
-    let available = ocr_languages();
-    let Some(tag) = crate::ocr::pick_ocr_language(&user_languages(), &available) else {
-        let have = if available.is_empty() { "none".to_string() } else { available.join(", ") };
-        return Err(format!("no French or English OCR reader in Windows (readers: {have})"));
+    let listed = ocr_languages();
+    let user = user_languages();
+    let Some(tag) = crate::ocr::pick_ocr_language(&user, listed.as_deref().unwrap_or_default()) else {
+        let (engine, by_name) = ocr_engine_by_name();
+        return engine.ok_or_else(|| crate::ocr::no_reader_message(&listed, &user, &by_name));
     };
     let make = || -> windows::core::Result<WinOcrEngine> {
         WinOcrEngine::TryCreateFromLanguage(&Language::CreateLanguage(&HSTRING::from(tag.as_str()))?)

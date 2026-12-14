@@ -262,6 +262,28 @@ it("says each stage: Windows' prompt, the download with its time, then « instal
   }
 });
 
+it("says so when Windows reports the install done but still gives Dofight no reader", async () => {
+  // the player of 2026-12-14: « OCR install: ok », then « readers: none » at every reading and after a restart
+  const { invoke } = await import("@tauri-apps/api/core");
+  const mocked = vi.mocked(invoke);
+  vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "setTimeout", "clearTimeout", "Date"] });
+  try {
+    await handler("screen:tick")({ payload: { front: true, lines: [], error: "no-ocr", bar: null } });
+    mocked.mockImplementationOnce((async () => undefined) as never);
+    document.getElementById("ocr-install")!.click();
+    const msg = () => document.getElementById("ocr-msg")!;
+    await vi.waitFor(() => expect(msg().textContent).toContain("lira l"));
+    vi.advanceTimersByTime(30_000);
+    expect(msg().textContent).toContain("ne la donne toujours pas");
+    expect(document.getElementById("ocr-fix")!.hidden).toBe(false);
+    // the reading coming back later still says it is done
+    await handler("screen:tick")({ payload: { front: true, lines: [{ text: "Astrub", x: 0, y: 0, w: 10, h: 10 }], error: null, bar: null } });
+    expect(document.getElementById("ocr-fix")!.hidden).toBe(true);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it("shows the install with the reading off too, when « Scanner ma sous-zone » finds no reader", async () => {
   await handler("screen:tick")({ payload: { front: true, lines: [{ text: "Astrub", x: 0, y: 0, w: 10, h: 10 }], error: null, bar: null } });
   expect(document.getElementById("ocr-fix")!.hidden).toBe(true);
