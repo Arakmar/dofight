@@ -202,7 +202,7 @@ it("installs the reader for the interface's language, and says how it went", asy
   const outcomes: Array<[() => Promise<unknown>, string]> = [
     [async () => undefined, "lira l"],
     [async () => Promise.reject("cancelled"), "Installation annulée"],
-    [async () => Promise.reject("restart"), "redémarre ton PC"],
+    [async () => Promise.reject("restart"), "redémarrer ton PC"],
     [async () => Promise.reject("timeout"), "prend trop de temps"],
     [async () => Promise.reject("exit code 2"), "Envoie une suggestion"],
   ];
