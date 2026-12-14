@@ -5,78 +5,47 @@
  "guide": "https://www.dofuspourlesnoobs.com/cour-du-bouftou-royal.html",
  "guideUpdated": "04/11/2024",
  "status": "draft",
- "strategy": "Frisette : chacun gagne 20 % de dégâts par ennemi en ligne avec lui et en perd 20 % par allié en ligne : ne pas rester en ligne avec un allié.",
+ "strategy": "Frisette : au début du tour de chaque combattant, ceux en ligne ou en colonne avec ce combattant prennent +20 % ou -20 % de Dommages finaux pendant 1 tour. Les Bouftons retirent PA, PM et PO.",
  "monsters": {
   "7835": {
    "tags": [
     {
+     "id": "kill_condition",
+     "param": "le tuer entre deux de ses tours"
+    },
+    {
      "id": "heals",
-     "param": "soi-même, 100 % chaque tour"
+     "param": "soi-même, PV max à chaque tour"
     },
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "-30 % dégâts subis, Indéplaçable"
+     "param": "3 PM à sa 2e Morsure"
     },
     {
      "id": "moves",
-     "param": "échange de place",
-     "source": "spells"
+     "param": "échange de positions"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "-30 % dommages subis"
     }
    ],
-   "detail": "Il se soigne entièrement à chaque tour : l'éroder ou le tuer en un tour. Rendu Insoignable, il retire l'état et gagne 1 000 Puissance pour tout le combat."
-  },
-  "7840": {
-   "tags": []
-  },
-  "7839": {
-   "tags": [
+   "detail": "Ses PV remontent au maximum au début de chacun de ses tours. Quand il prend l'état Insoignable, il se soigne aussi entièrement et gagne 1000 Puissance, cumulables tout le combat.",
+   "mechanics": [
+    "gen-x-cour-du-bouftou-royal-7835"
+   ],
+   "deductions": [
     {
-     "id": "removes",
-     "param": "PM, PO",
-     "source": "spells"
+     "text": "le tuer entre deux de ses tours",
+     "status": "validé"
     },
     {
-     "id": "buffs_allies",
-     "param": "Critique",
-     "source": "spells"
-    }
-   ]
-  },
-  "7838": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PA, PO",
-     "source": "spells"
+     "text": "Le tuer entre deux de ses tours : les dégâts qu'il a subis s'effacent au début de son tour.",
+     "status": "validé"
     },
     {
-     "id": "buffs_allies",
-     "param": "Puissance",
-     "source": "spells"
-    }
-   ]
-  },
-  "7837": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
+     "text": "Ne pas le rendre insoignable : cela le soigne entièrement et augmente sa Puissance.",
+     "status": "validé"
     }
    ]
   },
@@ -84,10 +53,57 @@
    "tags": [
     {
      "id": "buffs_allies",
-     "param": "Bouclier",
-     "source": "spells"
+     "param": "bouclier cumulable"
     }
-   ]
+   ],
+   "detail": "Fureur du Bouftou donne un bouclier de 10 % des PV max pendant 1 tour aux monstres dans un cercle de 2 cases autour de la case visée ; plusieurs lancers se cumulent. Morsure de Guerre le soigne (vol de vie)."
+  },
+  "7837": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Insoignable"
+    },
+    {
+     "id": "removes",
+     "param": "PM au tour suivant"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM"
+    }
+   ],
+   "detail": "Morsure du Bouftou lui donne 2 PM pendant 2 tours par personnage collé à lui, cumulables. Gueulement, en croix de 1 case autour de la case visée : 2 PM aux monstres, Insoignable et -2 PM au tour suivant aux personnages."
+  },
+  "7838": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA et PO"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "300 Puissance"
+    }
+   ],
+   "detail": "Bavouille retire 2 PA à sa cible et donne 300 Puissance pendant 1 tour aux monstres en ligne ou en colonne avec cette cible. Mordillement retire 2 PO pendant 1 tour, cumulables."
+  },
+  "7839": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PM et PO"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "30 % Critique"
+    }
+   ],
+   "detail": "Crachouille retire 2 PM à sa cible et donne 30 % de Critique pendant 1 tour aux monstres en ligne ou en colonne avec cette cible. Mordillement retire 2 PO pendant 1 tour, cumulables."
+  },
+  "7840": {
+   "tags": [],
+   "detail": "Malveillance : les personnages dans un cercle de 2 cases autour de la case visée subissent 20 % de dommages en plus pendant 2 tours. Chaque Secousses qu'il lance ajoute 5 dégâts de base à ses Secousses suivantes pendant 2 tours, cumulables."
   }
  }
 }

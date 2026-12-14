@@ -4045,5 +4045,63 @@
    "Sortir des cases marquées avant la fin de ton tour : elles sont frappées au tour suivant de Zuhul."
   ],
   "status": "draft"
+ },
+ "gen-x-antre-du-blop-multicolore-royal-7785": {
+  "title": "Blops royaux",
+  "gist": "Le Blop Multicolore Royal a 100 % de Résistance partout ; chaque Blop royal qui meurt lui retire la Résistance de son élément.",
+  "points": [
+   "Au début, le Blop Multicolore Royal a 100 % de Résistance Neutre, Terre, Feu, Eau et Air.",
+   "Quand le Blop Coco Royal meurt, le Blop Multicolore Royal perd 100 % de Résistance Air et prend l'état Blop royaux (faiblesse Air).",
+   "Quand le Blop Griotte Royal meurt, le Blop Multicolore Royal perd 100 % de Résistance Feu et prend l'état Blop royaux (faiblesse Feu).",
+   "Quand le Blop Indigo Royal meurt, le Blop Multicolore Royal perd 100 % de Résistance Eau et prend l'état Blop royaux (faiblesse Eau).",
+   "Quand le Blop Reinette Royal meurt, le Blop Multicolore Royal perd 100 % de Résistance Terre et prend l'état Blop royaux (faiblesse Terre).",
+   "Sa Résistance Neutre reste à 100 % tout le combat.",
+   "Blopoutrage Royal frappe dans les quatre éléments et vole 2 PM ; ses dommages augmentent dans chaque élément où il a perdu sa Résistance.",
+   "Tous les 3 tours, Blopacification donne 300 Puissance pour 2 tours aux quatre Blops royaux ; désenvoûtable.",
+   "Tous les 3 tours, Blopagation rend toute l'équipe Insoignable 1 tour ; pendant 2 tours, chaque personnage subit ses dommages au début de son tour ; se cumule."
+  ],
+  "status": "draft"
+ },
+ "gen-x-antre-du-dragon-cochon-7863": {
+  "title": "Étourderie Mortelle et Cochonnerie",
+  "gist": "Deux de ses sorts tuent ou piègent un personnage qu'il a déjà touché.",
+  "points": [
+   "Étourderie Mortelle (au CaC) met l'état Étourderie Mortelle (3 tours).",
+   "Quand il la lance, chaque personnage qui porte déjà cet état, sur toute la carte, est tué et remplacé par un Cochon de Farle.",
+   "L'état (3 tours) dure plus que la relance (2 tours) : tant qu'un personnage le porte, n'en laisser aucun à son CaC, sinon le lancer suivant le tue.",
+   "Cochonnerie marque sa cible 2 tours : si elle subit des dommages de poussée, il pose autour d'elle un glyphe-aura Insoignable et un glyphe Eau (fin de tour).",
+   "Croutage repousse de 16 cases et met en Pesanteur (2 tours) : sur un personnage marqué par Cochonnerie, cette poussée contre un obstacle pose ses glyphes.",
+   "Porkorossoufle (cône de 4 cases) : 10 % d'Érosion qui se cumule et, pendant 2 tours, des dégâts Feu à la fin du tour de chaque personnage touché."
+  ],
+  "status": "draft"
+ },
+ "gen-x-antre-du-dragon-cochon-room": {
+  "title": "Les trois Gorgouilles",
+  "gist": "Chaque Gorgouille porte un bonus pour tout le combat ; à sa mort, tes personnages reçoivent son état, et au bout de 10 tours elle se tue.",
+  "points": [
+   "Gorgouille Gloutonne : +200 % Vitalité et +100 % Dommages finaux sur elle-même, pour tout le combat.",
+   "Gorgouille Boueuse : +20 % Résistance (tous éléments) ; 4000 Bouclier (3 tours, désenvoûtable) au bout de 2 tours, puis tous les 3 tours.",
+   "Gorgouille Paresseuse : 75 % Résistance distance et +500 Résistances Poussée ; elle se soigne de 10 % de ses PV max dès le tour suivant, puis tous les 2 tours.",
+   "Au début du combat, le Dragon Cochon donne, à lui et aux autres monstres, le bonus de chaque Gorgouille dont aucun de tes personnages ne porte l'état.",
+   "Gorgouille Gloutonne morte : tes personnages reçoivent l'état Gloutonnerie, +200 % Vitalité, +200 % Dommages finaux, +1 PA, +1 PM et +2 PO.",
+   "Gorgouille Boueuse morte : tes personnages reçoivent l'état Masque de boue, +20 % Résistance, +1 PA, +1 PM, +2 PO et 4000 Bouclier (3 tours) tous les 3 tours.",
+   "Gorgouille Paresseuse morte : tes personnages reçoivent l'état Paresse, +500 Résistances Poussée, +1 PA, +1 PM, +2 PO et 10 % PV max soignés tous les 2 tours.",
+   "Ces bonus de mort des Gorgouilles durent tout le combat.",
+   "Au bout de 10 tours, chaque Gorgouille retire les effets de Gloutonnerie, Masque de boue et Paresse sur elle et les autres monstres, et se tue.",
+   "Tuer chaque Gorgouille avant son 10e tour : à ce tour, elle retire ses effets et se tue, et sa mort peut ne plus donner son état à tes personnages.",
+   "Les Cochons de Farle qu'une Gorgouille a invoqués meurent avec elle."
+  ],
+  "status": "draft"
+ },
+ "gen-x-cour-du-bouftou-royal-7835": {
+  "title": "Transhumance",
+  "gist": "Le Bouftou Royal se soigne entièrement à chacun de ses tours, et aussi chaque fois qu'il prend l'état Insoignable.",
+  "points": [
+   "Au début de chacun de ses tours, l'état Insoignable lui est retiré et il se soigne de 100 % de ses PV max.",
+   "Quand il prend l'état Insoignable, il se soigne aussitôt de 100 % de ses PV max et gagne 1000 Puissance pour tout le combat, cumulables à chaque fois.",
+   "Le tuer entre deux de ses tours : les dégâts qu'il a subis s'effacent au début de son tour.",
+   "Ne pas le rendre insoignable : cela le soigne entièrement et augmente sa Puissance."
+  ],
+  "status": "draft"
  }
 }

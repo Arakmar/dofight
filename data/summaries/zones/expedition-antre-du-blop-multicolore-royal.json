@@ -5,152 +5,274 @@
  "guide": "https://www.dofuspourlesnoobs.com/antre-du-blop-multicolore-royal.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "",
+ "strategy": "Chaque Blop invoqué pose un Blyphe par tour : il reste tout le combat et tue qui finit son tour dessus. Le Gloutoblop tue sa cible au contact. Le Tronkoblop attire de 3 cases vers lui. Presque tous volent des PM.",
  "monsters": {
-  "7785": {
+  "7781": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "tuer le Blop Royal de l'élément"
-    },
-    {
-     "id": "team_damage",
-     "param": "poison, tous les 3 tours"
-    },
-    {
-     "id": "inflicts",
-     "param": "Insoignable 1 tour"
-    },
-    {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "2 PM par Blopunition Royale"
     },
     {
      "id": "buffs_allies",
-     "param": "300 Puissance aux Blops Royaux"
-    }
-   ],
-   "detail": "Il perd ses 100 % de résistances dans l'élément de chaque Blop Royal tué : Reinette Terre, Indigo Eau, Griotte Feu, Coco Air. Désenvoûter : poison, Puissance, Résistances."
-  },
-  "7784": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "100 % Résistance Air, 1 tour"
     },
     {
      "id": "summons",
-     "param": "Blop de sa couleur"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "100 % Rés. de son élément"
+     "param": "Blop Coco"
     }
    ],
-   "detail": "Il tape jusqu'à 6 PO : rester hors de sa portée. Son Blop invoqué pose un glyphe blanc qui retire 2 PM et tue le personnage qui finit son tour dedans."
+   "detail": "Sa mort retire 100 % de Résistance Air au Blop Multicolore Royal, qui prend l'état Blop royaux (faiblesse Air). Blopunition Royale frappe Air en vol de vie. La Blotection qu'il donne à un monstre est désenvoûtable."
   },
-  "7783": {
+  "7777": {
    "tags": [
     {
+     "id": "one_shot",
+     "param": "fin de tour sur un Blyphe"
+    },
+    {
+     "id": "glyphs",
+     "param": "Blyphe, tue, tout le combat"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM"
+    },
+    {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Blop de sa couleur"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "100 % Rés. de son élément"
+     "param": "PM"
     }
    ],
-   "detail": "Il tape jusqu'à 6 PO : rester hors de sa portée. Son Blop invoqué pose un glyphe blanc qui retire 2 PM et tue le personnage qui finit son tour dedans."
+   "detail": "Il pose un Blyphe par tour, jusqu'à 16 PO : le Blyphe reste tout le combat et tue le personnage qui finit son tour dessus. Le personnage visé perd 2 PM : en garder pour en sortir. Bibloperie vole 1 PM, à un personnage ou à un monstre.",
+   "deductions": [
+    {
+     "text": "en garder pour en sortir",
+     "status": "validé"
+    }
+   ]
   },
   "7782": {
    "tags": [
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
-    },
-    {
-     "id": "summons",
-     "param": "Blop de sa couleur"
+     "param": "2 PM par Blopunition Royale"
     },
     {
      "id": "buffs_allies",
-     "param": "100 % Rés. de son élément"
-    }
-   ],
-   "detail": "Il tape jusqu'à 6 PO : rester hors de sa portée. Son Blop invoqué pose un glyphe blanc qui retire 2 PM et tue le personnage qui finit son tour dedans."
-  },
-  "7781": {
-   "tags": [
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "100 % Résistance Feu, 1 tour"
     },
     {
      "id": "summons",
-     "param": "Blop de sa couleur"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "100 % Rés. de son élément"
+     "param": "Blop Griotte"
     }
    ],
-   "detail": "Il tape jusqu'à 6 PO : rester hors de sa portée. Son Blop invoqué pose un glyphe blanc qui retire 2 PM et tue le personnage qui finit son tour dedans."
+   "detail": "Sa mort retire 100 % de Résistance Feu au Blop Multicolore Royal, qui prend l'état Blop royaux (faiblesse Feu). Blopunition Royale frappe Feu en vol de vie. La Blotection qu'il donne à un monstre est désenvoûtable."
   },
-  "7788": {
+  "7778": {
    "tags": [
     {
      "id": "one_shot",
-     "param": "au CaC"
+     "param": "fin de tour sur un Blyphe"
+    },
+    {
+     "id": "glyphs",
+     "param": "Blyphe, tue, tout le combat"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM"
     },
     {
      "id": "steals",
-     "param": "PM, Vitalité",
-     "source": "spells"
+     "param": "PM"
     }
    ],
-   "detail": "Gagne 1 000 Vitalité et 2 PM pour chaque personnage ou invocation tué."
+   "detail": "Il pose un Blyphe par tour, jusqu'à 16 PO : le Blyphe reste tout le combat et tue le personnage qui finit son tour dessus. Le personnage visé perd 2 PM : en garder pour en sortir. Bibloperie vole 1 PM, à un personnage ou à un monstre.",
+   "deductions": [
+    {
+     "text": "en garder pour en sortir",
+     "status": "validé"
+    }
+   ]
   },
-  "7787": {
+  "7783": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés autour de soi",
-     "source": "spells"
+     "id": "steals",
+     "param": "2 PM par Blopunition Royale"
     },
     {
      "id": "buffs_allies",
-     "param": "PM, Esquive PM",
-     "source": "spells"
+     "param": "100 % Résistance Eau, 1 tour"
     },
     {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "id": "summons",
+     "param": "Blop Indigo"
     }
+   ],
+   "detail": "Sa mort retire 100 % de Résistance Eau au Blop Multicolore Royal, qui prend l'état Blop royaux (faiblesse Eau). Blopunition Royale frappe Eau en vol de vie. La Blotection qu'il donne à un monstre est désenvoûtable."
+  },
+  "7779": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "fin de tour sur un Blyphe"
+    },
+    {
+     "id": "glyphs",
+     "param": "Blyphe, tue, tout le combat"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    }
+   ],
+   "detail": "Il pose un Blyphe par tour, jusqu'à 16 PO : le Blyphe reste tout le combat et tue le personnage qui finit son tour dessus. Le personnage visé perd 2 PM : en garder pour en sortir. Bibloperie vole 1 PM, à un personnage ou à un monstre.",
+   "deductions": [
+    {
+     "text": "en garder pour en sortir",
+     "status": "validé"
+    }
+   ]
+  },
+  "7784": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "2 PM par Blopunition Royale"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "100 % Résistance Terre, 1 tour"
+    },
+    {
+     "id": "summons",
+     "param": "Blop Reinette"
+    }
+   ],
+   "detail": "Sa mort retire 100 % de Résistance Terre au Blop Multicolore Royal, qui prend l'état Blop royaux (faiblesse Terre). Blopunition Royale frappe Terre en vol de vie. La Blotection qu'il donne à un monstre est désenvoûtable."
+  },
+  "7780": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "fin de tour sur un Blyphe"
+    },
+    {
+     "id": "glyphs",
+     "param": "Blyphe, tue, tout le combat"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM"
+    },
+    {
+     "id": "steals",
+     "param": "PM"
+    }
+   ],
+   "detail": "Il pose un Blyphe par tour, jusqu'à 16 PO : le Blyphe reste tout le combat et tue le personnage qui finit son tour dessus. Le personnage visé perd 2 PM : en garder pour en sortir. Bibloperie vole 1 PM, à un personnage ou à un monstre.",
+   "deductions": [
+    {
+     "text": "en garder pour en sortir",
+     "status": "validé"
+    }
+   ]
+  },
+  "7785": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "hors élément d'un Blop royal tué"
+    },
+    {
+     "id": "team_damage",
+     "param": "Blopagation, en début de tour"
+    },
+    {
+     "id": "inflicts",
+     "param": "Insoignable, toute l'équipe"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "300 Puissance aux Blops royaux"
+    },
+    {
+     "id": "steals",
+     "param": "2 PM"
+    }
+   ],
+   "detail": "Il a 100 % de Résistance partout. Quand un Blop royal meurt, il perd 100 % de Résistance dans l'élément de ce Blop : Air (Coco), Feu (Griotte), Eau (Indigo), Terre (Reinette). Sa Résistance Neutre reste à 100 %.",
+   "mechanics": [
+    "gen-x-antre-du-blop-multicolore-royal-7785"
    ]
   },
   "7786": {
    "tags": [
     {
      "id": "removes",
-     "param": "PO",
-     "source": "spells"
+     "param": "5 PO en croix de 1 case"
     },
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM au contact"
+    }
+   ],
+   "detail": "Bloblo vole 1 PM en croix de 1 case ; ses vols se cumulent d'un lancer à l'autre. Blopiction retire 5 PO en croix de 1 case autour de la case visée. Bloprojection frappe Terre à exactement 2 cases de lui."
+  },
+  "7787": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 3 cases vers lui"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés autour de soi"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM et Esquive PM"
+    }
+   ],
+   "detail": "Blopzone attire de 3 cases les personnages en croix de 6 cases autour de lui et frappe Feu en vol de vie en cercle de 3 cases. Blopsoin soigne les monstres autour de lui de 10 % de leurs PV max. Blopium est désenvoûtable."
+  },
+  "7788": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "Gloutage au CaC"
+    },
+    {
+     "id": "steals",
+     "param": "1000 Vitalité et 2 PM"
+    }
+   ],
+   "detail": "Gloutage tue sa cible au contact ; il lui vole aussi 1000 Vitalité et 2 PM pour tout le combat, cumulables. Il a 4 PM et Gloutage se lance à 1 PO : rester à plus de 5 cases de lui, sinon Gloutage tue.",
+   "deductions": [
+    {
+     "text": "rester à plus de 5 cases de lui, sinon Gloutage tue",
+     "status": "à vérifier"
     }
    ]
   }
+ },
+ "bossSummons": {
+  "7781": [
+   7777
+  ],
+  "7782": [
+   7778
+  ],
+  "7783": [
+   7779
+  ],
+  "7784": [
+   7780
+  ]
  }
 }

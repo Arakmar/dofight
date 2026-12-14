@@ -5,57 +5,49 @@
  "guide": "https://www.dofuspourlesnoobs.com/clairiegravere-du-checircne-mou.html",
  "guideUpdated": "?",
  "status": "draft",
- "strategy": "Les Branches restent invulnérables tant que le Chêne Mou vit.",
+ "strategy": "Tant que le Chêne Mou vit, la Branche Invocatrice et la Branche Soignante sont invulnérables. La Branche Invocatrice invoque Araknotron Irascible, Abrakne Sombre Irascible, Branche Soignante, puis Branche Invocatrice.",
  "monsters": {
   "7919": {
    "tags": [
     {
      "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "2 PM par coup, 3 coups par tour"
     },
     {
      "id": "moves",
-     "param": "pousse, échange de place",
-     "source": "spells"
-    }
-   ]
-  },
-  "7924": {
-   "tags": [
-    {
-     "id": "removes",
-     "param": "25 % Résistance"
-    },
-    {
-     "id": "dispels_you",
-     "source": "spells"
+     "param": "repousse de 4 cases"
     },
     {
      "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    }
-   ]
-  },
-  "7922": {
-   "tags": [
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
+     "param": "échange avec une Branche"
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance, Critique",
-     "source": "spells"
+     "param": "+3 PM aux Branches"
+    }
+   ],
+   "detail": "À sa mort, l'état Invulnérable est retiré à la Branche Invocatrice et à la Branche Soignante. Écorçage vole 2 PM à un personnage, 3 fois par tour ; se cumule sans limite. Branchele-Bas donne 3 PM à une Branche et échange de place avec elle."
+  },
+  "7920": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tant que le Chêne Mou vit"
     },
     {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
+     "id": "summons",
+     "param": "Araknotron Irascible et 3 autres"
+    },
+    {
+     "id": "removes",
+     "param": "PA non esquivables"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "+3 PA"
     }
-   ]
+   ],
+   "detail": "Elle invoque tous les 2 tours Araknotron Irascible, Abrakne Sombre Irascible, Branche Soignante, puis Branche Invocatrice. Exsève retire 2 PA non esquivables (personnage ou monstre). Elle donne 3 PA désenvoûtables à un autre monstre."
   },
   "7921": {
    "tags": [
@@ -65,28 +57,50 @@
     },
     {
      "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "param": "soi et ses alliés"
     }
    ],
-   "detail": "Sa cible soigne le monstre le plus proche à chaque déplacement, pas à chaque PM : se déplacer en une seule fois, près d'un monstre qui n'a pas perdu de PV."
+   "detail": "Graine Vitalisante la soigne, elle ou un autre monstre. Ne pas utiliser ses PM pendant 1 tour après Entrave Vampirique : sinon le personnage touché lance un soin de 10 % des PV max sur une cible de la carte.",
+   "deductions": [
+    {
+     "text": "Ne pas utiliser ses PM pendant 1 tour après Entrave Vampirique : sinon le personnage touché lance un soin de 10 % des PV max sur une cible de la carte.",
+     "status": "validé"
+    }
+   ]
   },
-  "7920": {
+  "7922": {
    "tags": [
     {
-     "id": "invulnerable",
-     "param": "tant que le Chêne Mou vit"
+     "id": "buffs_allies",
+     "param": "Puissance ou Critique"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "moves_self",
+     "param": "se téléporte"
+    }
+   ],
+   "detail": "Complicité donne au hasard 200 Puissance ou 50 % de Critique (2 tours, désenvoûtable) à un autre monstre, le Chêne Mou compris ; se cumule sans limite. Bond Glissant le téléporte et met en état Pesanteur tes personnages en croix de 1 case."
+  },
+  "7924": {
+   "tags": [
+    {
+     "id": "dispels_you",
+     "param": "réduit la durée de 10 tours"
     },
     {
      "id": "removes",
-     "param": "PA",
-     "source": "spells"
+     "param": "25 % de résistance"
     },
     {
-     "id": "summons",
-     "param": "un monstre tous les 2 tours"
+     "id": "moves_self",
+     "param": "se téléporte"
     }
-   ]
+   ],
+   "detail": "Bond affaiblissant le téléporte, puis retire 25 % de résistance (2 tours) à tes personnages en croix de 1 case autour de lui. Abraknettoyage réduit de 10 tours tous les effets de sa cible, un personnage ou un autre monstre."
   }
  }
 }

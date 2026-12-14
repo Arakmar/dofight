@@ -4,163 +4,199 @@
  "dungeon": "Antre du Dragon Cochon",
  "guide": "https://www.dofuspourlesnoobs.com/antre-du-dragon-cochon.html",
  "guideUpdated": "?",
- "status": "draft",
- "strategy": "Garder à distance les Cochons de Farle : 3 tours après leur arrivée, ils explosent au CaC.",
  "roomTags": [
   {
    "id": "phase",
    "param": "2 vagues, la 2e au tour 10 max"
   }
  ],
+ "status": "draft",
+ "strategy": "Les Cochons de Farle, invoqués par les Gorgouilles et le Don Dorgan, peuvent se tuer dès leur 4e tour pour lancer Parasite de Farle sur un personnage au CaC ; un soin reçu par ce personnage avant son tour l'annule.",
  "monsters": {
-  "7863": {
+  "7860": {
    "tags": [
-    {
-     "id": "one_shot",
-     "param": "2 tours après son coup au CaC"
-    },
-    {
-     "id": "removes",
-     "param": "Résistance",
-     "source": "spells"
-    },
-    {
-     "id": "erodes",
-     "source": "spells"
-    },
-    {
-     "id": "inflicts",
-     "param": "Pesanteur",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Bouclier, PM, Puissance, Tacle",
-     "source": "spells"
-    },
     {
      "id": "moves",
-     "param": "pousse",
-     "source": "spells"
-    }
-   ]
-  },
-  "7862": {
-   "tags": [
+     "param": "attire en cercle de 4 cases"
+    },
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "se téléporte"
+    },
+    {
+     "id": "steals",
+     "param": "PM, se cumule"
     },
     {
      "id": "summons",
-     "param": "Cochon de Farle",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "te téléporte, pousse",
-     "source": "spells"
+     "param": "Cochon de Farle"
     }
    ],
-   "detail": "Tuée, elle donne à l'équipe 1 PA, 1 PM, 2 PO, 500 résistances de poussée et un soin de 10 % des PV tous les 2 tours ; une seule Gorgouille tuée suffit à dominer le combat. Elle a 75 % de résistances à distance."
+   "detail": "Elle a +200 % Vitalité et +100 % Dommages finaux pour tout le combat. À sa mort, tes personnages reçoivent l'état Gloutonnerie. Au bout de 10 tours, elle se tue. Avec Yotsu-Zûmo, elle vole 1 PM à sa cible et se soigne de 5 % de ses PV max."
   },
   "7861": {
    "tags": [
     {
-     "id": "summons",
-     "param": "Cochon de Farle",
-     "source": "spells"
+     "id": "inflicts",
+     "param": "dommages subis x120 % 2 tours"
     },
     {
      "id": "moves",
-     "param": "te téléporte",
-     "source": "spells"
-    }
-   ],
-   "detail": "Tuée, elle donne à l'équipe 1 PA, 1 PM, 2 PO, 20 % de résistances et 4 000 de bouclier tous les 3 tours ; une seule Gorgouille tuée suffit à dominer le combat. Peu de PV."
-  },
-  "7860": {
-   "tags": [
-    {
-     "id": "heals",
-     "param": "soi-même",
-     "source": "spells"
-    },
-    {
-     "id": "steals",
-     "param": "PM",
-     "source": "spells"
+     "param": "téléporte ou échange de place"
     },
     {
      "id": "summons",
-     "param": "Cochon de Farle",
-     "source": "spells"
-    },
-    {
-     "id": "moves_self",
-     "param": "se téléporte",
-     "source": "spells"
-    },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "Cochon de Farle"
     }
    ],
-   "detail": "Tuée, elle donne à l'équipe 1 PA, 1 PM, 2 PO, 200 % de vitalité et 200 % de dommages finaux ; une seule Gorgouille tuée suffit à dominer le combat. Beaucoup de PV et 12 PM : difficile à garder à distance."
+   "detail": "Elle a +20 % Résistance (tous éléments) pour tout le combat, et 4000 Bouclier désenvoûtable au bout de 2 tours, puis tous les 3 tours. À sa mort, tes personnages reçoivent l'état Masque de boue. Au bout de 10 tours, elle se tue."
   },
-  "7868": {
+  "7862": {
    "tags": [
     {
-     "id": "buffs_allies",
-     "param": "PO, Dommages",
-     "source": "spells"
+     "id": "moves_you",
+     "param": "à ta case de début de tour"
     },
-    {
-     "id": "moves",
-     "param": "attire",
-     "source": "spells"
-    }
-   ]
-  },
-  "7867": {
-   "tags": [
     {
      "id": "removes",
-     "param": "PO",
-     "source": "spells"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "PM",
-     "source": "spells"
+     "param": "PM à distance, se cumule"
     },
     {
      "id": "moves",
-     "param": "attire",
-     "source": "spells"
+     "param": "repousse de 10 cases"
+    },
+    {
+     "id": "ranged_resist",
+     "param": "75 %"
+    },
+    {
+     "id": "summons",
+     "param": "Cochon de Farle"
+    }
+   ],
+   "detail": "Elle a 75 % Résistance distance et +500 Résistances Poussée pour tout le combat, et se soigne de 10 % de ses PV max tous les 2 tours. À sa mort, tes personnages reçoivent l'état Paresse. Au bout de 10 tours, elle se tue."
+  },
+  "7863": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "sous l'état Étourderie Mortelle"
+    },
+    {
+     "id": "team_damage",
+     "param": "-30 % Résistance, toute la carte"
+    },
+    {
+     "id": "glyphs",
+     "param": "Insoignable, dégâts Eau"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 16 cases au CaC"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pesanteur"
+    },
+    {
+     "id": "erodes",
+     "param": "se cumule"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "PM, Puissance, Tacle, bouclier"
+    }
+   ],
+   "detail": "Écrasement Handicapant touche tes personnages sur toute la carte et leur retire 30 % de Résistance (1 tour). Le même sort donne un bouclier désenvoûtable à lui et aux autres monstres. Le Suçotement Porcin d'un Cochon de Farle le soigne.",
+   "mechanics": [
+    "gen-x-antre-du-dragon-cochon-7863"
+   ],
+   "deductions": [
+    {
+     "text": "sous l'état Étourderie Mortelle",
+     "status": "validé"
+    },
+    {
+     "text": "L'état (3 tours) dure plus que la relance (2 tours) : tant qu'un personnage le porte, n'en laisser aucun à son CaC, sinon le lancer suivant le tue.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "Croutage repousse de 16 cases et met en Pesanteur (2 tours) : sur un personnage marqué par Cochonnerie, cette poussée contre un obstacle pose ses glyphes.",
+     "status": "à vérifier"
     }
    ]
   },
   "7866": {
    "tags": [
     {
-     "id": "removes",
-     "param": "PM",
-     "source": "spells"
+     "id": "moves_self",
+     "param": "avance de 5 cases"
+    },
+    {
+     "id": "inflicts",
+     "param": "Menottage"
     },
     {
      "id": "summons",
-     "param": "Cochon de Farle",
-     "source": "spells"
+     "param": "Cochon de Farle"
+    }
+   ],
+   "detail": "Ses sorts touchent un personnage ou un autre monstre. Charge Sanguinaire le fait avancer de 5 cases vers sa cible et lui donne +30 Tacle et +25 % Critique, désenvoûtables. Menottage met l'état Menottage et peut retirer 5 PM."
+  },
+  "7867": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
     },
     {
-     "id": "moves_self",
-     "param": "avance",
-     "source": "spells"
+     "id": "buffs_allies",
+     "param": "3 PM"
+    },
+    {
+     "id": "moves",
+     "param": "attire de 2 cases"
+    },
+    {
+     "id": "removes",
+     "param": "Portée"
     }
-   ]
+   ],
+   "detail": "Perfusion donne 20 % de ses propres PV aux autres monstres en carré de 2 cases autour de la case visée, et +3 PM (1 tour, désenvoûtable). Vampirisation Porcine touche aussi les monstres de sa zone."
+  },
+  "7868": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire tout vers sa cible"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Portée et Dommages"
+    }
+   ],
+   "detail": "Flèche Renifleuse attire de 4 cases, vers celui qu'elle touche, tes personnages et les monstres de toute la carte. Pendant 1 tour, celui que touche Flèche Douloureuse subit des dégâts Eau en plus à chaque coup reçu."
+  },
+  "7869": {
+   "tags": [
+    {
+     "id": "erodes",
+     "param": "40 % avec Parasite de Farle"
+    },
+    {
+     "id": "heals",
+     "param": "Dragon Cochon"
+    }
+   ],
+   "detail": "Dès son 4e tour, il peut se tuer et lancer Parasite de Farle sur un personnage au CaC. Au tour suivant, celui-ci subit des dommages Terre de 50 % de ses PV actuels et 40 % d'Érosion, sauf soin reçu avant. Il meurt avec son invocateur."
   }
- }
+ },
+ "bossSummons": {
+  "7860": [
+   7869
+  ]
+ },
+ "mechanics": [
+  "gen-x-antre-du-dragon-cochon-room"
+ ]
 }
