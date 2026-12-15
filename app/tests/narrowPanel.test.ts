@@ -92,3 +92,10 @@ it("keeps the Songes level row free of the « Songes » button's look, so it fit
     style.remove();
   }
 });
+
+it("gives the filter bar its own background, so it stays visible over the map at opacity 0", () => {
+  // the panel's background is rgba(--win, --alpha): at 0 the dashed border and the placeholder vanished on the map;
+  // the search box above it holds because it has --card (F10, owner 2026-11-25)
+  expect(css).toMatch(/\.find\{[^}]*background:var\(--card\)/);
+  expect(css).toMatch(/#q\{[^}]*background:var\(--card\)/);
+});
