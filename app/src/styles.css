@@ -577,6 +577,11 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 /* language picker: two buttons with a small flag */
 .langs{display:flex;flex-wrap:wrap;gap:6px} /* two lines rather than past the card's edge: « English » was cut in the narrow panel at 110 %, on Windows too (owner, 2026-11-28) */
 .theme-row>.langs{flex:1 1 150px}
+/* Apparence: the label and its control in two equal columns, or the control under its label when they do not fit, so
+   the language buttons, the theme button and the text sizes are as wide as each other, one right edge (owner,
+   2026-12-15: the theme button was narrower than the languages, the sizes narrower still) */
+#card-look>.theme-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));align-items:center}
+#card-look>.theme-row>*{min-width:0}
 .sizes .lang{padding:6px 4px;font-size:12.5px;font-variant-numeric:tabular-nums}
 .langs[hidden]{display:none}
 .lang{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--fg);font:inherit;padding:6px 8px;cursor:pointer}

@@ -99,3 +99,11 @@ it("gives the filter bar its own background, so it stays visible over the map at
   expect(css).toMatch(/\.find\{[^}]*background:var\(--card\)/);
   expect(css).toMatch(/#q\{[^}]*background:var\(--card\)/);
 });
+
+// Paramètres > Apparence: the language buttons filled the right column, the theme button was narrower, the text sizes
+// narrower still (owner, 2026-12-15). Two equal grid columns, or one when they do not fit: measured at 240, 340 and
+// 420 px, French and English, 90 to 110 %, the three controls share their left and right edges.
+it("gives the language buttons, the theme button and the text sizes one width and one right edge", () => {
+  expect(css).toContain("#card-look>.theme-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));");
+  expect(css).toContain("#card-look>.theme-row>*{min-width:0}");
+});
