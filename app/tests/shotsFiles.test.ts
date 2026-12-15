@@ -38,6 +38,23 @@ describe("the presentation's pictures (web/page.ts, e2e/shots.json)", () => {
     });
   }
 
+  it("lays each section's pictures over its own game backdrop, which comes as the section is scrolled to", () => {
+    for (const lang of LANGS) {
+      const doc = new DOMParser().parseFromString(`<main>${featuresHtml(lang, "/app/")}${trustHtml(lang, "/app/")}</main>`, "text/html");
+      const feats = [...doc.querySelectorAll<HTMLElement>(".feat")];
+      expect(feats).toHaveLength(6);
+      for (const f of feats) {
+        const bg = f.querySelector<HTMLImageElement>(".shots > img.bg")!;
+        const id = f.id.replace(/^feat-/, "");
+        expect(bg.getAttribute("src")).toBe(`/images/bg-${id}.webp`);
+        expect(existsSync(resolve(__dirname, `../site/images/bg-${id}.webp`)), id).toBe(true);
+        // a picture of nothing to read, and not part of the first screen (tools/web_check.mjs counts a style's url())
+        expect(bg.getAttribute("alt")).toBe("");
+        expect(bg.getAttribute("loading")).toBe("lazy");
+      }
+    }
+  });
+
   it("takes exactly the pictures the page shows, each the panel or a sheet", () => {
     const ids = COPY.fr.features.flatMap((f) => f.shots.map((s) => s.id));
     expect(SHOTS.shots.map((s) => s.id)).toEqual(ids);

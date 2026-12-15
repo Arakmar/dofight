@@ -25,7 +25,10 @@ function shots(f: Feature, lang: Lang, base: string): string {
       return `<figure class="shot" data-shot="${esc(s.id)}"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${txt(s.alt)}" width="${width}" height="${height}" loading="lazy" decoding="async"></a>${n}<figcaption hidden>${txt(s.alt)}</figcaption></figure>`;
     })
     .join("");
-  return `<div class="shots">${one}</div>`;
+  // the game behind them (app/site/images, tools/site_backgrounds.py): a lazy picture rather than a style background,
+  // which the browser would fetch with the first screen
+  const bg = `<img class="bg" src="/images/bg-${esc(f.id)}.webp" alt="" loading="lazy" decoding="async">`;
+  return `<div class="shots">${bg}${one}</div>`;
 }
 
 function feature(f: Feature, c: Copy, lang: Lang, base: string, wide = !!f.wide): string {

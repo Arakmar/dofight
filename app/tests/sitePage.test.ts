@@ -5,6 +5,7 @@ import { PART_NAMES, langScript, sitePage, type SiteParts } from "../src/web/sit
 import { SITE_BUDGET } from "../src/web/budget";
 import SHOTS from "../e2e/shots.json";
 import ANCHORS from "../site/anchors.json";
+import { extraChunks, webpInfo } from "../e2e/webp";
 
 // The presentation at the site's root (/, /en/), written at build time from app/site/ and web/copy.ts (owner,
 // 2026-12-15: the site and the web page merged, one page that presents, one that serves).
@@ -238,9 +239,20 @@ describe("the presentation's own pictures (app/site/images)", () => {
   it("hold the image and nothing else: no colour profile, text, comment, EXIF or XMP", async () => {
     const { readdirSync } = await import("node:fs");
     const names = readdirSync(resolve(SITE, "images"));
-    expect(names.sort()).toEqual(["corner-en.png", "corner-fr.png", "favicon.png", "hero-bg.jpg", "logo.png", "og.jpg"]);
+    const backdrops = ["bg-badges.webp", "bg-follow.webp", "bg-look.webp", "bg-songes.webp", "bg-spells.webp", "bg-trust.webp"];
+    expect(names.sort()).toEqual([...backdrops, "corner-en.png", "corner-fr.png", "favicon.png", "hero-bg.jpg", "logo.png", "og.jpg"]);
     for (const name of names) {
-      const kinds = blocks(readFileSync(resolve(SITE, "images", name)));
+      const bytes = readFileSync(resolve(SITE, "images", name));
+      // the sections' backdrops (tools/site_backgrounds.py): no ICCP, EXIF or XMP chunk, and light enough to come
+      // as each section is scrolled to
+      if (name.endsWith(".webp")) {
+        const info = webpInfo(bytes);
+        expect(extraChunks(info), name).toEqual([]);
+        expect(info.width, name).toBeLessThanOrEqual(1600);
+        expect(bytes.length, name).toBeLessThan(120 * 1024);
+        continue;
+      }
+      const kinds = blocks(bytes);
       if (name.endsWith(".png")) expect(kinds.filter((k) => !["IHDR", "PLTE", "tRNS", "IDAT", "IEND"].includes(k)), name).toEqual([]);
       // APP0 (JFIF) only: no APP1 (EXIF, XMP), APP2 (ICC), APP13 or comment (fe)
       else expect(kinds.filter((k) => /^e[1-9a-f]$|^fe$/.test(k)), name).toEqual([]);
