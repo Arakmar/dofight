@@ -18,7 +18,8 @@ export default defineConfig({
     // the browser Playwright installs (CI), or one already on this computer (DOFIGHT_SHOTS_CHANNEL=msedge)
     ...(process.env.DOFIGHT_SHOTS_CHANNEL ? { channel: process.env.DOFIGHT_SHOTS_CHANNEL } : { browserName: "chromium" }),
     // the page's colours as written, whatever screen this computer has (its profile would change them)
-    launchOptions: { args: ["--force-color-profile=srgb", "--disable-gpu", "--disable-gpu-rasterization", "--num-raster-threads=1", "--disable-partial-raster"] },
+    // and on Linux, unhinted text: hinting rounds each letter to whole pixels and spread the bold text wide
+    launchOptions: { args: ["--force-color-profile=srgb", "--font-render-hinting=none", "--disable-gpu", "--disable-gpu-rasterization", "--num-raster-threads=1", "--disable-partial-raster"] },
   },
   webServer: {
     // `pnpm preview:web` without pnpm: the Linux pictures run in an image that has Node and not pnpm (e2e/linux-shots.sh)
