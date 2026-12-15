@@ -122,116 +122,37 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # the Mac .dmg (Apple silicon and Intel, signed with the project's own certificate: no Apple account, not
-  # notarised) and the updater's .app.tar.gz, built while Windows builds
+  # the Mac files, built while Windows builds (.github/workflows/mac-build.yml): on GitHub's Apple silicon Macs, and,
+  # when GitHub could not give one (the job not run at all), once more on its Intel Macs (owner, 2026-12-15)
   macos:
     if: ${{ !inputs.only_web && !inputs.only_site && (inputs.only_macos || vars.MAC_RELEASE == 'true') }}
-    runs-on: macos-latest
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
-      # a flag and not the certificate: a step's « if » cannot read the secrets, and the job's env is handed to
-      # everything the job runs — pnpm's install scripts, every build.rs, the actions
-      MAC_SIGN: ${{ secrets.MAC_SIGN_P12 != '' }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.inputs.tag || github.ref }}
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 12
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: app/pnpm-lock.yaml
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-darwin,x86_64-apple-darwin
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: app/src-tauri
-      - run: pnpm install --frozen-lockfile
-        working-directory: app
+    uses: ./.github/workflows/mac-build.yml
+    with:
+      runner: macos-latest
+      tag: ${{ github.event.inputs.tag || github.ref_name }}
+    secrets: inherit
 
-      - name: Version matches the tag
-        run: |
-          v=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
-          test "v$v" = "$TAG" || { echo "tauri.conf.json says $v but the tag is $TAG"; exit 1; }
-
-      # macOS books « Enregistrement de l'écran » against the code's designated requirement. Signed ad-hoc that
-      # requirement is the binary's own hash, so every update is a new app to it and the player, still ticked in the
-      # settings, silently stops being read. Signed with one certificate it is « identifier app.dofight and
-      # certificate root = H"…" », which does not move. The certificate is self-signed and never has to be trusted:
-      # it only has to stay the same (owner, 2026-11-22, measured on a Mac over two builds).
-      - name: The signing certificate
-        if: env.MAC_SIGN == 'true'
-        env:
-          MAC_SIGN_P12: ${{ secrets.MAC_SIGN_P12 }}
-          MAC_SIGN_P12_PASSWORD: ${{ secrets.MAC_SIGN_P12_PASSWORD }}
-        run: |
-          set -euo pipefail
-          kc="$RUNNER_TEMP/dofight.keychain-db"
-          pw=$(openssl rand -base64 18)
-          echo "$MAC_SIGN_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
-          security create-keychain -p "$pw" "$kc"
-          security set-keychain-settings -lut 21600 "$kc"
-          security unlock-keychain -p "$pw" "$kc"
-          # the .p12 has to be written by `openssl pkcs12 -export -legacy`: OpenSSL 3's own encryption is refused
-          # here, and the error says « MAC verification failed (wrong password?) » whatever the password is
-          security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$MAC_SIGN_P12_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pw" "$kc" > /dev/null
-          # codesign looks the identity up in the keychains it searches, not in the one it is handed
-          security list-keychains -d user -s "$kc" $(security list-keychains -d user | tr -d '"')
-          rm -f "$RUNNER_TEMP/cert.p12"
-
-      - name: Build the .dmg and the updater files
-        working-directory: app
-        run: pnpm tauri build --target universal-apple-darwin --bundles app dmg
-        env:
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          DOFIGHT_WEBHOOK: ${{ secrets.DOFIGHT_WEBHOOK }}
-          # tauri.conf.json stays on « - », so a Mac without the certificate still builds; this overrides it
-          APPLE_SIGNING_IDENTITY: ${{ secrets.MAC_SIGN_P12 != '' && 'Dofight Release' || '-' }}
-
-      - name: The build is signed with the certificate, not ad-hoc
-        if: env.MAC_SIGN == 'true'
-        run: |
-          set -euo pipefail
-          app=app/src-tauri/target/universal-apple-darwin/release/bundle/macos/Dofight.app
-          codesign --verify --deep --strict --verbose=2 "$app"
-          # both halves of a universal bundle, not just the one this runner happens to be
-          for arch in x86_64 arm64; do
-            req=$(codesign -d -r- --arch "$arch" "$app" 2>&1 | grep designated)
-            echo "$arch: $req"
-            # a cdhash here means the grant would be lost at the next update: the whole point of the step above
-            case "$req" in *cdhash*) echo "signed ad-hoc: the screen-recording grant would not survive"; exit 1;; esac
-            case "$req" in *"certificate root"*|*"certificate leaf"*) ;; *) echo "unexpected requirement"; exit 1;; esac
-          done
-
-      # handed to the « publish » job under their release names
-      - name: The files to publish
-        run: |
-          set -euo pipefail
-          v="${TAG#v}"
-          out=app/src-tauri/target/universal-apple-darwin/release/bundle
-          mkdir publish
-          cp "$out/dmg/"*.dmg "publish/Dofight_${v}_universal.dmg"
-          cp "$out/macos/Dofight.app.tar.gz" "publish/Dofight_${v}_universal.app.tar.gz"
-          cp "$out/macos/Dofight.app.tar.gz.sig" "publish/Dofight_${v}_universal.app.tar.gz.sig"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: macos
-          path: publish/
-          if-no-files-found: error
-          retention-days: 7
+  macos-intel:
+    needs: [macos]
+    if: ${{ always() && needs.macos.result != 'success' && needs.macos.result != 'skipped' }}
+    uses: ./.github/workflows/mac-build.yml
+    with:
+      runner: macos-15-intel
+      tag: ${{ github.event.inputs.tag || github.ref_name }}
+    secrets: inherit
 
   # Publishes what was built, all at once: the release, its files and latest.json appear together, so no installed
-  # Dofight is told about a version whose files are not there yet. Held back when either build failed or was cancelled
-  # (owner, 2026-11-26); a build skipped on purpose (MAC_RELEASE unset, « only_macos ») does not hold it.
+  # Dofight is told about a version whose files are not there yet. Held back unless every build that should run
+  # succeeded (owner, 2026-11-26): Windows, except with « only_macos »; the Mac, on either kind of Mac, unless
+  # MAC_RELEASE is unset. A Mac build cancelled because GitHub found no Mac once let Windows out alone (v1.26.0,
+  # 2026-12-15): each result is now named, not inferred from the absence of a failure.
   publish:
-    needs: [windows, macos]
-    if: ${{ always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && (needs.windows.result == 'success' || needs.macos.result == 'success') }}
+    needs: [windows, macos, macos-intel]
+    if: >-
+      ${{ always()
+      && (inputs.only_macos || needs.windows.result == 'success')
+      && (needs.macos.result == 'success' || needs.macos-intel.result == 'success'
+          || (!inputs.only_macos && vars.MAC_RELEASE != 'true' && needs.macos.result == 'skipped')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write # publishing to this repo itself, once it is the release repo
@@ -255,7 +176,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           WINDOWS: ${{ needs.windows.result }}
-          MACOS: ${{ needs.macos.result }}
+          MACOS: ${{ (needs.macos.result == 'success' || needs.macos-intel.result == 'success') && 'success' || needs.macos.result }}
         run: |
           set -euo pipefail
           v="${TAG#v}"
