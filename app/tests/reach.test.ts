@@ -26,6 +26,9 @@ describe("reach", () => {
   it("is null for spells that cannot touch you: buffs on himself, summons", () => {
     expect(touchesYou(buff)).toBe(false);
     expect(touchesYou(summon)).toBe(false);
+    // on the players' summons only: it does not land on you (S4)
+    expect(touchesYou(spell({ id: 7, name: "Abolissement", rangeMin: 1, rangeMax: 6,
+      effects: [{ ...hit(), text: "Tue la cible", target: "enemy_summons" }] }))).toBe(false);
     expect(spellReach(buff, 5)).toBeNull();
   });
 

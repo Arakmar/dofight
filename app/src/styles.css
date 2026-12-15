@@ -332,6 +332,9 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .who.enemies{background:var(--danger-bg);color:var(--danger-fg)}
 .who.allies{background:rgba(127,214,127,.16);color:var(--a)}
 .who.self{background:var(--gold-soft);color:var(--gold)}
+.who.enemy_summons{background:var(--danger-bg);color:var(--danger-fg)}
+.who.ally_summons{background:rgba(127,214,127,.16);color:var(--a)}
+.who.summons{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 .who.all{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
 /* a spell on the game's grid (render/spellGrid.ts): the plain cells a faint checkerboard, the coloured ones parted by a
    thin line of the plane's own grey (owner, 2026-11-26: neutral, not white) */

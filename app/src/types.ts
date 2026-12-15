@@ -111,7 +111,7 @@ export interface SpellEffect {
   icon: number;
   dispellable: boolean;
   /** Who it hits: enemies, allies (and the caster), self (the caster only), all. */
-  target?: "enemies" | "allies" | "self" | "all";
+  target?: "enemies" | "allies" | "self" | "all" | "enemy_summons" | "ally_summons" | "summons";
   /** Its area ("cercle 2", "ligne 8"…), null for a single cell. */
   zone?: string | null;
   /** When it fires, if not at once: « Si dommages subis en mêlée », « En début de tour »… (the game's trigger,

@@ -80,6 +80,17 @@ describe("effect target and area", () => {
     expect(effects[0].querySelector(".who")!.className).toContain("enemies");
   });
 
+  it("names summons as summons, never as itself (S4: the Béco Maléfique's vol Air read « Lui-même »)", () => {
+    const steal = spell({
+      id: 992, name: "Vol", rangeMin: 1, rangeMax: 5,
+      effects: (["enemy_summons", "ally_summons", "summons"] as const).map((target) =>
+        ({ text: "Vol Air", icon: 13, dispellable: false, target, zone: null })),
+    });
+    const rows = [...dom(renderSpellSheet(steal, everyIcon)).querySelectorAll(".eff .who")];
+    expect(rows.map((r) => r.textContent)).toEqual(["Invocations des joueurs", "Invocations de son camp", "Invocations"]);
+    expect(rows[0].className).toContain("enemy_summons");
+  });
+
   it("draws its one area in the big drawing, none on the rows (owner, 2026-11-26)", () => {
     // a single zone (the self effect on its own cell does not count): the rows get no thumbnail
     expect(sheet.querySelector(".zthumb, .eff .zone")).toBeNull();
