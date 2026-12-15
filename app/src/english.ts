@@ -41,13 +41,14 @@ export interface EnglishFiles {
 
 /** Fetches the English files. They need nothing from the French snapshot, so an English interface fetches them
  * together with the French ones rather than after (web stage 0, 2026-12-14: one after the other, an English visitor
- * on a slow phone network waited 22.6 s for the first list). */
-export async function fetchEnglish(fetchJson: FetchJson): Promise<EnglishFiles> {
+ * on a slow phone network waited 22.6 s for the first list). `spells: false` leaves the spells out, as the French
+ * ones are on the web (load.ts loadSnapshot): they come later (load.ts loadSpells). */
+export async function fetchEnglish(fetchJson: FetchJson, withSpells = true): Promise<EnglishFiles> {
   const optional = (path: string) => fetchJson(path).catch(() => null);
   const [monsters, dungeons, spells, translations, achievements, bossAchievements] = await Promise.all([
     fetchJson("snapshot/en/monsters.json") as Promise<Monster[]>,
     fetchJson("snapshot/en/dungeons.json") as Promise<Dungeon[]>,
-    fetchJson("snapshot/en/spells.json") as Promise<Spell[]>,
+    withSpells ? (fetchJson("snapshot/en/spells.json") as Promise<Spell[]>) : Promise.resolve([] as Spell[]),
     optional("summaries/en.json") as Promise<Translations | null>,
     optional("snapshot/en/achievements.json") as Promise<Record<string, Achievement[]> | null>,
     optional("snapshot/en/boss-achievements.json") as Promise<Record<string, Achievement[]> | null>,

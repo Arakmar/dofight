@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { loadSnapshot } from "../src/load";
+import { loadSnapshot, loadSpells } from "../src/load";
 
 const files: Record<string, unknown> = {
   "snapshot/dungeons.json": [{ id: 1, name: "Cour du Bouftou Royal", level: 30, monsterIds: [101], maps: [] }],
@@ -104,4 +104,22 @@ it("unpacks the combat characteristics of each grade and of the scaling, and the
   expect(m.grades?.[0].combat).toEqual(expected);
   expect(m.scale?.combat).toEqual(expected);
   expect(m.scale?.spellIds).toEqual([1000001]);
+});
+
+it("leaves the spells out with `spells: false` (the web page's first list), then loads them on their own", async () => {
+  const asked: string[] = [];
+  const fetchJson = async (p: string) => {
+    asked.push(p);
+    if (!(p in files)) throw new Error("404");
+    return files[p];
+  };
+  const s = await loadSnapshot(fetchJson, { spells: false });
+  expect(asked).not.toContain("snapshot/spells.json");
+  expect(s.spells.size).toBe(0);
+  expect(s.monsters.get(101)?.name).toBe("Bouftou");
+  expect((await loadSpells(fetchJson)).get(202)?.name).toBe("Morsure du Bouftou");
+  // the installed app: with the rest
+  asked.length = 0;
+  await loadSnapshot(fetchJson);
+  expect(asked).toContain("snapshot/spells.json");
 });

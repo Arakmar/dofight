@@ -21,6 +21,8 @@ export interface Boot {
   firstVisit?: boolean;
   /** Answers a data file with a failure while this says so. */
   fails?: (path: string) => boolean;
+  /** Holds a data file back until the promise it gives resolves (a slow network). */
+  hold?: (path: string) => Promise<void> | undefined;
 }
 
 export interface Booted {
@@ -51,6 +53,7 @@ export async function bootWebPanel(opts: Boot = {}): Promise<Booted> {
     fetched.push(url);
     const path = url.replace(/^\//, "").replace(/\?.*$/, "");
     if (opts.fails?.(path)) return { ok: false, status: 503, json: async () => null };
+    await opts.hold?.(path);
     try {
       const text = readFileSync(resolve(DATA, path), "utf-8");
       return { ok: true, status: 200, json: async () => JSON.parse(text) };

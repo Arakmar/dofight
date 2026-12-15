@@ -29,7 +29,7 @@ import { enableDragAnywhere } from "./drag";
 import { selectionTouches, takeSelection } from "./selection";
 import { attachedSides, sidesAfterReload, type SideState } from "./sides";
 import { showToast } from "./render/toast";
-import { fetchFromApp, loadSnapshot } from "./load";
+import { fetchFromApp, loadSnapshot, loadSpells } from "./load";
 import { isDungeonPlace, renderTrip, showCopied, tripTo, type Trip } from "./travel";
 import { accessOf, isSpecial, type PlaceAccess } from "./access";
 import { renderAccessSheet } from "./render/accessSheet";
@@ -119,9 +119,21 @@ let english: English | null = null;
 let readEnglish: Snapshot | null = null;
 
 let englishLoading: Promise<English | null> | null = null;
+/** A page of the site draws its first list before the spells are in: 9 MB of the 15, about 4 s on a slow phone
+ * network (web stage 3). They load once it is drawn (`whenSpells`); the installed app has them with the rest. */
+const SPELLS_LATER = !host.bundled;
+const SPELLS_RETRY_MS = 5000;
+/** The spells are in (always, in the installed app). */
+let haveSpells = !SPELLS_LATER;
+/** Their load, once started; a failed one is dropped, so the next thing that needs them asks again. */
+let spellsLoading: Promise<void> | null = null;
+/** The spells are in, the list is not drawn with them yet: it is, once the sheet open beside it goes. */
+let spellsToDraw = false;
+/** The sheet asked for while the spells were on their way (its peekToken then), which waits for them. */
+let peekWaiting = -1;
 /** The English files, fetched at once with the French ones for the English interface (the start's own fetch, used
  * once: a failed one is fetched again the next time). */
-let englishFiles: Promise<EnglishFiles> | null = settings.lang === "en" ? fetchEnglish(fetchFromApp) : null;
+let englishFiles: Promise<EnglishFiles> | null = settings.lang === "en" ? fetchEnglish(fetchFromApp, !SPELLS_LATER) : null;
 englishFiles?.catch(() => {}); // its error is told when it is used
 /** The French texts the hidden deductions shortened, for their English (deductions.ts). */
 let deductionEdits: TextEdit[] = [];
@@ -131,7 +143,7 @@ async function ensureEnglish(): Promise<void> {
   // one load at a time (the start, a language change and a reading may all ask at once)
   if (!englishLoading) {
     const fr = snap;
-    const files = englishFiles ?? fetchEnglish(fetchFromApp);
+    const files = englishFiles ?? fetchEnglish(fetchFromApp, haveSpells);
     englishFiles = null;
     englishLoading = files.then((f) => englishOf(f, fr)).catch((err) => {
       diag("data", `English data not loaded: ${String(err)}`);
@@ -140,6 +152,8 @@ async function ensureEnglish(): Promise<void> {
   }
   english = await englishLoading;
   englishLoading = null;
+  // fetched without its spells while the French ones were on their way, which are in now
+  if (english && haveSpells && !english.spells.size) await englishSpells();
   if (english) {
     english.translations = withEdits(english.translations, deductionEdits);
     readEnglish = englishReading(snap, english);
@@ -1105,6 +1119,7 @@ function hidePeek(force = false): void {
   peekRow = null;
   peekAnchor = null;
   peekToken++; // a preview still being measured is dropped
+  if (spellsToDraw) window.setTimeout(drawWithSpells); // the list waited for this sheet to go
   if (!peekShown) return;
   peekShown = false;
   void Window.getByLabel(sideLabel).then((w) => w?.hide());
@@ -1118,6 +1133,14 @@ function showPeek(row: HTMLElement): void {
 
 function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: readonly Monster[] = []): void {
   if (!snap) return;
+  if (!haveSpells) {
+    // the card shows its spells: it waits for them, unless the pointer has left meanwhile (hidePeek)
+    const token = (peekWaiting = peekToken);
+    whenSpells().then(() => {
+      if (token === peekToken) renderPeekOf(id, roomSummary, here);
+    }, () => {});
+    return;
+  }
   const v = view ?? snap;
   const m = v.monsters.get(id);
   const summary = cardIn(v, roomSummary, here, id);
@@ -1136,6 +1159,11 @@ void listen<{ id?: number; spell?: number; mechanic?: string; top: number } | nu
   const d = [...snap.dungeons.values()].find((x) => x.name === PREVIEW_DUNGEON);
   peekAnchor = { base, top: payload.top };
   exampleShown = true;
+  if (payload.spell !== undefined && !haveSpells) {
+    const token = (peekWaiting = peekToken);
+    await whenSpells().catch(() => {});
+    if (token !== peekToken || !snap) return;
+  }
   const sheet = payload.mechanic !== undefined ? (view ?? snap).mechanics?.get(payload.mechanic) : undefined;
   const spell = payload.spell !== undefined ? (view ?? snap).spells.get(payload.spell) : undefined;
   if (sheet) void toSide({ token: ++peekToken, html: renderMechanicSheet(sheet) });
@@ -1262,7 +1290,12 @@ function showSpellAside(sp: HTMLElement, delay: number, pin = false): void {
   hidePeek(pin);
   peekRow = sp;
   if (pin) setPinned(sp);
-  peekTimer = window.setTimeout(() => {
+  peekTimer = window.setTimeout(async () => {
+    if (!haveSpells) {
+      const token = (peekWaiting = peekToken);
+      await whenSpells().catch(() => {});
+      if (token !== peekToken) return;
+    }
     const spell = (view ?? snap)?.spells.get(Number(sp.dataset.spell));
     if (!spell || !snap) return;
     peekAnchor = { base: win, top: sp.getBoundingClientRect().top };
@@ -2802,9 +2835,68 @@ function showLoadFailed(): void {
   status.append(retry);
 }
 
+/** The snapshot as loaded, before the panel's own changes (`snap`): the spells that come later fill its map. */
+let loadedSnap: Snapshot | null = null;
+
+/** The English spells, for an English view fetched without them. */
+async function englishSpells(): Promise<void> {
+  const en = english;
+  if (!en) return;
+  const spells = await loadSpells(fetchFromApp, "en").catch((err) => {
+    diag("data", `English spells not loaded: ${String(err)}`);
+    return null;
+  });
+  if (spells && !en.spells.size) en.spells = spells;
+}
+
+/** The list drawn again with the spells. A sheet open beside it (shown, pinned, or waiting for them) stays: drawing
+ * the rows again would close it (showRoom), so the list waits for it to go (hidePeek). */
+function drawWithSpells(): void {
+  if (peekShown || pinned || accessOpen || peekWaiting === peekToken) {
+    spellsToDraw = true;
+    return;
+  }
+  spellsToDraw = false;
+  showResults();
+  showRoom();
+}
+
+/** The spells, once in (at once in the installed app): what shows them waits for this rather than showing a card or
+ * a sheet without them. A page of the site loads them after its first list (SPELLS_LATER), then draws again. */
+function whenSpells(): Promise<void> {
+  if (haveSpells) return Promise.resolve();
+  if (!spellsLoading) {
+    // the English interface's own spells at the same time
+    const en = english || settings.lang === "en" ? loadSpells(fetchFromApp, "en").catch(() => null) : null;
+    spellsLoading = loadSpells(fetchFromApp)
+      .then(async (spells) => {
+        const loaded = loadedSnap;
+        if (!loaded || !snap) return;
+        for (const [id, spell] of spells) loaded.spells.set(id, spell); // `snap` and `view` share this map
+        haveSpells = true;
+        // what names the summons (outsideDungeon.ts) reads the spells, and keeps what it found
+        snap = { ...snap, dungeonMates: dungeonMates(loaded) };
+        const enSpells = await en;
+        if (english && !english.spells.size) {
+          if (enSpells) english.spells = enSpells;
+          else await englishSpells();
+        }
+        await refreshView();
+        drawWithSpells();
+      })
+      .catch((err) => {
+        diag("data", `spells not loaded: ${String(err)}`);
+        spellsLoading = null;
+        throw err;
+      });
+  }
+  return spellsLoading;
+}
+
 function loadData(): void {
-  loadSnapshot(fetchFromApp)
+  loadSnapshot(fetchFromApp, { spells: !SPELLS_LATER })
   .then(async (loaded) => {
+    loadedSnap = loaded;
     // deductions left out of every card for now (deductions.ts; owner, 2026-12-07)
     const hidden = hideDeductions(loaded);
     // what a monster's own card may name of its dungeon, left out where that monster is not (outsideDungeon.ts)
@@ -2830,6 +2922,14 @@ function loadData(): void {
     showRoom();
     if (!host.bundled) openLinkedPlace();
     if (!$("view-guide").hidden) startTour(); // opened before the data: its sample can be drawn now
+    // the first list is drawn: the spells now (a page of the site; the installed app has them already)
+    if (!haveSpells) {
+      // after the browser has painted the list (the next frame, then its end)
+      await new Promise((r) => (typeof requestAnimationFrame === "function" ? requestAnimationFrame(() => setTimeout(r)) : setTimeout(r)));
+      // a failed load is told in the log and tried again a little later (and at once by what needs them)
+      const tryLoad = () => void whenSpells().catch(() => window.setTimeout(tryLoad, SPELLS_RETRY_MS));
+      tryLoad();
+    }
   })
   .catch((err) => {
     diag("data", `game data not loaded: ${String(err)}`);

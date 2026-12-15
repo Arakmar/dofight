@@ -44,13 +44,15 @@ function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
   }
 }
 
-/** Reads data/ (served as the app's static files) into a Snapshot. Missing summaries or icon index are fine. */
-export async function loadSnapshot(fetchJson: FetchJson): Promise<Snapshot> {
+/** Reads data/ (served as the app's static files) into a Snapshot. Missing summaries or icon index are fine.
+ * `spells: false` leaves the spells out (an empty map, filled later from `loadSpells`): the web page draws its first
+ * list without waiting for them (9 MB, the heaviest file by far). The installed app reads them with the rest. */
+export async function loadSnapshot(fetchJson: FetchJson, opts: { spells?: boolean } = {}): Promise<Snapshot> {
   const optional = (path: string) => fetchJson(path).catch(() => null);
   const [dungeons, monsters, spells, summaries, vocabulary, icons, perMonster, zones, travel, mechanics, access, achievements, bossAchievements] = await Promise.all([
     fetchJson("snapshot/dungeons.json") as Promise<Dungeon[]>,
     fetchJson("snapshot/monsters.json") as Promise<Monster[]>,
-    fetchJson("snapshot/spells.json") as Promise<Spell[]>,
+    opts.spells === false ? Promise.resolve([] as Spell[]) : (fetchJson("snapshot/spells.json") as Promise<Spell[]>),
     optional("summaries/index.json") as Promise<Record<string, RoomSummary> | null>,
     optional("summaries/vocabulary.json") as Promise<Vocabulary | null>,
     optional("icons/index.json") as Promise<string[] | null>,
@@ -79,6 +81,12 @@ export async function loadSnapshot(fetchJson: FetchJson): Promise<Snapshot> {
     ...(access ? { access } : {}),
     ...(travel ? { travel, places: placesOf(travel), areas: areasOf(travel), emptyAt: emptyPlacesOf(travel) } : {}),
   };
+}
+
+/** The spells `loadSnapshot` left out (`spells: false`), in French or in English (the English view's own). */
+export async function loadSpells(fetchJson: FetchJson, lang: "fr" | "en" = "fr"): Promise<Map<number, Spell>> {
+  const spells = (await fetchJson(lang === "en" ? "snapshot/en/spells.json" : "snapshot/spells.json")) as Spell[];
+  return new Map(spells.map((s) => [s.id, s]));
 }
 
 /** The data's version in the web page's requests (« ?v=1.25.0 »): a browser's cache never mixes one release's code

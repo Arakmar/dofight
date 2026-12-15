@@ -79,7 +79,12 @@ it("draws a room picked with the search", async () => {
 });
 
 it("pins a spell's sheet in the sheet's frame, sized and placed beside the panel, then shown", async () => {
-  const sp = document.querySelector<HTMLElement>("#room .sp")!;
+  // the spells come after the first list (main.ts SPELLS_LATER)
+  const sp = await vi.waitFor(() => {
+    const found = document.querySelector<HTMLElement>("#room .sp");
+    expect(found).not.toBeNull();
+    return found!;
+  }, { timeout: 5000 });
   sp.click();
   await vi.waitFor(() => expect(placed).toHaveLength(1));
   // render → size → placed: the sheet's frame took the size it measured, beside the panel (on its right, where

@@ -15,7 +15,7 @@ vi.mock("@tauri-apps/plugin-clipboard-manager", () => import("../src/web/tauri/c
 let down = true;
 
 beforeAll(async () => {
-  await bootWebPanel({ fails: (path) => down && path === "snapshot/spells.json" });
+  await bootWebPanel({ fails: (path) => down && path === "snapshot/monsters.json" });
 });
 
 it("says the data could not be loaded, and offers to try again", async () => {
