@@ -65,7 +65,7 @@ def _is_heal(effect: dict) -> bool:
         return False
     if "reçus" in text or "attaquant" in text or "des dommages" in text:
         return False
-    return effect.get("target") != "enemies"
+    return effect.get("target") not in ("enemies", "enemy_summons")
 
 
 def _sorted_stats(stats: list) -> list:
@@ -142,6 +142,11 @@ def derive(spells: list) -> dict:
             who = "soi ou ses alliés"  # the data does not say which
         elif targets <= {"self"}:
             who = "soi-même"
+        # its side's summons (« i », « j », « s »: S4, 2026-12-15)
+        elif targets <= {"ally_summons"}:
+            who = "ses invocations"
+        elif targets <= {"self", "ally_summons"}:
+            who = "soi et ses invocations"
         else:
             who = "soi et ses alliés"
         if who != "soi ou ses alliés" and all(_around(s, e) for s, e in heals):

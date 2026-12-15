@@ -100,6 +100,16 @@ def test_a_heal_on_himself_only():
     assert {t["id"]: t.get("param") for t in out["tags"]}["heals"] == "soi-même"
 
 
+def test_a_heal_on_its_summons_says_its_summons():
+    # S4 (2026-12-15): a heal on « i » / « j » is its side's summons, once read « soi-même », then « soi et ses alliés »
+    tags = lambda *es: {t["id"]: t.get("param") for t in derive([sp("Soin", 0, 3, list(es), ["heal"])])["tags"]}
+    assert tags(eff("Soin : 20% des PV max", "ally_summons"))["heals"] == "ses invocations"
+    assert tags(eff("Soin : 20% des PV max", "self"), eff("Soin : 10% des PV max", "ally_summons"))["heals"] \
+        == "soi et ses invocations"
+    # healing the players' summons is not a heal of its side
+    assert "heals" not in tags(eff("Soin : 20% des PV max", "enemy_summons"))
+
+
 def test_heal_maluses_and_lifesteal_are_not_heals():
     out = derive([sp("Maudit", 1, 4, [eff("Soins reçus x50% (2 tours)", "enemies"),
                                       eff("Soin : 10% des dommages infligés", "self")])])
