@@ -7,9 +7,10 @@ export const frameLabel = (): string => window.name || "panel";
 
 let desk: Desk | null = null;
 
-/** A sheet over the panel of a narrow screen (desk.ts) fills the layer's width whatever width the panel asked for
- * (a spell's sheet is wider than a phone), so it is measured at the width it is shown at. */
-const LAYER_STYLE = "html[data-desk-layer] #peek{width:auto!important;max-width:100%}";
+/** A frame of a narrow page (desk.ts). A sheet, over the panel, fills the layer's width whatever width the panel asked
+ * for (a spell's sheet is wider than a phone), so it is measured at the width it is shown at. The settings' « Aperçu »
+ * goes: there is no room beside the panel for the example it shows. */
+const NARROW_STYLE = "html[data-desk-narrow] #peek{width:auto!important;max-width:100%}html[data-desk-narrow] #eye{display:none}";
 
 export function deskOf(): Desk {
   if (desk) return desk;
@@ -22,7 +23,8 @@ export function deskOf(): Desk {
     const r = window.frameElement?.getBoundingClientRect();
     return { x: r?.left ?? 0, y: r?.top ?? 0 };
   };
-  const layer = () => isSheet(label) && !!desk?.layout.narrow();
+  const narrow = () => !!desk?.layout.narrow();
+  const layer = () => isSheet(label) && narrow();
   document.addEventListener("pointermove", (e) => {
     const o = offset();
     desk?.pointerMoved(e.clientX + o.x, e.clientY + o.y, e.screenX, e.screenY, e.buttons);
@@ -30,20 +32,20 @@ export function deskOf(): Desk {
     if (layer()) e.stopPropagation();
   }, true);
   document.addEventListener("pointerup", () => desk?.pointerReleased(), true);
+  // Escape in a sheet the player clicked into closes it, as it does from the panel (main.ts)
   if (isSheet(label)) {
-    // Escape in a sheet the player clicked into closes it, as it does from the panel (main.ts)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") desk?.closeSheet(label);
     });
-    const style = document.createElement("style");
-    style.textContent = LAYER_STYLE;
-    document.head.append(style);
-    const mark = () => document.documentElement.toggleAttribute("data-desk-layer", layer());
-    mark();
-    // the desk's page decides (its width), not this frame's
-    const page = window.parent;
-    page.addEventListener("resize", mark);
-    window.addEventListener("pagehide", () => page.removeEventListener("resize", mark));
   }
+  const style = document.createElement("style");
+  style.textContent = NARROW_STYLE;
+  document.head.append(style);
+  const mark = () => document.documentElement.toggleAttribute("data-desk-narrow", narrow());
+  mark();
+  // the desk's page decides (its width), not this frame's
+  const page = window.parent;
+  page.addEventListener("resize", mark);
+  window.addEventListener("pagehide", () => page.removeEventListener("resize", mark));
   return desk;
 }
