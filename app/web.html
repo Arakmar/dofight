@@ -25,6 +25,9 @@
       .desk-window { position: fixed; pointer-events: auto; overflow: hidden; }
       .desk-window[style*="visibility: hidden"] { pointer-events: none; }
       .desk-window.resizable { resize: both; }
+      /* under a sheet over the panel of a narrow screen (desk.ts): the panel dimmed, a tap closes the sheet */
+      #desk-scrim { position: fixed; inset: 0; pointer-events: auto; background: rgba(8, 12, 16, .55); z-index: 1; }
+      #desk-scrim[hidden] { display: none; }
       .desk-window > iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: normal; }
 
       /* the presentation and Ankama's rules (web/page.ts) */
@@ -88,11 +91,11 @@
   <body>
     <!-- the fallback text, until the page's script writes it in the page's language (web/copy.ts) -->
     <div id="desk-banner" role="note"><span>Ceci est la version web. Installe l'application pour que les monstres s'affichent tout seuls pendant que tu joues.</span><a class="install" href="/#install">Installer l'application</a></div>
-    <div id="desk-tabs" role="tablist"><button type="button" role="tab" data-tab="panel" aria-controls="desk-panel">Dofight</button><button type="button" role="tab" data-tab="app" aria-controls="desk-content">App</button></div>
+    <div id="desk-tabs" role="tablist"><button type="button" role="tab" id="desk-tab-panel" data-tab="panel" aria-controls="desk-panel">Dofight</button><button type="button" role="tab" id="desk-tab-app" data-tab="app" aria-controls="desk-content">App</button></div>
     <div id="desk-main">
       <div id="desk-panel-slot"></div>
       <main id="desk-content" tabindex="-1"></main>
     </div>
-    <div id="desk-windows"></div>
+    <div id="desk-windows"><div id="desk-scrim" hidden></div></div>
   </body>
 </html>

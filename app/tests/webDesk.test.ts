@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { Bus, Desk, findDesk, installDesk } from "../src/web/desk";
+import { Bus, Desk, findDesk, installDesk, NARROW_MARGIN, NARROW_TOP, type DeskLayout } from "../src/web/desk";
 import { BUDGET, FRENCH_DATA, overBudget } from "../src/web/budget";
 
 // The web page's desk (web/desk.ts): the event bus the frames share and the windows it places for them, as Tauri
@@ -121,6 +121,106 @@ describe("the windows on the desk", () => {
     desk.onResized("panel", cb);
     window.dispatchEvent(new Event("resize"));
     expect(cb).toHaveBeenCalledWith(340, 876);
+  });
+});
+
+describe("the windows on a phone (a narrow page) and a touch screen", () => {
+  let desk: Desk;
+  let layer: HTMLElement;
+  const layout = { narrow: true, noHover: true };
+  const box = (label: string) => layer.querySelector<HTMLElement>(`.desk-window[data-label="${label}"]`);
+  // the panel at the whole width, under the two tabs
+  const PANEL = { left: 0, top: 40, width: 390, height: 804 };
+
+  beforeEach(() => {
+    Object.assign(layout, { narrow: true, noHover: true });
+    document.body.innerHTML = '<div id="layer"></div><div id="panel"></div>';
+    layer = document.getElementById("layer")!;
+    const asked: DeskLayout = { narrow: () => layout.narrow, noHover: () => layout.noHover };
+    desk = new Desk(window, layer, { peek: "/app/peek.html", preview: "/app/preview.html" }, asked);
+    const panel = document.getElementById("panel")!;
+    panel.getBoundingClientRect = () => PANEL as DOMRect;
+    desk.setPanel(panel);
+    desk.addWindow("preview", "/app/preview.html", { width: 320, height: 900 });
+    desk.addWindow("peek", "/app/peek.html", { width: 320, height: 200 });
+  });
+
+  it("lays a sheet over the panel, inside the page, whatever width and place the panel asks for", () => {
+    // the panel's placing code (main.ts) asks for a spell's 420 px beside the panel: on a phone it was cut on the
+    // right, its « Ennemis » tag and its ✕ out of the page (stage 2)
+    expect(desk.rect("peek").width).toBe(390 - 2 * NARROW_MARGIN); // laid out at the layer's width from the start
+    desk.setSize("peek", 420, 300);
+    desk.setPosition("peek", 0, 500);
+    desk.show("peek", true);
+    const r = desk.rect("peek");
+    expect(r).toEqual({ x: NARROW_MARGIN, y: 40 + 804 - NARROW_MARGIN - 300, width: 390 - 2 * NARROW_MARGIN, height: 300 });
+    expect(r.x + r.width).toBeLessThanOrEqual(390);
+    // no edge to pull, and it is not dragged off the panel
+    expect(box("peek")!.classList.contains("resizable")).toBe(false);
+    desk.pointerMoved(100, 600, 100, 600, 1);
+    desk.startDragging("peek");
+    desk.pointerMoved(150, 400, 150, 400, 1);
+    expect(desk.rect("peek")).toEqual(r);
+  });
+
+  it("leaves some of the panel above a tall sheet, which scrolls inside", () => {
+    desk.setSize("peek", 420, 2000);
+    expect(desk.rect("peek")).toMatchObject({ y: 40 + NARROW_TOP, height: 804 - NARROW_TOP - NARROW_MARGIN });
+  });
+
+  it("never shows a hover card where nothing is hovered, nor the settings' example over the settings", () => {
+    const told: string[][] = [];
+    desk.onSheets((shown) => told.push(shown));
+    desk.show("peek", false); // a hover preview (side_show, not resizable)
+    expect(desk.visible("peek")).toBe(false);
+    desk.show("preview");
+    expect(desk.visible("preview")).toBe(false);
+    expect(told).toEqual([]);
+    desk.show("peek", true); // pinned by a tap
+    expect(told).toEqual([["peek"]]);
+    desk.hide("peek");
+    expect(told).toEqual([["peek"], []]);
+  });
+
+  it("closes the sheets (through the panel) when the page goes from narrow to wide, and keeps them as a layer when only resized", () => {
+    const asked: string[] = [];
+    desk.bus.listen("peek:close", "panel", (json) => asked.push(json!));
+    const resized: string[] = [];
+    desk.onResized("peek", (w, h) => resized.push(`${w}x${h}`));
+    desk.setSize("peek", 420, 300);
+    desk.show("peek", true);
+    resized.length = 0;
+    PANEL.width = 844; // turned sideways, still narrow by the page's own measure
+    window.dispatchEvent(new Event("resize"));
+    expect(desk.rect("peek").width).toBe(844 - 2 * NARROW_MARGIN);
+    expect(resized).toEqual([]); // not told: the sheet would take it for the player's and come off the panel
+    expect(asked).toEqual([]);
+    layout.narrow = false;
+    window.dispatchEvent(new Event("resize"));
+    expect(asked).toEqual(['{"label":"peek"}']);
+    PANEL.width = 390;
+  });
+
+  it("shows a hover card where the pointer hovers, and tells only of the pinned sheets", () => {
+    Object.assign(layout, { narrow: false, noHover: false });
+    const told: string[][] = [];
+    desk.onSheets((shown) => told.push(shown));
+    desk.show("peek", false);
+    expect(desk.visible("peek")).toBe(true);
+    expect(desk.shownSheets()).toEqual([]);
+    expect(told).toEqual([[]]);
+    desk.show("peek", true);
+    expect(desk.shownSheets()).toEqual(["peek"]);
+    expect(box("peek")!.classList.contains("resizable")).toBe(true);
+  });
+
+  it("names its frames for a screen reader in the page's language", () => {
+    desk.titleOf = (label) => (label === "preview" ? "Exemple des réglages" : "Fiche");
+    desk.retitle();
+    expect(box("peek")!.querySelector("iframe")!.title).toBe("Fiche");
+    expect(box("preview")!.querySelector("iframe")!.title).toBe("Exemple des réglages");
+    desk.makeSide();
+    expect(box("peek-1")!.querySelector("iframe")!.title).toBe("Fiche");
   });
 });
 

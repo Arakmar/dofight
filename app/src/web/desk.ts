@@ -61,6 +61,8 @@ interface Frame {
   box: HTMLElement;
   rect: Rect;
   shown: boolean;
+  /** A pinned sheet (clicked, or dragged away), not a hover card. */
+  pinned: boolean;
 }
 
 /** The pages the desk opens for a sheet and for the settings' example (under the build's base path). */
@@ -72,6 +74,28 @@ export interface DeskPages {
 /** The smallest a detached sheet is made by its edges (lib.rs DETACHED_MIN). */
 const DETACHED_MIN = { width: 200, height: 64 };
 
+/** How the page is laid out, asked each time it matters. `narrow`: a phone's width (web.html, under 700 px), where
+ * the panel takes the whole width and a sheet is a layer over it. `noHover`: a touch screen, where nothing is
+ * hovered: the hover card stays hidden (a tap pins a sheet as a click does). */
+export interface DeskLayout {
+  narrow(): boolean;
+  noHover(): boolean;
+}
+
+/** The page's own media queries (web.html uses the same 700 px). */
+export const pageLayout = (win: Window): DeskLayout => {
+  const q = (query: string) => !!win.matchMedia?.(query).matches;
+  return { narrow: () => q("(max-width: 700px)"), noHover: () => q("(max-width: 700px)") || q("(hover: none)") };
+};
+
+/** A sheet as a layer over the panel on a narrow screen: this far from the panel's sides and bottom, and at least
+ * NARROW_TOP of the panel left above it (the layer under it, a tap there closes the sheet). */
+export const NARROW_MARGIN = 6;
+export const NARROW_TOP = 56;
+
+/** A sheet's window (« peek », « peek-1 »…), not the settings' example. */
+export const isSheet = (label: string) => label === "peek" || label.startsWith("peek-");
+
 export class Desk {
   readonly bus = new Bus();
   private readonly frames = new Map<string, Frame>();
@@ -82,16 +106,23 @@ export class Desk {
   private drag: { label: string; x: number; y: number; from: Rect } | null = null;
   private top = 10;
   private readonly observer: ResizeObserver | null;
+  private wasNarrow: boolean;
+  private readonly sheetsChanged = new Set<(shown: string[]) => void>();
+  /** What a screen reader calls a window's frame (the page sets it in its language: retitle). */
+  titleOf: (label: string) => string = () => "Dofight";
 
   /** `layer`: where the frames go (none: this page alone, no sheets). */
   constructor(
     private readonly win: Window,
     private readonly layer: HTMLElement | null = null,
     private readonly pages: DeskPages = { peek: "peek.html", preview: "preview.html" },
+    readonly layout: DeskLayout = pageLayout(win),
   ) {
+    this.wasNarrow = layout.narrow();
     win.addEventListener("resize", () => {
       const r = this.rect("panel");
       this.fireResized("panel", r.width, r.height);
+      this.relayout();
     });
     // a sheet resized by the player (its box's edge): its page is told, as Tauri tells a window
     const RO = (win as Window & { ResizeObserver?: typeof ResizeObserver }).ResizeObserver;
@@ -125,12 +156,13 @@ export class Desk {
     box.dataset.label = label;
     const frame = doc.createElement("iframe");
     frame.name = label; // the frame's label (frame.ts frameLabel)
-    frame.title = "Dofight";
+    frame.title = this.titleOf(label);
     frame.src = src;
     box.append(frame);
     this.layer.append(box);
-    const f: Frame = { label, box, rect: { x: 0, y: 0, ...size }, shown: false };
+    const f: Frame = { label, box, rect: { x: 0, y: 0, ...size }, shown: false, pinned: false };
     this.frames.set(label, f);
+    if (this.layered(label)) f.rect = this.layerRect(size.height);
     this.apply(f);
     this.observer?.observe(box);
   }
@@ -159,38 +191,52 @@ export class Desk {
     return { x: 0, y: 0, width: this.win.innerWidth, height: this.win.innerHeight };
   }
 
+  /** A sheet's size. On a narrow screen the sheet is a layer over the panel: the panel's width, as tall as asked
+   * up to what the panel leaves (it scrolls inside), against the panel's bottom. */
   setSize(label: string, width: number, height: number): void {
     const f = this.frames.get(label);
     if (!f) return; // the panel keeps the place the page gives it
-    const w = Math.round(width), h = Math.round(height);
-    if (w === f.rect.width && h === f.rect.height) return;
-    f.rect = { ...f.rect, width: w, height: h };
+    const next = this.layered(label) ? this.layerRect(height) : { ...f.rect, width: Math.round(width), height: Math.round(height) };
+    if (next.width === f.rect.width && next.height === f.rect.height && next.x === f.rect.x && next.y === f.rect.y) return;
+    const resized = next.width !== f.rect.width || next.height !== f.rect.height;
+    f.rect = next;
     this.apply(f);
-    this.fireResized(label, w, h);
+    if (resized) this.fireResized(label, next.width, next.height);
   }
 
+  /** A window's place. A sheet on a narrow screen keeps the layer's (setSize). */
   setPosition(label: string, x: number, y: number): void {
     const f = this.frames.get(label);
-    if (!f) return;
+    if (!f || this.layered(label)) return;
     f.rect = { ...f.rect, x: Math.round(x), y: Math.round(y) };
     this.apply(f);
   }
 
-  /** Shows a window above the others. `resizable`: a pinned sheet, whose edge the player may pull (lib.rs side_show). */
+  /** Shows a window above the others. `resizable`: a pinned sheet, whose edge the player may pull (lib.rs side_show).
+   * A hover card (a sheet shown not resizable) stays hidden where nothing is hovered, and the settings' example on
+   * a narrow screen (it would cover the settings: there is no room beside the panel). */
   show(label: string, resizable?: boolean): void {
     const f = this.frames.get(label);
     if (!f) return;
+    if (isSheet(label) && resizable === false && this.layout.noHover()) return;
+    if (label === "preview" && this.layout.narrow()) return;
     f.shown = true;
+    if (resizable !== undefined) f.pinned = resizable || f.box.classList.contains("detached");
     f.box.style.zIndex = String(++this.top);
-    if (resizable !== undefined && !f.box.classList.contains("detached")) f.box.classList.toggle("resizable", resizable);
+    // a sheet over the panel of a narrow screen has no edge to pull
+    const edge = !!resizable && !this.layered(label);
+    if (resizable !== undefined && !f.box.classList.contains("detached")) f.box.classList.toggle("resizable", edge);
     this.apply(f);
+    if (isSheet(label)) this.fireSheets();
   }
 
   hide(label: string): void {
     const f = this.frames.get(label);
     if (!f) return;
+    const was = f.shown;
     f.shown = false;
     this.apply(f);
+    if (was && isSheet(label)) this.fireSheets();
   }
 
   close(label: string): void {
@@ -201,6 +247,73 @@ export class Desk {
     this.frames.delete(label);
     this.resized.delete(label);
     this.bus.drop(label);
+    if (f.shown && isSheet(label)) this.fireSheets();
+  }
+
+  /** The pinned sheets shown, the last shown last (not a hover card: it goes with the pointer). */
+  shownSheets(): string[] {
+    return [...this.frames.values()]
+      .filter((f) => f.shown && f.pinned && isSheet(f.label))
+      .sort((a, b) => Number(a.box.style.zIndex) - Number(b.box.style.zIndex))
+      .map((f) => f.label);
+  }
+
+  /** Called with the sheets shown each time one is shown, hidden or closed (the page's layer under them, the Back
+   * button). */
+  onSheets(cb: (shown: string[]) => void): () => void {
+    this.sheetsChanged.add(cb);
+    return () => this.sheetsChanged.delete(cb);
+  }
+
+  /** The frames' titles again, in the page's language (titleOf). */
+  retitle(): void {
+    for (const f of this.frames.values()) {
+      const frame = f.box.querySelector("iframe");
+      if (frame) frame.title = this.titleOf(f.label);
+    }
+  }
+
+  /** Asks the panel to close a sheet, as its ✕ does (main.ts listens to « peek:close »). */
+  closeSheet(label: string): void {
+    this.bus.emit("peek:close", JSON.stringify({ label }));
+  }
+
+  /** The page was resized. Between a wide and a narrow layout the sheets close (one beside the panel would land over
+   * it, a layer would land beside it) and the settings' example hides; a narrow page resized (turned, its keyboard
+   * opened) keeps its sheet as a layer, at the new width. */
+  private relayout(): void {
+    const narrow = this.layout.narrow();
+    const crossed = narrow !== this.wasNarrow;
+    this.wasNarrow = narrow;
+    if (crossed) {
+      for (const label of this.shownSheets()) this.closeSheet(label);
+      if (narrow) this.hide("preview");
+      return;
+    }
+    if (!narrow) return;
+    for (const f of this.frames.values()) {
+      if (!isSheet(f.label)) continue;
+      // not told to the sheet's page: it would take the new size for the player's own and come off the panel
+      f.rect = this.layerRect(f.rect.height);
+      this.apply(f);
+    }
+  }
+
+  /** A sheet is a layer over the panel (a narrow screen). */
+  private layered(label: string): boolean {
+    return isSheet(label) && this.layout.narrow();
+  }
+
+  private layerRect(height: number): Rect {
+    const p = this.rect("panel");
+    const width = Math.max(0, p.width - 2 * NARROW_MARGIN);
+    const h = Math.max(0, Math.min(Math.round(height), p.height - NARROW_TOP - NARROW_MARGIN));
+    return { x: p.x + NARROW_MARGIN, y: p.y + p.height - NARROW_MARGIN - h, width, height: h };
+  }
+
+  private fireSheets(): void {
+    const shown = this.shownSheets();
+    for (const cb of [...this.sheetsChanged]) cb(shown);
   }
 
   /** A new sheet window for the next sheets, a pinned one having been dragged away (lib.rs side_window). */
@@ -217,6 +330,7 @@ export class Desk {
     const f = this.frames.get(label);
     if (!f) return;
     f.box.classList.add("detached", "resizable");
+    f.pinned = true;
     f.box.style.minWidth = `${DETACHED_MIN.width}px`;
     f.box.style.minHeight = `${DETACHED_MIN.height}px`;
   }
@@ -256,10 +370,11 @@ export class Desk {
     return { ...this.pointerAt };
   }
 
-  /** The window follows the pointer until the button is released (Tauri's startDragging). The panel stays put. */
+  /** The window follows the pointer until the button is released (Tauri's startDragging). The panel stays put, and
+   * so does a sheet over the panel of a narrow screen. */
   startDragging(label: string): void {
     const f = this.frames.get(label);
-    if (!f) return;
+    if (!f || this.layered(label)) return;
     this.drag = { label, x: this.screenAt.x, y: this.screenAt.y, from: { ...f.rect } };
   }
 

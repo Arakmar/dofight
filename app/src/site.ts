@@ -88,6 +88,12 @@ export function addressOf(location: { pathname: string; search: string; hash: st
   return `${location.pathname}${q ? `?${q}` : ""}${location.hash}`;
 }
 
+/** The same address without its place (the page as a first visit sees it, in the same language). */
+export function withoutPlace(address: string): string {
+  const url = new URL(address, "http://page");
+  return addressOf(url, null, url.searchParams.get("lang") === "en" ? "en" : "fr");
+}
+
 /** The last place shown, for the next visit. */
 export const PLACE_KEY = "dofight.place";
 
@@ -110,4 +116,15 @@ export function keptPlace(store: Pick<Storage, "getItem">): Place | null {
     /* unreadable: none */
   }
   return null;
+}
+
+/** Whether the page puts the cursor in the search at its start: not on a phone's width or a touch screen, where the
+ * focus opens the keyboard over the page (web.html's 700 px). `page`: the desk's window (the panel is its frame). */
+export function focusAtStart(page: Window): boolean {
+  try {
+    const q = (query: string) => !!page.matchMedia?.(query).matches;
+    return !q("(max-width: 700px)") && !q("(pointer: coarse)");
+  } catch {
+    return true; // a page of another origin around it: the panel's own choice
+  }
 }

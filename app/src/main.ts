@@ -53,7 +53,7 @@ import { DEFAULTS, loadSettings, TEXT_SIZES, updateSettings, type Settings } fro
 import { capturing as capturingGame, READING, readingPatch } from "./reading";
 import { applyHost, host } from "./host";
 import { forHost, patchForHost, unusable } from "./hostSettings";
-import { addressOf, keepPlace, keptPlace, pageLang, placeOfResult, placeOfSearch, resultOfPlace, type Place } from "./site";
+import { addressOf, focusAtStart, keepPlace, keptPlace, pageLang, placeOfResult, placeOfSearch, resultOfPlace, type Place } from "./site";
 import { exportSettings, importSettings } from "./settingsTransfer";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import type { Achievement, Monster, RoomSummary, Snapshot } from "./types";
@@ -2735,15 +2735,30 @@ function placeShown(place: Place | null): void {
   keepPlace(localStorage, place);
   showAddress();
 }
-/** The page's address follows the place shown and the language (the desk's page holds it: the panel is its frame). */
+/** The page's address follows the place shown and the language (the desk's page holds it: the panel is its frame).
+ * The desk is told, for its Back button (web/back.ts): a place shown is a step Back takes away. */
 function showAddress(): void {
   try {
     const page = window.top ?? window;
-    page.history.replaceState(page.history.state, "", addressOf(page.location, shownPlace, settings.lang));
+    const address = addressOf(page.location, shownPlace, settings.lang);
+    page.history.replaceState(page.history.state, "", address);
+    void emit("web:address", { address, place: shownPlace !== null });
   } catch {
     /* a page of another origin around it: its address is not ours */
   }
 }
+/** The browser's Back button left the place shown (web/back.ts): the empty list and the search, as at the start. */
+function leavePlace(): void {
+  hidePeek(true);
+  room = null;
+  searching = false;
+  linkUnknown = false;
+  flipped.clear();
+  placeShown(null);
+  showRoom();
+  $("main-body").scrollTop = 0;
+}
+if (!host.bundled) void listen("web:leave", leavePlace);
 /** The place the link names (« ?d=1 »), else the one shown at the last visit; a link to no known place says so. */
 function openLinkedPlace(): void {
   if (!snap) return;
@@ -2767,8 +2782,9 @@ function openLinkedPlace(): void {
 }
 // the settings' note: the page's presentation of the installed app, beside the panel (web/desk.ts listens)
 $("web-features").addEventListener("click", () => void emit("web:features"));
-// the cursor in the search from the start: it is how the web version is used
-if (!host.reads) $("q").focus({ preventScroll: true });
+// the cursor in the search from the start: it is how the web version is used; not on a phone or a touch screen,
+// where it would open the keyboard over the page before the visitor asked for anything (site.ts)
+if (!host.reads && focusAtStart(window.top ?? window)) $("q").focus({ preventScroll: true });
 
 /** The data failed (a page of the site: the network): the message and a button to try again. */
 function showLoadFailed(): void {

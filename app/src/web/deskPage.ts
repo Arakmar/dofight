@@ -3,8 +3,9 @@
  * presentation of the installed app and Ankama's rules (page.ts), in the page's language; on a narrow screen, two
  * tabs instead of the banner. */
 import { Desk, installDesk } from "./desk";
+import { BackStack, type Layer } from "./back";
 import { KEY } from "../settings";
-import { pageLang } from "../site";
+import { pageLang, withoutPlace } from "../site";
 import { COPY } from "./copy";
 import { bannerHtml, presentationHtml } from "./page";
 import type { Lang } from "../i18n";
@@ -15,6 +16,7 @@ const layer = document.getElementById("desk-windows")!;
 // the sheets and the settings' example start in the page's language (site.ts pageLang reads it from « ?lang= »)
 const page = (name: string) => `${base}${name}.html?lang=${lang}`;
 const desk = installDesk(window, new Desk(window, layer, { peek: page("peek"), preview: page("preview") }));
+desk.titleOf = (label) => (label === "preview" ? COPY[lang].frames.example : label.startsWith("peek") ? COPY[lang].frames.sheet : "Dofight");
 
 /** The page's words in its language: the banner, the tabs, the presentation, the title and description. */
 function showLang(): void {
@@ -30,6 +32,7 @@ function showLang(): void {
   const top = content.scrollTop;
   content.innerHTML = presentationHtml(lang);
   content.scrollTop = top;
+  desk.retitle();
 }
 showLang();
 // the language changed in the panel's settings (they are saved in the storage every frame shares)
@@ -41,20 +44,118 @@ window.addEventListener("storage", (e) => {
   showLang();
 });
 
-/** A narrow screen's tab: the panel (« Dofight ») or the presentation (« App »). */
-function showTab(tab: "panel" | "app"): void {
+const narrow = () => desk.layout.narrow();
+const tabs = () => [...document.querySelectorAll<HTMLElement>("#desk-tabs [role=tab]")];
+
+/** A narrow screen's tab: the panel (« Dofight ») or the presentation (« App »). The « App » tab is a step the Back
+ * button takes away; the sheets over the panel close as it leaves. `byBack`: the Back button asked. */
+function showTab(tab: "panel" | "app", byBack = false): void {
+  if (document.body.dataset.tab === tab) return;
   document.body.dataset.tab = tab;
-  document.querySelectorAll<HTMLElement>("#desk-tabs [role=tab]").forEach((el) => {
+  for (const el of tabs()) {
     const on = el.dataset.tab === tab;
     el.setAttribute("aria-selected", String(on));
     el.tabIndex = on ? 0 : -1;
-  });
+  }
+  if (!narrow()) return;
+  if (tab === "app") {
+    for (const label of desk.shownSheets()) desk.closeSheet(label);
+    back.opened("tab");
+  } else if (!byBack) back.closed("tab");
 }
-showTab("panel");
 document.getElementById("desk-tabs")!.addEventListener("click", (e) => {
   const tab = (e.target as HTMLElement).closest<HTMLElement>("[role=tab]")?.dataset.tab;
   if (tab === "panel" || tab === "app") showTab(tab);
 });
+// the keyboard on the tabs, as a tab list is used: the arrows, Home and End move to a tab and show it
+document.getElementById("desk-tabs")!.addEventListener("keydown", (e) => {
+  const all = tabs();
+  const at = all.indexOf(document.activeElement as HTMLElement);
+  if (at < 0) return;
+  const to = e.key === "ArrowRight" ? (at + 1) % all.length : e.key === "ArrowLeft" ? (at + all.length - 1) % all.length : e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : -1;
+  if (to < 0) return;
+  e.preventDefault();
+  all[to].focus();
+  showTab(all[to].dataset.tab as "panel" | "app");
+});
+/** The tabs' panels are the panel and the presentation on a narrow screen only (the tabs are hidden otherwise). */
+function markTabPanels(): void {
+  for (const id of ["desk-panel", "desk-content"]) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (narrow()) {
+      el.setAttribute("role", "tabpanel");
+      el.setAttribute("aria-labelledby", id === "desk-panel" ? "desk-tab-panel" : "desk-tab-app");
+    } else {
+      el.removeAttribute("aria-labelledby");
+      el.removeAttribute("role");
+    }
+  }
+}
+window.addEventListener("resize", markTabPanels);
+
+/* ---------- the Back button (back.ts): a sheet, the « App » tab, then the place shown ---------- */
+
+/** The page's address as the panel last wrote it (main.ts showAddress): what an entry Back reaches shows again. */
+let address = location.pathname + location.search + location.hash;
+const back = new BackStack(history, (layer: Layer) => {
+  if (layer === "place") {
+    address = withoutPlace(address);
+    desk.bus.emit("web:leave");
+  } else if (layer === "tab") showTab("panel", true);
+  else desk.closeSheet(layer.slice("sheet:".length));
+});
+window.addEventListener("popstate", (e) => {
+  back.popped(e.state);
+  history.replaceState(history.state, "", address);
+});
+desk.bus.listen("web:address", "desk", (json) => {
+  const said = JSON.parse(json ?? "{}") as { address?: string; place?: boolean };
+  if (!said.address) return;
+  address = said.address;
+  if (said.place && !back.isOpen("place")) {
+    // the entry under the place's has the page without it: Back leaves the place, then the page
+    history.replaceState(history.state, "", withoutPlace(address));
+    back.opened("place", address);
+  } else if (!said.place && back.isOpen("place")) back.closed("place");
+});
+
+// a sheet pinned (over the panel on a narrow screen, beside it otherwise) is a step Back takes away. A sheet replaced
+// by another (a second spell clicked) is hidden then shown again: its step stays unless it stays hidden.
+const SHEET_GONE_MS = 400;
+const gone = new Map<string, number>();
+const scrim = document.getElementById("desk-scrim")!;
+desk.onSheets((shown) => {
+  scrim.hidden = !(narrow() && shown.length);
+  for (const label of shown) {
+    window.clearTimeout(gone.get(label));
+    gone.delete(label);
+    back.opened(`sheet:${label}`);
+  }
+  for (const layer of back.layers()) {
+    if (!layer.startsWith("sheet:")) continue;
+    const label = layer.slice("sheet:".length);
+    if (shown.includes(label) || gone.has(label)) continue;
+    gone.set(label, window.setTimeout(() => {
+      gone.delete(label);
+      if (!desk.shownSheets().includes(label)) back.closed(layer);
+    }, SHEET_GONE_MS));
+  }
+});
+// the layer under a sheet over the panel: a tap there closes it, as its ✕ does
+scrim.addEventListener("click", () => {
+  const top = desk.shownSheets().pop();
+  if (top) desk.closeSheet(top);
+});
+// Escape on the page itself (the presentation, the tabs) closes the last sheet opened; the panel and the sheets
+// handle their own (main.ts, frame.ts)
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const top = desk.shownSheets().pop();
+  if (top) desk.closeSheet(top);
+});
+
+showTab("panel", true);
 
 // the settings' « Voir ce qu'elle ajoute »: the presentation, in its tab on a narrow screen
 desk.bus.listen("web:features", "desk", () => {
@@ -79,3 +180,4 @@ panel.title = "Dofight";
 panel.src = `${base}panel.html${location.search}`;
 document.getElementById("desk-panel-slot")!.replaceWith(panel);
 desk.setPanel(panel);
+markTabPanels();

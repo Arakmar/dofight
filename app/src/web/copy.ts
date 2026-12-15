@@ -35,6 +35,8 @@ export interface Copy {
   install: Link;
   /** The two tabs of a narrow screen: the panel, then the presentation. */
   tabs: [string, string];
+  /** What a screen reader calls the frames over the page (stage 3, new): a sheet, the settings' example. */
+  frames: { sheet: string; example: string };
   kicker: string;
   heading: string;
   lead: string;
@@ -62,6 +64,7 @@ const fr: Copy = {
   banner: "Ceci est la version web. Installe l'application pour que les monstres s'affichent tout seuls pendant que tu joues.",
   install: { text: "Installer l'application", href: "/#install" },
   tabs: ["Dofight", "App"],
+  frames: { sheet: "Fiche", example: "Exemple des réglages" },
   kicker: "Ce que fait Dofight",
   heading: "Tu joues, Dofight affiche les monstres autour de toi",
   lead: "Cette page te donne la recherche. Installé sur ton ordinateur, Dofight lit le coin en haut à gauche de la fenêtre Dofus pour savoir où tu es : les monstres s'affichent sans que tu tapes rien.",
@@ -169,6 +172,7 @@ const en: Copy = {
   banner: "This is the web version. Install the app and the monsters show up by themselves as you play.",
   install: { text: "Install the app", href: "/en/#install" },
   tabs: ["Dofight", "App"],
+  frames: { sheet: "Sheet", example: "Settings example" },
   kicker: "What Dofight does",
   heading: "You play, Dofight shows the monsters around you",
   lead: "This page gives you the search. Installed on your computer, Dofight reads the top-left corner of the Dofus window to know where you are: the monsters show up with nothing to type.",

@@ -64,6 +64,11 @@ const toLast = () => {
   for (let i = 0; i < 20 && !count().match(/^Étape (\d+) \/ \1$/); i++) click("tour-next");
 };
 
+it("has none of the web page's Back button in the installed app: no address told, no « leave » heard", () => {
+  expect(emitted.filter((e) => e.event.startsWith("web:"))).toEqual([]);
+  expect([...listeners.keys()].filter((event) => event.startsWith("web:"))).toEqual([]);
+});
+
 it("opens by itself on the very first use, at its first step, over the monster list", () => {
   expect(view().hidden).toBe(false);
   expect(document.getElementById("view-main")!.hidden).toBe(true);
