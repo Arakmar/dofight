@@ -80,6 +80,17 @@ describe("a monster's own card outside its dungeon", () => {
     expect(cardIn(s, undefined, zone(s), 81)!.detail).toBe("Sheer Kwakwa also hits the monsters in the area.");
   });
 
+  // stage 0 of the web page (2026-12-14): done for every monster of the game at each start, it took 262 ms of a
+  // phone's CPU before the first list; a monster's mates are worked out when its card asks
+  it("works out nothing until a card asks, and only that card's monster", () => {
+    const s = snap();
+    // reading a monster's spells is how its summons are found: never for a monster no card asked about
+    Object.defineProperty(s.monsters.get(86)!, "spellIds", { get: () => { throw new Error("read at start"); } });
+    const mates = dungeonMates(s);
+    expect(mates.get(81)).toEqual([85, 86]);
+    expect(mates.get(81)).toBe(mates.get(81)); // kept once worked out
+  });
+
   it("gives a boss no mates: its card is its own fight", () => {
     expect(snap().dungeonMates!.has(85)).toBe(false);
   });

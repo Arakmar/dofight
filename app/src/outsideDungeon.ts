@@ -11,7 +11,7 @@
  * Who is named is decided by id once (`dungeonMates`), the words in the language shown (the names, and the clauses
  * in French and English), so the English card loses the same things as the French one. */
 import { sentences } from "./render/html";
-import type { Monster, MonsterSummary, RoomSummary, Snapshot, SpellEffect } from "./types";
+import type { DungeonMates, Monster, MonsterSummary, RoomSummary, Snapshot, SpellEffect } from "./types";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -29,23 +29,34 @@ function summonsText(m: Monster, s: Snapshot): string {
 }
 
 /** Each monster's dungeon mates: the other monsters of its dungeons, its own summons left out (the Champ à Gnons's
- * Champa Explosif is met wherever it is). By id, from the French snapshot. A boss has none: its card is its fight. */
-export function dungeonMates(s: Snapshot): Map<number, number[]> {
-  const out = new Map<number, number[]>();
-  for (const m of s.monsters.values()) {
-    if (m.boss || !m.dungeonIds?.length) continue;
-    const summons = summonsText(m, s);
-    const mates = new Set<number>();
-    for (const d of m.dungeonIds) {
-      for (const id of s.dungeons.get(d)?.monsterIds ?? []) {
-        const x = s.monsters.get(id);
-        if (!x || id === m.id || x.name === m.name || new RegExp(alone([x.name]), "u").test(summons)) continue;
-        mates.add(id);
-      }
+ * Champa Explosif is met wherever it is). By id, from the French snapshot. A boss has none: its card is its fight.
+ *
+ * Worked out for one monster when its card asks, then kept: done for every monster of the game at each start, it was
+ * the longest piece of the start-up after the data came in (262 ms on a phone's CPU, measured 2026-12-14). */
+export function dungeonMates(s: Snapshot): DungeonMates {
+  const known = new Map<number, number[] | undefined>();
+  const of = (id: number): number[] | undefined => {
+    if (known.has(id)) return known.get(id);
+    const mates = matesOf(s, id);
+    known.set(id, mates);
+    return mates;
+  };
+  return { get: of, has: (id) => !!of(id) };
+}
+
+function matesOf(s: Snapshot, id: number): number[] | undefined {
+  const m = s.monsters.get(id);
+  if (!m || m.boss || !m.dungeonIds?.length) return undefined;
+  const summons = summonsText(m, s);
+  const mates = new Set<number>();
+  for (const d of m.dungeonIds) {
+    for (const other of s.dungeons.get(d)?.monsterIds ?? []) {
+      const x = s.monsters.get(other);
+      if (!x || other === m.id || x.name === m.name || (summons && new RegExp(alone([x.name]), "u").test(summons))) continue;
+      mates.add(other);
     }
-    if (mates.size) out.set(m.id, [...mates]);
   }
-  return out;
+  return mates.size ? [...mates] : undefined;
 }
 
 /** « , le Tengu Givrefoux compris », « , sauf à la Poupée Affamée », « , the Celestial Bearbarian included »,

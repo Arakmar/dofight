@@ -250,7 +250,7 @@ export interface Snapshot {
   /** Badges of every monster wherever it is met: its dungeon summary entry, else derived from its spells. */
   monsterSummaries?: Map<number, MonsterSummary>;
   /** Each monster's dungeon mates, its own summons left out (outsideDungeon.ts): what its own card may name. */
-  dungeonMates?: Map<number, number[]>;
+  dungeonMates?: DungeonMates;
   /** Each dungeon's challenge achievements, by dungeon id (data/snapshot/achievements.json). */
   achievements?: Map<number, Achievement[]>;
   /** The anomaly bosses' own challenge achievements, by monster id (data/snapshot/boss-achievements.json). */
@@ -289,4 +289,10 @@ export interface Display {
   showArch?: boolean; // archmonsters in zone lists; false hides them
   showWanted?: boolean; // wanted-poster monsters (avis de recherche) in zone lists; false hides them
   showEvent?: boolean; // event creatures (Halouine, Nowel, Leprechauns…) in zone lists; false hides them
+}
+
+/** A monster's dungeon mates by id (outsideDungeon.ts dungeonMates), worked out when a card asks. */
+export interface DungeonMates {
+  get(id: number): number[] | undefined;
+  has(id: number): boolean;
 }
