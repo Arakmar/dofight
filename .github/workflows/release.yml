@@ -6,10 +6,11 @@
 # The repository variable MAC_RELEASE is « true » since 1.12.0 (owner, 2026-11-23: every release ships both). Unset,
 # a tag publishes Windows only. « only_macos » rebuilds the Mac files alone and adds them to a release already out.
 # Publishing uses the gh CLI, which also writes latest.json and the plain exe for the auto-updater.
-# Once the release is out, the « web » job builds the web page and its pictures for the tag and opens a pull request
-# on the site's repo putting them under /app/; nothing reaches the site before the owner merges it. It never holds or
-# fails the release itself. « only_web » runs it alone, for a tag already released; « site_repo » and « site_base »
-# point its pull request elsewhere and « web_ref » builds another commit than the tag's, for a dry run.
+# Once the release is out, the « web » job builds the web page and its pictures for the tag and pushes them to the
+# site's repo under /app/ (owner, 2026-12-15: published with the release, the owner having approved the release). It
+# never holds or fails the release itself. « only_web » runs it alone, for a tag already released; « site_repo »,
+# « site_base » and « site_pr » send it elsewhere or as a pull request, and « web_ref » builds another commit than the
+# tag's, for a dry run.
 name: release
 
 on:
@@ -25,15 +26,19 @@ on:
         type: boolean
         default: false
       only_web:
-        description: "Only the web page: build it for this tag and open its pull request on the site (nothing is released)"
+        description: "Only the web page: build it for this tag and publish it on the site (nothing is released)"
         type: boolean
         default: false
       site_repo:
-        description: "The site's repo the web page's pull request goes to (a fork, for a dry run)"
+        description: "The site's repo the web page goes to (a fork, for a dry run)"
         default: dofight/dofight.github.io
       site_base:
-        description: "The branch of that repo the pull request goes into, empty for its default (a scratch branch, for a dry run)"
+        description: "The branch of that repo the page goes into, empty for its default (a scratch branch, for a dry run)"
         default: ""
+      site_pr:
+        description: "Open a pull request on the site instead of pushing (for a dry run: the owner looks before anything is published)"
+        type: boolean
+        default: false
       web_ref:
         description: "Build the web page from this branch or commit instead of the tag, for a dry run (its version must be the tag's)"
         default: ""
@@ -317,14 +322,15 @@ jobs:
           echo "Announced on Discord"
 
   # The web page for the site (dofight.github.io/app/): the tag's page and its pictures, made in the same job so that
-  # they are always of one release, then a pull request on the site's repo that replaces its app/ folder with them.
-  # Nothing is published until the owner merges it. After « publish », and needed by nothing: a failed web job never
-  # holds or fails the release (re-run it alone with « only_web »). No pull request when the page is over its size
-  # budget, a picture is missing or differs from one take to the next, or the folder holds a file the page does not
-  # use: each check fails the job before the site is touched.
-  # The token: the secret SITE_PR_TOKEN, a fine-grained token of the dofight organisation with access to the site's
-  # repo only (and to a fork for a dry run), « Contents: read and write » (push the branch) and « Pull requests: read
-  # and write » (open it). Without it the page and pictures are still made and checked, and the job says so.
+  # they are always of one release, then one commit on the site's repo that replaces its app/ folder with them,
+  # pushed to its branch: the site publishes it at once (owner, 2026-12-15; the release itself is what the owner
+  # approves). « site_pr » opens a pull request instead, for a dry run. After « publish », and needed by nothing: a
+  # failed web job never holds or fails the release (re-run it alone with « only_web »). Nothing reaches the site when
+  # the page is over its size budget, a picture is missing or differs from one take to the next, or the folder holds
+  # a file the page does not use: each check fails the job before the site is touched.
+  # The token: the secret SITE_TOKEN, a fine-grained token of the dofight organisation with access to the site's repo
+  # only (and to a fork for a dry run), « Contents: read and write »; « Pull requests: read and write » too only for a
+  # dry run with « site_pr ». Without it the page and pictures are still made and checked, and the job says so.
   web:
     needs: [publish]
     if: ${{ !cancelled() && !inputs.only_macos && (needs.publish.result == 'success' || inputs.only_web) }}
@@ -334,7 +340,8 @@ jobs:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
       SITE_REPO: ${{ inputs.site_repo || 'dofight/dofight.github.io' }}
       SITE_BASE: ${{ inputs.site_base }}
-      HAS_TOKEN: ${{ secrets.SITE_PR_TOKEN != '' }}
+      SITE_PR: ${{ inputs.site_pr }}
+      HAS_TOKEN: ${{ secrets.SITE_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -368,7 +375,7 @@ jobs:
       - name: No token
         if: env.HAS_TOKEN != 'true'
         run: |
-          echo "::warning::No SITE_PR_TOKEN secret: the web page for $TAG was built and checked, but no pull request was opened on $SITE_REPO"
+          echo "::warning::No SITE_TOKEN secret: the web page for $TAG was built and checked, but not sent to $SITE_REPO"
 
       - name: The site's repo
         if: env.HAS_TOKEN == 'true'
@@ -376,17 +383,17 @@ jobs:
         with:
           repository: ${{ env.SITE_REPO }}
           ref: ${{ env.SITE_BASE }}
-          token: ${{ secrets.SITE_PR_TOKEN }}
+          token: ${{ secrets.SITE_TOKEN }}
           path: site
           fetch-depth: 1
 
-      # the branch app-vX.Y.Z, from the base, with app/ replaced; pushed again (forced) on a re-run of the same tag,
-      # which updates its pull request rather than opening a second one
-      - name: Pull request on the site
+      # app/ replaced in one commit, pushed to the base branch; with « site_pr », to the branch app-vX.Y.Z instead,
+      # pushed again (forced) on a re-run of the same tag, which updates its pull request rather than opening another
+      - name: The page on the site
         if: env.HAS_TOKEN == 'true'
         working-directory: site
         env:
-          GH_TOKEN: ${{ secrets.SITE_PR_TOKEN }}
+          GH_TOKEN: ${{ secrets.SITE_TOKEN }}
         run: |
           set -euo pipefail
           base=$(git rev-parse --abbrev-ref HEAD)
@@ -396,6 +403,14 @@ jobs:
           git add -A app
           if git diff --cached --quiet; then
             echo "The site's app/ is already the page of $TAG: nothing to propose"
+            exit 0
+          fi
+          if [ "$SITE_PR" != "true" ]; then
+            git -c user.name=Dofight -c user.email=dofight@users.noreply.github.com \
+              commit -q -m "The web page of Dofight $TAG" -m "Built from dofight/dofight at $TAG ($(git -C .. rev-parse HEAD)) by the release workflow."
+            git diff --stat HEAD~1 | tail -1
+            git push origin "HEAD:$base"
+            echo "The web page of $TAG is on $SITE_REPO ($base)"
             exit 0
           fi
           git switch -c "$branch"
