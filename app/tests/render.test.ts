@@ -805,14 +805,14 @@ describe("the card at one level (owner, 2026-12-12)", () => {
   const card = (m: typeof abra, at?: CardLevel, songe = false) =>
     dom(renderMonster(m, s.spells, { tags: [] }, ALL, everyIcon, true, VOCAB, undefined, undefined, undefined, undefined, undefined, at, songe));
 
-  it("shows the top grade by default, one value each", () => {
+  it("shows the lowest grade by default, one value each (owner, 2026-12-15)", () => {
     const c = card(abra);
-    expect(norm(c.querySelector(".stats"))).toContain("690");
-    expect(norm(c.querySelector(".stats"))).toContain("840");
+    expect(norm(c.querySelector(".stats"))).toContain("440");
+    expect(norm(c.querySelector(".stats"))).toContain("600");
     expect(norm(c.querySelector(".stats"))).not.toContain("–");
-    expect(chosen(c)).toEqual({ value: "4", label: "50" });
+    expect(chosen(c)).toEqual({ value: "0", label: "38" });
     expect(chipLabels(c)).toEqual(["38", "41", "44", "47", "50"]);
-    expect(norm(c.querySelector(".resrow"))).toContain("20 %");
+    expect(norm(c.querySelector(".resrow"))).toContain("4 %");
   });
 
   it("shows the grade picked", () => {
@@ -857,7 +857,8 @@ describe("the card at one level (owner, 2026-12-12)", () => {
     const m = { ...abra, adventure: { levelMin: 10, levelMax: 12, hpMin: 40, hpMax: 46, initMin: 100, initMax: 109, ap: 6, mp: 2, res: abra.res, spellIds: [], grades: [g(10, 40, 100, 1), g(12, 46, 109, 2)] } };
     const room = dom(renderRoom(null, [m], undefined, s, ALL, everyIcon, "Zone"));
     expect(chipLabels(room)).toEqual(["10", "12"]);
-    expect(norm(room.querySelector(".stats"))).toContain("46");
+    expect(norm(room.querySelector(".stats"))).toContain("40");
+    expect(chosen(room)).toEqual({ value: "0", label: "10" });
   });
 
   it("draws the stats on their own, to be replaced in place", () => {
@@ -899,9 +900,9 @@ describe("grades at one level, and the Songes field kept true (review, 2026-12-1
   };
 
   it("moves through grades that share a level, and says which grade it shows", () => {
-    const top = dom(renderStats(gelee, undefined, false, everyIcon, ALL));
-    expect(chosen(top)).toEqual({ value: "4", label: "5" });
-    expect(norm(top.querySelector(".stats"))).toContain("2 000");
+    const first = dom(renderStats(gelee, undefined, false, everyIcon, ALL));
+    expect(chosen(first)).toEqual({ value: "0", label: "1" });
+    expect(norm(first.querySelector(".stats"))).toContain("1 400");
     const second = dom(renderStats(gelee, { kind: "grade", index: 1 }, false, everyIcon, ALL));
     expect(chosen(second)).toEqual({ value: "1", label: "2" });
     expect(norm(second.querySelector(".stats"))).toContain("1 500");
@@ -964,10 +965,10 @@ describe("the spells at the grade shown (owner, 2026-12-12)", () => {
   const ids = (el: Element) => [...el.querySelectorAll(".sp")].map((b) => b.getAttribute("data-spell"));
 
   it("lists the spells of the grade the slider is on, its own list by default", () => {
-    const top = dom(renderMonster(mage, spells, { tags: [] }, ALL, everyIcon, true, VOCAB));
+    const lowest = dom(renderMonster(mage, spells, { tags: [] }, ALL, everyIcon, true, VOCAB));
+    expect(ids(lowest)).toEqual(["1010197"]);
+    const top = dom(renderMonster(mage, spells, { tags: [] }, ALL, everyIcon, true, VOCAB, undefined, undefined, undefined, undefined, undefined, { kind: "grade", index: 1 }));
     expect(ids(top)).toEqual(["10197"]);
-    const first = dom(renderMonster(mage, spells, { tags: [] }, ALL, everyIcon, true, VOCAB, undefined, undefined, undefined, undefined, undefined, { kind: "grade", index: 0 }));
-    expect(ids(first)).toEqual(["1010197"]);
   });
 
   it("draws the spells on their own, to be replaced when the grade changes", () => {

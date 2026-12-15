@@ -37,13 +37,13 @@ export function songeStats(scale: Scale, level: number): LevelStats {
   };
 }
 
-/** The grade a card shows by default: the highest level, then the most HP, the first of equals (the one the card's
- * AP, MP and resistances came from before the slider: client_snapshot.py `max(grades, key=(level, lifePoints))`). */
+/** The grade a card shows by default: the lowest level, the first of equals (the game's grade 1 when grades share a
+ * level), the one met most often (owner, 2026-12-15: « grade minimum, idem pour les lvl des mobs »). It was the top
+ * grade; a grade the player clicks, or one read on screen, still wins (CardLevel). */
 export function defaultGrade(grades: Grade[]): number {
   let best = 0;
   grades.forEach((g, i) => {
-    const b = grades[best];
-    if (g.level > b.level || (g.level === b.level && g.hp > b.hp)) best = i;
+    if (g.level < grades[best].level) best = i;
   });
   return best;
 }
@@ -68,7 +68,7 @@ export function gradeOfLevel(grades: Grade[], level: number): number | null {
 }
 
 /** The stats a card shows at its level; null when there is no sure one (the card keeps its ranges). By default,
- * the top grade. */
+ * the lowest grade (defaultGrade). */
 export function cardStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): LevelStats | null {
   const grades = m.grades ?? [];
   if (!grades.length && at?.kind !== "songe") return null;

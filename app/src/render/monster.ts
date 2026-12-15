@@ -46,7 +46,7 @@ export function renderMonster(
   mechanics?: Map<string, Mechanic>,
   /** Its own challenge achievements (an anomaly boss: no dungeon to hold them): the « Succès » button on its card. */
   achievements?: Achievement[],
-  /** The level its stats are shown at (levels.ts); by default its top grade. */
+  /** The level its stats are shown at (levels.ts); by default its lowest grade (defaultGrade). */
   at?: CardLevel,
   /** In a Songe: the Songes level field. */
   songe = false,

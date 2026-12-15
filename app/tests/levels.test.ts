@@ -24,8 +24,10 @@ describe("the Songes scaling", () => {
 });
 
 describe("a card's stats at its level", () => {
-  it("is the top grade by default", () => {
-    expect(cardStats(abraknyde, undefined)).toMatchObject({ level: 50, hp: 690, init: 840 });
+  it("is the lowest grade by default (owner, 2026-12-15: « grade minimum »)", () => {
+    expect(cardStats(abraknyde, undefined)).toMatchObject({ level: 38, hp: 440, init: 600 });
+    // the grades out of order: still the lowest level, wherever it sits
+    expect(defaultGrade([g(50, 690, 840, 20), g(38, 440, 600, 4), g(44, 560, 720, 12)])).toBe(1);
   });
   it("is the grade picked, and nothing for a level that is no grade", () => {
     expect(cardStats(abraknyde, { kind: "grade", index: 2 })).toMatchObject({ hp: 560, init: 720, res: { n: 12 } });
@@ -60,15 +62,15 @@ describe("grades at one level (review, 2026-12-12)", () => {
     expect(cardStats(gelee, { kind: "grade", index: 4 })?.hp).toBe(2000);
   });
 
-  it("shows by default the grade with the highest level then HP, the first of equals, as the card did before", () => {
-    // the Arakne perverse (472): five grades at level 12 and 170 HP, the first two with 4 AP: the card showed 4
+  it("shows by default the grade with the lowest level, the first of equals: the game's grade 1", () => {
+    // the Arakne perverse (472): five grades at level 12 and 170 HP, the first two with 4 AP
     const arakne = { grades: [1, 2, 3, 4, 5].map((i) => ({ ...g(12, 170, 0, 0), ap: i <= 2 ? 4 : 5 })) };
     expect(defaultGrade(arakne.grades)).toBe(0);
     expect(cardStats(arakne, undefined)?.ap).toBe(4);
-    // La Surpuissante (42): its 250-HP grade, not its last (14 HP)
+    // La Surpuissante (42): its first grade (140 HP), not the least HP (its last, 14 HP)
     const surpuissante = { grades: [g(1, 140, 50, 2), g(1, 180, 75, 6), g(1, 250, 100, 10), g(1, 19, 70, 6), g(1, 14, 80, 8)] };
-    expect(cardStats(surpuissante, undefined)?.hp).toBe(250);
-    expect(defaultGrade(gelee.grades)).toBe(4);
+    expect(cardStats(surpuissante, undefined)?.hp).toBe(140);
+    expect(defaultGrade(gelee.grades)).toBe(0);
   });
 
   it("finds a level read on screen only when one grade has it", () => {
@@ -97,7 +99,7 @@ describe("the combat characteristics at the card's level", () => {
 
   it("is a grade's own, multipliers 1, the default grade by default", () => {
     expect(cardCombat(graded, { kind: "grade", index: 0 })).toEqual({ combat: { ...combat, str: 100 }, level: 44, flatMult: 1, finalMult: 1 });
-    expect(cardCombat(graded, undefined)?.level).toBe(50);
+    expect(cardCombat(graded, undefined)?.level).toBe(44);
   });
 
   it("is the Songes scaling at a Songes level", () => {
