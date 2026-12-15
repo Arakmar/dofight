@@ -86,7 +86,7 @@ glisse Dofight d'Applications à la Corbeille.
   un cadenas fige la position et la taille du panneau.
 
 **Version web** : pour chercher un monstre, une sous-zone ou un donjon sans rien installer,
-[dofight.github.io/app](https://dofight.github.io/app/). Elle ne lit pas l'écran : tu cherches toi-même.
+[dofight.github.io/app](https://dofight.github.io/app/). Pas de lecture d'écran, recherche manuelle.
 
 ## Questions fréquentes
 
@@ -188,8 +188,7 @@ Applications to the Trash.
   panel's position and size.
 
 **Web version**: to look up a monster, a subarea or a dungeon with nothing to install,
-[dofight.github.io/app](https://dofight.github.io/app/?lang=en). It does not read the screen: you search by
-yourself.
+[dofight.github.io/app](https://dofight.github.io/app/?lang=en). No screen reading, manual search.
 
 Summaries are available in English; the linked guides are in French.
 
