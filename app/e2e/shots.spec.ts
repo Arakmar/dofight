@@ -44,6 +44,21 @@ const only = process.env.DOFIGHT_SHOTS_ONLY?.split(",");
 
 const say = (t: Text, lang: Lang) => (typeof t === "string" ? t : t[lang]);
 
+/** The pictures' font, the same on every computer that takes them. The app asks for Segoe UI, then the system's
+ * own (styles.css --body): on Linux, where the pictures are made (the Playwright image, .github/workflows), that is
+ * whatever font the image has, wider than Segoe UI, and a picture would wrap where the app does not. Selawik is
+ * Microsoft's open font drawn to Segoe UI's measures (SIL OFL 1.1, e2e/fonts/OFL.txt), so the pictures read as the
+ * app does on Windows. Only the script uses it: nothing of it is in the web build. */
+const FONT = "Dofight Shots";
+const FONT_FILES = { 400: "selawk.woff2", 600: "selawksb.woff2", 700: "selawkb.woff2" } as const;
+const FONT_CSS =
+  Object.entries(FONT_FILES)
+    .map(([weight, file]) => {
+      const data = readFileSync(resolve(import.meta.dirname, "fonts", file)).toString("base64");
+      return `@font-face{font-family:"${FONT}";font-weight:${weight};font-style:normal;src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+    })
+    .join("") + `:root{--body:"${FONT}",sans-serif!important}`;
+
 /** The zone header as the reading gives it (ocr.rs): its lines in the top-left corner of the game's window. */
 const header = (lines: string[]) => lines.map((text, i) => ({ text, x: 8, y: 43 + i * 22, w: text.length * 8, h: 14 }));
 /** A group's tooltip as the Songes reading gives it: the level, the experience, then a monster a line. */
@@ -74,11 +89,14 @@ async function settle(page: Page): Promise<void> {
   await page.waitForLoadState("networkidle");
   // the panel and its sheets (the page around them is not in the pictures, and its own are loaded lazily)
   for (const frame of page.frames().filter((f) => f !== page.mainFrame())) {
-    await frame.evaluate(async () => {
+    await frame.evaluate(async (font) => {
+      // every weight in, and in use: a picture never falls back to the computer's own font unnoticed
+      await Promise.all([400, 600, 700].map((w) => document.fonts.load(`${w} 14px "${font}"`)));
+      if (location.protocol.startsWith("http") && getComputedStyle(document.body).fontFamily.split(",")[0].replace(/"/g, "") !== font) throw new Error(`${location.pathname}: not drawn in ${font}`);
       await document.fonts.ready;
       await Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => ((i.onload = r), (i.onerror = r)))));
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    });
+    }, FONT);
   }
   await page.waitForTimeout(400); // events are delivered a task later (event.ts), and the sheet is placed after it measures itself
   await page.waitForLoadState("networkidle");
@@ -107,14 +125,14 @@ async function take(browser: Browser, shot: Shot, lang: Lang): Promise<Buffer> {
     reducedMotion: "reduce",
     colorScheme: "dark",
   });
-  // no caret, no transition: the same picture every time
-  await ctx.addInitScript(() => {
+  // no caret, no transition: the same picture every time; and the pictures' font (FONT)
+  await ctx.addInitScript((font: string) => {
     document.addEventListener("DOMContentLoaded", () => {
       const style = document.createElement("style");
-      style.textContent = "*,*::before,*::after{caret-color:transparent!important;transition:none!important;animation:none!important}";
+      style.textContent = "*,*::before,*::after{caret-color:transparent!important;transition:none!important;animation:none!important}" + font;
       document.head.append(style);
     });
-  });
+  }, FONT_CSS);
   const page = await ctx.newPage();
   try {
     // the spells come after the first list (main.ts SPELLS_LATER): every step waits for them, and for the English ones

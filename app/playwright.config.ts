@@ -21,7 +21,8 @@ export default defineConfig({
     launchOptions: { args: ["--force-color-profile=srgb", "--disable-gpu", "--disable-gpu-rasterization", "--num-raster-threads=1", "--disable-partial-raster"] },
   },
   webServer: {
-    command: "pnpm preview:web",
+    // `pnpm preview:web` without pnpm: the Linux pictures run in an image that has Node and not pnpm (e2e/linux-shots.sh)
+    command: "node node_modules/vite/bin/vite.js preview --config vite.web.config.ts",
     url: `http://localhost:${PORT}/app/`,
     reuseExistingServer: true,
     timeout: 60_000,
