@@ -119,7 +119,9 @@ export function renderRoom(
   // one « Suggestion » button, at the very bottom of the results (the settings' example has none)
   // one word, the whole sentence on hover: « Une erreur, un oubli ? Envoyer une suggestion » took two lines in a narrow
   // panel (owner, 2026-11-28)
-  const suggest = show.suggest !== false ? `<button class="suggest" data-suggest-room title="${esc(t("room.suggest"))}">${navIcon("edit")}${esc(t("room.suggestShort"))}</button>` : "";
+  // where no report is sent (the web version), the same button sends to the Discord
+  const [long, short] = show.suggestDiscord ? (["room.suggestDiscord", "room.suggestDiscordShort"] as const) : (["room.suggest", "room.suggestShort"] as const);
+  const suggest = show.suggest !== false ? `<button class="suggest" data-suggest-room title="${esc(t(long))}">${navIcon("edit")}${esc(t(short))}</button>` : "";
   const roomhead = placeless ? "" : `<div class="roomhead">${head}${acts}${strategy}${roomTags}${mechanics}${guide}</div>`;
   return `<div class="room">${top}${sep}${roomhead}${cards}${suggest}</div>`;
 }

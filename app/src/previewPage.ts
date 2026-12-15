@@ -1,6 +1,8 @@
 import { emit, listen } from "@tauri-apps/api/event";
 import { applyI18n, setLang } from "./i18n";
 import { KEY, loadSettings } from "./settings";
+import { host } from "./host";
+import { pageLang } from "./site";
 import { applyTextSize, applyTheme } from "./theme";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
@@ -16,7 +18,8 @@ const syncTheme = () => {
   applyTheme(document.documentElement, settings.theme);
   document.documentElement.style.setProperty("--alpha", String(settings.opacity));
   applyTextSize(document.documentElement, settings.textSize);
-  setLang(settings.lang); // the window title follows the interface language (the overlay sends the rest translated)
+  // a page of the site: the panel's language, which the saved settings may not hold yet (site.ts)
+  setLang(host.bundled ? settings.lang : pageLang(localStorage, location.search, navigator)); // the window title follows the interface language (the overlay sends the rest translated)
   applyI18n(document);
 };
 syncTheme();

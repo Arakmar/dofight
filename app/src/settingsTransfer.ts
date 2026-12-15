@@ -4,8 +4,9 @@ import { loadSettings, type Settings } from "./settings";
 
 const LOCAL: (keyof Settings)[] = ["referenceWindow", "songe"];
 
-export function exportSettings(s: Settings): string {
-  const settings = Object.fromEntries(Object.entries(s).filter(([k]) => !LOCAL.includes(k as keyof Settings)));
+/** `leave`: keys this build does not use (hostSettings.ts), left out so a copy never carries their forced values. */
+export function exportSettings(s: Settings, leave: (keyof Settings)[] = []): string {
+  const settings = Object.fromEntries(Object.entries(s).filter(([k]) => !LOCAL.includes(k as keyof Settings) && !leave.includes(k as keyof Settings)));
   return JSON.stringify({ dofight: "settings", version: 1, settings });
 }
 

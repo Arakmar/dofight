@@ -23,6 +23,8 @@ const placed: unknown[] = [];
 
 beforeAll(async () => {
   localStorage.setItem("dofight.guide", "1");
+  // a French browser: a page of the site starts in the browser's language (site.ts)
+  Object.defineProperty(navigator, "languages", { value: ["fr-FR"], configurable: true });
   const html = readFileSync(resolve(__dirname, "../index.html"), "utf-8");
   document.body.innerHTML = html.slice(html.indexOf("<body>") + 6, html.indexOf("</body>"));
   const layer = document.createElement("div");

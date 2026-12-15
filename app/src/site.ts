@@ -1,0 +1,113 @@
+/** The web page as a page of the site (host.ts `bundled` false): the language of a first visit, the links that
+ * open a place (« /app/?d=1 »), the address that follows the place shown, and the place kept for the next visit.
+ * The installed app has no address and none of this runs there. */
+import type { Lang } from "./i18n";
+import type { Result } from "./search";
+import { KEY } from "./settings";
+import type { Snapshot } from "./types";
+
+/** The interface language a page of the site starts in: the player's own choice (saved settings), else the link's
+ * (« ?lang=en »), else the browser's first French or English language, else French. */
+export function startLang(saved: string | null, search: string, languages: readonly string[]): Lang {
+  try {
+    const lang = (JSON.parse(saved ?? "{}") as { lang?: unknown } | null)?.lang;
+    if (lang === "fr" || lang === "en") return lang;
+  } catch {
+    /* unreadable settings: as if none */
+  }
+  const asked = new URLSearchParams(search).get("lang");
+  if (asked === "fr" || asked === "en") return asked;
+  for (const l of languages) {
+    const base = l.toLowerCase().split("-")[0];
+    if (base === "fr" || base === "en") return base;
+  }
+  return "fr";
+}
+
+/** `startLang` from this page's storage, address and browser. */
+export const pageLang = (store: Pick<Storage, "getItem">, search: string, nav: { languages?: readonly string[]; language?: string }): Lang => {
+  let saved: string | null = null;
+  try {
+    saved = store.getItem(KEY);
+  } catch {
+    /* no storage */
+  }
+  return startLang(saved, search, nav.languages?.length ? nav.languages : nav.language ? [nav.language] : []);
+};
+
+/** A place as a link's parameters: a dungeon by its id (« d »), a monster by its id (« m »), a sub-area by its French
+ * name (« z »: the game data gives sub-areas no id). */
+export type Place = { d: number } | { m: number } | { z: string };
+
+/** The place a search result opens (its sub-area already French). */
+export function placeOfResult(r: Result): Place | null {
+  if (r.kind === "dungeon" && r.dungeonId !== undefined) return { d: r.dungeonId };
+  if (r.kind === "subarea" && r.subarea) return { z: r.subarea };
+  if (r.kind === "monster" && r.monsterId !== undefined) return { m: r.monsterId };
+  return null;
+}
+
+/** The place a link names, read from its parameters; null when it names none. */
+export function placeOfSearch(search: string): Place | null {
+  const p = new URLSearchParams(search);
+  const id = (key: string) => {
+    const v = p.get(key);
+    return v !== null && /^\d+$/.test(v) ? Number(v) : v !== null ? NaN : null;
+  };
+  const d = id("d");
+  if (d !== null) return { d };
+  const m = id("m");
+  if (m !== null) return { m };
+  const z = p.get("z");
+  if (z) return { z };
+  return null;
+}
+
+/** The search result a place stands for, or null when the data has no such place (an old or mistyped link). */
+export function resultOfPlace(s: Snapshot, place: Place): Result | null {
+  if ("d" in place) {
+    const d = s.dungeons.get(place.d);
+    return d ? { kind: "dungeon", label: d.name, info: "", dungeonId: d.id } : null;
+  }
+  if ("m" in place) {
+    const m = s.monsters.get(place.m);
+    return m ? { kind: "monster", label: m.name, info: "", monsterId: m.id } : null;
+  }
+  for (const m of s.monsters.values()) if (m.subareas.includes(place.z)) return { kind: "subarea", label: place.z, info: "", subarea: place.z };
+  return null;
+}
+
+/** The address of the page showing `place` (the place's parameter, the English interface's « lang=en », the other
+ * parameters and the anchor kept). */
+export function addressOf(location: { pathname: string; search: string; hash: string }, place: Place | null, lang: Lang): string {
+  const p = new URLSearchParams(location.search);
+  for (const key of ["d", "m", "z", "lang"]) p.delete(key);
+  if (place) for (const [k, v] of Object.entries(place)) p.set(k, String(v));
+  if (lang === "en") p.set("lang", "en");
+  const q = p.toString();
+  return `${location.pathname}${q ? `?${q}` : ""}${location.hash}`;
+}
+
+/** The last place shown, for the next visit. */
+export const PLACE_KEY = "dofight.place";
+
+export function keepPlace(store: Pick<Storage, "setItem" | "removeItem">, place: Place | null): void {
+  try {
+    if (place) store.setItem(PLACE_KEY, JSON.stringify(place));
+    else store.removeItem(PLACE_KEY);
+  } catch {
+    /* no storage: the next visit starts empty */
+  }
+}
+
+export function keptPlace(store: Pick<Storage, "getItem">): Place | null {
+  try {
+    const p = JSON.parse(store.getItem(PLACE_KEY) ?? "null") as Record<string, unknown> | null;
+    if (p && typeof p.d === "number") return { d: p.d };
+    if (p && typeof p.m === "number") return { m: p.m };
+    if (p && typeof p.z === "string" && p.z) return { z: p.z };
+  } catch {
+    /* unreadable: none */
+  }
+  return null;
+}

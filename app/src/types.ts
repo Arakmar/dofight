@@ -285,6 +285,7 @@ export interface Display {
   details: boolean;
   hoverPeek?: boolean; // hovering a spell shows its sheet beside the panel: no native tooltip over it then
   suggest?: boolean; // the « Suggestion » button at the bottom of the results (the settings' example has none)
+  suggestDiscord?: boolean; // that button sends to the Discord (a build that sends no reports, host.ts)
   showSpecial?: boolean; // special creatures (quest creatures, mini-dungeon and raid bosses, chests…) in zone lists; false hides them
   showArch?: boolean; // archmonsters in zone lists; false hides them
   showWanted?: boolean; // wanted-poster monsters (avis de recherche) in zone lists; false hides them

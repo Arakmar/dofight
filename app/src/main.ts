@@ -51,7 +51,9 @@ import { scanOutcome } from "./screen/scan";
 import { search, type Result } from "./search";
 import { DEFAULTS, loadSettings, TEXT_SIZES, updateSettings, type Settings } from "./settings";
 import { capturing as capturingGame, READING, readingPatch } from "./reading";
-import { host } from "./host";
+import { applyHost, host } from "./host";
+import { forHost, patchForHost, unusable } from "./hostSettings";
+import { addressOf, keepPlace, keptPlace, pageLang, placeOfResult, placeOfSearch, resultOfPlace, type Place } from "./site";
 import { exportSettings, importSettings } from "./settingsTransfer";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import type { Achievement, Monster, RoomSummary, Snapshot } from "./types";
@@ -88,7 +90,10 @@ let dataFailed = false;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const win = getCurrentWindow();
 scrollbarsWhileScrolling(); // the panel's scrollbars show only while scrolling (owner, 2026-11-26)
-let settings: Settings = loadSettings(localStorage);
+// what this build cannot do is off, whatever is saved (hostSettings.ts); a page of the site starts in the player's
+// language, else the link's, else the browser's (site.ts)
+let settings: Settings = forHost(loadSettings(localStorage), host);
+if (!host.bundled) settings = { ...settings, lang: pageLang(localStorage, location.search, navigator) };
 // the page's own tooltips (tooltip.ts): none on what opens a hover preview while « Aperçu au survol » is on, whose
 // sheet says the same in full beside the panel
 installTooltip(document, {
@@ -97,8 +102,9 @@ installTooltip(document, {
 setLang(settings.lang);
 applyI18n(document);
 applyIcons(document);
+applyHost(document, host); // the rows and buttons of what this build cannot do, hidden (index.html data-host)
 document.body.classList.remove("i18n-pending");
-$("status").textContent = t("main.loading");
+$("status").textContent = t(host.bundled ? "main.loading" : "web.loading");
 let snap: Snapshot | null = null;
 // what the panel shows: the French snapshot, or its English view in the English interface (the game itself is read
 // with the French one: zone and monster names on screen come from a French client)
@@ -255,7 +261,9 @@ function roomHtml(r: Room): string {
   if (!snap || !view) return "";
   // the hidden kinds (special, archmonster, wanted poster, event) are hidden only in the zone read on screen: a search result
   // or a hovered group (Songe) shows every monster it holds
-  const show = r !== zoneRoom ? { ...settings, showSpecial: true, showArch: true, showWanted: true, showEvent: true } : settings;
+  const kinds = r !== zoneRoom ? { ...settings, showSpecial: true, showArch: true, showWanted: true, showEvent: true } : settings;
+  // where no report is sent (the web version), the list's « Suggestion » goes to the Discord
+  const show = host.reports ? kinds : { ...kinds, suggestDiscord: true };
   const all = shown(r);
   // « Chercher dans la liste »: only the monsters that match (from what their cards say, in the language shown)
   const q = finding.trim();
@@ -577,10 +585,14 @@ window.setInterval(updateSearch, SEARCH_EVERY_MS);
 
 /** The last reading found no Dofus window: the empty list says so. */
 let dofusClosed = false;
+/** The page was opened by a link to a place the data does not hold (site.ts): the empty list says so. */
+let linkUnknown = false;
 
 /** What the list says when it has nothing to show: waiting for a hovered group (Songe), or what Dofight will show
  * here and that the search works too. */
 function emptyHtml(): string {
+  // nothing read (the web version): the search is the way, or the link opened named no known place
+  if (!host.reads) return `<p class="empty intro">${esc(t(linkUnknown ? "web.unknownLink" : "web.empty"))}</p>`;
   if (settings.songe) return `<p class="empty songe-wait">${esc(t("songe.waiting"))}</p>`;
   // the zone not followed (the option off, the reading on): the search is the way, said in one sentence
   if (!dofusClosed && settings.reading && !settings.fromHeader) return `<p class="empty intro">${esc(t("main.emptyNoFollow"))}</p>`;
@@ -782,7 +794,7 @@ document.addEventListener("focusin", () => document.querySelectorAll(".switch.ti
 
 $("settings-export").addEventListener("click", async () => {
   try {
-    await writeText(exportSettings(settings));
+    await writeText(exportSettings(settings, unusable(host))); // not the values forced off here
     $("backup-status").textContent = t("settings.exported");
   } catch (err) {
     diag("settings", `export failed: ${String(err)}`);
@@ -1500,7 +1512,9 @@ function update(patch: Partial<Settings>): void {
   if ("expandAll" in patch) flipped.clear(); // the option resets the rows opened or closed one by one
   const wasCapturing = capturingGame(settings);
   const wasReading = settings.reading;
-  settings = updateSettings(localStorage, patch);
+  // what this build cannot use is never saved, and stays off (hostSettings.ts); a page of the site keeps the language
+  // it started in, which the saved settings may not hold yet
+  settings = forHost(updateSettings(localStorage, patchForHost(host.bundled ? patch : { lang: settings.lang, ...patch }, host)), host);
   // the window is captured only when something uses it (the switch on, an option or Songe on)
   if (capturingGame(settings) !== wasCapturing) {
     if (readsGame()) void ensureEnglish(); // the reading may find an English client
@@ -1566,6 +1580,8 @@ function changeLang(lang: Lang): void {
   showSongeState(); // its tooltip depends on the reading, not only on the language
   buildControls();
   update({ lang }); // room, preview and the settings view (switch states, shortcut, theme name)
+  if (!host.updates) showVersion(); // the web version's line is a sentence
+  if (!host.bundled) showAddress(); // « lang=en » in the page's address
   showGuideTexts(); // after update: its chosen language and picture follow settings.lang
   if (!$("view-guide").hidden) startTour();
   showResults();
@@ -1864,7 +1880,8 @@ $("tour-next").addEventListener("click", () => {
   showGuideStep();
 });
 
-if (firstUse) openGuide(true);
+// (the guide sets up the screen reading: none where nothing is read)
+if (firstUse && host.reads) openGuide(true);
 
 /* ---------- settings cards that fold (owner, 2026-11-18): folded until the player opens one, then remembered ---------- */
 
@@ -2017,10 +2034,14 @@ let reportFrom: "main" | "settings" = "main"; // the view the form was opened fr
 let lastReading: Reading | null = null;
 let lastSentAt: number | null = null;
 let version = "?";
+/** The bottom of the settings; the web version has no updater, it says which release its data is (in its language). */
+function showVersion(): void {
+  if (version !== "?") $("version").textContent = host.updates ? `Dofight ${version}` : t("web.version", { version });
+}
 void getVersion()
   .then((v) => {
     version = v;
-    $("version").textContent = `Dofight ${v}`; // the bottom of the settings
+    showVersion();
   })
   .catch(() => undefined);
 
@@ -2243,7 +2264,9 @@ document.addEventListener("click", async (e) => {
     // a new result: « Filtrer les résultats » starts empty again (the filter was for the list left behind)
     finding = "";
     $<HTMLInputElement>("find-q").value = "";
-    room = roomFor(snap, picked.subarea && english ? { ...picked, subarea: english.zoneFr.get(picked.subarea) ?? picked.subarea } : picked);
+    const french = picked.subarea && english ? { ...picked, subarea: english.zoneFr.get(picked.subarea) ?? picked.subarea } : picked;
+    room = roomFor(snap, french);
+    if (!host.bundled) placeShown(placeOfResult(french));
     zoneAsked = false; // the player chose what to see
     searching = true; // and it stays until he goes back to his zone (F6)
     flipped.clear();
@@ -2275,6 +2298,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (target.closest("#room .suggest")) {
+    if (!host.reports) return void openUrl(DISCORD_URL);
     openReport(roomSubject());
     return;
   }
@@ -2700,7 +2724,70 @@ if (host.updates) void Promise.all([invoke<boolean>("dev_build").catch(() => fal
       show: showUpdate,
     });
   });
-loadSnapshot(fetchFromApp)
+/* ---------- a page of the site (host.ts `bundled` false): links to a place, the address, the last place ---------- */
+
+/** The place shown, as a link names it (site.ts). */
+let shownPlace: Place | null = null;
+/** A place was shown: kept for the next visit, and written in the page's address. */
+function placeShown(place: Place | null): void {
+  shownPlace = place;
+  linkUnknown = false;
+  keepPlace(localStorage, place);
+  showAddress();
+}
+/** The page's address follows the place shown and the language (the desk's page holds it: the panel is its frame). */
+function showAddress(): void {
+  try {
+    const page = window.top ?? window;
+    page.history.replaceState(page.history.state, "", addressOf(page.location, shownPlace, settings.lang));
+  } catch {
+    /* a page of another origin around it: its address is not ours */
+  }
+}
+/** The place the link names (« ?d=1 »), else the one shown at the last visit; a link to no known place says so. */
+function openLinkedPlace(): void {
+  if (!snap) return;
+  const linked = placeOfSearch(location.search);
+  const place = linked ?? keptPlace(localStorage);
+  if (!place) return;
+  const r = resultOfPlace(snap, place);
+  if (!r) {
+    diag("data", `link to no known place: ${JSON.stringify(place)}`);
+    if (linked) linkUnknown = true;
+    else keepPlace(localStorage, null); // a place the data no longer has: the next visit starts empty
+    showRoom();
+    return;
+  }
+  room = roomFor(snap, r);
+  searching = true;
+  flipped.clear();
+  openPinned();
+  placeShown(place);
+  showRoom();
+}
+// the settings' note: the page's presentation of the installed app, beside the panel (web/desk.ts listens)
+$("web-features").addEventListener("click", () => void emit("web:features"));
+// the cursor in the search from the start: it is how the web version is used
+if (!host.reads) $("q").focus({ preventScroll: true });
+
+/** The data failed (a page of the site: the network): the message and a button to try again. */
+function showLoadFailed(): void {
+  const status = $("status");
+  status.replaceChildren(document.createTextNode(`${t("web.loadFailed")} `));
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "pill";
+  retry.id = "data-retry";
+  retry.textContent = t("web.retry");
+  retry.addEventListener("click", () => {
+    status.textContent = t("web.loading");
+    loadData();
+  });
+  status.append(retry);
+}
+
+function loadData(): void {
+  loadSnapshot(fetchFromApp)
   .then(async (loaded) => {
     // deductions left out of every card for now (deductions.ts; owner, 2026-12-07)
     const hidden = hideDeductions(loaded);
@@ -2722,13 +2809,19 @@ loadSnapshot(fetchFromApp)
     // nothing read they wait for the English interface or a scan (13 MB of JSON a French page does not use)
     if (readsGame()) void ensureEnglish();
     $("status").textContent = "";
+    dataFailed = false;
     showResults();
     showRoom();
+    if (!host.bundled) openLinkedPlace();
     if (!$("view-guide").hidden) startTour(); // opened before the data: its sample can be drawn now
   })
   .catch((err) => {
     diag("data", `game data not loaded: ${String(err)}`);
-    $("status").textContent = t("main.dataMissing"); // the technical error is in the diagnostic log
     dataFailed = true;
+    // the technical error is in the diagnostic log; over the network, it may work the next time
+    if (host.bundled) $("status").textContent = t("main.dataMissing");
+    else showLoadFailed();
     if (!$("view-guide").hidden) startTour();
   });
+}
+loadData();

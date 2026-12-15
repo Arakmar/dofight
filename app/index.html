@@ -10,17 +10,17 @@
   <body class="i18n-pending">
     <div id="app">
       <header class="topbar">
-        <span class="brand"><button id="menu-btn" class="tb" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu" data-i18n-title="app.menu" data-i18n-aria="app.menu" data-icon="menu"></button><button id="lock" class="tb" aria-pressed="false" title="Verrouiller la position et la taille du panneau" aria-label="Verrouiller la position et la taille du panneau" data-i18n-title="app.lock" data-i18n-aria="app.lock" data-icon="unlock"></button></span><span class="title"><span class="logo"><img id="logo" alt="" /></span>Dofight</span>
+        <span class="brand"><button id="menu-btn" class="tb" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu" data-i18n-title="app.menu" data-i18n-aria="app.menu" data-icon="menu"></button><button id="lock" class="tb" data-host="windows" aria-pressed="false" title="Verrouiller la position et la taille du panneau" aria-label="Verrouiller la position et la taille du panneau" data-i18n-title="app.lock" data-i18n-aria="app.lock" data-icon="unlock"></button></span><span class="title"><span class="logo"><img id="logo" alt="" /></span>Dofight</span>
         <span class="actions">
           <button id="gear" class="tb" title="Paramètres" aria-label="Paramètres" data-i18n-title="app.settings" data-i18n-aria="app.settings" data-icon="gear"></button>
-          <button id="hide" class="tb" title="Masquer le panneau" aria-label="Masquer le panneau" data-i18n-title="app.hide" data-i18n-aria="app.hide" data-icon="minus"></button>
-          <button id="quit" class="tb" title="Quitter Dofight" aria-label="Quitter Dofight" data-i18n-title="app.quit" data-i18n-aria="app.quit" data-icon="close"></button>
+          <button id="hide" class="tb" data-host="windows" title="Masquer le panneau" aria-label="Masquer le panneau" data-i18n-title="app.hide" data-i18n-aria="app.hide" data-icon="minus"></button>
+          <button id="quit" class="tb" data-host="windows" title="Quitter Dofight" aria-label="Quitter Dofight" data-i18n-title="app.quit" data-i18n-aria="app.quit" data-icon="close"></button>
         </span>
       </header>
       <!-- the ☰ menu, like Ganymède's: what is not the monster list -->
       <div id="menu" class="menu" role="menu" aria-labelledby="menu-btn" hidden>
-        <button type="button" role="menuitem" data-go="guide-open"><span class="act-ic" data-icon="info" aria-hidden="true"></span><span data-i18n="guide.title">Bien démarrer</span></button>
-        <button type="button" role="menuitem" data-go="report-app"><span class="act-ic" data-icon="edit" aria-hidden="true"></span><span data-i18n="settings.report">Envoyer une suggestion</span></button>
+        <button type="button" role="menuitem" data-go="guide-open" data-host="reads"><span class="act-ic" data-icon="info" aria-hidden="true"></span><span data-i18n="guide.title">Bien démarrer</span></button>
+        <button type="button" role="menuitem" data-go="report-app" data-host="reports"><span class="act-ic" data-icon="edit" aria-hidden="true"></span><span data-i18n="settings.report">Envoyer une suggestion</span></button>
         <button type="button" role="menuitem" data-go="discord"><span class="act-ic discord-ic" aria-hidden="true"></span><span data-i18n="settings.discord">Rejoindre le Discord</span></button>
         <hr />
         <button type="button" role="menuitem" class="support" data-go="support"><span class="act-ic" data-icon="heart" aria-hidden="true"></span><span data-i18n="settings.support">Soutenir le projet</span></button>
@@ -32,7 +32,7 @@
         <div class="searchbox">
         <div class="searchrow">
           <input id="q" placeholder="Monstre, sous-zone ou donjon…" autocomplete="off" aria-label="Rechercher" data-i18n-placeholder="main.searchPlaceholder" data-i18n-aria="main.search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results" />
-          <button id="songe" class="songe" aria-pressed="false" title="Affiche ici le groupe de monstres que tu survoles sur la carte" data-i18n-title="songe.hint"><svg class="songe-icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M9.40 10.00 L9.32 9.89 L9.27 9.76 L9.24 9.60 L9.25 9.44 L9.29 9.26 L9.37 9.09 L9.49 8.93 L9.64 8.78 L9.83 8.65 L10.05 8.56 L10.30 8.50 L10.56 8.49 L10.84 8.52 L11.12 8.61 L11.39 8.75 L11.64 8.94 L11.87 9.19 L12.05 9.47 L12.20 9.80 L12.28 10.16 L12.31 10.54 L12.27 10.94 L12.17 11.33 L11.99 11.72 L11.74 12.08 L11.43 12.40 L11.06 12.68 L10.64 12.90 L10.17 13.04 L9.67 13.12 L9.16 13.11 L8.64 13.01 L8.13 12.82 L7.64 12.55 L7.20 12.19 L6.81 11.75 L6.49 11.25 L6.25 10.69 L6.11 10.08 L6.06 9.45 L6.12 8.80 L6.29 8.16 L6.56 7.54 L6.94 6.96 L7.41 6.44 L7.98 6.00 L8.62 5.64 L9.32 5.40 L10.07 5.26 L10.84 5.25 L11.61 5.37 L12.37 5.61 L13.10 5.98 L13.76 6.47 L14.35 7.07 L14.84 7.76 L15.21 8.54 L15.46 9.39 L15.58 10.27 L15.54 11.18 L15.36 12.08 L15.03 12.95 L14.56 13.77 L13.96 14.52 L13.23 15.16 L12.39 15.69 L11.47 16.08 L10.49 16.32 L9.46 16.40 L8.42 16.32 L7.40 16.06 L6.42 15.64 L5.51 15.06 L4.69 14.33 L4.00 13.47 L3.44 12.49 L3.04 11.43 L2.82 10.30 L2.78 9.14 L2.93 7.97 L3.27 6.83 L3.79 5.75 L4.49 4.75 L5.35 3.87 L6.35 3.13 L7.47 2.56 L8.67 2.16 L9.94 1.97 L11.24 1.98 L12.53 2.20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="songe.button">Songes</span></button>
+          <button id="songe" class="songe" data-host="reads" aria-pressed="false" title="Affiche ici le groupe de monstres que tu survoles sur la carte" data-i18n-title="songe.hint"><svg class="songe-icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><path d="M9.40 10.00 L9.32 9.89 L9.27 9.76 L9.24 9.60 L9.25 9.44 L9.29 9.26 L9.37 9.09 L9.49 8.93 L9.64 8.78 L9.83 8.65 L10.05 8.56 L10.30 8.50 L10.56 8.49 L10.84 8.52 L11.12 8.61 L11.39 8.75 L11.64 8.94 L11.87 9.19 L12.05 9.47 L12.20 9.80 L12.28 10.16 L12.31 10.54 L12.27 10.94 L12.17 11.33 L11.99 11.72 L11.74 12.08 L11.43 12.40 L11.06 12.68 L10.64 12.90 L10.17 13.04 L9.67 13.12 L9.16 13.11 L8.64 13.01 L8.13 12.82 L7.64 12.55 L7.20 12.19 L6.81 11.75 L6.49 11.25 L6.25 10.69 L6.11 10.08 L6.06 9.45 L6.12 8.80 L6.29 8.16 L6.56 7.54 L6.94 6.96 L7.41 6.44 L7.98 6.00 L8.62 5.64 L9.32 5.40 L10.07 5.26 L10.84 5.25 L11.61 5.37 L12.37 5.61 L13.10 5.98 L13.76 6.47 L14.35 7.07 L14.84 7.76 L15.21 8.54 L15.46 9.39 L15.58 10.27 L15.54 11.18 L15.36 12.08 L15.03 12.95 L14.56 13.77 L13.96 14.52 L13.23 15.16 L12.39 15.69 L11.47 16.08 L10.49 16.32 L9.46 16.40 L8.42 16.32 L7.40 16.06 L6.42 15.64 L5.51 15.06 L4.69 14.33 L4.00 13.47 L3.44 12.49 L3.04 11.43 L2.82 10.30 L2.78 9.14 L2.93 7.97 L3.27 6.83 L3.79 5.75 L4.49 4.75 L5.35 3.87 L6.35 3.13 L7.47 2.56 L8.67 2.16 L9.94 1.97 L11.24 1.98 L12.53 2.20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="songe.button">Songes</span></button>
         </div>
         <div id="results" class="results" role="listbox" aria-label="Résultats" data-i18n-aria="main.results"></div>
         </div>
@@ -42,15 +42,15 @@
         <div id="main-body" class="pagebody">
         <!-- messages above the list, where a scrolled player still sees them -->
         <div id="status" class="status" role="status">Chargement des données…</div>
-        <div id="zone" class="status" role="status"></div>
+        <div id="zone" class="status" role="status" data-host="reads"></div>
         <!-- Windows with no French or English OCR reader: installs one, Windows asking the player first (lib.rs install_ocr) -->
-        <div id="ocr-fix" class="status ocr-fix" hidden><button type="button" id="ocr-install" class="pill ocr-install" data-i18n="ocr.install">Installer la reconnaissance de texte</button> <span id="ocr-msg" class="ocr-msg" role="status"></span></div>
+        <div id="ocr-fix" class="status ocr-fix" data-host="reads" hidden><button type="button" id="ocr-install" class="pill ocr-install" data-i18n="ocr.install">Installer la reconnaissance de texte</button> <span id="ocr-msg" class="ocr-msg" role="status"></span></div>
         <!-- « Lecture de l'écran » off: one reading of the corner on demand (screen.rs, Reading's second field) -->
-        <div id="scan" class="status scan" hidden><button type="button" id="scan-go" class="pill" data-i18n="scan.button" data-i18n-title="Met Dofus au premier plan et lit son coin en haut à gauche, une seule fois" title="Dofus passe au premier plan, puis Dofight lit le coin en haut à gauche, à ce moment-là seulement.">Scanner ma sous-zone</button> <span id="scan-msg" role="status"></span></div>
+        <div id="scan" class="status scan" data-host="reads" hidden><button type="button" id="scan-go" class="pill" data-i18n="scan.button" data-i18n-title="Met Dofus au premier plan et lit son coin en haut à gauche, une seule fois" title="Dofus passe au premier plan, puis Dofight lit le coin en haut à gauche, à ce moment-là seulement.">Scanner ma sous-zone</button> <span id="scan-msg" role="status"></span></div>
         <!-- « Songe » clicked with « Lecture de l'écran » cut by hand: Songe stays off and this says why -->
-        <div id="songe-off" class="status warn songe-off" role="status" hidden><span data-i18n="songe.needsReading">Le mode Songes lit l'écran : active « Lecture de l'écran » dans les paramètres.</span> <button type="button" id="songe-off-go" class="pill" data-i18n="songe.openSettings">Ouvrir les paramètres</button></div>
-        <button id="backzone" class="backzone" hidden title="Tant qu'une recherche est affichée, la liste ne suit plus ta sous-zone" data-i18n-title="main.backZoneTitle"><span class="bz-icon" data-icon="undo" aria-hidden="true"></span><span class="bz-label" data-i18n="main.backZone">Revenir à ta sous-zone :</span><span id="backzone-name" class="bz-name"></span></button>
-        <button id="songe-reset" class="songe-reset" hidden title="Effacer les groupes survolés" data-i18n-title="songe.resetTitle"><span class="bz-icon" data-icon="undo" aria-hidden="true"></span><span data-i18n="songe.reset">Réinitialiser</span></button>
+        <div id="songe-off" class="status warn songe-off" role="status" data-host="reads" hidden><span data-i18n="songe.needsReading">Le mode Songes lit l'écran : active « Lecture de l'écran » dans les paramètres.</span> <button type="button" id="songe-off-go" class="pill" data-i18n="songe.openSettings">Ouvrir les paramètres</button></div>
+        <button id="backzone" class="backzone" data-host="reads" hidden title="Tant qu'une recherche est affichée, la liste ne suit plus ta sous-zone" data-i18n-title="main.backZoneTitle"><span class="bz-icon" data-icon="undo" aria-hidden="true"></span><span class="bz-label" data-i18n="main.backZone">Revenir à ta sous-zone :</span><span id="backzone-name" class="bz-name"></span></button>
+        <button id="songe-reset" class="songe-reset" data-host="reads" hidden title="Effacer les groupes survolés" data-i18n-title="songe.resetTitle"><span class="bz-icon" data-icon="undo" aria-hidden="true"></span><span data-i18n="songe.reset">Réinitialiser</span></button>
         <div id="room"></div>
         </div>
       </main>
@@ -58,7 +58,7 @@
       <section id="view-settings" class="view paged" hidden>
         <div class="back"><button id="back" class="tb" aria-label="Retour" data-i18n-aria="app.back" data-icon="back"></button><b data-i18n="app.settings">Paramètres</b></div>
         <div class="pagebody">
-        <div class="card" data-card="reading"><div class="switch cardtitle cardhead"><span class="optname"><h2 id="h-reading" data-i18n="settings.combat">Lecture de l'écran</h2><button type="button" class="info" aria-label="En savoir plus" data-i18n-aria="opt.info" aria-describedby="tip-screen" data-icon="info"></button><span class="bubble" role="tooltip" id="tip-screen" data-i18n="settings.combat.info"></span></span><!-- the card's own switch: on while one reading option is on; off, Dofight does not look at the game at all (reading.ts) --><input id="opt-reading" type="checkbox" role="switch" checked aria-labelledby="h-reading" aria-describedby="tip-screen"><button type="button" class="fold" aria-expanded="false" aria-controls="card-reading" aria-labelledby="h-reading" data-icon="chevron"></button></div>
+        <div class="card" data-card="reading" data-host="reads"><div class="switch cardtitle cardhead"><span class="optname"><h2 id="h-reading" data-i18n="settings.combat">Lecture de l'écran</h2><button type="button" class="info" aria-label="En savoir plus" data-i18n-aria="opt.info" aria-describedby="tip-screen" data-icon="info"></button><span class="bubble" role="tooltip" id="tip-screen" data-i18n="settings.combat.info"></span></span><!-- the card's own switch: on while one reading option is on; off, Dofight does not look at the game at all (reading.ts) --><input id="opt-reading" type="checkbox" role="switch" checked aria-labelledby="h-reading" aria-describedby="tip-screen"><button type="button" class="fold" aria-expanded="false" aria-controls="card-reading" aria-labelledby="h-reading" data-icon="chevron"></button></div>
           <div class="cardbody" id="card-reading" hidden>
           <div id="opts-combat" class="opts"></div>
           <label class="slider" for="reference" data-i18n="settings.reference">Fenêtre Dofus à lire</label>
@@ -76,15 +76,15 @@
         <div class="card" data-card="window">
           <div class="cardhead"><h2 id="h-window" data-i18n="settings.window">Fenêtre</h2><button type="button" class="fold" aria-expanded="false" aria-controls="card-window" aria-labelledby="h-window" data-icon="chevron"></button></div>
           <div class="cardbody" id="card-window" hidden>
-          <div class="switch"><span class="optname"><label for="opt-locked" data-i18n="opt.locked">Verrouiller la position et la taille</label></span><input id="opt-locked" type="checkbox" role="switch" data-key="locked"></div>
-          <div class="theme-row"><span><span data-i18n="settings.shortcut">Raccourci pour afficher ou masquer</span><small class="scope" data-i18n="settings.scopeGlobal">Fonctionne aussi depuis le jeu</small></span><button id="shortcut" class="theme-current shortcut" title="Clique, puis appuie sur la combinaison voulue" data-i18n-title="settings.shortcutTitle"></button></div>
-          <p id="shortcut-hint" class="hint" aria-live="polite"></p>
+          <div class="switch" data-host="windows"><span class="optname"><label for="opt-locked" data-i18n="opt.locked">Verrouiller la position et la taille</label></span><input id="opt-locked" type="checkbox" role="switch" data-key="locked"></div>
+          <div class="theme-row" data-host="shortcuts"><span><span data-i18n="settings.shortcut">Raccourci pour afficher ou masquer</span><small class="scope" data-i18n="settings.scopeGlobal">Fonctionne aussi depuis le jeu</small></span><button id="shortcut" class="theme-current shortcut" title="Clique, puis appuie sur la combinaison voulue" data-i18n-title="settings.shortcutTitle"></button></div>
+          <p id="shortcut-hint" class="hint" aria-live="polite" data-host="shortcuts"></p>
           <div class="theme-row"><span><span data-i18n="settings.searchShortcut">Raccourci pour effectuer une recherche</span><small class="scope" data-i18n="settings.scopeLocal">Une fois dans Dofight</small></span><button id="search-shortcut" class="theme-current shortcut" title="Clique, puis appuie sur la combinaison voulue" data-i18n-title="settings.shortcutTitle"></button></div>
           <p id="search-shortcut-hint" class="hint" aria-live="polite"></p>
           <div class="theme-row"><span><span data-i18n="settings.filterShortcut">Raccourci pour filtrer les résultats</span><small class="scope" data-i18n="settings.scopeLocal">Une fois dans Dofight</small></span><button id="filter-shortcut" class="theme-current shortcut" title="Clique, puis appuie sur la combinaison voulue" data-i18n-title="settings.shortcutTitle"></button></div>
           <p id="filter-shortcut-hint" class="hint" aria-live="polite"></p>
-          <label class="slider" for="opacity"><span data-i18n="settings.opacity">Opacité du fond :</span> <span id="opacity-value"></span></label>
-          <input id="opacity" type="range" min="0" max="1" step="0.05" />
+          <label class="slider" for="opacity" data-host="windows"><span data-i18n="settings.opacity">Opacité du fond :</span> <span id="opacity-value"></span></label>
+          <input id="opacity" data-host="windows" type="range" min="0" max="1" step="0.05" />
           </div>
         </div>
         <div class="card" data-card="look">
@@ -105,7 +105,7 @@
           <p id="backup-status" class="status" role="status"></p>
           </div>
         </div>
-        <div class="card" data-card="diagnostic">
+        <div class="card" data-card="diagnostic" data-host="reports">
           <div class="cardhead"><h2 id="h-diagnostic" data-i18n="settings.diagnostic">Diagnostic</h2><button type="button" class="fold" aria-expanded="false" aria-controls="card-diagnostic" aria-labelledby="h-diagnostic" data-icon="chevron"></button></div>
           <div class="cardbody" id="card-diagnostic" hidden>
           <div class="row"><button id="log-copy" class="pill" data-i18n="settings.logCopy">Copier le journal</button><button id="log-open" class="pill" data-i18n="settings.logOpen">Ouvrir le dossier du journal</button></div>
@@ -113,16 +113,18 @@
           </div>
         </div>
         <div class="card">
-          <button id="guide-open" class="pill act"><span class="act-ic" data-icon="info" aria-hidden="true"></span><span data-i18n="guide.title">Bien démarrer</span></button>
-          <button id="report-app" class="pill act"><span class="act-ic" data-icon="edit" aria-hidden="true"></span><span data-i18n="settings.report">Envoyer une suggestion</span></button>
+          <button id="guide-open" class="pill act" data-host="reads"><span class="act-ic" data-icon="info" aria-hidden="true"></span><span data-i18n="guide.title">Bien démarrer</span></button>
+          <button id="report-app" class="pill act" data-host="reports"><span class="act-ic" data-icon="edit" aria-hidden="true"></span><span data-i18n="settings.report">Envoyer une suggestion</span></button>
           <button id="discord" class="pill act discord" title="Les nouveautés, et où discuter de tes suggestions" data-i18n-title="settings.discordTitle"><svg class="act-ic brand-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span data-i18n="settings.discord">Rejoindre le Discord</span></button>
           <button id="support" class="pill act support" title="Ko-fi : un don, sans compte, par carte ou PayPal" data-i18n-title="settings.supportTitle"><span class="act-ic" data-icon="heart" aria-hidden="true"></span><span data-i18n="settings.support">Soutenir le projet</span></button>
           <p class="hint" id="version"></p>
+          <!-- the web version: what it does not have, and where the page shows it -->
+          <p class="hint" id="web-note" data-host-lacks="reads" hidden><span data-i18n="web.settingsNote">Version web : la lecture de l'écran, l'ouverture au début du combat, le mode Songes et le raccourci clavier global n'existent que dans l'application installée.</span> <button type="button" class="linkish" id="web-features" data-i18n="web.settingsNoteLink">Voir ce qu'elle ajoute</button></p>
         </div>
   </div>
       </section>
 
-      <section id="view-report" class="view paged" hidden>
+      <section id="view-report" class="view paged" data-host="reports" hidden>
         <div class="back"><button id="report-back" class="tb" aria-label="Retour" data-i18n-aria="app.back" data-icon="back"></button><b id="report-title" data-i18n="report.title">Suggestion</b></div>
         <div class="pagebody">
         <div class="card">
@@ -146,7 +148,7 @@
   </div>
       </section>
       <!-- the getting-started guide: by itself on the very first use only, then from the menu (owner, 2026-11-18) -->
-      <section id="view-guide" class="view paged guide-view" aria-labelledby="guide-title" hidden>
+      <section id="view-guide" class="view paged guide-view" data-host="reads" aria-labelledby="guide-title" hidden>
         <div class="back"><button id="guide-back" class="tb" aria-label="Retour" data-i18n-aria="app.back" data-icon="back"></button><b id="guide-title" data-i18n="guide.title">Bien démarrer</b></div>
         <div class="pagebody">
         <!-- the first step only: the language, what the guide is, how it shows things -->
@@ -178,7 +180,7 @@
         </div>
       </section>
       <!-- an update covers the whole panel until Dofight restarts (or until « Continuer » after a failure) -->
-      <div id="update" class="update" role="alertdialog" aria-modal="true" aria-labelledby="update-title" aria-describedby="update-text" hidden>
+      <div id="update" class="update" data-host="updates" role="alertdialog" aria-modal="true" aria-labelledby="update-title" aria-describedby="update-text" hidden>
         <div class="update-box">
           <img id="update-logo" class="update-logo" alt="" />
           <h2 id="update-title" data-i18n="update.title">Mise à jour de Dofight</h2>

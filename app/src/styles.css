@@ -60,6 +60,8 @@ button:not(:disabled),a[href],[role=button],[role=radio],[role=option],select,in
 .view.paged>.pagebody::-webkit-scrollbar-thumb:hover,.results::-webkit-scrollbar-thumb:hover{background:var(--muted)}
 .view::-webkit-scrollbar-button{display:none}
 .view[hidden]{display:none}
+/* what this build cannot do (host.ts applyHost): hidden whatever the code later does with its `hidden` */
+[data-host-off]{display:none!important}
 #q{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);color:var(--fg);padding:8px 11px;border-radius:8px;font:inherit;user-select:text}
 #q:focus-visible{outline-offset:0}
 #q::placeholder,.text::placeholder{color:var(--muted)}

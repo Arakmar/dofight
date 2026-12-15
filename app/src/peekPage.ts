@@ -8,6 +8,8 @@ import { barHead, foldedHeight, measureBarWidth, overlayScrollbar, sheetBar, she
 import { showToast } from "./render/toast";
 import { sheetCopied, sheetCopy } from "./render/accessSheet";
 import { KEY, loadSettings } from "./settings";
+import { host } from "./host";
+import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
 import { resizedByPlayer } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
@@ -31,7 +33,8 @@ const syncTheme = () => {
   applyTheme(document.documentElement, settings.theme);
   applyTextSize(document.documentElement, settings.textSize);
   applyViewHeight(document.documentElement, innerHeight);
-  setLang(settings.lang); // the « copied » line of a sheet, in the interface language
+  // a page of the site: the panel's language, which the saved settings may not hold yet (site.ts)
+  setLang(host.bundled ? settings.lang : pageLang(localStorage, location.search, navigator)); // the « copied » line of a sheet, in the interface language
 };
 syncTheme();
 window.addEventListener("storage", (e) => e.key === KEY && syncTheme());
