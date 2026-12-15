@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://github.com/dofight/dofight/releases/latest"><b>⬇ Télécharger pour Windows ou Mac</b></a>
   · <a href="https://dofight.github.io">Site</a>
+  · <a href="https://dofight.github.io/app/">Version web</a>
   · <a href="https://discord.gg/G8G4cyvpx6">Discord</a>
   · <a href="#english">English</a>
 </p>
@@ -84,6 +85,9 @@ glisse Dofight d'Applications à la Corbeille.
 - **Réglages** : thèmes assortis à ceux de Dofus, taille du texte, opacité, interface en français ou en anglais ;
   un cadenas fige la position et la taille du panneau.
 
+**Version web** : pour chercher un monstre, une sous-zone ou un donjon sans rien installer,
+[dofight.github.io/app](https://dofight.github.io/app/). Elle ne lit pas l'écran : tu cherches toi-même.
+
 ## Questions fréquentes
 
 **C'est autorisé ?** Dofight n'est ni un bot ni un mod : il ne clique pas, n'envoie rien au jeu et ne modifie rien.
@@ -97,7 +101,10 @@ envoyé : ni le tchat, ni les noms de joueurs, de guilde ou d'alliance, ni ton i
 jamais ton ordinateur. Tu peux couper cette lecture dans Paramètres → « Lecture de l'écran » : Dofight ne capture alors la
 fenêtre Dofus que lorsque tu cliques sur « Scanner ma sous-zone ». Ce qu'il affiche est public (données du jeu,
 guides). C'est un outil fait par des fans, sans lien avec Ankama, qui ne l'a ni validé ni approuvé : tu l'utilises
-sous ta propre responsabilité.
+sous ta propre responsabilité. Les règles d'Ankama ([CGU](https://www.dofus.com/fr/cgu), art. 5.2.5, et
+[règlement de DOFUS](https://www.dofus.com/fr/mmorpg/communaute/reglement)) interdisent les programmes tiers non
+autorisés, sous peine de bannissement définitif, et ne nomment pas la lecture d'écran : les textes, cités, et notre
+avis sont sur [cette page](https://dofight.github.io/app/#ankama). La version web, elle, ne lit rien.
 
 **Qu'est-ce que Dofight envoie sur Internet ?** Rien pendant que tu joues : pas de compte, pas de statistiques.
 Il contacte GitHub pour ses mises à jour. Si tu envoies une suggestion, il transmet ton message et, si tu laisses
@@ -122,7 +129,7 @@ Ankama Games.
 
 ## English
 
-Website: [dofight.github.io](https://dofight.github.io/?lang=en) · [Discord](https://discord.gg/G8G4cyvpx6)
+Website: [dofight.github.io](https://dofight.github.io/?lang=en) · [Web version](https://dofight.github.io/app/?lang=en) · [Discord](https://discord.gg/G8G4cyvpx6)
 
 The fight assistant for Dofus 3: a panel next to the game that shows you the details of the monsters around you,
 with their resistances and spells. Free and open source. Dofight reads **the top-left corner of the Dofus window**:
@@ -180,6 +187,10 @@ Applications to the Trash.
 - **Settings**: themes matching Dofus's, text size, opacity, French or English interface; a padlock fixes the
   panel's position and size.
 
+**Web version**: to look up a monster, a subarea or a dungeon with nothing to install,
+[dofight.github.io/app](https://dofight.github.io/app/?lang=en). It does not read the screen: you search by
+yourself.
+
 Summaries are available in English; the linked guides are in French.
 
 ### FAQ
@@ -193,7 +204,11 @@ appear where the group is, and the game can show them all at once. It keeps only
 screen is kept or sent: not the chat, not player, guild or alliance names, not your inventory. The captures never
 leave your computer. You can turn this off in Settings → “Screen reading”: Dofight then captures the Dofus window only
 when you click “Scan my subarea”. What it shows is public (game data, guides). It is a fan-made tool, not
-affiliated with, reviewed or approved by Ankama: you use it at your own risk.
+affiliated with, reviewed or approved by Ankama: you use it at your own risk. Ankama's rules (the
+[terms of use](https://www.dofus.com/fr/cgu), art. 5.2.5, and the
+[DOFUS rules](https://www.dofus.com/fr/mmorpg/communaute/reglement), in French) forbid unauthorised third-party
+programs, with a permanent ban as the sanction, and do not name screen reading: the texts, quoted, and our view
+are on [this page](https://dofight.github.io/app/?lang=en#ankama). The web version reads nothing.
 
 **What does Dofight send over the Internet?** Nothing while you play: no account, no statistics. It contacts
 GitHub for its updates. If you use “Suggestion”, it sends your message and, if you leave both switches on,
