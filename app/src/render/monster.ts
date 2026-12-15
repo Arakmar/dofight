@@ -4,7 +4,7 @@ import { cardStats, defaultGrade, distinctGrades, SONGE_MAX, SONGE_MIN, type Car
 import type { Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
 import { renderMechanicChips } from "./mechanic";
 import { SHOW_DEDUCTIONS } from "../report";
-import { achievementsButton, withPositions } from "../travel";
+import { achievementsButton } from "../travel";
 import { CATEGORY_ICON, categoryName, esc, escText, img, prose, type IconUrl } from "./html";
 import { icon as navIcon } from "./icons";
 import { rangeCaption, rangeMarks, spellOrder } from "../reach";
@@ -81,11 +81,6 @@ export function renderMonster(
     parts.push(tags);
   } else if (summary && summary.tags.length === 0) {
     parts.push(`<div class="empty">${t("monster.harmless")}</div>`);
-  }
-  // what each stack of the room's mechanic gives this one, in the « Mécanique » violet (owner, 2026-12-14)
-  if (summary?.mechanicLine) {
-    const { name, text } = summary.mechanicLine;
-    parts.push(`<div class="mechline"><span class="mechline-k">${navIcon("info")}${esc(name)}</span>${withPositions(escText(frenchSpaces(text)))}</div>`);
   }
   if (summary?.detail) {
     // the « ? » on an unconfirmed deduction is off for now (report.ts SHOW_DEDUCTIONS); the text itself stays

@@ -37,6 +37,7 @@
    ],
    "detail": "Dès Nimpatience III, il peut lancer Nindécence, qui tue un personnage à 1 PO : rester hors de son corps à corps. Poussé, il gagne 20 % de résistances pendant 2 tours.",
    "mechanics": [
+    "nimpatience-7219",
     "gen-141-7219"
    ],
    "deductions": [
@@ -48,11 +49,7 @@
      "text": "au CaC dès Nimpatience III",
      "status": "validé"
     }
-   ],
-   "mechanicLine": {
-    "name": "Nimpatience",
-    "text": "chaque cumul (I à V) : +20 % dommages finaux, pour tout le combat."
-   }
+   ]
   },
   "7214": {
    "tags": [
@@ -73,10 +70,9 @@
     }
    ],
    "detail": "Dès Nimpatience III, il peut lancer Nindemnité, qui attire de 3 cases tes personnages en croix de 3 cases autour de lui, puis les frappe. Nindestructible le téléporte et lui donne un bouclier et l'état Indéplaçable pour 2 tours.",
-   "mechanicLine": {
-    "name": "Nimpatience",
-    "text": "chaque cumul : +30 Tacle, +3 % dommages finaux ; dès III, +5 % Vitalité en plus ; dès IV, +1 PM en plus. Tout le combat."
-   }
+   "mechanics": [
+    "nimpatience-7214"
+   ]
   },
   "7215": {
    "tags": [
@@ -86,10 +82,9 @@
     }
    ],
    "detail": "Dès Nimpatience III, il peut lancer Ninstantané, qui frappe à 2 cases autour de lui et le soigne de 3 % de ses PV max par cible touchée (5 % en Nimpatience V). Ninsipide frappe sa ligne, à toute distance : +10 % Critique par cible.",
-   "mechanicLine": {
-    "name": "Nimpatience",
-    "text": "chaque cumul : +5 % dommages finaux ; dès III, +5 % Critique en plus ; dès IV, +1 PM et +20 Dommages Critiques en plus. Tout le combat."
-   }
+   "mechanics": [
+    "nimpatience-7215"
+   ]
   },
   "7216": {
    "tags": [
@@ -107,10 +102,9 @@
     }
    ],
    "detail": "Dès Nimpatience III, il peut lancer Ninstabilité, qui frappe tous tes personnages en ligne de vue sur toute la carte, et le rend Intaclable avec des PM en plus pour 1 tour. Nimpitoyable gagne des dégâts de base à chaque lancer.",
-   "mechanicLine": {
-    "name": "Nimpatience",
-    "text": "chaque cumul : +5 % dommages distance, +10 Fuite ; dès IV, +2 Portée en plus. Tout le combat."
-   }
+   "mechanics": [
+    "nimpatience-7216"
+   ]
   },
   "7217": {
    "tags": [
@@ -128,10 +122,9 @@
     }
    ],
    "detail": "Nincarcération pose un glyphe-aura en étoile de 3 cases : tes personnages dedans ont -3 PM non esquivables et Pesanteur, et subissent des dommages Terre s'ils y commencent leur tour. Dès Nimpatience III, Ninsolence retire des résistances.",
-   "mechanicLine": {
-    "name": "Nimpatience",
-    "text": "chaque cumul : +10 Retrait PA, +3 % dommages finaux ; dès IV, +1 PM en plus. Tout le combat."
-   }
+   "mechanics": [
+    "nimpatience-7217"
+   ]
   },
   "7218": {
    "tags": [
@@ -145,10 +138,9 @@
     }
    ],
    "detail": "Ninspiration le lie à un autre monstre pendant 2 tours : ils partagent les dommages subis. Dès Nimpatience III, il peut lancer Ninsoumis, qui donne un bouclier à lui et aux autres monstres en carré de 2 cases autour de lui.",
-   "mechanicLine": {
-    "name": "Nimpatience",
-    "text": "chaque cumul : +3 % dommages finaux, +20 Tacle ; dès III, +3 % Vitalité en plus ; dès IV, +1 PM en plus. Tout le combat."
-   }
+   "mechanics": [
+    "nimpatience-7218"
+   ]
   }
  }
 }

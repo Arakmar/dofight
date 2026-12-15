@@ -5,13 +5,7 @@
  "guideUpdated": "22/04/2025",
  "dungeon": "Bastion des Marteaux-Aigris",
  "status": "draft",
- "strategy": "Chaque ligne de dégâts qu'un Nimbos inflige à un personnage donne à ce Nimbos une Nimpatience (dommages, puis nouveaux sorts au niveau III) : les garder à distance, le retrait PM aide.",
- "roomTags": [
-  {
-   "id": "state",
-   "param": "Nimpatience : boost s'ils tapent"
-  }
- ],
+ "strategy": "Chaque ligne de dégâts qu'un Nimbos inflige à un personnage lui donne un cumul de Nimpatience (dommages, puis nouveaux sorts dès Nimpatience III) : les garder à distance, le retrait PM aide.",
  "monsters": {
   "7894": {
    "tags": [
@@ -43,6 +37,9 @@
      "id": "glyphs",
      "param": "Pesanteur, -PM et dégâts"
     }
+   ],
+   "mechanics": [
+    "nimpatience-7217"
    ]
   },
   "7216": {
@@ -57,6 +54,9 @@
      "param": "pousse",
      "source": "spells"
     }
+   ],
+   "mechanics": [
+    "nimpatience-7216"
    ]
   },
   "7215": {
@@ -66,7 +66,10 @@
      "param": "soi et ses alliés autour"
     }
    ],
-   "detail": "Ninsipide touche toute une ligne, même de loin : le bloquer ou le repousser hors de tes lignes."
+   "detail": "Ninsipide touche toute une ligne, même de loin : le bloquer ou le repousser hors de tes lignes.",
+   "mechanics": [
+    "nimpatience-7215"
+   ]
   },
   "7214": {
    "tags": [
@@ -86,7 +89,13 @@
      "id": "state",
      "param": "Indéplaçable et bouclier"
     }
+   ],
+   "mechanics": [
+    "nimpatience-7214"
    ]
   }
- }
+ },
+ "mechanics": [
+  "nimpatience-ereboria"
+ ]
 }

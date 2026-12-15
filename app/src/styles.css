@@ -191,9 +191,6 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .tag{font-size:12.5px;padding:2px 8px;border-radius:10px;font-weight:600}
 .tag.danger{background:var(--danger-bg);color:var(--danger-fg)}
 .tag.mechanic{background:var(--mech-bg);color:var(--mech-fg)}
-.mechline{font-size:12.5px;line-height:1.35;padding:4px 8px;border-radius:8px;background:var(--mech-bg);color:var(--fg)} /* what each stack of the room's mechanic gives this monster (owner, 2026-12-14) */
-.mechline-k{display:inline-flex;align-items:center;gap:3px;margin-right:5px;vertical-align:-1px;font-weight:700;color:var(--mech-fg)}
-.mechline-k .ic{width:13px;height:13px;color:var(--mech-fg)}
 .detail{font-size:13px;color:var(--muted)}
 .unsure{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;padding:0;border:1px solid currentColor;border-radius:50%;background:none;color:var(--warn-fg);font-weight:700;font-size:10px;line-height:1;cursor:pointer;vertical-align:1px}
 .unsure:hover,.unsure:focus-visible{background:var(--warn-fg);color:var(--card)}
@@ -281,7 +278,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 #preview .room{gap:6px}
 .mh{cursor:pointer}
 /* text a player can select and copy (selection.ts SELECTABLE, same list) */
-#app :is(.mname, .dj, .strat, .detail, .mechline, .tag, .empty){user-select:text;cursor:text}
+#app :is(.mname, .dj, .strat, .detail, .tag, .empty){user-select:text;cursor:text}
 /* never copied with the text: the icons, and the words only screen readers read (a badge's « Mécanique, »; owner,
    2026-12-08) */
 #app :is(img, .dot, .sr-only), #peek :is(img, .dot, .sr-only), .sr-only{-webkit-user-select:none;user-select:none}

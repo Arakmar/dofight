@@ -175,20 +175,6 @@ def test_written_entries_are_snapshot_monsters_with_valid_badges():
     assert any("guide must be a dofuspourlesnoobs.com link" in e for e in errors)
 
 
-def test_mechanic_line_needs_a_name_and_a_text():
-    line = {"name": "Nimpatience", "text": "chaque cumul : +20 % dommages finaux."}
-    assert validate(summary(monsters={"147": {"tags": [], "mechanicLine": line}, "101": {"tags": []}}), VOCAB, SNAPSHOT) == []
-    bad = summary(monsters={"147": {"tags": [], "mechanicLine": {"name": "Nimpatience"}}, "101": {"tags": []}})
-    assert validate(bad, VOCAB, SNAPSHOT) == ["dungeon 1 (Cour du Bouftou Royal): monster 147: mechanicLine needs a name and a text"]
-
-
-def test_untranslated_lists_the_mechanic_line():
-    s = summary(monsters={"147": {"tags": [], "mechanicLine": {"name": "Nimpatience", "text": "chaque cumul : +1 PM."}},
-                          "101": {"tags": []}})
-    english = {"Tuer les Bouftous puis le Bouftou Royal.": "x", "Nimpatience": "Stubbygerness"}
-    assert untranslated(s, english) == ["chaque cumul : +1 PM."]
-
-
 def test_untranslated_lists_written_texts_without_english():
     s = summary(monsters={"147": {"tags": [{"id": "big_damage", "param": "CaC"}, {"id": "moves", "param": "pousse", "source": "spells"}],
                                   "detail": "Le garder loin."}, "101": {"tags": []}})

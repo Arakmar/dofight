@@ -2378,8 +2378,7 @@
    "Au début de son tour suivant, il échange de place avec chaque personnage dans l'état Clochecuivre, un par un ; chacun perd tous ses PM pour 1 tour.",
    "Un personnage Indéplaçable, Enraciné, porté ou qui porte n'est pas échangé et garde ses PM.",
    "Dès Nimpatience III, il peut lancer Nindécence, qui tue un personnage à 1 PO ; en Nimpatience V, il peut la lancer à chaque tour.",
-   "Ninvasion le fait avancer de 4 cases vers sa cible ; Ninfernal le téléporte, à partir de son 2e tour.",
-   "Chaque cumul de Nimpatience lui donne +20 % dommages finaux, pour tout le combat."
+   "Ninvasion le fait avancer de 4 cases vers sa cible ; Ninfernal le téléporte, à partir de son 2e tour."
   ],
   "status": "draft"
  },
@@ -4542,26 +4541,122 @@
   "status": "draft"
  },
  "nimpatience-nimbos": {
-  "title": "Nimpatience · monte s'il ne tape pas",
-  "gist": "Un monstre qui finit son tour sans toucher un personnage monte d'un cumul : Nimbos 1, 2, puis 3. Le frapper ne compte pas : c'est lui qui doit toucher.",
+  "title": "Nimpatience · un cumul s'il ne tape pas",
+  "gist": "Un monstre qui finit son tour sans toucher un personnage gagne un cumul : Nimbos 1, 2, puis 3. Le frapper ne compte pas : c'est lui qui doit toucher.",
   "points": [
-   "Monter : à la fin de son tour, s'il n'a touché aucun personnage (une invocation ne compte pas), il passe à Nimbos 1, puis 2, puis 3.",
+   "Gagner un cumul : à la fin de son tour, s'il n'a touché aucun personnage (une invocation ne compte pas) ; Nimbos 1, puis 2, puis 3.",
    "Bonus : chaque cumul avant Nimbos 3 lui donne un bonus pour tout le combat, qui s'ajoute au précédent.",
    "Nimbos 3 : ses sorts changent (dommages doublés, PA, PM ou Vitalité retirés, téléportation), et un sort de plus pour Tanklume et Vatenbière.",
    "Retour à zéro : à Nimbos 3, dès que son sort renforcé touche un personnage, ou dès le lancer de Ninfluence et de Nimplantation.",
-   "Ce que chaque cumul donne à chaque monstre : sur sa fiche de monstre, ligne « Nimpatience »."
+   "Ce que chaque cumul donne à chaque monstre : sa puce « Nimpatience de … »."
   ],
   "status": "draft"
  },
  "nimpatience-ereboria": {
-  "title": "Nimpatience · monte à chaque coup",
-  "gist": "Chaque monstre monte de Nimpatience I à V en infligeant des dommages à tes personnages, et chaque cumul le renforce pour tout le combat.",
+  "title": "Nimpatience · un cumul à chaque coup",
+  "gist": "Chaque monstre gagne un cumul de Nimpatience (I à V) quand il inflige des dommages à tes personnages, et chaque cumul le renforce pour tout le combat.",
   "points": [
-   "Monter : pendant son tour, chaque fois qu'il inflige des dommages à un de tes personnages, il gagne un cumul (I, II… V).",
-   "Bonus : chaque cumul ajoute ses bonus pour tout le combat ; ils s'additionnent et ne redescendent jamais.",
+   "Gagner un cumul : pendant son tour, chaque fois qu'il inflige des dommages à un de tes personnages (I, II… V).",
+   "Bonus : chaque cumul ajoute ses bonus ; ils s'additionnent, et les cumuls sont infinis.",
    "Nimpatience III et IV : chaque monstre peut lancer un sort de plus ; les dommages de ce sort ne lui font pas gagner de cumul.",
    "Nimpatience V : ce sort passe dans sa version V, relançable à chaque tour, le plus souvent en vol de vie.",
-   "Ce que chaque cumul donne à chaque monstre : sur sa fiche de monstre, ligne « Nimpatience »."
+   "Ce que chaque cumul donne à chaque monstre : sa puce « Nimpatience de … »."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-5314": {
+  "title": "Nimpatience de Tanklume",
+  "gist": "Chaque cumul avant Nimbos 3 : il subit 25 % de dommages en moins, pour tout le combat.",
+  "points": [
+   "Retour à zéro : à Nimbos 3, lancer Ninfluence lui retire ses cumuls et ses bonus."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-5315": {
+  "title": "Nimpatience de Boufbos",
+  "gist": "Chaque cumul avant Nimbos 3 : +50 % dommages finaux, pour tout le combat.",
+  "points": [
+   "Retour à zéro : à Nimbos 3, si Lance-pierre touche un personnage, il perd ses cumuls et ses bonus."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-5316": {
+  "title": "Nimpatience de Barbélier",
+  "gist": "Chaque cumul avant Nimbos 3 : +1 PM, pour tout le combat.",
+  "points": [
+   "Retour à zéro : à Nimbos 3, si Coup de cornes touche un personnage, il perd ses cumuls et ses bonus."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-5317": {
+  "title": "Nimpatience de Kasrok",
+  "gist": "Chaque cumul avant Nimbos 3 : +1 PM, pour tout le combat.",
+  "points": [
+   "Retour à zéro : à Nimbos 3, si Marteau pillon touche un personnage, il perd ses cumuls et ses bonus."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-5318": {
+  "title": "Nimpatience de Vatenbière",
+  "gist": "Chaque cumul avant Nimbos 3 : +3 Portée, pour tout le combat.",
+  "points": [
+   "Retour à zéro : à Nimbos 3, lancer Nimplantation lui retire ses cumuls et ses bonus."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-7214": {
+  "title": "Nimpatience de Blindur",
+  "gist": "Chaque cumul de Nimpatience lui donne +30 Tacle et +3 % dommages finaux, pour tout le combat.",
+  "points": [
+   "Dès Nimpatience III : +5 % Vitalité en plus à chaque cumul.",
+   "Dès Nimpatience IV : +1 PM en plus à chaque cumul.",
+   "Ses cumuls (I à V) sont infinis : rien ne les lui retire."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-7215": {
+  "title": "Nimpatience de Marthos",
+  "gist": "Chaque cumul de Nimpatience lui donne +5 % dommages finaux, pour tout le combat.",
+  "points": [
+   "Dès Nimpatience III : +5 % Critique en plus à chaque cumul.",
+   "Dès Nimpatience IV : +1 PM et +20 Dommages Critiques en plus à chaque cumul.",
+   "Ses cumuls (I à V) sont infinis : rien ne les lui retire."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-7216": {
+  "title": "Nimpatience de Serpyn",
+  "gist": "Chaque cumul de Nimpatience lui donne +5 % dommages distance et +10 Fuite, pour tout le combat.",
+  "points": [
+   "Dès Nimpatience IV : +2 Portée en plus à chaque cumul.",
+   "Ses cumuls (I à V) sont infinis : rien ne les lui retire."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-7217": {
+  "title": "Nimpatience de Boufronde",
+  "gist": "Chaque cumul de Nimpatience lui donne +10 Retrait PA et +3 % dommages finaux, pour tout le combat.",
+  "points": [
+   "Dès Nimpatience IV : +1 PM en plus à chaque cumul.",
+   "Ses cumuls (I à V) sont infinis : rien ne les lui retire."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-7218": {
+  "title": "Nimpatience de Sanglirok",
+  "gist": "Chaque cumul de Nimpatience lui donne +3 % dommages finaux et +20 Tacle, pour tout le combat.",
+  "points": [
+   "Dès Nimpatience III : +3 % Vitalité en plus à chaque cumul.",
+   "Dès Nimpatience IV : +1 PM en plus à chaque cumul.",
+   "Ses cumuls (I à V) sont infinis : rien ne les lui retire."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-7219": {
+  "title": "Nimpatience de Barbéryl",
+  "gist": "Chaque cumul de Nimpatience lui donne +20 % dommages finaux, pour tout le combat.",
+  "points": [
+   "Ses cumuls (I à V) sont infinis : rien ne les lui retire."
   ],
   "status": "draft"
  }
