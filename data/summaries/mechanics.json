@@ -1990,7 +1990,7 @@
    "Les personnages touchés subissent aussi 25 % de dommages en plus pendant 2 tours ; ce malus se cumule sans limite.",
    "Tes dommages à distance sont fortement réduits ; dans un Écho, tu gagnes +50 % de dommages à distance, ce qui les remet à la normale.",
    "Quand un personnage frappe un monstre, un Écho est posé aussi ; il se déclenche au début du tour de ce monstre.",
-   "Frappé au CaC depuis un Écho, un monstre répercute 30 % des dommages sur les autres monstres en croix de 1 case autour de l'attaquant, y compris Tiama.",
+   "Frappé au CaC depuis un Écho, un monstre fait subir 30 % de ces dommages aux monstres collés à l'attaquant, Tiama comprise.",
    "En mode Aventure : frapper ne pose plus d'Écho, plus de répercussion au CaC, tes dommages à distance ne sont ni réduits ni bonifiés, les zones d'Écho changent.",
    "En mode Aventure, les monstres ont le niveau du personnage de plus haut niveau."
   ],
@@ -2959,7 +2959,7 @@
    "Sans Ensorcellement, puis I, II, III : bouclier 2, 4, 6, 8 % de ses PV max ; +1, 2, 3, 4 PM et PO ; soin 10, 12, 14, 18 % ; dommages finaux +10, 13, 16, 22 %.",
    "Ensorcellement explosif (désenvoûtable) marque un monstre : 2 tours après, au début de son tour, il explose (Feu, cercle de 1 à 2 cases). Poussé, il gagne 3 PM.",
    "Le premier tour, le premier personnage qui frappe le monstre marqué échange sa place avec lui, au centre de l'explosion. Pesanteur ou Enraciné l'en empêchent.",
-   "Sur son îlot, un personnage en ligne de vue quand elle joue reçoit le Glyphe de condamnation : poison Neutre par PA utilisé et glyphe en étoile autour de lui.",
+   "Tant qu'elle est sur son îlot, un personnage en ligne de vue quand elle joue reçoit le Glyphe de condamnation : poison Neutre par PA utilisé, glyphe en étoile.",
    "Ce glyphe en étoile ne couvre pas sa case : il tue un personnage qui y commence son tour. La ligne de vue ne tue pas directement.",
    "Phase 2, quand tous les monstres sont morts : elle entre au contact du personnage le plus proche ; l'état Invulnérable lui est retiré à la fin de ce tour.",
    "Téléportation enivrante la met au contact du personnage le plus éloigné et ne frappe que lui.",
@@ -3052,7 +3052,7 @@
    "Au début du combat, une Invocation Ventrue arrive sur une de 5 cases fixes, et des glyphes sur 6 cases fixes tuent qui s'y trouve.",
    "Chaque joueur invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; un Globe meurt avec son joueur.",
    "Quand un Globe meurt, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent.",
-   "Puis, jusqu'à son tour 28, d'autres arrivent : Invocations Ventrues de 2 à 12 tours, Dévorantes de 4 à 22, Piquantes de 10 à 28, Osseuses de 20 à 28.",
+   "Puis, jusqu'à son tour 28, d'autres arrivent : Invocations Ventrues dans 2 à 12 tours, Dévorantes dans 4 à 22, Piquantes dans 10 à 28, Osseuses dans 20 à 28.",
    "Exécution des Esprits tue un personnage au contact, 2 fois par tour.",
    "Dans 30 tours, il se téléporte sur une de 5 cases fixes et donne +100 Puissance à tous les monstres ; à son tour 31, l'état Immunité lui est retiré."
   ],
@@ -3086,7 +3086,7 @@
    "Un Glutin qui meurt donne à Gronchon un état (Colérique, Acâriatre, Morose, Boudeur) avec lequel Ralliement Glutin le réinvoque.",
    "Dès son tour 2, Vive Nowel met l'état Gelé (ni sort ni arme) 1 tour à tes personnages à 2 cases ou moins de lui, et à 7 cases ou plus.",
    "Sur un personnage Gelé, Coup de Froid annule son tour, et les sorts des Glutins et Sabot Résonnant font des dommages Neutre ou Eau en plus.",
-   "Coup de Froid fait aussi des dommages Eau égaux à 20 % des PV qui lui manquent : ils grandissent à mesure qu'il perd des PV."
+   "Coup de Froid fait aussi des dommages Eau égaux à 20 % des PV qui manquent à Gronchon : ils grandissent à mesure qu'il perd des PV."
   ],
   "status": "draft"
  },
@@ -4651,11 +4651,11 @@
   "points": [
    "Obtenu auprès d'une PNJ. Lancé sur soi, il agit à 3 cases autour du lanceur ; sur une case libre, il invoque la Lanterne (1312 PV) et son glyphe de 3 cases.",
    "Un personnage en état Lueur d'Externam subit des dommages réduits, le plus souvent de moitié, des monstres du Cimetière de Grobe et de la Tombe du Shogun.",
-   "Tsucékoi, Jiankor, Tambouille, Onabuémangé et le Shogun Tofugawa : gagner l'état leur retire l'état Intaclable et 50 % d'Esquive PM pendant 1 tour.",
+   "Les archimonstres du Cimetière de Grobe et le Shogun Tofugawa : gagner l'état leur retire l'état Intaclable et 50 % d'Esquive PM pendant 1 tour.",
    "Shogun Tofugawa : gagner l'état lui retire aussi son état Invulnérable pendant 2 tours.",
    "Madura : s'il a lancé Negai, la lueur lui retire son renvoi de dommages. S'il ne l'a pas lancé, la Lanterne ne change rien et le renvoi reste.",
    "Tsume-bozu : chaque effet de la Lanterne lui retire 2 cumuls. Bozoeil ne soigne pas un monstre en état Lueur d'Externam.",
-   "Tsume-bozu et Tsumani : un personnage en état Lueur d'Externam ne leur donne pas de cumul.",
+   "Tsume-bozu et Tsumani l'Inondeur : un personnage en état Lueur d'Externam ne leur donne pas de cumul.",
    "Bakaza kopi : il meurt dès qu'il gagne l'état Lueur d'Externam.",
    "Kitsounebi : il perd 25 % de ses PV actuels en Eau.",
    "Kaonashi : il n'est pas invisible en état Lueur d'Externam. Noroi ne touche pas un personnage dans cet état, Kaonashi no numa le frappe moins.",
