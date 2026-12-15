@@ -2643,7 +2643,7 @@
   "points": [
    "Il invoque un Cadeau animé avec Lancer de Cadeau animé, une fois par tour.",
    "Chaque coup qu'il subit donne 300 Vitalité et 300 Dommages pendant 7 tours à chaque Cadeau animé, et 600 Vitalité au Sapik (désenvoûtable).",
-   "Au même coup, tes personnages à 4 cases ou moins d'un Cadeau animé perdent 50 % de résistances et 30 Fuite pendant 1 tour.",
+   "Au même coup, tes personnages à 4 cases ou moins d'un Cadeau animé perdent 50 % de résistances et 30 Fuite pendant 1 tour, cumulable.",
    "Un Cadeau animé renvoie 100 dommages par coup et gagne 20 % de résistance pendant 2 tours dans chaque élément qui le frappe.",
    "Frappé en Neutre, un Cadeau animé désenvoûte tes personnages en croix de 1 case autour de lui.",
    "Un Cadeau animé qui meurt tue tes personnages en croix de 1 case autour de lui. Les Cadeaux animés meurent avec le Minotoboule de Nowel.",
@@ -2657,9 +2657,9 @@
   "gist": "Hyrkul reste invulnérable jusqu'à ce que son Phylactère soit frappé ; les Pylônes frappent alors en ligne.",
   "points": [
    "Au début du combat, il invoque un Phylactère d'Hyrkul et 16 Pylônes sur des cases fixes : statiques, indéplaçables et invulnérables.",
-   "Un coup sur le Phylactère le tue ; l'état Invulnérable d'Hyrkul est retiré au début du tour suivant.",
+   "Un coup sur le Phylactère le tue ; l'état Invulnérable d'Hyrkul est retiré au début du tour suivant d'Hyrkul.",
    "Chaque Pylône porte un état de direction (Haut, Droite, Bas ou Gauche) qui dépend de sa case.",
-   "Une fois le Phylactère frappé, des Pylônes prennent à chaque tour un compte à rebours (états Trois, Deux, Un), puis lancent Frappe d'Externam.",
+   "Une fois le Phylactère frappé, au début du tour suivant d'Hyrkul, chaque Pylône prend un compte à rebours (états Trois, Deux, Un), puis lance Frappe d'Externam.",
    "Frappe d'Externam : 1000 dommages fixes et -10 % de résistances pour tout le combat (cumulable) à tous sur 4 cases en ligne, monstres compris.",
    "L'élément de Frappe d'Externam est tiré au hasard et dépend de la direction. Elle revient tous les 1, 2 ou 3 tours et dévoile les invisibles à 2 cases.",
    "Un coup sur un Pylône, une fois par tour, attire de 3 cases (forcé) celui qui frappe ; sa Frappe d'Externam en cours est retirée et son compte repart du début.",
@@ -2694,7 +2694,7 @@
    "Un Poisson qui s'éteint retire 20 % de leurs PV actuels aux personnages à 3 cases ou moins de lui.",
    "Sombre Chant frappe en Feu en cercle de 10 cases autour de lui ; ses dommages montent à chaque palier de 10 % perdu, de 100 % à 0 %.",
    "C'est assez lui donne des PM pour 1 tour : 1 à 90 %, 2 à 80 %, et 1 de plus par palier perdu, jusqu'à 10 à 0 % (désenvoûtable).",
-   "À 30 % ou moins, C'est assez le rend aussi invisible 1 tour.",
+   "À 40 % ou moins, C'est assez le rend aussi invisible 1 tour.",
    "Chaque fois qu'il passe à 100 %, il perd 20 % de résistances pendant 1 tour, cumulable, désenvoûtable.",
    "Sous 70 % de ses PV, une seule fois, tous les Poissons allumés s'éteignent : le Light Count baisse de 10 % par Poisson.",
    "À sa mort, les Poissons Lanternes meurent.",
@@ -3052,7 +3052,7 @@
    "Au début du combat, une Invocation Ventrue arrive sur une de 5 cases fixes, et des glyphes sur 6 cases fixes tuent qui s'y trouve.",
    "Chaque joueur invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; un Globe meurt avec son joueur.",
    "Quand un Globe meurt, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent.",
-   "Puis arrivent une Invocation Ventrue dans 2 tours, une Dévorante dans 4, une Piquante dans 10 et une Osseuse dans 20.",
+   "Puis, jusqu'à son tour 28, d'autres arrivent : Invocations Ventrues de 2 à 12 tours, Dévorantes de 4 à 22, Piquantes de 10 à 28, Osseuses de 20 à 28.",
    "Exécution des Esprits tue un personnage au contact, 2 fois par tour.",
    "Dans 30 tours, il se téléporte sur une de 5 cases fixes et donne +100 Puissance à tous les monstres ; à son tour 31, l'état Immunité lui est retiré."
   ],
@@ -3085,7 +3085,8 @@
    "Gronchon et tes personnages collés à un Glutin perdent cette résistance aussi.",
    "Un Glutin qui meurt donne à Gronchon un état (Colérique, Acâriatre, Morose, Boudeur) avec lequel Ralliement Glutin le réinvoque.",
    "Dès son tour 2, Vive Nowel met l'état Gelé (ni sort ni arme) 1 tour à tes personnages à 2 cases ou moins de lui, et à 7 cases ou plus.",
-   "Sur un personnage Gelé, Coup de Froid annule son tour, et les sorts des Glutins et Sabot Résonnant font des dommages Neutre ou Eau en plus."
+   "Sur un personnage Gelé, Coup de Froid annule son tour, et les sorts des Glutins et Sabot Résonnant font des dommages Neutre ou Eau en plus.",
+   "Coup de Froid fait aussi des dommages Eau égaux à 20 % des PV qui lui manquent : ils grandissent à mesure qu'il perd des PV."
   ],
   "status": "draft"
  },
@@ -3137,7 +3138,7 @@
    "À 8 PA, Koque Chok désenvoûte tes personnages à 6 cases ou moins, leur inflige 10000 dommages, puis elle meurt.",
    "La tuer, ou s'en éloigner à plus de 6 cases, avant qu'elle atteigne 8 PA : Koque Chok inflige 10000 dommages autour d'elle.",
    "Rester à plus de 2 cases d'elle : Motivation Gluante lui donne un PA volé à chaque personnage proche.",
-   "La désenvoûter retarde Koque Chok : ses PA de Motivation Gluante et de Krokille de neuf sont désenvoûtables."
+   "La désenvoûter retarde Koque Chok : ses PA gagnés par Motivation Gluante et Krokille de neuf sont désenvoûtables, pas ceux qu'elle vole."
   ],
   "status": "draft"
  },
@@ -3151,7 +3152,7 @@
    "À 8 PA, Koque Chok désenvoûte tes personnages à 7 cases ou moins, leur inflige 10000 dommages, puis elle meurt.",
    "La tuer, ou s'en éloigner à plus de 7 cases, avant qu'elle atteigne 8 PA : Koque Chok inflige 10000 dommages autour d'elle.",
    "Rester à plus de 2 cases d'elle : Motivation Gluante lui donne un PA volé à chaque personnage proche.",
-   "La désenvoûter retarde Koque Chok : ses PA de Motivation Gluante et de Krokille de neuf sont désenvoûtables."
+   "La désenvoûter retarde Koque Chok : ses PA gagnés par Motivation Gluante et Krokille de neuf sont désenvoûtables, pas ceux qu'elle vole."
   ],
   "status": "draft"
  },

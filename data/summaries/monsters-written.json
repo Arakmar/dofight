@@ -367,7 +367,7 @@
      "param": "PA"
     }
    ],
-   "detail": "Quand Mot Lésant ou Mot Tourbillonnant touche un de tes personnages, les monstres à 1 ou 2 cases de ce personnage sont soignés des dommages subis. Mot Excitant donne 2 PA pendant 4 tours à un autre monstre."
+   "detail": "Quand Mot Lésant ou Mot Tourbillonnant touche un de tes personnages, les autres monstres à 1 ou 2 cases du Codem sont soignés des dommages subis. Mot Excitant donne 2 PA pendant 4 tours à un autre monstre."
   },
   "4000": {
    "tags": [
@@ -483,7 +483,7 @@
      "param": "Motivation Sylvestre, Critique"
     }
    ],
-   "detail": "Bond affaiblissant : il se téléporte et retire 25 % de résistances, 2 tours, à tes personnages en croix de 1 case autour d'lui. Motivation Sylvestre donne cet état et 20 % de Critique aux autres monstres dans un cercle de 4 cases."
+   "detail": "Bond affaiblissant : il se téléporte et retire 25 % de résistances, 2 tours, à tes personnages en croix de 1 case autour de lui. Motivation Sylvestre donne cet état et 20 % de Critique aux autres monstres dans un cercle de 4 cases."
   },
   "7349": {
    "tags": [
@@ -504,7 +504,7 @@
      "param": "Motivation Sylvestre, Critique"
     }
    ],
-   "detail": "Bond affaiblissant : il se téléporte et retire 25 % de résistances, 2 tours, à tes personnages en croix de 1 case autour d'lui. Motivation Sylvestre donne cet état et 20 % de Critique aux autres monstres dans un cercle de 4 cases."
+   "detail": "Bond affaiblissant : il se téléporte et retire 25 % de résistances, 2 tours, à tes personnages en croix de 1 case autour de lui. Motivation Sylvestre donne cet état et 20 % de Critique aux autres monstres dans un cercle de 4 cases."
   },
   "7341": {
    "tags": [
@@ -525,7 +525,7 @@
      "param": "Motivation Sylvestre, Critique"
     }
    ],
-   "detail": "Bond affaiblissant : il se téléporte et retire 25 % de résistances, 2 tours, à tes personnages en croix de 1 case autour d'lui. Motivation Sylvestre donne cet état et 20 % de Critique aux autres monstres dans un cercle de 4 cases."
+   "detail": "Bond affaiblissant : il se téléporte et retire 25 % de résistances, 2 tours, à tes personnages en croix de 1 case autour de lui. Motivation Sylvestre donne cet état et 20 % de Critique aux autres monstres dans un cercle de 4 cases."
   },
   "652": {
    "tags": [
@@ -798,7 +798,7 @@
      "param": "Puissance et PM aux invocations"
     }
    ],
-   "detail": "Il invoque au hasard un Tofu Maléfique, un Maître Vampire ou un Fantôme Égérie. À la fin du tour où il invoque, ses invocations gagnent 400 Puissance pour 1 tour. Déplacement Souillé leur donne 4 PM pour 3 tours."
+   "detail": "Il invoque au hasard un Tofu Maléfique, un Maître Vampire ou un Fantôme Égérie. À la fin du tour où il invoque, les invocations des monstres gagnent 400 Puissance pour 1 tour. Déplacement Souillé leur donne 4 PM pour 3 tours."
   },
   "2685": {
    "tags": [
@@ -844,7 +844,7 @@
     },
     {
      "id": "moves",
-     "param": "repousse et attire"
+     "param": "repousse ; attire les monstres"
     },
     {
      "id": "summons",
@@ -855,7 +855,7 @@
      "param": "Puissance, dommages réduits"
     }
    ],
-   "detail": "Accord Mineur touche toute la carte : chaque personnage subit une part des PV actuels ou manquants de Krtek, selon sa distance aux autres ; ceux collés à un autre sont repoussés de 5 cases. Tour de passe-passe annule le tour de sa cible."
+   "detail": "Accord Mineur : chaque personnage inflige à tes personnages, lui compris, une part de ses propres PV actuels (distance paire) ou manquants (impaire), et repousse de 5 cases ceux collés à lui. Tour de passe-passe annule le tour de sa cible."
   },
   "287": {
    "tags": [
@@ -885,7 +885,7 @@
      "param": "soi et ses alliés"
     }
    ],
-   "detail": "À sa mort, elle tue tous tes personnages sans l'état Sérum ; aucun monstre de ce combat ne le donne. Au début de son propre tour, le personnage visé par Nombre de La Bête inflige 666 dommages aux personnages collés à lui."
+   "detail": "À sa mort, elle tue tous tes personnages sans l'état Sérum ; aucun monstre de ce combat ne le donne. Au début de son propre tour, le personnage visé par Nombre de La Bête inflige 666 dommages à lui-même et aux personnages collés à lui."
   },
   "3144": {
    "tags": [
@@ -1644,7 +1644,7 @@
   },
   "61": {
    "tags": [],
-   "detail": "Piqûre empoisonne sa cible : dommages Terre au début de chacun de ses tours pendant 3 tours, cumulable 4 fois. Esquive Volante réduit les dommages qu'il subit à distance pendant 2 tours (désenvoûtable)."
+   "detail": "Piqûre empoisonne sa cible : dommages Terre au début de chacun des tours de sa cible pendant 3 tours, cumulable 4 fois. Esquive Volante réduit les dommages qu'il subit à distance pendant 2 tours (désenvoûtable)."
   },
   "150": {
    "tags": [
@@ -1741,6 +1741,10 @@
     {
      "id": "buffs_allies",
      "param": "frappés par un sort"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "résistances, à 4 cases"
     }
    ],
    "detail": "Hardeur (2 tours) : lui et les autres monstres à 2 cases ou moins de lui gagnent 1 PM, 20 Puissance et 4 Dommages Poussée chaque fois qu'ils subissent des dommages de sort. Coup de Défenses repousse de 5 cases."
@@ -2142,7 +2146,7 @@
      "param": "repousse de 2 cases"
     }
    ],
-   "detail": "Éboulement Mortel, à partir de son 6e tour : il tue tous tes personnages, sur toute la carte. Le tuer avant son 6e tour. Incendiesel frappe en Feu à 3 cases ou moins de lui, puis à la fin de chacun de tes tours pendant 2 tours.",
+   "detail": "Éboulement Mortel, à partir de son 6e tour : il tue tous tes personnages, sur toute la carte. Le tuer avant son 6e tour. Incendiesel frappe en Feu à 3 cases ou moins de lui, puis tes personnages touchés à la fin de leurs tours, 2 tours.",
    "deductions": [
     {
      "text": "Le tuer avant son 6e tour.",
@@ -2253,7 +2257,7 @@
      "param": "PM, par piège"
     }
    ],
-   "detail": "Piège à Pieds pose un piège qui retire 2 PM à qui marche dessus. Piochage : pendant 2 tours, à la fin de son tour, sa cible subit des dommages Eau selon les PA qu'elle a utilisés."
+   "detail": "Piège à Pieds pose un piège qui retire 2 PM à qui marche dessus. Piochage : pendant 2 tours, sa cible subit à la fin de chacun de ses propres tours des dommages Eau selon les PA qu'elle a utilisés."
   },
   "5958": {
    "tags": [
@@ -2643,7 +2647,7 @@
      "param": "30 % au CaC, se cumule"
     }
    ],
-   "detail": "À la fin de chacun de ses tours, il gagne 1 PM pour 3 tours (jusqu'à 3 de plus). Quand il subit des dommages de poussée, il perd 1 PM non esquivable (2 tours). Téwatif frappe aussi en Air à 25 % des PV érodés des personnages touchés."
+   "detail": "À la fin de son tour, il gagne 1 PM pour ses 2 tours suivants (jusqu'à 2 de plus). Quand il subit des dommages de poussée, il perd 1 PM non esquivable (2 tours). Téwatif frappe aussi en Air à 25 % des PV érodés des personnages touchés."
   },
   "3468": {
    "tags": [
@@ -3417,7 +3421,7 @@
     },
     {
      "id": "invisible",
-     "param": "Light Count à 30 % ou moins"
+     "param": "Light Count à 40 % ou moins"
     },
     {
      "id": "phase",
