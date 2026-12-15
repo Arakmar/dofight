@@ -4,6 +4,7 @@
  * data files): each dungeon's entrance, a map in the middle of each zone, the zaaps. */
 import { t, getLang } from "./i18n";
 import { normalize } from "./search";
+import { dataUrl } from "./dataUrl";
 
 export interface Spot {
   x: number;
@@ -99,7 +100,7 @@ const accessButton = (): string =>
 // the line under the room's name, left of the way there (owner, 2026-11-26; render/panel.ts)
 // `boss`: on an anomaly boss's card (its own achievements, it has no dungeon)
 export const achievementsButton = (boss?: number): string =>
-  `<button type="button" class="achv"${boss !== undefined ? ` data-boss="${boss}"` : ""} aria-expanded="false"><img src="/icons/hud/achievements.png" alt=""><span>${esc(t("achv.button"))}</span></button>`;
+  `<button type="button" class="achv"${boss !== undefined ? ` data-boss="${boss}"` : ""} aria-expanded="false"><img src="${dataUrl("icons/hud/achievements.png")}" alt=""><span>${esc(t("achv.button"))}</span></button>`;
 
 export interface TripOptions {
   /** Something to know before going (access.ts `isSpecial`): the « Comment y aller » button. */
@@ -129,12 +130,12 @@ export function renderTrip(trip: Trip | null, opts: TripOptions = {}): string {
 // the game's own pictures (private/tools/client.py): the zaap, the footprints at the end of a path on the map (a
 // /travel), and items named in a text (« {skis} »: the disposable rustic skis, owner 2026-11-20; the dark skis and
 // Xélorium's two watches, owner review 2026-11-23)
-const hud = (name: string) => `<img src="/icons/hud/${name}.png" alt="">`;
+const hud = (name: string) => `<img src="${dataUrl(`icons/hud/${name}.png`)}" alt="">`;
 const ZAAP = hud("zaap");
 const STEPS = hud("steps");
 // an item's picture is 64 px: class « mark » sizes it as a line of text, in a route step and in a requirement line
 // alike (owner review 2026-11-23: the watches showed full size in Xélorium's requirements)
-const mark = (name: string) => `<img class="mark" src="/icons/hud/${name}.png" alt="">`;
+const mark = (name: string) => `<img class="mark" src="${dataUrl(`icons/hud/${name}.png`)}" alt="">`;
 const MARKS: Record<string, string> = {
   skis: mark("skis"), skis_sombres: mark("skis-sombres"), montre_avance: mark("montre-avance"), montre_retard: mark("montre-retard"),
 };

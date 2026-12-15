@@ -1,6 +1,8 @@
 import type { Access } from "./access";
 import { areasOf, emptyPlacesOf, placesOf, type Travel } from "./travel";
 import type { Achievement, Combat, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
+import { dataUrl } from "./dataUrl";
+import { WEB } from "./host";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
@@ -79,8 +81,12 @@ export async function loadSnapshot(fetchJson: FetchJson): Promise<Snapshot> {
   };
 }
 
+/** The data's version in the web page's requests (« ?v=1.25.0 »): a browser's cache never mixes one release's code
+ * with the last one's data. The installed app reads its own files: no version. */
+const VERSION = WEB ? `?v=${import.meta.env.VITE_DOFIGHT_VERSION ?? "0"}` : "";
+
 export const fetchFromApp: FetchJson = async (path) => {
-  const resp = await fetch(`/${path}`);
+  const resp = await fetch(dataUrl(path) + VERSION);
   if (!resp.ok) throw new Error(`${path}: ${resp.status}`);
   return resp.json();
 };

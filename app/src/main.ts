@@ -55,6 +55,7 @@ import { host } from "./host";
 import { exportSettings, importSettings } from "./settingsTransfer";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import type { Achievement, Monster, RoomSummary, Snapshot } from "./types";
+import { dataUrl } from "./dataUrl";
 
 type Flag = { [K in keyof Settings]-?: Settings[K] extends boolean ? K : never }[keyof Settings];
 
@@ -1818,7 +1819,7 @@ function buildTour(): void {
 /** The game's corner (the player's client language), the step's part ringed. */
 /** The game's corner (the player's client language) with its three parts, so its picture loads once for steps 1-3. */
 const cornerHtml = () =>
-  `<div class="corner-shot"><img src="/guide/corner-${settings.lang}.png" alt="${esc(t("guide.corner"))}" />${["all", "coords", "bar"].map((p) => `<span class="corner-part" data-part="${p}"></span>`).join("")}</div>`;
+  `<div class="corner-shot"><img src="${dataUrl(`guide/corner-${settings.lang}.png`)}" alt="${esc(t("guide.corner"))}" />${["all", "coords", "bar"].map((p) => `<span class="corner-part" data-part="${p}"></span>`).join("")}</div>`;
 
 /** The current step: its card here, its ring and bubble in the window beside the panel. */
 function showGuideStep(): void {

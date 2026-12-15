@@ -1,5 +1,6 @@
 import type { Result } from "./search";
 import type { Dungeon, Monster, Snapshot } from "./types";
+import { dataUrl } from "./dataUrl";
 
 export interface Room {
   dungeon: Dungeon | null;
@@ -70,7 +71,7 @@ export function restoreRoom(s: Snapshot, saved: string | null): Room | null {
 
 /** Icon URL resolver for the icons present in data/icons/index.json. */
 export function iconResolver(s: Snapshot): (path: string) => string | null {
-  return (path) => (s.icons.has(path) ? `/icons/${path}` : null);
+  return (path) => (s.icons.has(path) ? dataUrl(`icons/${path}`) : null);
 }
 
 /** The room the panel shows once a zone has been read on screen: that zone, unless the player is looking at a search
