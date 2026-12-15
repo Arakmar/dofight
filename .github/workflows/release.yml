@@ -134,7 +134,7 @@ jobs:
 
   macos-intel:
     needs: [macos]
-    if: ${{ always() && needs.macos.result != 'success' && needs.macos.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.macos.result != 'success' && needs.macos.result != 'skipped' }}
     uses: ./.github/workflows/mac-build.yml
     with:
       runner: macos-15-intel
@@ -145,11 +145,12 @@ jobs:
   # Dofight is told about a version whose files are not there yet. Held back unless every build that should run
   # succeeded (owner, 2026-11-26): Windows, except with « only_macos »; the Mac, on either kind of Mac, unless
   # MAC_RELEASE is unset. A Mac build cancelled because GitHub found no Mac once let Windows out alone (v1.26.0,
-  # 2026-12-15): each result is now named, not inferred from the absence of a failure.
+  # 2026-12-15): each result is now named, not inferred from the absence of a failure. « !cancelled() », not
+  # « always() »: cancelling the run by hand still holds the release (Fable's review, 2026-12-15).
   publish:
     needs: [windows, macos, macos-intel]
     if: >-
-      ${{ always()
+      ${{ !cancelled()
       && (inputs.only_macos || needs.windows.result == 'success')
       && (needs.macos.result == 'success' || needs.macos-intel.result == 'success'
           || (!inputs.only_macos && vars.MAC_RELEASE != 'true' && needs.macos.result == 'skipped')) }}
