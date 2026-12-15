@@ -3,14 +3,8 @@
  "dungeon": "Brasserie du roi Dazak",
  "guide": "https://www.dofuspourlesnoobs.com/brasserie-du-roi-dazak.html",
  "guideUpdated": "08/06/2020",
- "roomTags": [
-  {
-   "id": "state",
-   "param": "Nimpatience s'il ne tape pas"
-  }
- ],
  "mechanics": [
-  "gen-110-room"
+  "nimpatience-nimbos"
  ],
  "status": "draft",
  "strategy": "Nimpatience : un monstre qui finit son tour sans toucher un personnage (pas une invocation) gagne un cumul Nimbos et un bonus. À Nimbos 3, son sort renforcé le remet à zéro en touchant un personnage, ou dès son lancer.",
@@ -34,7 +28,11 @@
      "param": "50 de Fuite"
     }
    ],
-   "detail": "Ninrmure : il échange sa place avec un autre monstre et subit à sa place les dommages que ce monstre reçoit pendant 1 tour (désenvoûtable). À Nimbos 3, Ninfluence téléporte 4 personnages, où qu'ils soient, à côté de lui."
+   "detail": "Ninrmure : il échange sa place avec un autre monstre et subit à sa place les dommages que ce monstre reçoit pendant 1 tour (désenvoûtable). À Nimbos 3, Ninfluence téléporte 4 personnages, où qu'ils soient, à côté de lui.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul avant Nimbos 3 : il subit 25 % de dommages en moins. À Nimbos 3, lancer Ninfluence lui retire ses cumuls et ses bonus."
+   }
   },
   "5315": {
    "tags": [
@@ -54,7 +52,11 @@
      "id": "flees"
     }
    ],
-   "detail": "Forte tête : il recule de 2 cases, repousse sa cible de 2 cases et lui retire 4 PM pour 1 tour. À Nimbos 3, Lance-pierre fait le double de dommages et met l'état Pacifiste 1 tour."
+   "detail": "Forte tête : il recule de 2 cases, repousse sa cible de 2 cases et lui retire 4 PM pour 1 tour. À Nimbos 3, Lance-pierre fait le double de dommages et met l'état Pacifiste 1 tour.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul avant Nimbos 3 : +50 % dommages finaux, pour tout le combat. À Nimbos 3, Lance-pierre lui retire ses cumuls et ses bonus s'il touche un personnage."
+   }
   },
   "5316": {
    "tags": [
@@ -71,7 +73,11 @@
      "param": "avance de 5 cases"
     }
    ],
-   "detail": "Coup de cornes (au CaC) met 20 % d'érosion. À Nimbos 3, Coup de cornes fait le double de dommages et retire 25 % de Vitalité pour tout le combat, cumulable. Bélier : il avance de 5 cases et gagne un bouclier (désenvoûtable)."
+   "detail": "Coup de cornes (au CaC) met 20 % d'érosion. À Nimbos 3, Coup de cornes fait le double de dommages et retire 25 % de Vitalité pour tout le combat, cumulable. Bélier : il avance de 5 cases et gagne un bouclier (désenvoûtable).",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul avant Nimbos 3 : +1 PM, pour tout le combat. À Nimbos 3, Coup de cornes lui retire ses cumuls et ses bonus s'il touche un personnage."
+   }
   },
   "5317": {
    "tags": [
@@ -84,7 +90,11 @@
      "param": "repousse de 4 cases"
     }
    ],
-   "detail": "Marteau pillon retire 4 PA à tes personnages jusqu'à 3 cases autour de lui ; à Nimbos 3, 7 PA jusqu'à 5 cases. Nimpulsion : il repousse sa cible de 4 cases, avance de 2 cases vers elle et lui retire 50 % de Critique."
+   "detail": "Marteau pillon retire 4 PA à tes personnages jusqu'à 3 cases autour de lui ; à Nimbos 3, 7 PA jusqu'à 5 cases. Nimpulsion : il repousse sa cible de 4 cases, avance de 2 cases vers elle et lui retire 50 % de Critique.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul avant Nimbos 3 : +1 PM, pour tout le combat. À Nimbos 3, Marteau pillon lui retire ses cumuls et ses bonus s'il touche un personnage."
+   }
   },
   "5318": {
    "tags": [
@@ -101,7 +111,11 @@
      "param": "6 de portée en zone"
     }
    ],
-   "detail": "À Nimbos 3, Nimplantation retire tous leurs PM (non esquivables) pour 1 tour à tes personnages et invocations, sur toute la carte. Hachis retire 6 de portée en croix de 3 cases. Gigantosité met l'état Pesanteur 1 tour."
+   "detail": "À Nimbos 3, Nimplantation retire tous leurs PM (non esquivables) pour 1 tour à tes personnages et invocations, sur toute la carte. Hachis retire 6 de portée en croix de 3 cases. Gigantosité met l'état Pesanteur 1 tour.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul avant Nimbos 3 : +3 Portée, pour tout le combat. À Nimbos 3, lancer Nimplantation lui retire ses cumuls et ses bonus."
+   }
   },
   "5319": {
    "tags": [
@@ -134,7 +148,7 @@
      "param": "se téléporte"
     }
    ],
-   "detail": "À Nimbos 3, il gagne 3 PM et 150 % de dommages finaux pour 2 tours. Pendant ces 2 tours, chaque fois qu'il est déplacé, il perd 5 % de résistances pour tout le combat ; chaque fois qu'il subit des dommages de poussée, il en gagne 10 %.",
+   "detail": "Pendant ses 2 tours à Nimbos 3, chaque fois qu'il est déplacé, il perd 5 % de résistances pour tout le combat ; chaque fois qu'il subit des dommages de poussée, il en gagne 10 %.",
    "mechanics": [
     "gen-110-5319"
    ],
@@ -151,7 +165,11 @@
      "text": "Le déplacer sans dommages de poussée pendant ces 2 tours baisse ses résistances : sous 100 %, il subit des dommages.",
      "status": "validé"
     }
-   ]
+   ],
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul avant Nimbos 3 : +50 % dommages finaux et +1 PM, pour tout le combat. Au début de son tour à Nimbos 3 : il perd ses cumuls et ces bonus, puis +3 PM et +150 % dommages finaux pour 2 tours."
+   }
   }
  }
 }

@@ -13,6 +13,7 @@ export function monsterText(m: Monster, summary: MonsterSummary | undefined, spe
     parts.push(`${spec ? tagLabel(spec) : ""} ${tag.param ?? ""}`);
   }
   if (summary?.detail) parts.push(summary.detail);
+  if (summary?.mechanicLine) parts.push(`${summary.mechanicLine.name} ${summary.mechanicLine.text}`);
   for (const id of m.spellIds) {
     const s = spells.get(id);
     if (s) parts.push(s.name, ...s.effects.map((e) => e.text));

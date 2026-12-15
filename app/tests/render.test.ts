@@ -127,6 +127,24 @@ describe("renderMonster", () => {
     expect(chip?.hasAttribute("title")).toBe(false);
   });
 
+  it("writes what each stack of the room's mechanic gives this monster on a line of its own, after the badges (owner, 2026-12-14)", () => {
+    // the Bastion's Barbéryl: Nimpatience, option A of the mockup
+    const barb = monster({ id: 7219, name: "Barbéryl Clochecuivre" });
+    const line = { name: "Nimpatience", text: "chaque cumul (I à V) : +20 % dommages finaux. Tout le combat." };
+    const card = dom(renderMonster(barb, s.spells, { tags, detail: "Poussé, il gagne 20 % de résistances.", mechanicLine: line }, ALL, everyIcon, true, VOCAB));
+    const el = card.querySelector(".mechline");
+    expect(el?.querySelector(".mechline-k")?.textContent).toBe("Nimpatience");
+    expect(el?.textContent).toContain("+20\u202f% dommages finaux"); // French typography, as every text
+    // after the badges, before the detail
+    const kids = [...card.firstElementChild!.children];
+    const at = (sel: string) => kids.findIndex((c) => c.matches(sel));
+    expect(at(".tags")).toBeGreaterThan(-1);
+    expect(at(".mechline")).toBe(at(".tags") + 1);
+    expect(at(".detail")).toBe(at(".mechline") + 1);
+    // none: no line
+    expect(dom(renderMonster(barb, s.spells, { tags }, ALL, everyIcon, true, VOCAB)).querySelector(".mechline")).toBeNull();
+  });
+
   it("lists the spell it casts as the fight begins first, as « Passif », when it says more than its states", () => {
     // the Ravalame's Fanatisme (owner, 2026-11-27: the player should understand it from the card)
     const fanatisme = spell({ id: 15341, name: "Fanatisme", rangeMin: 0, rangeMax: 0, effects: [

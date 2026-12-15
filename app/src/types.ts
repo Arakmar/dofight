@@ -197,6 +197,9 @@ export interface MonsterSummary {
   detail?: string;
   /** Ids of its own mechanic sheets (data/summaries/mechanics.json), shown as chips on its card. */
   mechanics?: string[];
+  /** What each stack of its room's mechanic gives it (« Nimpatience » : « chaque cumul : +20 % dommages finaux… »), a
+   *  line of its own under its badges, so the room's sheet keeps only the rule (owner, 2026-12-14, option A). */
+  mechanicLine?: { name: string; text: string };
   /** Its own guide (a wanted poster's guide page); a dungeon monster's guide is its dungeon's. */
   guide?: string;
   /** Advice deduced from the game data, word for word as its card writes it; « à vérifier » until the guide or the

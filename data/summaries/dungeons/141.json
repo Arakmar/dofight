@@ -3,14 +3,8 @@
  "dungeon": "Bastion des Marteaux-Aigris",
  "guide": "https://www.dofuspourlesnoobs.com/bastion-des-marteaux-aigris.html",
  "guideUpdated": "22/04/2025",
- "roomTags": [
-  {
-   "id": "state",
-   "param": "Nimpatience : boost s'ils tapent"
-  }
- ],
  "mechanics": [
-  "gen-141-room"
+  "nimpatience-ereboria"
  ],
  "status": "draft",
  "strategy": "Chaque monstre gagne un cumul de Nimpatience (I à V) quand il inflige des dommages à un de tes personnages pendant son tour : des bonus pour tout le combat, et un sort de plus dès Nimpatience III.",
@@ -41,7 +35,7 @@
      "id": "erodes"
     }
    ],
-   "detail": "Dès Nimpatience III, il peut lancer Nindécence, qui tue un personnage à 1 PO : rester hors de son corps à corps. Chaque cumul de Nimpatience lui donne +20 % dommages finaux. Poussé, il gagne 20 % de résistances pendant 2 tours.",
+   "detail": "Dès Nimpatience III, il peut lancer Nindécence, qui tue un personnage à 1 PO : rester hors de son corps à corps. Poussé, il gagne 20 % de résistances pendant 2 tours.",
    "mechanics": [
     "gen-141-7219"
    ],
@@ -54,7 +48,11 @@
      "text": "au CaC dès Nimpatience III",
      "status": "validé"
     }
-   ]
+   ],
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul (I à V) : +20 % dommages finaux, pour tout le combat."
+   }
   },
   "7214": {
    "tags": [
@@ -74,7 +72,11 @@
      "param": "Fuite et Tacle"
     }
    ],
-   "detail": "Dès Nimpatience III, il peut lancer Nindemnité, qui attire de 3 cases tes personnages en croix de 3 cases autour de lui, puis les frappe. Nindestructible le téléporte et lui donne un bouclier et l'état Indéplaçable pour 2 tours."
+   "detail": "Dès Nimpatience III, il peut lancer Nindemnité, qui attire de 3 cases tes personnages en croix de 3 cases autour de lui, puis les frappe. Nindestructible le téléporte et lui donne un bouclier et l'état Indéplaçable pour 2 tours.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul : +30 Tacle, +3 % dommages finaux ; dès III, +5 % Vitalité en plus ; dès IV, +1 PM en plus. Tout le combat."
+   }
   },
   "7215": {
    "tags": [
@@ -83,7 +85,11 @@
      "param": "soi-même, par cible touchée"
     }
    ],
-   "detail": "Dès Nimpatience III, il peut lancer Ninstantané, qui frappe à 2 cases autour de lui et le soigne de 3 % de ses PV max par cible touchée (5 % en Nimpatience V). Ninsipide frappe sa ligne, à toute distance : +10 % Critique par cible."
+   "detail": "Dès Nimpatience III, il peut lancer Ninstantané, qui frappe à 2 cases autour de lui et le soigne de 3 % de ses PV max par cible touchée (5 % en Nimpatience V). Ninsipide frappe sa ligne, à toute distance : +10 % Critique par cible.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul : +5 % dommages finaux ; dès III, +5 % Critique en plus ; dès IV, +1 PM et +20 Dommages Critiques en plus. Tout le combat."
+   }
   },
   "7216": {
    "tags": [
@@ -100,7 +106,11 @@
      "param": "repousse de 2 cases"
     }
    ],
-   "detail": "Dès Nimpatience III, il peut lancer Ninstabilité, qui frappe tous tes personnages en ligne de vue sur toute la carte, et le rend Intaclable avec des PM en plus pour 1 tour. Nimpitoyable gagne des dégâts de base à chaque lancer."
+   "detail": "Dès Nimpatience III, il peut lancer Ninstabilité, qui frappe tous tes personnages en ligne de vue sur toute la carte, et le rend Intaclable avec des PM en plus pour 1 tour. Nimpitoyable gagne des dégâts de base à chaque lancer.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul : +5 % dommages distance, +10 Fuite ; dès IV, +2 Portée en plus. Tout le combat."
+   }
   },
   "7217": {
    "tags": [
@@ -117,7 +127,11 @@
      "param": "résistances dès Nimpatience III"
     }
    ],
-   "detail": "Nincarcération pose un glyphe-aura en étoile de 3 cases : tes personnages dedans ont -3 PM non esquivables et Pesanteur, et subissent des dommages Terre s'ils y commencent leur tour. Dès Nimpatience III, Ninsolence retire des résistances."
+   "detail": "Nincarcération pose un glyphe-aura en étoile de 3 cases : tes personnages dedans ont -3 PM non esquivables et Pesanteur, et subissent des dommages Terre s'ils y commencent leur tour. Dès Nimpatience III, Ninsolence retire des résistances.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul : +10 Retrait PA, +3 % dommages finaux ; dès IV, +1 PM en plus. Tout le combat."
+   }
   },
   "7218": {
    "tags": [
@@ -130,7 +144,11 @@
      "param": "Vitalité, cumulable 3 fois"
     }
    ],
-   "detail": "Ninspiration le lie à un autre monstre pendant 2 tours : ils partagent les dommages subis. Dès Nimpatience III, il peut lancer Ninsoumis, qui donne un bouclier à lui et aux autres monstres en carré de 2 cases autour de lui."
+   "detail": "Ninspiration le lie à un autre monstre pendant 2 tours : ils partagent les dommages subis. Dès Nimpatience III, il peut lancer Ninsoumis, qui donne un bouclier à lui et aux autres monstres en carré de 2 cases autour de lui.",
+   "mechanicLine": {
+    "name": "Nimpatience",
+    "text": "chaque cumul : +3 % dommages finaux, +20 Tacle ; dès III, +3 % Vitalité en plus ; dès IV, +1 PM en plus. Tout le combat."
+   }
   }
  }
 }

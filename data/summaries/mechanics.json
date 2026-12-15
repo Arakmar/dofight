@@ -661,23 +661,6 @@
   ],
   "status": "draft"
  },
- "gen-141-room": {
-  "title": "Nimpatience",
-  "gist": "Chaque monstre du donjon monte de Nimpatience I à V en touchant tes personnages, et chaque cumul le renforce pour tout le combat.",
-  "points": [
-   "Un monstre qui inflige des dommages à un de tes personnages pendant son propre tour gagne un cumul de Nimpatience (I, II… V), 2 au plus par tour.",
-   "Chaque cumul gagné ajoute ses bonus pour tout le combat ; ils s'additionnent d'un cumul à l'autre.",
-   "Blindur, à chaque cumul : +30 Tacle, +3 % dommages finaux ; en plus dès III : +5 % Vitalité ; dès IV : +1 PM.",
-   "Marthos, à chaque cumul : +5 % dommages finaux ; en plus dès III : +5 % Critique ; dès IV : +1 PM et +20 Dommages Critiques.",
-   "Serpyn, à chaque cumul : +5 % dommages distance, +10 Fuite ; en plus dès IV : +2 Portée.",
-   "Boufronde, à chaque cumul : +10 Retrait PA, +3 % dommages finaux ; en plus dès IV : +1 PM.",
-   "Sanglirok, à chaque cumul : +3 % dommages finaux, +20 Tacle ; en plus dès III : +3 % Vitalité ; dès IV : +1 PM.",
-   "Barbéryl Clochecuivre, à chaque cumul : +20 % dommages finaux.",
-   "En Nimpatience III et IV, chaque monstre peut lancer un sort de plus ; les dommages de ce sort ne lui font pas gagner de cumul.",
-   "En Nimpatience V, ce sort passe dans sa version V : relançable à chaque tour, le plus souvent en vol de vie."
-  ],
-  "status": "draft"
- },
  "gen-108-room": {
   "title": "Aquazomb",
   "gist": "Les monstres gagnent des bonus quand tes personnages finissent leur tour loin d'eux, et se ressuscitent entre eux.",
@@ -988,23 +971,6 @@
    "À la fin de son tour, pour 2 tours, le Brutapir gagne +50 dommages de poussée et le Gropotam +30 Tacle.",
    "L'Amphibouc gagne +50 Résistance Critiques pour 2 tours s'il subit des dommages au début ou à la fin de son tour.",
    "Un monstre à 3 cases du Vénérable Endormi qui perd des PV, meurt ou finit ses 2 tours Apathique lui donne l'état Alerté, ce qui le réveille."
-  ],
-  "status": "draft"
- },
- "gen-110-room": {
-  "title": "Nimpatience",
-  "gist": "Un monstre qui finit son tour sans toucher un personnage monte de Nimbos 1 à Nimbos 3 ; à Nimbos 3, ses sorts changent.",
-  "points": [
-   "Quand un monstre finit son tour sans avoir touché un personnage, il gagne un cumul : l'état Nimbos 1, puis 2, puis 3. Toucher une invocation ne compte pas.",
-   "En même temps, avant Nimbos 3, un bonus cumulable pour tout le combat : Boufbos 50 % de dommages finaux, Barbélier et Kasrok 1 PM, Vatenbière 3 de portée.",
-   "En même temps, Dazak Martegel gagne 50 % de dommages finaux et 1 PM, et Tanklume subit 25 % de dommages en moins quand il est frappé.",
-   "À Nimbos 3, Boufbos, Barbélier et Kasrok perdent leurs états Nimbos et leurs bonus cumulés quand leur sort renforcé touche un personnage.",
-   "Boufbos à Nimbos 3 : Lance-pierre fait le double de dommages et met l'état Pacifiste 1 tour.",
-   "Barbélier à Nimbos 3 : Coup de cornes fait le double de dommages et retire 25 % de Vitalité pour tout le combat, cumulable.",
-   "Kasrok à Nimbos 3 : Marteau pillon touche jusqu'à 5 cases autour de lui, fait le double de dommages et retire 7 PA.",
-   "Vatenbière à Nimbos 3 : Nimplantation retire tous leurs PM, non esquivables, à tous tes personnages et invocations, sur toute la carte.",
-   "Tanklume à Nimbos 3 : Ninfluence téléporte 4 personnages, où qu'ils soient, à côté de lui ; il devient Indéplaçable 1 tour.",
-   "À Nimbos 3, Triple attaque (Tanklume) et Hachis (Vatenbière) ne comptent plus : seuls Ninfluence et Nimplantation les remettent à zéro."
   ],
   "status": "draft"
  },
@@ -4572,6 +4538,30 @@
    "Le monstre ressuscité est en état Zombi : quand Halouine est achevée, il l'est aussi.",
    "Citwouille Explosive frappe en Feu tout le monde en croix de 1 case, monstres compris.",
    "Désenvoûter son bonus de Vitalité lui retire ces PV et peut l'achever."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-nimbos": {
+  "title": "Nimpatience · monte s'il ne tape pas",
+  "gist": "Un monstre qui finit son tour sans toucher un personnage monte d'un cumul : Nimbos 1, 2, puis 3. Le frapper ne compte pas : c'est lui qui doit toucher.",
+  "points": [
+   "Monter : à la fin de son tour, s'il n'a touché aucun personnage (une invocation ne compte pas), il passe à Nimbos 1, puis 2, puis 3.",
+   "Bonus : chaque cumul avant Nimbos 3 lui donne un bonus pour tout le combat, qui s'ajoute au précédent.",
+   "Nimbos 3 : ses sorts changent (dommages doublés, PA, PM ou Vitalité retirés, téléportation), et un sort de plus pour Tanklume et Vatenbière.",
+   "Retour à zéro : à Nimbos 3, dès que son sort renforcé touche un personnage, ou dès le lancer de Ninfluence et de Nimplantation.",
+   "Ce que chaque cumul donne à chaque monstre : sur sa fiche de monstre, ligne « Nimpatience »."
+  ],
+  "status": "draft"
+ },
+ "nimpatience-ereboria": {
+  "title": "Nimpatience · monte à chaque coup",
+  "gist": "Chaque monstre monte de Nimpatience I à V en infligeant des dommages à tes personnages, et chaque cumul le renforce pour tout le combat.",
+  "points": [
+   "Monter : pendant son tour, chaque fois qu'il inflige des dommages à un de tes personnages, il gagne un cumul (I, II… V).",
+   "Bonus : chaque cumul ajoute ses bonus pour tout le combat ; ils s'additionnent et ne redescendent jamais.",
+   "Nimpatience III et IV : chaque monstre peut lancer un sort de plus ; les dommages de ce sort ne lui font pas gagner de cumul.",
+   "Nimpatience V : ce sort passe dans sa version V, relançable à chaque tour, le plus souvent en vol de vie.",
+   "Ce que chaque cumul donne à chaque monstre : sur sa fiche de monstre, ligne « Nimpatience »."
   ],
   "status": "draft"
  }

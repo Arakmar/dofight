@@ -115,6 +115,12 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
     for mid, entry in (summary.get("monsters") or {}).items():
         if len(entry.get("detail") or "") > limits["detailMaxChars"]:
             errors.append(f"{where}: monster {mid}: detail longer than {limits['detailMaxChars']} characters")
+        # what each stack of the room's mechanic gives it (owner, 2026-12-14): a name and a text, the detail's limit
+        line = entry.get("mechanicLine")
+        if line is not None and not (isinstance(line, dict) and (line.get("name") or "").strip() and (line.get("text") or "").strip()):
+            errors.append(f"{where}: monster {mid}: mechanicLine needs a name and a text")
+        elif line and len(line["text"]) > limits["detailMaxChars"]:
+            errors.append(f"{where}: monster {mid}: mechanicLine longer than {limits['detailMaxChars']} characters")
     if mechanics is not None:
         errors += [f"{where}: unknown mechanic {mid!r}" for mid in summary.get("mechanics") or [] if mid not in mechanics]
         for mid, entry in (summary.get("monsters") or {}).items():
@@ -195,6 +201,8 @@ def untranslated(summary: dict, english: dict) -> list:
     for entry in (summary.get("monsters") or {}).values():
         texts.append(entry.get("detail"))
         texts += [t.get("param") for t in entry.get("tags") or [] if t.get("source") != "spells"]
+        line = entry.get("mechanicLine") or {}
+        texts += [line.get("name"), line.get("text")]
     return [t for t in texts if t and t not in english]
 
 

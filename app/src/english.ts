@@ -90,7 +90,12 @@ function translateTags(t: Translations, tags: Tag[]): Tag[] {
 }
 
 function translateMonster(t: Translations, s: MonsterSummary): MonsterSummary {
-  return { ...s, tags: translateTags(t, s.tags), ...(s.detail ? { detail: translateText(t, s.detail) } : {}) };
+  return {
+    ...s,
+    tags: translateTags(t, s.tags),
+    ...(s.detail ? { detail: translateText(t, s.detail) } : {}),
+    ...(s.mechanicLine ? { mechanicLine: { name: translateText(t, s.mechanicLine.name), text: translateText(t, s.mechanicLine.text) } } : {}),
+  };
 }
 
 function translateRoom(t: Translations, r: RoomSummary): RoomSummary {
