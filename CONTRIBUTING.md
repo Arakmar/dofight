@@ -36,7 +36,10 @@ languages).
 - `pnpm vitest run` and `pnpm exec tsc --noEmit -p .` in `app/`
 - `cargo test --lib` in `app/src-tauri/`
 - `.venv/Scripts/python -m pytest -q tests` at the root
-- `node --test relay/worker.test.mjs` (the suggestion relay)
+- `node --test relay/worker.test.mjs tools/merge_latest.test.mjs tools/web_check.test.mjs` (the suggestion relay and
+  the release tools)
+- The web page (its own `web` job): `pnpm build:web`, then `app/e2e/linux-shots.sh` on Linux with Docker (the
+  presentation's pictures, as the site gets them; elsewhere `pnpm shots` takes them with the browser at hand)
 - After touching summaries: `.venv/Scripts/python -m tools.summaries validate`, then `index`
 
 A bug fix comes with a test that fails without it.

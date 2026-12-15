@@ -6,6 +6,10 @@
 # The repository variable MAC_RELEASE is « true » since 1.12.0 (owner, 2026-11-23: every release ships both). Unset,
 # a tag publishes Windows only. « only_macos » rebuilds the Mac files alone and adds them to a release already out.
 # Publishing uses the gh CLI, which also writes latest.json and the plain exe for the auto-updater.
+# Once the release is out, the « web » job builds the web page and its pictures for the tag and opens a pull request
+# on the site's repo putting them under /app/; nothing reaches the site before the owner merges it. It never holds or
+# fails the release itself. « only_web » runs it alone, for a tag already released; « site_repo » and « site_base »
+# point its pull request elsewhere and « web_ref » builds another commit than the tag's, for a dry run.
 name: release
 
 on:
@@ -20,6 +24,19 @@ on:
         description: "Rebuild only the Mac files (the Windows ones are already published)"
         type: boolean
         default: false
+      only_web:
+        description: "Only the web page: build it for this tag and open its pull request on the site (nothing is released)"
+        type: boolean
+        default: false
+      site_repo:
+        description: "The site's repo the web page's pull request goes to (a fork, for a dry run)"
+        default: dofight/dofight.github.io
+      site_base:
+        description: "The branch of that repo the pull request goes into, empty for its default (a scratch branch, for a dry run)"
+        default: ""
+      web_ref:
+        description: "Build the web page from this branch or commit instead of the tag, for a dry run (its version must be the tag's)"
+        default: ""
 
 # one run per tag at a time: a tag push and a dispatch of the same tag would both reach « gh release create »
 concurrency:
@@ -28,7 +45,7 @@ concurrency:
 
 jobs:
   windows:
-    if: ${{ !inputs.only_macos }}
+    if: ${{ !inputs.only_macos && !inputs.only_web }}
     runs-on: windows-latest
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -102,7 +119,7 @@ jobs:
   # the Mac .dmg (Apple silicon and Intel, signed with the project's own certificate: no Apple account, not
   # notarised) and the updater's .app.tar.gz, built while Windows builds
   macos:
-    if: ${{ inputs.only_macos || vars.MAC_RELEASE == 'true' }}
+    if: ${{ !inputs.only_web && (inputs.only_macos || vars.MAC_RELEASE == 'true') }}
     runs-on: macos-latest
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -298,3 +315,97 @@ jobs:
           node tools/announce.mjs "$TAG" "$notes" announce.json
           curl -fsS -H "Content-Type: application/json" -d @announce.json "$WEBHOOK"
           echo "Announced on Discord"
+
+  # The web page for the site (dofight.github.io/app/): the tag's page and its pictures, made in the same job so that
+  # they are always of one release, then a pull request on the site's repo that replaces its app/ folder with them.
+  # Nothing is published until the owner merges it. After « publish », and needed by nothing: a failed web job never
+  # holds or fails the release (re-run it alone with « only_web »). No pull request when the page is over its size
+  # budget, a picture is missing or differs from one take to the next, or the folder holds a file the page does not
+  # use: each check fails the job before the site is touched.
+  # The token: the secret SITE_PR_TOKEN, a fine-grained token of the dofight organisation with access to the site's
+  # repo only (and to a fork for a dry run), « Contents: read and write » (push the branch) and « Pull requests: read
+  # and write » (open it). Without it the page and pictures are still made and checked, and the job says so.
+  web:
+    needs: [publish]
+    if: ${{ !cancelled() && !inputs.only_macos && (needs.publish.result == 'success' || inputs.only_web) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      SITE_REPO: ${{ inputs.site_repo || 'dofight/dofight.github.io' }}
+      SITE_BASE: ${{ inputs.site_base }}
+      HAS_TOKEN: ${{ secrets.SITE_PR_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.web_ref || github.event.inputs.tag || github.ref }}
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Version matches the tag
+        run: |
+          v=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
+          test "v$v" = "$TAG" || { echo "tauri.conf.json says $v but the tag is $TAG"; exit 1; }
+
+      # fails over the size budget (app/src/web/budget.ts)
+      - name: The web page
+        working-directory: app
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build:web
+      # each taken twice and compared, each holding only its image, all under their budget (app/e2e/shots.spec.ts)
+      - name: The presentation's pictures
+        run: app/e2e/linux-shots.sh
+      - name: The folder the site gets
+        run: node tools/web_check.mjs app/dist-web app/e2e/shots.json
+
+      - name: No token
+        if: env.HAS_TOKEN != 'true'
+        run: |
+          echo "::warning::No SITE_PR_TOKEN secret: the web page for $TAG was built and checked, but no pull request was opened on $SITE_REPO"
+
+      - name: The site's repo
+        if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SITE_REPO }}
+          ref: ${{ env.SITE_BASE }}
+          token: ${{ secrets.SITE_PR_TOKEN }}
+          path: site
+          fetch-depth: 1
+
+      # the branch app-vX.Y.Z, from the base, with app/ replaced; pushed again (forced) on a re-run of the same tag,
+      # which updates its pull request rather than opening a second one
+      - name: Pull request on the site
+        if: env.HAS_TOKEN == 'true'
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ secrets.SITE_PR_TOKEN }}
+        run: |
+          set -euo pipefail
+          base=$(git rev-parse --abbrev-ref HEAD)
+          branch="app-$TAG"
+          rm -rf app
+          cp -R ../app/dist-web app
+          git add -A app
+          if git diff --cached --quiet; then
+            echo "The site's app/ is already the page of $TAG: nothing to propose"
+            exit 0
+          fi
+          git switch -c "$branch"
+          git -c user.name=Dofight -c user.email=dofight@users.noreply.github.com \
+            commit -q -m "The web page of Dofight $TAG" -m "Built from dofight/dofight at $TAG ($(git -C .. rev-parse HEAD)) by the release workflow."
+          git diff --stat HEAD~1 | tail -1
+          git push -f origin "$branch"
+          if [ -n "$(gh pr list -R "$SITE_REPO" --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            echo "Its pull request was already open: updated"
+          else
+            gh pr create -R "$SITE_REPO" --base "$base" --head "$branch" --title "The web page of Dofight $TAG" --body \
+              "The web page (\`/app/\`) and its pictures, built from dofight/dofight at \`$TAG\` ($(git -C .. rev-parse HEAD)) by the release workflow (run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). Merging it publishes them."
+          fi
