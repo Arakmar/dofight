@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dofight</title>
+    <link rel="icon" type="image/png" href="/src/assets/icon-app.png" />
+    <style>
+      /* the page stands for the screen: the panel on the left, full height; the sheets in a layer over everything */
+      html, body { margin: 0; height: 100%; background: #12181d; color-scheme: dark; overflow: hidden; }
+      #desk-panel { position: fixed; left: 12px; top: 12px; width: 340px; height: calc(100% - 24px); border: 0; background: transparent; color-scheme: normal; }
+      #desk-windows { position: fixed; inset: 0; pointer-events: none; }
+      .desk-window { position: fixed; pointer-events: auto; overflow: hidden; }
+      .desk-window[style*="visibility: hidden"] { pointer-events: none; }
+      .desk-window.resizable { resize: both; }
+      .desk-window > iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: normal; }
+    </style>
+    <script type="module" src="/src/web/deskPage.ts"></script>
+  </head>
+  <body>
+    <div id="desk-panel-slot"></div>
+    <div id="desk-windows"></div>
+  </body>
+</html>

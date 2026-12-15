@@ -1,6 +1,7 @@
 .cache/
 node_modules/
 app/dist/
+app/dist-web/
 app/src-tauri/target/
 __pycache__/
 .venv/

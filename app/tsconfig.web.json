@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@tauri-apps/api/core": ["./src/web/tauri/core.ts"],
+      "@tauri-apps/api/event": ["./src/web/tauri/event.ts"],
+      "@tauri-apps/api/app": ["./src/web/tauri/app.ts"],
+      "@tauri-apps/api/window": ["./src/web/tauri/window.ts"],
+      "@tauri-apps/plugin-updater": ["./src/web/tauri/updater.ts"],
+      "@tauri-apps/plugin-process": ["./src/web/tauri/process.ts"],
+      "@tauri-apps/plugin-opener": ["./src/web/tauri/opener.ts"],
+      "@tauri-apps/plugin-clipboard-manager": ["./src/web/tauri/clipboard.ts"]
+    }
+  },
+  "include": ["src"]
+}

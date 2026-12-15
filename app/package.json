@@ -8,6 +8,9 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
+    "dev:web": "vite --config vite.web.config.ts",
+    "build:web": "tsc -p tsconfig.web.json && vite build --config vite.web.config.ts",
+    "preview:web": "vite preview --config vite.web.config.ts",
     "test": "vitest run"
   },
   "dependencies": {
