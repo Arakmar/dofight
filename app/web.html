@@ -3,22 +3,96 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dofight</title>
+    <title>Dofight, version web : les monstres de Dofus, leurs dangers, résistances et sorts</title>
+    <meta name="description" content="Cherche un monstre, une sous-zone ou un donjon de Dofus 3 et vois le détail des monstres : dangers, résistances, sorts. Sans rien installer." />
     <link rel="icon" type="image/png" href="/src/assets/icon-app.png" />
     <style>
-      /* the page stands for the screen: the panel on the left, full height; the sheets in a layer over everything */
-      html, body { margin: 0; height: 100%; background: #12181d; color-scheme: dark; overflow: hidden; }
-      #desk-panel { position: fixed; left: 12px; top: 12px; width: 340px; height: calc(100% - 24px); border: 0; background: transparent; color-scheme: normal; }
-      #desk-windows { position: fixed; inset: 0; pointer-events: none; }
+      :root { --page: #12181d; --card: #21303c; --line: #3a4856; --fg: #e8edf2; --muted: #9aa6b2; --gold: #e3b54f; --gold-soft: rgba(227,181,79,.16);
+        --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; color-scheme: dark; }
+      * { box-sizing: border-box; }
+      /* the page stands for the screen: the banner on top, the panel on the left at full height, the presentation
+         beside it (it scrolls on its own), the sheets in a layer over everything */
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      body { display: flex; flex-direction: column; background: var(--page); color: var(--fg); font: 15px/1.55 var(--body); }
+      #desk-banner { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; background: var(--gold-soft);
+        border-bottom: 1px solid rgba(227,181,79,.35); padding: 7px 14px; font-size: 14px; text-align: center; }
+      #desk-banner .install { color: #1e2831; background: var(--gold); font-weight: 700; text-decoration: none; border-radius: 7px; padding: 3px 11px; white-space: nowrap; }
+      #desk-tabs { display: none; }
+      #desk-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 364px minmax(0, 1fr); }
+      #desk-panel { display: block; width: 340px; height: calc(100% - 24px); margin: 12px; border: 0; background: transparent; color-scheme: normal; }
+      #desk-content { overflow-y: auto; padding: 14px 24px 40px 12px; }
+      #desk-windows { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
       .desk-window { position: fixed; pointer-events: auto; overflow: hidden; }
       .desk-window[style*="visibility: hidden"] { pointer-events: none; }
       .desk-window.resizable { resize: both; }
       .desk-window > iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: normal; }
+
+      /* the presentation and Ankama's rules (web/page.ts) */
+      #desk-content a { color: var(--gold); }
+      .present, .ankama { max-width: 1100px; }
+      .kicker { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin: 0; }
+      .present h2, .ankama h2 { font-size: 22px; margin: 2px 0 6px; line-height: 1.25; }
+      .lead { color: var(--muted); margin: 0 0 14px; max-width: 760px; }
+      .feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .feat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+      .feat.wide { grid-column: 1 / -1; flex-direction: row; }
+      .feat.wide .shots { flex: 0 0 52%; }
+      .feat.wide .ft { align-self: center; }
+      .shots { display: flex; gap: 6px; background: #10161c; padding: 8px; height: 216px; }
+      .shot { flex: 1; min-width: 0; position: relative; margin: 0; overflow: hidden; border-radius: 6px; border: 1px solid var(--line); background: #1a232c; }
+      .shot.ph { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.35; padding: 22px 8px 8px; border-style: dashed; }
+      .shot .n { position: absolute; left: 6px; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); color: #1e2831; font-size: 11px; line-height: 18px; text-align: center; }
+      .ft h3 { margin: 10px 12px 3px; font-size: 15px; }
+      .ft p { margin: 0 12px 12px; color: var(--muted); font-size: 13.5px; }
+      .tagapp { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 11px; font-weight: 600; vertical-align: 1px; white-space: nowrap; }
+      .ankama { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
+      .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .col { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+      .col h3 { margin: 0 0 6px; font-size: 14.5px; }
+      .col h3 .note { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+      .col h3.second { margin-top: 14px; }
+      .col ul { margin: 0; padding-left: 18px; }
+      .col li { margin: 0 0 6px; }
+      .col p { margin: 8px 0 0; }
+      .col .src { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+      .col table { border-collapse: collapse; width: 100%; }
+      .col th, .col td { text-align: left; vertical-align: top; padding: 6px 0; border-top: 1px solid var(--line); }
+      .col tr:first-child th, .col tr:first-child td { border-top: 0; }
+      .col th { width: 42%; padding-right: 10px; font-weight: 600; }
+      .present.more { margin-top: 18px; }
+      .cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 0; }
+      .cta .btn { background: var(--gold); color: #1e2831 !important; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 10px; }
+      .cta .sub { color: var(--muted); font-size: 13px; }
+      .foot { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; max-width: 1100px; }
+      @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
+      @media (max-width: 960px) { .feats { grid-template-columns: 1fr; } .feat.wide { flex-direction: column; } .feat.wide .shots { flex: none; } }
+
+      /* a narrow screen (owner, 2026-12-14): no banner, two tabs, the panel or the presentation at the whole width */
+      @media (max-width: 700px) {
+        #desk-banner { display: none; }
+        #desk-tabs { display: grid; grid-template-columns: 1fr 1fr; flex: none; border-bottom: 1px solid var(--line); background: var(--page); }
+        #desk-tabs button { font: 600 14px var(--body); color: var(--muted); background: none; border: 0; padding: 9px 4px; cursor: pointer; }
+        #desk-tabs button[aria-selected="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--gold); }
+        #desk-main { grid-template-columns: minmax(0, 1fr); }
+        #desk-panel { width: 100%; height: 100%; margin: 0; }
+        #desk-content { padding: 12px 12px 28px; }
+        body[data-tab="panel"] #desk-content { display: none; }
+        body[data-tab="app"] #desk-panel { display: none; }
+        .shots { height: 150px; }
+        .shot.ph { font-size: 10.5px; padding: 20px 4px 4px; }
+        .present h2, .ankama h2 { font-size: 19px; }
+      }
     </style>
     <script type="module" src="/src/web/deskPage.ts"></script>
   </head>
   <body>
-    <div id="desk-panel-slot"></div>
+    <!-- the fallback text, until the page's script writes it in the page's language (web/copy.ts) -->
+    <div id="desk-banner" role="note"><span>Ceci est la version web. Installe l'application pour que les monstres s'affichent tout seuls pendant que tu joues.</span><a class="install" href="/#install">Installer l'application</a></div>
+    <div id="desk-tabs" role="tablist"><button type="button" role="tab" data-tab="panel" aria-controls="desk-panel">Dofight</button><button type="button" role="tab" data-tab="app" aria-controls="desk-content">App</button></div>
+    <div id="desk-main">
+      <div id="desk-panel-slot"></div>
+      <main id="desk-content" tabindex="-1"></main>
+    </div>
     <div id="desk-windows"></div>
   </body>
 </html>
