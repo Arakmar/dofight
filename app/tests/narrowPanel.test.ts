@@ -59,3 +59,8 @@ it("lines the chevron up with the danger icons on the name's line when the kind 
   expect(css).toMatch(/\.mh:has\(\.mkind\)>\.chev\{grid-column:4;grid-row:1;align-self:center;/);
   expect(css).toContain(".mh:has(.mkind) .mkind{grid-column:2/4;grid-row:2;");
 });
+
+it("starts a mechanic chip's wrapped title on the left, not centred like a button's (owner, 2026-12-14)", () => {
+  // « Nimpatience · un cumul s'il ne tape pas » wraps in a narrow panel: its second line sat in the middle
+  expect(css).toMatch(/\.mech\{[^}]*text-align:left/);
+});

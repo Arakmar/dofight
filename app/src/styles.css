@@ -617,7 +617,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .mob.peek .chev{display:none} /* the whole card as a preview: nothing to fold there */
 /* a mechanic's chip in the room header (hover: its sheet in the preview window) */
 .mechs{display:flex;flex-wrap:wrap;gap:4px}
-.mech{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.mech{display:inline-flex;align-items:center;gap:4px;text-align:left;font:inherit;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
 .mech .ic{width:14px;height:14px;color:var(--blue)}
 .mech:hover{border-color:var(--muted)}
 .mech[aria-expanded="true"]{border-color:var(--gold);background:var(--gold-soft)}
