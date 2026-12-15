@@ -6,10 +6,12 @@
 # The repository variable MAC_RELEASE is « true » since 1.12.0 (owner, 2026-11-23: every release ships both). Unset,
 # a tag publishes Windows only. « only_macos » rebuilds the Mac files alone and adds them to a release already out.
 # Publishing uses the gh CLI, which also writes latest.json and the plain exe for the auto-updater.
-# Once the release is out, the « web » job builds the web page and its pictures for the tag and pushes them to the
-# site's repo under /app/ (owner, 2026-12-15: published with the release, the owner having approved the release). It
-# never holds or fails the release itself. « only_web » runs it alone, for a tag already released; « site_repo » and
-# « site_base » send it elsewhere and « web_ref » builds another commit than the tag's, for a dry run.
+# Once the release is out, the « web » job builds the whole site for the tag (the presentation at the root, the web
+# page and its pictures under /app/) and pushes it to the site's repo in one commit (owner, 2026-12-15: published with
+# the release, the owner having approved the release). It never holds or fails the release itself. « only_web » runs
+# it alone, for a tag already released; « only_site » publishes the presentation alone, from main, to fix a text
+# without a release; « site_repo » and « site_base » send it elsewhere and « web_ref » builds another commit than the
+# tag's, for a dry run.
 name: release
 
 on:
@@ -25,17 +27,21 @@ on:
         type: boolean
         default: false
       only_web:
-        description: "Only the web page: build it for this tag and publish it on the site (nothing is released)"
+        description: "Only the site: build it for this tag (the presentation and the web page) and publish it (nothing is released)"
+        type: boolean
+        default: false
+      only_site:
+        description: "Only the presentation (/ and /en/): build it from main (or web_ref) and publish it, the site's /app/ left as it is; the tag is not used"
         type: boolean
         default: false
       site_repo:
-        description: "The site's repo the web page goes to (a fork, for a dry run)"
+        description: "The site's repo the site goes to (a fork, for a dry run)"
         default: dofight/dofight.github.io
       site_base:
-        description: "The branch of that repo the page goes into, empty for its default (a scratch branch, for a dry run)"
+        description: "The branch of that repo the site goes into, empty for its default (a scratch branch, for a dry run)"
         default: ""
       web_ref:
-        description: "Build the web page from this branch or commit instead of the tag, for a dry run (its version must be the tag's)"
+        description: "Build the site from this branch or commit instead of the tag, for a dry run (its version must be the tag's, but with only_site)"
         default: ""
 
 # one run per tag at a time: a tag push and a dispatch of the same tag would both reach « gh release create »
@@ -45,7 +51,7 @@ concurrency:
 
 jobs:
   windows:
-    if: ${{ !inputs.only_macos && !inputs.only_web }}
+    if: ${{ !inputs.only_macos && !inputs.only_web && !inputs.only_site }}
     runs-on: windows-latest
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -119,7 +125,7 @@ jobs:
   # the Mac .dmg (Apple silicon and Intel, signed with the project's own certificate: no Apple account, not
   # notarised) and the updater's .app.tar.gz, built while Windows builds
   macos:
-    if: ${{ !inputs.only_web && (inputs.only_macos || vars.MAC_RELEASE == 'true') }}
+    if: ${{ !inputs.only_web && !inputs.only_site && (inputs.only_macos || vars.MAC_RELEASE == 'true') }}
     runs-on: macos-latest
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -316,19 +322,24 @@ jobs:
           curl -fsS -H "Content-Type: application/json" -d @announce.json "$WEBHOOK"
           echo "Announced on Discord"
 
-  # The web page for the site (dofight.github.io/app/): the tag's page and its pictures, made in the same job so that
-  # they are always of one release, then one commit on the site's repo that replaces its app/ folder with them,
-  # pushed to its branch: the site publishes it at once (owner, 2026-12-15; the release itself is what the owner
-  # approves; never a pull request, owner 2026-12-15). After « publish », and needed by nothing: a
-  # failed web job never holds or fails the release (re-run it alone with « only_web »). Nothing reaches the site when
-  # the page is over its size budget, a picture is missing or differs from one take to the next, or the folder holds
-  # a file the page does not use: each check fails the job before the site is touched.
+  # The whole site (dofight.github.io), in one commit on its repo, pushed to its branch: the site publishes it at once
+  # (owner, 2026-12-15; the release itself is what the owner approves; never a pull request). The presentation at the
+  # root (/ and /en/, app/dist-site) and the web page under /app/ (app/dist-web) are built from the tag, and the web
+  # page's pictures made in the same job, so the presentation always shows the pictures of its own release. Every file
+  # of the site's repo is replaced but those of KEEP: the first publication removes the old site's videos/ and
+  # build.py. After « publish », and needed by nothing: a failed web job never holds or fails the release (re-run it
+  # alone with « only_web »). Nothing reaches the site when the web page is over its size budget, a picture is missing
+  # or differs from one take to the next, a folder holds a file it does not use, or the presentation loses an anchor,
+  # names a picture that is not there or a file of the web page, loads something from another site or is over its
+  # budget (tools/web_check.mjs): each check fails the job before the site's files are touched.
+  # « only_site »: the presentation alone, built from main (or « web_ref »), checked against the pictures already on
+  # the site; its app/ is left as it is, so the web page never runs ahead of the released app.
   # The token: the secret SITE_TOKEN, a fine-grained token of the dofight organisation with access to the site's repo
-  # only (and to a fork for a dry run), « Contents: read and write ». Without it the page and pictures are still made
-  # and checked, and the job says so.
+  # only (and to a fork for a dry run), « Contents: read and write ». Without it the site is still built and checked
+  # (the site's repo is read with the workflow's own token), and the job says so.
   web:
     needs: [publish]
-    if: ${{ !cancelled() && !inputs.only_macos && (needs.publish.result == 'success' || inputs.only_web) }}
+    if: ${{ !cancelled() && !inputs.only_macos && (needs.publish.result == 'success' || inputs.only_web || inputs.only_site) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -336,10 +347,13 @@ jobs:
       SITE_REPO: ${{ inputs.site_repo || 'dofight/dofight.github.io' }}
       SITE_BASE: ${{ inputs.site_base }}
       HAS_TOKEN: ${{ secrets.SITE_TOKEN != '' }}
+      ONLY_SITE: ${{ inputs.only_site && 'true' || 'false' }}
+      # the site's own files that are not built here, kept as they are (none today; a CNAME would be one)
+      KEEP: "CNAME"
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.web_ref || github.event.inputs.tag || github.ref }}
+          ref: ${{ inputs.web_ref || (inputs.only_site && 'main') || github.event.inputs.tag || github.ref }}
       - uses: pnpm/action-setup@v6
         with:
           version: 12
@@ -350,53 +364,75 @@ jobs:
           cache-dependency-path: app/pnpm-lock.yaml
 
       - name: Version matches the tag
+        if: env.ONLY_SITE != 'true'
         run: |
           v=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
           test "v$v" = "$TAG" || { echo "tauri.conf.json says $v but the tag is $TAG"; exit 1; }
 
-      # fails over the size budget (app/src/web/budget.ts)
-      - name: The web page
+      # the web page (app/dist-web) and the presentation (app/dist-site); each fails over its size budget
+      # (app/src/web/budget.ts)
+      - name: The web page and the presentation
         working-directory: app
         run: |
           pnpm install --frozen-lockfile
           pnpm build:web
       # each taken twice and compared, each holding only its image, all under their budget (app/e2e/shots.spec.ts)
       - name: The presentation's pictures
+        if: env.ONLY_SITE != 'true'
         run: app/e2e/linux-shots.sh
-      - name: The folder the site gets
-        run: node tools/web_check.mjs app/dist-web app/e2e/shots.json
-
-      - name: No token
-        if: env.HAS_TOKEN != 'true'
+      - name: The folders the site gets
+        if: env.ONLY_SITE != 'true'
         run: |
-          echo "::warning::No SITE_TOKEN secret: the web page for $TAG was built and checked, but not sent to $SITE_REPO"
+          node tools/web_check.mjs app/dist-web app/e2e/shots.json
+          node tools/web_check.mjs --site app/dist-site --pictures app/dist-web
 
+      # read with the workflow's own token when there is no SITE_TOKEN (the site's repo is public): « only_site » checks
+      # the presentation against the pictures it holds
       - name: The site's repo
-        if: env.HAS_TOKEN == 'true'
         uses: actions/checkout@v7
         with:
           repository: ${{ env.SITE_REPO }}
           ref: ${{ env.SITE_BASE }}
-          token: ${{ secrets.SITE_TOKEN }}
+          token: ${{ secrets.SITE_TOKEN || github.token }}
           path: site
           fetch-depth: 1
+      - name: The presentation, with the pictures already on the site
+        if: env.ONLY_SITE == 'true'
+        run: node tools/web_check.mjs --site app/dist-site --pictures site/app
 
-      # app/ replaced in one commit, pushed to the base branch
-      - name: The page on the site
+      - name: No token
+        if: env.HAS_TOKEN != 'true'
+        run: |
+          echo "::warning::No SITE_TOKEN secret: the site for $TAG was built and checked, but not sent to $SITE_REPO"
+
+      # every file replaced but the git folder, KEEP and, with « only_site », app/; one commit, pushed to the base branch
+      - name: The site, replaced
         if: env.HAS_TOKEN == 'true'
         working-directory: site
         run: |
           set -euo pipefail
           base=$(git rev-parse --abbrev-ref HEAD)
-          rm -rf app
-          cp -R ../app/dist-web app
-          git add -A app
+          shopt -s dotglob nullglob
+          for f in *; do
+            [ "$f" = .git ] && continue
+            [ "$ONLY_SITE" = true ] && [ "$f" = app ] && continue
+            case " $KEEP " in *" $f "*) continue ;; esac
+            rm -rf -- "$f"
+          done
+          cp -R ../app/dist-site/. .
+          if [ "$ONLY_SITE" = true ]; then
+            what="The presentation from dofight/dofight $(git -C .. rev-parse --short HEAD)"
+          else
+            cp -R ../app/dist-web app
+            what="The site of Dofight $TAG"
+          fi
+          git add -A
           if git diff --cached --quiet; then
-            echo "The site's app/ is already the page of $TAG: nothing to publish"
+            echo "The site is already this build: nothing to publish"
             exit 0
           fi
+          git diff --cached --stat | tail -1
           git -c user.name=Dofight -c user.email=dofight@users.noreply.github.com \
-            commit -q -m "The web page of Dofight $TAG" -m "Built from dofight/dofight at $TAG ($(git -C .. rev-parse HEAD)) by the release workflow."
-          git diff --stat HEAD~1 | tail -1
+            commit -q -m "$what" -m "Built from dofight/dofight at $(git -C .. rev-parse HEAD) by the release workflow."
           git push origin "HEAD:$base"
-          echo "The web page of $TAG is on $SITE_REPO ($base)"
+          echo "$what is on $SITE_REPO ($base)"

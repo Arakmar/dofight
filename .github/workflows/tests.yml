@@ -1,7 +1,8 @@
 # Runs the three test suites on every pull request and push to main. No secret is used (pull requests from forks
 # never get secrets); building, signing and publishing stay in the tag-only `release` workflow. The `macos` job also
 # builds an unsigned test .dmg (an artifact to download), on pushes to main and to the `macos` branch. The `web` job
-# builds the web page (dofight.github.io/app/) and its pictures as a release would, and fails where the release's would.
+# builds the site (the presentation at dofight.github.io/, the web page and its pictures under /app/) as a release
+# would, and fails where the release's would.
 name: tests
 
 on:
@@ -99,10 +100,11 @@ jobs:
           name: dofight-macos-dmg
           path: app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
 
-  # The web page as the release publishes it (release.yml « web »): built with all its data, held to its size budget
-  # (app/vite.web.config.ts), then the presentation's 22 pictures taken in the Playwright image (app/e2e/linux-shots.sh),
-  # each twice and compared byte for byte, each holding only its image, all under their budget; then the folder as the
-  # site would get it (tools/web_check.mjs). The pictures are kept with the run, to look at.
+  # The site as the release publishes it (release.yml « web »): the web page built with all its data and the
+  # presentation beside it, each held to its size budget (app/vite.web.config.ts), then the presentation's 22 pictures
+  # taken in the Playwright image (app/e2e/linux-shots.sh), each twice and compared byte for byte, each holding only
+  # its image, all under their budget; then both folders as the site would get them (tools/web_check.mjs). The
+  # pictures and the presentation are kept with the run, to look at.
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -116,7 +118,7 @@ jobs:
           node-version: 22
           cache: pnpm
           cache-dependency-path: app/pnpm-lock.yaml
-      - name: Web page (build and size budget)
+      - name: Web page and presentation (build and size budgets)
         working-directory: app
         run: |
           pnpm install --frozen-lockfile
@@ -126,14 +128,17 @@ jobs:
       - name: The pictures match the page
         working-directory: app
         run: pnpm vitest run tests/shotsFiles.test.ts
-      - name: The folder the site would get
-        run: node tools/web_check.mjs app/dist-web app/e2e/shots.json
+      - name: The folders the site would get
+        run: |
+          node tools/web_check.mjs app/dist-web app/e2e/shots.json
+          node tools/web_check.mjs --site app/dist-site --pictures app/dist-web
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: web-shots
           path: |
             app/dist-web/shots/
+            app/dist-site/
             app/test-results/
           if-no-files-found: ignore
           retention-days: 14
