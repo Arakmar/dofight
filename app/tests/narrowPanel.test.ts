@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { renderStats } from "../src/render/monster";
+import { monster } from "./fixtures";
 
 // The panel can be as narrow as 240 px (tauri.conf.json), at 90, 100 or 110 % text size. At 240 px the list was cut
 // on the right at 100 % and 110 % (owner, 2026-11-26): measured in the panel's page at 240 px, the dungeon's header
@@ -63,4 +65,30 @@ it("lines the chevron up with the danger icons on the name's line when the kind 
 it("starts a mechanic chip's wrapped title on the left, not centred like a button's (owner, 2026-12-14)", () => {
   // « Nimpatience · un cumul s'il ne tape pas » wraps in a narrow panel: its second line sat in the middle
   expect(css).toMatch(/\.mech\{[^}]*text-align:left/);
+});
+
+// the Songes level row (« Niv. [215] · 62 64 66 68 70 ») ran 11 px past the card's right edge at 340 px (2026-12-15):
+// its « songe » modifier was also the class of the « Songes » button, whose rule gave the row a border and 10 px of
+// padding on each side on top of its 100 % width
+it("keeps the Songes level row free of the « Songes » button's look, so it fits its card", () => {
+  const g = (level: number) => ({ level, hp: level * 10, init: level, ap: 7, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } });
+  const m = monster({ id: 1, name: "Volkorne", grades: [g(62), g(64), g(66), g(68), g(70)] });
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.append(style);
+  const box = document.createElement("div");
+  box.innerHTML = renderStats(m, { kind: "songe", level: 215 }, true, () => null, { details: true, resistances: false } as never);
+  document.body.append(box);
+  try {
+    const row = box.querySelector(".lvlrow")!;
+    expect(row).not.toBeNull();
+    const look = getComputedStyle(row);
+    expect(look.paddingLeft || "0px").toBe("0px");
+    expect(look.paddingRight || "0px").toBe("0px");
+    expect(look.borderLeftStyle || "none").toBe("none");
+    expect(look.cursor).not.toBe("pointer");
+  } finally {
+    box.remove();
+    style.remove();
+  }
 });

@@ -174,8 +174,8 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .lvlchips input:hover+span{color:var(--fg);background:rgba(255,255,255,.05)}
 .lvlchips input:checked+span{background:var(--gold-soft);border-color:var(--gold);color:var(--gold);font-weight:600;z-index:1;position:relative}
 .lvlchips input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px;z-index:2;position:relative}
-.lvlrow.songe .lvlchips{opacity:.6}
-.lvlrow.songe .lvlchips:hover,.lvlrow.songe .lvlchips:focus-within{opacity:1}
+.lvlrow.in-songe .lvlchips{opacity:.6} /* not « .songe »: the « Songes » button's class, its border and padding pushed the row past the card */
+.lvlrow.in-songe .lvlchips:hover,.lvlrow.in-songe .lvlchips:focus-within{opacity:1}
 .stats .songelvl{display:inline-flex;align-items:center;gap:3px}
 .stats .songelvl input{width:5ch;padding:1px 4px;font:inherit;font-weight:600;line-height:16px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:6px;text-align:center;-moz-appearance:textfield}
 .stats .songelvl input::-webkit-inner-spin-button{display:none}

@@ -160,7 +160,7 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
       const state = songeLevel !== null ? " on" : at?.kind === "songe" ? " unread" : "";
       const field = `<label class="songelvl${state}">${boss}${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" placeholder="?" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label>`;
       const now_ = gradeShown && (shared || !chips) ? t("monster.level", { level: now!.level }) : "";
-      row = `<span class="lvlrow songe">${field}${chips ? `<span class="lvlsep">·</span>${chips}` : ""}<span class="lvlnow">${now_}</span></span>`;
+      row = `<span class="lvlrow in-songe">${field}${chips ? `<span class="lvlsep">·</span>${chips}` : ""}<span class="lvlnow">${now_}</span></span>`;
     } else if (chips) {
       row = shared
         ? `<span class="lvlrow"><span>${boss}${levelText}</span><span class="lvlsep">${esc(t("monster.gradeWord"))}</span>${chips}</span>`

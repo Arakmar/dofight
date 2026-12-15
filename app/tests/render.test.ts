@@ -1045,7 +1045,7 @@ describe("the Songes field beside the grades (Fable's review, 2026-12-12)", () =
     expect(row.firstElementChild?.classList.contains("songelvl")).toBe(true);
     expect(read.querySelector(".songelvl")!.classList.contains("on")).toBe(true);
     expect(chosen(read)).toBeNull();
-    expect(row.classList.contains("songe")).toBe(true);
+    expect(row.classList.contains("in-songe")).toBe(true);
     const unread = dom(renderStats(m, { kind: "songe", level: null }, true, everyIcon, ALL));
     expect(unread.querySelector(".songelvl")!.classList.contains("unread")).toBe(true);
     expect(unread.querySelector<HTMLInputElement>(".songelvl input")!.placeholder).toBe("?");
