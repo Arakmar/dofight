@@ -33,7 +33,7 @@ import { fetchFromApp, loadSnapshot } from "./load";
 import { isDungeonPlace, renderTrip, showCopied, tripTo, type Trip } from "./travel";
 import { accessOf, isSpecial, type PlaceAccess } from "./access";
 import { renderAccessSheet } from "./render/accessSheet";
-import { englishReading, englishView, frenchRoom, loadEnglish, zoneName, type English } from "./english";
+import { englishOf, englishReading, englishView, fetchEnglish, frenchRoom, zoneName, type English, type EnglishFiles } from "./english";
 import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
@@ -112,16 +112,25 @@ let english: English | null = null;
 let readEnglish: Snapshot | null = null;
 
 let englishLoading: Promise<English | null> | null = null;
+/** The English files, fetched at once with the French ones for the English interface (the start's own fetch, used
+ * once: a failed one is fetched again the next time). */
+let englishFiles: Promise<EnglishFiles> | null = settings.lang === "en" ? fetchEnglish(fetchFromApp) : null;
+englishFiles?.catch(() => {}); // its error is told when it is used
 /** The French texts the hidden deductions shortened, for their English (deductions.ts). */
 let deductionEdits: TextEdit[] = [];
 
 async function ensureEnglish(): Promise<void> {
   if (english || !snap) return;
   // one load at a time (the start, a language change and a reading may all ask at once)
-  englishLoading ??= loadEnglish(fetchFromApp, snap).catch((err) => {
-    diag("data", `English data not loaded: ${String(err)}`);
-    return null;
-  });
+  if (!englishLoading) {
+    const fr = snap;
+    const files = englishFiles ?? fetchEnglish(fetchFromApp);
+    englishFiles = null;
+    englishLoading = files.then((f) => englishOf(f, fr)).catch((err) => {
+      diag("data", `English data not loaded: ${String(err)}`);
+      return null;
+    });
+  }
   english = await englishLoading;
   englishLoading = null;
   if (english) {

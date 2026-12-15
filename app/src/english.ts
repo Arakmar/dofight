@@ -29,7 +29,20 @@ export interface English {
 
 const PARAM_MAX = 32; // a badge parameter's length limit (vocabulary.json)
 
-export async function loadEnglish(fetchJson: FetchJson, fr: Snapshot): Promise<English> {
+/** The English files as fetched, before they are matched with the French snapshot. */
+export interface EnglishFiles {
+  monsters: Monster[];
+  dungeons: Dungeon[];
+  spells: Spell[];
+  translations: Translations | null;
+  achievements: Record<string, Achievement[]> | null;
+  bossAchievements: Record<string, Achievement[]> | null;
+}
+
+/** Fetches the English files. They need nothing from the French snapshot, so an English interface fetches them
+ * together with the French ones rather than after (web stage 0, 2026-12-14: one after the other, an English visitor
+ * on a slow phone network waited 22.6 s for the first list). */
+export async function fetchEnglish(fetchJson: FetchJson): Promise<EnglishFiles> {
   const optional = (path: string) => fetchJson(path).catch(() => null);
   const [monsters, dungeons, spells, translations, achievements, bossAchievements] = await Promise.all([
     fetchJson("snapshot/en/monsters.json") as Promise<Monster[]>,
@@ -39,6 +52,16 @@ export async function loadEnglish(fetchJson: FetchJson, fr: Snapshot): Promise<E
     optional("snapshot/en/achievements.json") as Promise<Record<string, Achievement[]> | null>,
     optional("snapshot/en/boss-achievements.json") as Promise<Record<string, Achievement[]> | null>,
   ]);
+  return { monsters, dungeons, spells, translations, achievements, bossAchievements };
+}
+
+export async function loadEnglish(fetchJson: FetchJson, fr: Snapshot): Promise<English> {
+  return englishOf(await fetchEnglish(fetchJson), fr);
+}
+
+/** The English view's data: the fetched files, matched with the French snapshot (the zones' names). */
+export function englishOf(files: EnglishFiles, fr: Snapshot): English {
+  const { monsters, dungeons, spells, translations, achievements, bossAchievements } = files;
   const en: English = {
     monsters: new Map(monsters.map((m) => [m.id, m])),
     dungeons: new Map(dungeons.map((d) => [d.id, d])),
