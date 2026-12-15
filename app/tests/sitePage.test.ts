@@ -57,7 +57,8 @@ describe("the presentation's pages", () => {
       expect(d.querySelector('meta[name="google-site-verification"]')).not.toBeNull();
       const ld = JSON.parse(d.querySelector('script[type="application/ld+json"]')!.textContent!);
       expect(ld["@type"]).toBe("SoftwareApplication");
-      expect(d.querySelectorAll("[lang]")).toHaveLength(1); // <html> only: nothing of the other language hidden in it
+      // <html> only, but the FR/EN switch (each button in its own language): nothing of the other language hidden in it
+      expect([...d.querySelectorAll("[lang]")].filter((el) => !el.matches(".langs button"))).toHaveLength(1);
       expect(d.querySelector(".langs [aria-pressed=true]")!.getAttribute("data-lang")).toBe(lang);
     });
 
@@ -119,10 +120,38 @@ describe("the presentation's pages", () => {
     expect(plain(fr.querySelector("#faq-allowed p:last-child")!.textContent)).toBe("Les règles d'Ankama interdisent les programmes tiers non autorisés et ne nomment pas la lecture d'écran : les textes, cités, et notre avis sont plus haut.");
     expect(plain(en.querySelector("#faq-allowed p:last-child")!.textContent)).toBe("Ankama's rules forbid unauthorised third-party programs and do not name screen reading: the texts, quoted, and our view are above.");
     expect(fr.querySelectorAll("#faq-reads a[href='#reads']")).toHaveLength(1);
-    expect(plain(fr.querySelector(".stage figcaption")!.textContent)).toBe("Dofight placé par-dessus Ganymède. Hors combat, il reste caché.");
-    expect(plain(en.querySelector(".stage figcaption")!.textContent)).toBe("Dofight placed on top of Ganymède. Outside fights, it stays hidden.");
-    expect([...fr.querySelectorAll(".top nav a")].map((a) => a.textContent)).toEqual(["Fonctions", "Ce qu'il lit", "Règles d'Ankama", "Installation", "Questions"]);
+    expect(plain(fr.querySelector(".stage figcaption")!.textContent)).toBe("Dofight à côté du jeu. Hors combat, il peut rester caché.");
+    expect(plain(en.querySelector(".stage figcaption")!.textContent)).toBe("Dofight next to the game. Outside fights, it can stay hidden.");
+    expect([...fr.querySelectorAll(".top nav a")].map((a) => plain(a.textContent))).toEqual(["Fonctions", "Ce qu'il lit", "Règles d'Ankama", "Installation", "Questions"]);
     expect([...en.querySelectorAll(".top nav a")].map((a) => a.textContent)).toEqual(["Features", "What it reads", "Ankama's rules", "Install", "FAQ"]);
+  });
+
+  it("sets its French text in French typography: curly apostrophes, no line break before « : ; ? ! » or inside « »", () => {
+    const d = doc("fr");
+    const walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT);
+    const texts: string[] = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (!n.parentElement!.closest("script, style, code, kbd, pre")) texts.push(n.textContent!);
+    const all = texts.join("|");
+    expect(all).toMatch(/’/);
+    expect(all).toMatch(/\u202f[:;?!»]/);
+    expect(texts.filter((t) => t.includes("'"))).toEqual([]);
+    expect(texts.filter((t) => /[ \t\n][:;?!»]|«[ \t\n]/.test(t))).toEqual([]);
+    // tags, addresses and code are left as written
+    expect(html("fr")).toMatch(/<code>Dofight_…_x64-setup\.exe<\/code>/);
+    expect(d.querySelector("#faq-mac")).not.toBeNull();
+    expect(d.querySelector('a[href="https://github.com/dofight/dofight/releases/latest"]')).not.toBeNull();
+    // the English page keeps its own typography
+    expect(html("en")).not.toMatch(/\u202f/);
+  });
+
+  it("names the header's icons and FR/EN for a screen reader, and « Ce que Dofight lit » is a region", () => {
+    for (const lang of LANGS) {
+      const d = doc(lang);
+      expect(d.querySelector(".top .tl-discord")!.getAttribute("aria-label")).toBe("Discord");
+      expect(d.querySelector(".top .tl-support")!.getAttribute("aria-label")).toBe(lang === "fr" ? "Soutenir" : "Support");
+      expect([...d.querySelectorAll(".top .langs button")].map((b) => `${b.getAttribute("lang")} ${b.getAttribute("aria-label")}`)).toEqual(["fr Français", "en English"]);
+      expect(d.querySelector("#reads")!.getAttribute("role")).toBe("region");
+    }
   });
 
   it("never says « automatisation », « automatiser » or « l'app », and « Songes » is plural", () => {

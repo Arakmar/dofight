@@ -38,9 +38,9 @@
       :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
 
       /* the header (wide screens): the site's, slimmer */
-      #desk-head { flex: none; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px; background: var(--head); border-bottom: 1px solid var(--line); white-space: nowrap; }
-      #desk-head .brand { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 700; font-size: 17px; text-decoration: none; flex: none; }
-      #desk-head .brand img { width: 28px; height: 28px; }
+      #desk-head { flex: none; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 14px; background: var(--head); border-bottom: 1px solid var(--line); white-space: nowrap; }
+      #desk-head .brand { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 700; font-size: 18px; text-decoration: none; flex: none; }
+      #desk-head .brand img { width: 32px; height: 32px; }
       .webtag { flex: none; padding: 1px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 12.5px; font-weight: 600; }
       #desk-head .line { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 14px; }
       #desk-head .right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
@@ -52,7 +52,7 @@
       .tl-support .tl-ic { display: inline-flex; color: #f08aa0; }
       .tl:hover, .tl:focus-visible { border-color: var(--gold); }
       .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
-      .langs button { font: 600 13px var(--body); color: var(--muted); background: none; border: 0; padding: 6px 11px; cursor: pointer; }
+      .langs button { font: 600 13px var(--body); color: var(--muted); background: none; border: 0; padding: 7px 12px; cursor: pointer; }
       .langs button[aria-pressed="true"] { background: var(--gold-soft); color: var(--gold); }
       @media (max-width: 1100px) { #desk-head .line { display: none; } }
       @media (max-width: 860px) { #desk-head .tl span:not(.tl-ic) { display: none; } #desk-head .tl { padding: 0 9px; } }
@@ -81,7 +81,7 @@
       @media (max-width: 700px) {
         #desk-head { display: none; }
         #desk-tabs { display: grid; grid-template-columns: 1fr 1fr; flex: none; border-bottom: 1px solid var(--line); background: var(--page); }
-        #desk-tabs button { font: 600 14px var(--body); color: var(--muted); background: none; border: 0; padding: 9px 4px; cursor: pointer; }
+        #desk-tabs button { font: 600 14px var(--body); color: var(--muted); background: none; border: 0; padding: 12.5px 4px; cursor: pointer; }
         #desk-tabs button[aria-selected="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--gold); }
         #desk-main { grid-template-columns: minmax(0, 1fr); }
         #desk-panel { width: 100%; height: 100%; margin: 0; }

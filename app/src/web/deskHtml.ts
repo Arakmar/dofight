@@ -34,7 +34,7 @@ export function deskHeadHtml(lang: Lang, logo: string): string {
   return inLang(lang, () => {
     const c = COPY[lang];
     return (
-      `<a class="brand" href="${rootLink(lang)}"><img src="${esc(logo)}" alt="" width="28" height="28">Dofight</a>` +
+      `<a class="brand" href="${rootLink(lang)}"><img src="${esc(logo)}" alt="" width="32" height="32">Dofight</a>` +
       `<span class="webtag">${txt(c.webTag)}</span>` +
       `<span class="line">${txt(c.headerLine)}</span>` +
       `<span class="right"><a class="install" href="${esc(c.install.href)}">${txt(c.install.text)}</a>${pillsHtml(lang)}${langsHtml(lang)}</span>`

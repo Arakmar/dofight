@@ -32,7 +32,6 @@ kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line
 .top nav a{color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap}
 .top nav a:hover{color:var(--fg)}
 .toplinks{display:flex;gap:8px;margin-left:auto}
-.top nav+.toplinks{margin-left:0}
 .tl{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
 .tl svg{width:16px;height:16px;flex:none}
 .tl-discord svg{color:#8b95f7}
@@ -45,6 +44,7 @@ kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line
 @media (max-width:1060px){.top nav{display:none}}
 @media (max-width:680px){.tl-discord span,.tl-support span:not(.tl-ic){display:none}.tl-discord,.tl-support{padding:0 9px}.top .wrap{gap:10px}}
 @media (max-width:430px){.tl-discord,.tl-support{display:none}}
+@media (max-width:340px){.brand{font-size:0;gap:0}}
 
 /* hero: text left; right, the game's backdrop with the panel's picture over it (made at each release) */
 .hero{border-top:0;padding:72px 0 80px;position:relative;isolation:isolate}
@@ -54,16 +54,20 @@ kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line
     linear-gradient(180deg,transparent 55%,#1e2831 100%),
     url(/images/hero-bg.jpg) left bottom/cover no-repeat}
 @media (max-width:860px){section{padding:48px 0}.hero{padding:40px 0 48px}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:48px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(390px,.74fr) minmax(0,1.26fr);gap:48px;align-items:center}
 .hero h1{font-size:clamp(32px,4.4vw,46px);font-weight:700;letter-spacing:-.01em}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero .sub{font-size:clamp(17px,2vw,20px);color:var(--fg);margin:16px 0 26px;max-width:34ch}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1e2831;font-weight:700;font-size:17px;text-decoration:none;padding:13px 22px;border-radius:10px}
 .btn:hover{filter:brightness(1.08)}
 .btn svg{flex:none}
-.btn.ghost{background:none;color:var(--gold);border:1.5px solid var(--gold);padding:11.5px 20.5px;margin-left:10px}
+.btn.ghost{background:none;color:var(--gold);border:1.5px solid var(--gold);padding:11.5px 20.5px}
 .btn.ghost:hover{filter:none;background:var(--gold-soft)}
-@media (max-width:520px){.btn.ghost{margin:10px 0 0}}
+.cta{display:inline-grid;gap:10px;max-width:100%}
+.cta .btn{justify-content:center;white-space:nowrap}
+@media (min-width:640px) and (max-width:860px){.cta{grid-auto-flow:column}}
+@media (max-width:520px){.cta{display:grid}.cta .btn{font-size:16px;padding:13px 12px}.cta .btn.ghost{padding:11.5px 10.5px}}
+@media (max-width:340px){.cta .btn{white-space:normal;text-align:center;text-wrap:balance}}
 .facts{color:var(--muted);font-size:14.5px;margin:14px 0 0}
 .promise{margin-top:26px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15.5px;max-width:52ch}
 .promise a{white-space:nowrap;font-weight:600}
