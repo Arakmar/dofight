@@ -119,7 +119,7 @@
     },
     {
      "id": "phase",
-     "param": "forme au hasard à son tour"
+     "param": "forme du plus proche Mandragon"
     },
     {
      "id": "moves",
@@ -134,7 +134,7 @@
      "param": "un Mandragon si seul"
     }
    ],
-   "detail": "Au début de son tour, elle prend la forme d'un Mandragon au hasard. Ses Syncrises commencent au tour 2 et ne changent pas sa forme. Polymorphose prend l'élément de sa forme. En mode Aventure : Syncrise Terre ; ni Invulnérable ni invocation."
+   "detail": "Au début de son tour, elle prend la forme du plus proche Mandragon. Ses Syncrises commencent au tour 2 et ne changent pas sa forme. Polymorphose prend l'élément de sa forme. En mode Aventure : Syncrise Terre ; ni Invulnérable ni invocation."
   }
  }
 }
