@@ -163,9 +163,10 @@ desk.bus.listen("web:features", "desk", () => {
   document.getElementById("features")?.scrollIntoView({ block: "start" });
 });
 
-// the windows the installed app makes at its start (tauri.conf.json), at their size there, hidden
-desk.addWindow("preview", page("preview"), { width: 320, height: 900 });
-desk.addWindow("peek", page("peek"), { width: 320, height: 200 });
+// the windows the installed app makes at its start (tauri.conf.json), at their size there, hidden; their pages load
+// once the panel's has (nothing is shown in them before its data is in, which they would slow on a slow network)
+desk.addWindow("preview", page("preview"), { width: 320, height: 900 }, true);
+desk.addWindow("peek", page("peek"), { width: 320, height: 200 }, true);
 
 // the pointer over the page itself, between the frames (a sheet being dragged follows it here too)
 document.addEventListener("pointermove", (e) => desk.pointerMoved(e.clientX, e.clientY, e.screenX, e.screenY, e.buttons));
@@ -178,6 +179,7 @@ panel.id = "desk-panel";
 panel.name = "panel";
 panel.title = "Dofight";
 panel.src = `${base}panel.html${location.search}`;
+panel.addEventListener("load", () => desk.startFrames(), { once: true });
 document.getElementById("desk-panel-slot")!.replaceWith(panel);
 desk.setPanel(panel);
 markTabPanels();

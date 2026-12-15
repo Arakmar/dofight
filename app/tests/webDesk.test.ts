@@ -58,6 +58,16 @@ describe("the windows on the desk", () => {
     expect(desk.visible("peek")).toBe(false);
   });
 
+  it("loads a window's page later when asked, the window already there for the panel", () => {
+    desk.addWindow("preview", "/app/preview.html", { width: 320, height: 900 }, true);
+    const frame = box("preview")!.querySelector("iframe")!;
+    expect(frame.hasAttribute("src")).toBe(false);
+    expect(desk.exists("preview")).toBe(true);
+    desk.startFrames();
+    expect(frame.getAttribute("src")).toBe("/app/preview.html");
+    expect(box("peek")!.querySelector("iframe")!.getAttribute("src")).toBe("/app/peek.html"); // loaded at once
+  });
+
   it("sizes, places, shows and hides a sheet, and tells its page when its size changes", () => {
     const sizes: string[] = [];
     desk.onResized("peek", (w, h) => sizes.push(`${w}x${h}`));

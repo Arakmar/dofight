@@ -147,8 +147,10 @@ export class Desk {
     this.panelEl = el;
   }
 
-  /** A window the app has from the start, hidden until shown (« preview », « peek »). */
-  addWindow(label: string, src: string, size: { width: number; height: number }): void {
+  /** A window the app has from the start, hidden until shown (« preview », « peek »). `later`: its page loads at
+   * startFrames, not now (on a slow network the panel and its data come first: stage 3 measured 0.6 s of a phone's
+   * first list on slow 4G spent on the two hidden pages). */
+  addWindow(label: string, src: string, size: { width: number; height: number }, later = false): void {
     if (!this.layer) throw new Error("no desk to open a window on");
     const doc = this.layer.ownerDocument;
     const box = doc.createElement("div");
@@ -157,7 +159,8 @@ export class Desk {
     const frame = doc.createElement("iframe");
     frame.name = label; // the frame's label (frame.ts frameLabel)
     frame.title = this.titleOf(label);
-    frame.src = src;
+    if (later) frame.dataset.src = src;
+    else frame.src = src;
     box.append(frame);
     this.layer.append(box);
     const f: Frame = { label, box, rect: { x: 0, y: 0, ...size }, shown: false, pinned: false };
@@ -165,6 +168,16 @@ export class Desk {
     if (this.layered(label)) f.rect = this.layerRect(size.height);
     this.apply(f);
     this.observer?.observe(box);
+  }
+
+  /** Loads the pages of the windows added `later`. */
+  startFrames(): void {
+    for (const f of this.frames.values()) {
+      const frame = f.box.querySelector("iframe");
+      if (!frame?.dataset.src) continue;
+      frame.src = frame.dataset.src;
+      delete frame.dataset.src;
+    }
   }
 
   exists(label: string): boolean {
