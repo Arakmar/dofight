@@ -132,6 +132,9 @@ async function ensureEnglish(): Promise<void> {
   }
 }
 
+/** The game is read now: an English client's names must be ready (ensureEnglish). */
+const readsGame = () => host.reads && capturingGame(settings);
+
 async function refreshView(): Promise<void> {
   if (!snap) return;
   if (settings.lang === "en") await ensureEnglish();
@@ -1490,6 +1493,7 @@ function update(patch: Partial<Settings>): void {
   settings = updateSettings(localStorage, patch);
   // the window is captured only when something uses it (the switch on, an option or Songe on)
   if (capturingGame(settings) !== wasCapturing) {
+    if (readsGame()) void ensureEnglish(); // the reading may find an English client
     void invoke("set_reading", { on: capturingGame(settings) });
     diag("screen", `capture ${capturingGame(settings) ? "on" : "off"}`);
   }
@@ -2439,6 +2443,7 @@ $("scan-go").addEventListener("click", async () => {
   scanning = { rooms: [], headers: [], timer: window.setTimeout(() => endScan("scan.notFront"), 4000) };
   scanMessage = null;
   showScan();
+  await ensureEnglish(); // an English client's header is found by its English names
   const front = await invoke<boolean>("scan_now").catch(() => false);
   if (!front) endScan("scan.notFront");
 });
@@ -2703,7 +2708,9 @@ loadSnapshot(fetchFromApp)
       director = { ...director, lastRoomTitle: kept.title };
     }
     await refreshView();
-    void ensureEnglish(); // an English client is read with the English names (in the background)
+    // an English client is read with the English names (in the background), so they come with the reading; with
+    // nothing read they wait for the English interface or a scan (13 MB of JSON a French page does not use)
+    if (readsGame()) void ensureEnglish();
     $("status").textContent = "";
     showResults();
     showRoom();
