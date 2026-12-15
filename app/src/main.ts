@@ -653,7 +653,8 @@ function showRoom(): void {
   // in Songe mode the list follows the hovered groups: no way back to the zone from there (turning Songe off does it)
   const away = !settings.songe && !!zoneRoom && room?.title !== zoneRoom.title;
   $("backzone").hidden = !away;
-  if (away) $("backzone-name").textContent = zoneRoom!.title;
+  // named as the list header names it: in the interface language (zoneRoom keeps the French title)
+  if (away) $("backzone-name").textContent = shown(zoneRoom!).title;
   // in Songe mode, « Réinitialiser » clears the hovered group in its place
   reset.hidden = !(settings.songe && room !== null && room === songeRoom);
   if (!reset.hidden) document.querySelector("#room .roomhead .dj")?.append(reset);
