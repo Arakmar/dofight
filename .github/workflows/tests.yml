@@ -95,7 +95,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm tauri build --target universal-apple-darwin --bundles dmg --config '{"bundle":{"createUpdaterArtifacts":false}}'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dofight-macos-dmg
           path: app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
@@ -132,7 +132,7 @@ jobs:
         run: |
           node tools/web_check.mjs app/dist-web app/e2e/shots.json
           node tools/web_check.mjs --site app/dist-site --pictures app/dist-web
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: web-shots
