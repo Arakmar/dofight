@@ -104,7 +104,7 @@ guides). C'est un outil fait par des fans, sans lien avec Ankama, qui ne l'a ni 
 sous ta propre responsabilité. Les règles d'Ankama ([CGU](https://www.dofus.com/fr/cgu), art. 5.2.5, et
 [règlement de DOFUS](https://www.dofus.com/fr/mmorpg/communaute/reglement)) interdisent les programmes tiers non
 autorisés, sous peine de bannissement définitif, et ne nomment pas la lecture d'écran : les textes, cités, et notre
-avis sont sur [cette page](https://dofight.github.io/app/#ankama). La version web, elle, ne lit rien.
+avis sont sur [le site](https://dofight.github.io/#ankama). La version web, elle, ne lit rien.
 
 **Qu'est-ce que Dofight envoie sur Internet ?** Rien pendant que tu joues : pas de compte, pas de statistiques.
 Il contacte GitHub pour ses mises à jour. Si tu envoies une suggestion, il transmet ton message et, si tu laisses
@@ -129,7 +129,7 @@ Ankama Games.
 
 ## English
 
-Website: [dofight.github.io](https://dofight.github.io/?lang=en) · [Web version](https://dofight.github.io/app/?lang=en) · [Discord](https://discord.gg/G8G4cyvpx6)
+Website: [dofight.github.io](https://dofight.github.io/en/) · [Web version](https://dofight.github.io/app/?lang=en) · [Discord](https://discord.gg/G8G4cyvpx6)
 
 The fight assistant for Dofus 3: a panel next to the game that shows you the details of the monsters around you,
 with their resistances and spells. Free and open source. Dofight reads **the top-left corner of the Dofus window**:
@@ -207,7 +207,7 @@ affiliated with, reviewed or approved by Ankama: you use it at your own risk. An
 [terms of use](https://www.dofus.com/fr/cgu), art. 5.2.5, and the
 [DOFUS rules](https://www.dofus.com/fr/mmorpg/communaute/reglement), in French) forbid unauthorised third-party
 programs, with a permanent ban as the sanction, and do not name screen reading: the texts, quoted, and our view
-are on [this page](https://dofight.github.io/app/?lang=en#ankama). The web version reads nothing.
+are on [the website](https://dofight.github.io/en/#ankama). The web version reads nothing.
 
 **What does Dofight send over the Internet?** Nothing while you play: no account, no statistics. It contacts
 GitHub for its updates. If you use “Suggestion”, it sends your message and, if you leave both switches on,
