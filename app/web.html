@@ -3,24 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- an old link to a part of the presentation (/app/#ankama, #features) goes to the root's, before anything loads -->
+    <!-- redirect -->
     <title>Dofight, version web : les monstres de Dofus, leurs dangers, résistances et sorts</title>
     <meta name="description" content="Cherche un monstre, une sous-zone ou un donjon de Dofus 3 et vois le détail des monstres : dangers, résistances, sorts. Sans rien installer." />
+    <!-- one address for every place and language (what a deep link shows is written by the page); the English page is
+         the same with « ?lang=en ». The page sets its canonical to it in English (deskPage.ts) -->
+    <link rel="canonical" href="https://dofight.github.io/app/" />
+    <link rel="alternate" hreflang="fr" href="https://dofight.github.io/app/" />
+    <link rel="alternate" hreflang="en" href="https://dofight.github.io/app/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://dofight.github.io/app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dofight" />
+    <meta property="og:title" content="Dofight, version web : les monstres de Dofus, leurs dangers, résistances et sorts" />
+    <meta property="og:description" content="Cherche un monstre, une sous-zone ou un donjon de Dofus 3 et vois le détail des monstres : dangers, résistances, sorts. Sans rien installer." />
+    <meta property="og:url" content="https://dofight.github.io/app/" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://dofight.github.io/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1e2831" />
     <link rel="icon" type="image/png" href="/src/assets/icon-app.png" />
     <style>
-      :root { --page: #12181d; --card: #21303c; --line: #3a4856; --fg: #e8edf2; --muted: #9aa6b2; --gold: #e3b54f; --gold-soft: rgba(227,181,79,.16);
+      :root { --page: #12181d; --head: #182129; --card: #21303c; --line: #3a4856; --fg: #e8edf2; --muted: #9aa6b2; --gold: #e3b54f; --gold-soft: rgba(227,181,79,.16);
         --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; color-scheme: dark; }
       * { box-sizing: border-box; }
-      /* the page stands for the screen: the banner on top, the panel on the left at full height, the presentation
-         beside it (it scrolls on its own), the sheets in a layer over everything */
+      /* the page stands for the screen: the header on top, the panel on the left at full height, beside it the place
+         where pinned sheets sit (a quiet line at its foot), the sheets in a layer over everything */
       html, body { margin: 0; height: 100%; overflow: hidden; }
       body { display: flex; flex-direction: column; background: var(--page); color: var(--fg); font: 15px/1.55 var(--body); }
-      #desk-banner { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; background: var(--gold-soft);
-        border-bottom: 1px solid rgba(227,181,79,.35); padding: 7px 14px; font-size: 14px; text-align: center; }
-      #desk-banner .install { color: #1e2831; background: var(--gold); font-weight: 700; text-decoration: none; border-radius: 7px; padding: 3px 11px; white-space: nowrap; }
+      a { color: var(--gold); }
+      :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+      /* the header (wide screens): the site's, slimmer */
+      #desk-head { flex: none; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 14px; background: var(--head); border-bottom: 1px solid var(--line); white-space: nowrap; }
+      #desk-head .brand { display: flex; align-items: center; gap: 8px; color: var(--fg); font-weight: 700; font-size: 17px; text-decoration: none; flex: none; }
+      #desk-head .brand img { width: 28px; height: 28px; }
+      .webtag { flex: none; padding: 1px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 12.5px; font-weight: 600; }
+      #desk-head .line { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 14px; }
+      #desk-head .right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+      .install { display: inline-flex; align-items: center; height: 32px; color: #1e2831; background: var(--gold); font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 8px; padding: 0 12px; white-space: nowrap; }
+      .install:hover { filter: brightness(1.08); }
+      .tl { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
+      .tl svg { width: 16px; height: 16px; flex: none; }
+      .tl-discord svg { color: #8b95f7; }
+      .tl-support .tl-ic { display: inline-flex; color: #f08aa0; }
+      .tl:hover, .tl:focus-visible { border-color: var(--gold); }
+      .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+      .langs button { font: 600 13px var(--body); color: var(--muted); background: none; border: 0; padding: 6px 11px; cursor: pointer; }
+      .langs button[aria-pressed="true"] { background: var(--gold-soft); color: var(--gold); }
+      @media (max-width: 1100px) { #desk-head .line { display: none; } }
+      @media (max-width: 860px) { #desk-head .tl span:not(.tl-ic) { display: none; } #desk-head .tl { padding: 0 9px; } }
+
       #desk-tabs { display: none; }
       #desk-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 364px minmax(0, 1fr); }
       #desk-panel { display: block; width: 340px; height: calc(100% - 24px); margin: 12px; border: 0; background: transparent; color-scheme: normal; }
-      #desk-content { overflow-y: auto; padding: 14px 24px 40px 12px; }
+      /* beside the panel: empty but for the pinned sheets (in the layer) and a quiet line at its foot */
+      #desk-content { overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 24px 16px 12px; }
+      #desk-info { display: none; }
+      #desk-foot { color: var(--muted); font-size: 12.5px; max-width: 760px; }
+      #desk-foot p { margin: 4px 0 0; }
+      #desk-foot .go a { color: var(--muted); }
+      #desk-foot .go a:hover { color: var(--gold); }
       #desk-windows { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
       .desk-window { position: fixed; pointer-events: auto; overflow: hidden; }
       .desk-window[style*="visibility: hidden"] { pointer-events: none; }
@@ -30,74 +76,41 @@
       #desk-scrim[hidden] { display: none; }
       .desk-window > iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: normal; }
 
-      /* the presentation and Ankama's rules (web/page.ts) */
-      #desk-content a { color: var(--gold); }
-      .present, .ankama { max-width: 1100px; }
-      .kicker { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; margin: 0; }
-      .present h2, .ankama h2 { font-size: 22px; margin: 2px 0 6px; line-height: 1.25; }
-      .lead { color: var(--muted); margin: 0 0 14px; max-width: 760px; }
-      .feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-      .feat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-      .feat.wide { grid-column: 1 / -1; flex-direction: row; }
-      .feat.wide .shots { flex: 0 0 52%; }
-      .feat.wide .ft { align-self: center; }
-      /* the pictures (web/page.ts): the panel or a sheet, generated at each release; each opens at its full size */
-      .shots { display: flex; justify-content: center; align-items: flex-start; gap: 8px; background: #10161c; padding: 10px; }
-      .shot { flex: 1 1 0; min-width: 0; max-width: 230px; position: relative; margin: 0; overflow: hidden; border-radius: 6px; border: 1px solid var(--line); background: #1a232c; }
-      .shot a { display: block; }
-      .shot img { display: block; width: 100%; height: auto; }
-      .shot.ph { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.35; padding: 22px 8px 8px; border-style: dashed; min-height: 196px; }
-      .shot .n { position: absolute; left: 6px; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); color: #1e2831; font-size: 11px; line-height: 18px; text-align: center; }
-      .ft h3 { margin: 10px 12px 3px; font-size: 15px; }
-      .ft p { margin: 0 12px 12px; color: var(--muted); font-size: 13.5px; }
-      .tagapp { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 11px; font-weight: 600; vertical-align: 1px; white-space: nowrap; }
-      .ankama { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
-      .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-      .col { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
-      .col h3 { margin: 0 0 6px; font-size: 14.5px; }
-      .col h3 .note { font-weight: 400; color: var(--muted); font-size: 12.5px; }
-      .col h3.second { margin-top: 14px; }
-      .col ul { margin: 0; padding-left: 18px; }
-      .col li { margin: 0 0 6px; }
-      .col p { margin: 8px 0 0; }
-      .col .src { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
-      .col table { border-collapse: collapse; width: 100%; }
-      .col th, .col td { text-align: left; vertical-align: top; padding: 6px 0; border-top: 1px solid var(--line); }
-      .col tr:first-child th, .col tr:first-child td { border-top: 0; }
-      .col th { width: 42%; padding-right: 10px; font-weight: 600; }
-      .present.more { margin-top: 18px; }
-      .cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 0; }
-      .cta .btn { background: var(--gold); color: #1e2831 !important; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 10px; }
-      .cta .sub { color: var(--muted); font-size: 13px; }
-      .foot { color: var(--muted); font-size: 12.5px; margin: 12px 0 0; max-width: 1100px; }
-      @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
-      @media (max-width: 960px) { .feats { grid-template-columns: 1fr; } .feat.wide { flex-direction: column; } .feat.wide .shots { flex: none; } }
-
-      /* a narrow screen (owner, 2026-12-14): no banner, two tabs, the panel or the presentation at the whole width */
+      /* a narrow screen (owner, 2026-12-14 and 2026-12-15): no header, two tabs; « App » the panel at the whole width
+         (the page opens on it), « Dofight » a short page: the header's content, laid out for a thumb */
       @media (max-width: 700px) {
-        #desk-banner { display: none; }
+        #desk-head { display: none; }
         #desk-tabs { display: grid; grid-template-columns: 1fr 1fr; flex: none; border-bottom: 1px solid var(--line); background: var(--page); }
         #desk-tabs button { font: 600 14px var(--body); color: var(--muted); background: none; border: 0; padding: 9px 4px; cursor: pointer; }
         #desk-tabs button[aria-selected="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--gold); }
         #desk-main { grid-template-columns: minmax(0, 1fr); }
         #desk-panel { width: 100%; height: 100%; margin: 0; }
-        #desk-content { padding: 12px 12px 28px; }
+        #desk-content { justify-content: flex-start; padding: 18px 18px 28px; }
         body[data-tab="panel"] #desk-content { display: none; }
-        body[data-tab="app"] #desk-panel { display: none; }
-        .shots { gap: 6px; padding: 8px; }
-        .shot.ph { font-size: 10.5px; padding: 20px 4px 4px; min-height: 130px; }
-        .present h2, .ankama h2 { font-size: 19px; }
+        body[data-tab="info"] #desk-panel { display: none; }
+        #desk-foot { display: none; }
+        #desk-info { display: block; max-width: 520px; }
+        #desk-info p { margin: 0 0 16px; }
+        #desk-info .say { font-size: 16.5px; line-height: 1.5; }
+        #desk-info .cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+        #desk-info .install { height: 44px; font-size: 16px; padding: 0 18px; border-radius: 10px; }
+        #desk-info .sub { color: var(--muted); font-size: 13.5px; }
+        #desk-info .go { display: grid; margin: 4px 0 18px; border-top: 1px solid var(--line); }
+        #desk-info .go a { display: block; padding: 12px 2px; border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; font-weight: 600; }
+        #desk-info .go a::after { content: "›"; float: right; color: var(--gold); }
+        #desk-info .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; }
+        #desk-info .note { color: var(--muted); font-size: 12.5px; }
       }
     </style>
     <script type="module" src="/src/web/deskPage.ts"></script>
   </head>
   <body>
-    <!-- the fallback text, until the page's script writes it in the page's language (web/copy.ts) -->
-    <div id="desk-banner" role="note"><span>Ceci est la version web. Installe l'application pour que les monstres s'affichent tout seuls pendant que tu joues.</span><a class="install" href="/#install">Installer l'application</a></div>
-    <div id="desk-tabs" role="tablist"><button type="button" role="tab" id="desk-tab-panel" data-tab="panel" aria-controls="desk-panel">Dofight</button><button type="button" role="tab" id="desk-tab-app" data-tab="app" aria-controls="desk-content">App</button></div>
+    <!-- the fallback text, until the page's script writes it in the page's language (web/copy.ts, web/deskHtml.ts) -->
+    <header id="desk-head"><a class="brand" href="/">Dofight</a><span class="webtag">Version web</span><span class="line">Installe l'application pour que les monstres s'affichent tout seuls pendant que tu joues.</span><span class="right"><a class="install" href="/#install">Installer l'application</a></span></header>
+    <div id="desk-tabs" role="tablist"><button type="button" role="tab" id="desk-tab-info" data-tab="info" aria-controls="desk-content">Dofight</button><button type="button" role="tab" id="desk-tab-panel" data-tab="panel" aria-controls="desk-panel">App</button></div>
     <div id="desk-main">
       <div id="desk-panel-slot"></div>
-      <main id="desk-content" tabindex="-1"></main>
+      <main id="desk-content" tabindex="-1"><section id="desk-info"></section><footer id="desk-foot"></footer></main>
     </div>
     <div id="desk-windows"><div id="desk-scrim" hidden></div></div>
   </body>

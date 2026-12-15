@@ -11,6 +11,7 @@ import process from "node:process";
 import { SHIMS } from "./src/web/shims.ts";
 import { BUDGET, FRENCH_DATA, SITE_BUDGET, overBudget } from "./src/web/budget.ts";
 import { PART_NAMES, sitePage, type SiteParts } from "./src/web/sitePage.ts";
+import { presentationTarget } from "./src/site.ts";
 
 const here = import.meta.dirname;
 const BASE = "/app/";
@@ -109,6 +110,23 @@ function site(): Plugin {
   };
 }
 
+/** The page at /app/ used to hold the presentation: a link to one of its parts (`/app/#ankama`, `#features`, the README's
+ * and players' links) goes to the root's, before anything of the page loads (site.ts `presentationTarget`, written into
+ * the page as it is, so that the function the tests run is the one the page runs). */
+function redirect(): Plugin {
+  return {
+    name: "dofight-web-redirect",
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, ctx) {
+        if (!/web\.html$/.test(ctx.filename)) return html;
+        const script = `<script>(function () { var to = (${presentationTarget.toString()})(location.search, location.hash); if (to) location.replace(to); })();</script>`;
+        return html.replace("<!-- redirect -->", script);
+      },
+    },
+  };
+}
+
 /** Fails the build over the budget (src/web/budget.ts). `DOFIGHT_WEB_NO_DATA=1` (a check of the code alone, without
  * copying data/) measures the code only. */
 function budget(): Plugin {
@@ -161,7 +179,7 @@ export default defineConfig({
       },
     },
   },
-  plugins: [pages(), budget(), site()],
+  plugins: [redirect(), pages(), budget(), site()],
   clearScreen: false,
   server: { port: 1430, watch: { ignored: ["**/src-tauri/**"] } },
   preview: { port: 1431 },

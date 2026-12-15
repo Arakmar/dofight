@@ -146,9 +146,9 @@ async function take(browser: Browser, shot: Shot, lang: Lang): Promise<Buffer> {
     await settle(page);
     for (const step of shot.steps) await run(page, step, lang);
     // the pointer away from the panel: no hover in the picture; the page around the panel out of the way (a sheet
-    // shorter than its picture shows the page's background under it, never the presentation's own pictures loading)
+    // shorter than its picture shows the page's background under it, never the header or the line beside the panel)
     await page.mouse.move(1270, 990);
-    await page.addStyleTag({ content: "#desk-banner,#desk-content{visibility:hidden!important}" });
+    await page.addStyleTag({ content: "#desk-head,#desk-content{visibility:hidden!important}" });
     await settle(page);
     const { width, height } = shotSize(shot.id);
     const target = shot.take === "panel" ? page.locator("#desk-panel") : page.locator('.desk-window[data-label^="peek"]:visible');

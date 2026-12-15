@@ -1,38 +1,39 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { presentationAnchor } from "../src/site";
+import { presentationTarget } from "../src/site";
 
-// The README and the site link to Ankama's rules on the web page (`/app/#ankama`). On a phone the page opens on its
-// « Dofight » tab, and the block is in the « App » tab: the link has to show that tab, or the visitor lands on the
-// search and never sees what was linked.
+// The presentation left the page at /app/ for the site's root (owner, 2026-12-15). The README, the old site and
+// players link to two of its parts there (`/app/#ankama`, `/app/#features`): those links go to the root's, in the
+// link's language, before anything of the page at /app/ loads. Every other address of /app/ stays where it is.
 
-describe("a link to a part of the presentation", () => {
-  it("names Ankama's rules and the presentation, and nothing else", () => {
-    expect(presentationAnchor("#ankama")).toBe("ankama");
-    expect(presentationAnchor("#features")).toBe("features");
-    expect(presentationAnchor("")).toBeNull();
-    expect(presentationAnchor("#")).toBeNull();
-    expect(presentationAnchor("#desk-panel")).toBeNull();
+describe("an old link to a part of the presentation", () => {
+  it("goes to the root's page of its language", () => {
+    expect(presentationTarget("", "#ankama")).toBe("/#ankama");
+    expect(presentationTarget("", "#features")).toBe("/#features");
+    expect(presentationTarget("?lang=en", "#ankama")).toBe("/en/#ankama");
+    expect(presentationTarget("?lang=en", "#features")).toBe("/en/#features");
+    expect(presentationTarget("?lang=fr", "#ankama")).toBe("/#ankama");
+    expect(presentationTarget("?d=93&lang=en", "#features")).toBe("/en/#features");
   });
 
-  it("shows the « App » tab on a phone, at the start and when the address changes", () => {
-    const src = readFileSync(resolve(__dirname, "../src/web/deskPage.ts"), "utf-8");
-    const fn = src.slice(src.indexOf("function showAnchor"), src.indexOf("showAnchor();"));
-    expect(fn).toMatch(/presentationAnchor\(location\.hash\)/);
-    expect(fn).toMatch(/if \(narrow\(\)\) showTab\("app"\)/);
-    expect(fn).toMatch(/scrollIntoView/);
-    // after the page opens on the « Dofight » tab, or that would take the « App » tab away again
-    expect(src.indexOf("showAnchor();")).toBeGreaterThan(src.lastIndexOf('showTab("panel", true);'));
-    expect(src).toMatch(/addEventListener\("hashchange", showAnchor\)/);
-  });
-
-  it("finds the blocks it names on the page", async () => {
-    const { presentationHtml } = await import("../src/web/page");
-    for (const lang of ["fr", "en"] as const) {
-      const html = presentationHtml(lang);
-      expect(html).toContain('id="ankama"');
-      expect(html).toContain('id="features"');
+  it("leaves every other address of the page alone: places, languages, other anchors", () => {
+    for (const [search, hash] of [["", ""], ["?d=93", ""], ["?m=3416", ""], ["?z=Jardins%20%C3%A0%20la%20Cr%C3%A8me", ""], ["?lang=en", ""], ["", "#"], ["", "#desk-panel"], ["", "#reads"], ["", "#%E0%A4%A"]]) {
+      expect(presentationTarget(search, hash), `${search}${hash}`).toBeNull();
     }
+  });
+
+  it("runs in the page before its own code (web.html, vite.web.config.ts), and the page itself no longer looks for the anchor", () => {
+    const html = readFileSync(resolve(__dirname, "../web.html"), "utf-8");
+    expect(html.indexOf("<!-- redirect -->")).toBeGreaterThan(0);
+    expect(html.indexOf("<!-- redirect -->")).toBeLessThan(html.indexOf('<script type="module"'));
+    const config = readFileSync(resolve(__dirname, "../vite.web.config.ts"), "utf-8");
+    expect(config).toMatch(/presentationTarget\.toString\(\)/);
+    expect(config).toMatch(/location\.replace\(to\)/); // no new entry: Back does not come back to the redirect
+    // written as it is into the page: it must stand on its own
+    const fn = new Function(`return (${presentationTarget.toString()})`)() as typeof presentationTarget;
+    expect(fn("?lang=en", "#ankama")).toBe("/en/#ankama");
+    const desk = readFileSync(resolve(__dirname, "../src/web/deskPage.ts"), "utf-8");
+    expect(desk).not.toMatch(/presentationAnchor|showAnchor/);
   });
 });

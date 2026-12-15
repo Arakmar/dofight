@@ -129,9 +129,17 @@ export function focusAtStart(page: Window): boolean {
   }
 }
 
-/** The part of the presentation a link names (`/app/#ankama`, `#features`, as the README and the site link to it),
- * which a narrow screen keeps in its « App » tab; null for any other address. */
-export function presentationAnchor(hash: string): "ankama" | "features" | null {
-  const id = decodeURIComponent(hash.replace(/^#/, ""));
-  return id === "ankama" || id === "features" ? id : null;
+/** Where a link to a part of the presentation goes, now that the presentation is at the site's root (owner,
+ * 2026-12-15): `/app/#ankama` and `/app/#features` (the README's, the old site's and players' links, with or without
+ * « ?lang=en ») to `/#…` or `/en/#…`; null for any other address. The page at /app/ runs it first, before anything of
+ * its own loads (vite.web.config.ts writes it into the page as it is: it uses nothing from outside itself). */
+export function presentationTarget(search: string, hash: string): string | null {
+  let id = hash.replace(/^#/, "");
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    return null;
+  }
+  if (id !== "ankama" && id !== "features") return null;
+  return (new URLSearchParams(search).get("lang") === "en" ? "/en/#" : "/#") + id;
 }

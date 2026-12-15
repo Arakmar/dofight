@@ -2,26 +2,27 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COPY } from "../src/web/copy";
-import { presentationHtml } from "../src/web/page";
+import { featuresHtml, trustHtml } from "../src/web/page";
 import { shotSize } from "../src/web/shots";
 import { extraChunks, stripMetadata, webpInfo } from "../e2e/webp";
 import SHOTS from "../e2e/shots.json";
 
-// The presentation's pictures: each <img> of the page in both languages says what it shows and has a file behind it,
-// which e2e/shots.spec.ts makes from e2e/shots.json (`pnpm build:web`, then `pnpm shots`).
+// The presentation's pictures: each <img> of the six sections in both languages says what it shows and has a file
+// behind it, which e2e/shots.spec.ts makes from e2e/shots.json (`pnpm build:web`, then `pnpm shots`). The root's page
+// shows them from the web page's build, under /app/.
 const DIST = resolve(__dirname, "../dist-web");
 const LANGS = ["fr", "en"] as const;
 
 describe("the presentation's pictures (web/page.ts, e2e/shots.json)", () => {
   for (const lang of LANGS) {
     it(`each has its words, its size and its picture in the script (${lang})`, () => {
-      const doc = new DOMParser().parseFromString(`<main>${presentationHtml(lang)}</main>`, "text/html");
+      const doc = new DOMParser().parseFromString(`<main>${featuresHtml(lang, "/app/")}${trustHtml(lang, "/app/")}</main>`, "text/html");
       const imgs = [...doc.querySelectorAll<HTMLImageElement>(".shot img")];
       expect(imgs).toHaveLength(11);
       const alts = new Map(COPY[lang].features.flatMap((f) => f.shots).map((s) => [s.id, s.alt]));
       for (const img of imgs) {
         const id = img.closest<HTMLElement>(".shot")!.dataset.shot!;
-        expect(img.getAttribute("src")).toBe(`shots/${lang}/${id}.webp`);
+        expect(img.getAttribute("src")).toBe(`/app/shots/${lang}/${id}.webp`);
         // what it shows, as the copy says it, in this language (with the page's French typography: its apostrophes
         // and the thin space before a colon)
         const plain = (t: string) => t.replace(/’/g, "'").replace(/[\u202f\u00a0]/g, " ");
@@ -40,6 +41,8 @@ describe("the presentation's pictures (web/page.ts, e2e/shots.json)", () => {
   it("takes exactly the pictures the page shows, each the panel or a sheet", () => {
     const ids = COPY.fr.features.flatMap((f) => f.shots.map((s) => s.id));
     expect(SHOTS.shots.map((s) => s.id)).toEqual(ids);
+    // the hero shows one of them, the panel's, over the site's backdrop
+    for (const lang of LANGS) expect(readFileSync(resolve(__dirname, `../site/${lang}/hero.html`), "utf8")).toContain(`src="/app/shots/${lang}/look-1.webp"`);
     expect(SHOTS.shots.every((s) => s.take === "panel" || s.take === "sheet")).toBe(true);
   });
 

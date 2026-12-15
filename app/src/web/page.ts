@@ -1,6 +1,5 @@
 /** The presentation's parts, as HTML in a language (copy.ts): the six sections with their pictures and Ankama's rules.
- * Pure functions from the copy to a string: the site's build runs them (web/sitePage.ts, the root's two pages), and
- * the page around the panel (deskPage.ts) its banner. */
+ * Pure functions from the copy to a string, which the site's build runs (web/sitePage.ts, the root's two pages). */
 import { frenchSpaces, getLang, setLang, type Lang } from "../i18n";
 import { esc } from "./esc";
 import { COPY, type Copy, type Feature, type Link } from "./copy";
@@ -15,7 +14,7 @@ const link = (l: Link, cls = "") => {
 
 /** A section's pictures, generated at each release (e2e/shots.spec.ts), each a link to itself at its full size. A
  * build without them (a local one, `pnpm dev:web`) shows a placeholder that says what the picture shows: the page
- * turns a picture that fails to load into it (deskPage.ts). */
+ * turns a picture that fails to load into it (sitePage.ts). */
 function shots(f: Feature, lang: Lang, base: string): string {
   const many = f.shots.length > 1;
   const one = f.shots
@@ -27,15 +26,6 @@ function shots(f: Feature, lang: Lang, base: string): string {
     })
     .join("");
   return `<div class="shots">${one}</div>`;
-}
-
-/** A picture that did not load (a build without them): its placeholder, which says what it would show. */
-export function pictureMissing(img: HTMLImageElement): void {
-  const figure = img.closest<HTMLElement>("figure.shot");
-  if (!figure || figure.classList.contains("ph")) return;
-  figure.classList.add("ph");
-  img.closest("a")?.remove();
-  figure.querySelector("figcaption")?.removeAttribute("hidden");
 }
 
 function feature(f: Feature, c: Copy, lang: Lang, base: string, wide = !!f.wide): string {
@@ -87,37 +77,4 @@ export function trustHtml(lang: Lang, base: string): string {
 /** Ankama's rules (`#ankama`), each part of it inside `wrap` (the root's page width). */
 export function ankamaHtml(lang: Lang, wrap?: (inner: string) => string): string {
   return inLang(lang, () => ankama(COPY[lang], wrap));
-}
-
-/** The presentation (« Ce que fait Dofight », `#features`), Ankama's rules (`#ankama`) after the fifth section, the
- * sixth, the install button and the fan-tool notice. */
-export function presentationHtml(lang: Lang): string {
-  const before = getLang();
-  setLang(lang);
-  try {
-    const c = COPY[lang];
-    const [first, last] = [c.features.slice(0, 5), c.features.slice(5)];
-    return (
-      `<section class="present" id="features" aria-labelledby="features-title"><p class="kicker">${txt(c.kicker)}</p><h2 id="features-title">${txt(c.heading)}</h2><p class="lead">${txt(c.lead)}</p>` +
-      `<div class="feats">${first.map((f) => feature(f, c, lang, "")).join("")}</div></section>` +
-      ankama(c) +
-      `<section class="present more"><div class="feats">${last.map((f) => feature(f, c, lang, "")).join("")}</div>` +
-      `<p class="cta">${link(c.install, "btn")}<span class="sub">${txt(c.installNote)}</span></p></section>` +
-      `<footer class="foot">${txt(c.foot)}</footer>`
-    );
-  } finally {
-    setLang(before);
-  }
-}
-
-/** The banner's inside (wide screens only). */
-export function bannerHtml(lang: Lang): string {
-  const before = getLang();
-  setLang(lang);
-  try {
-    const c = COPY[lang];
-    return `<span>${txt(c.banner)}</span>${link(c.install, "install")}`;
-  } finally {
-    setLang(before);
-  }
 }

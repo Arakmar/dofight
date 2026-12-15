@@ -1,14 +1,17 @@
 /** The web page's entry (web.html): the desk, then the panel and the windows it has from the start, as frames. The
- * desk is in place before any frame loads, so their first events reach it. Around the panel: the banner, the
- * presentation of the installed app and Ankama's rules (page.ts), in the page's language; on a narrow screen, two
- * tabs instead of the banner. */
+ * desk is in place before any frame loads, so their first events reach it. Around the panel (deskHtml.ts, in the
+ * page's language): the header of a wide screen and the quiet line beside the panel; on a narrow screen, two tabs,
+ * « Dofight » (a short page) and « App » (the panel, where the page opens). The presentation is the root's page
+ * (owner, 2026-12-15); an old link to one of its parts never gets here (vite.web.config.ts, site.ts
+ * presentationTarget). */
 import { Desk, installDesk } from "./desk";
 import { BackStack, type Layer } from "./back";
 import { KEY } from "../settings";
-import { pageLang, presentationAnchor, withoutPlace } from "../site";
+import { pageLang, withoutPlace } from "../site";
 import { COPY } from "./copy";
-import { bannerHtml, pictureMissing, presentationHtml } from "./page";
+import { deskFootHtml, deskHeadHtml, deskInfoHtml, rootLink } from "./deskHtml";
 import type { Lang } from "../i18n";
+import logo from "../assets/icon-app.png";
 
 const base = import.meta.env.BASE_URL;
 let lang: Lang = pageLang(localStorage, location.search, navigator);
@@ -18,27 +21,23 @@ const page = (name: string) => `${base}${name}.html?lang=${lang}`;
 const desk = installDesk(window, new Desk(window, layer, { peek: page("peek"), preview: page("preview") }));
 desk.titleOf = (label) => (label === "preview" ? COPY[lang].frames.example : label.startsWith("peek") ? COPY[lang].frames.sheet : "Dofight");
 
-/** The page's words in its language: the banner, the tabs, the presentation, the title and description. */
+/** The page's words in its language: the header, the tabs, the « Dofight » tab, the line beside the panel, the title,
+ * the description and the canonical address (the English page's is « ?lang=en »). */
 function showLang(): void {
   const c = COPY[lang];
   document.documentElement.lang = lang;
   document.title = c.title;
   document.querySelector('meta[name="description"]')?.setAttribute("content", c.description);
-  document.getElementById("desk-banner")!.innerHTML = bannerHtml(lang);
-  const [panelTab, appTab] = document.querySelectorAll<HTMLElement>("#desk-tabs [role=tab]");
-  panelTab.textContent = c.tabs[0];
-  appTab.textContent = c.tabs[1];
-  const content = document.getElementById("desk-content")!;
-  const top = content.scrollTop;
-  content.innerHTML = presentationHtml(lang);
-  content.scrollTop = top;
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://dofight.github.io/app/${lang === "en" ? "?lang=en" : ""}`);
+  document.getElementById("desk-head")!.innerHTML = deskHeadHtml(lang, logo);
+  const [infoTab, panelTab] = document.querySelectorAll<HTMLElement>("#desk-tabs [role=tab]");
+  infoTab.textContent = c.tabs[0];
+  panelTab.textContent = c.tabs[1];
+  document.getElementById("desk-info")!.innerHTML = deskInfoHtml(lang);
+  document.getElementById("desk-foot")!.innerHTML = deskFootHtml(lang);
   desk.retitle();
 }
 showLang();
-// a picture that does not load (a build without them): its placeholder (« error » does not bubble: caught on its way)
-document.getElementById("desk-content")!.addEventListener("error", (e) => {
-  if (e.target instanceof HTMLImageElement) pictureMissing(e.target);
-}, true);
 // the language changed in the panel's settings (they are saved in the storage every frame shares)
 window.addEventListener("storage", (e) => {
   if (e.key !== KEY) return;
@@ -48,12 +47,35 @@ window.addEventListener("storage", (e) => {
   showLang();
 });
 
+/** FR/EN (the header, the « Dofight » tab): the same saved choice as the panel's settings and the presentation's
+ * switch, then the page again in that language, at the same place (its address keeps it). The panel's page reads
+ * its language once, at its start: a reload is what makes every frame follow. */
+function chooseLang(next: Lang): void {
+  if (next === lang) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, unknown> | null;
+    localStorage.setItem(KEY, JSON.stringify({ ...(saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {}), lang: next }));
+  } catch {
+    /* no storage: the address says it */
+  }
+  const url = new URL(location.href);
+  if (next === "en") url.searchParams.set("lang", "en");
+  else url.searchParams.delete("lang");
+  location.replace(url.href);
+}
+document.addEventListener("click", (e) => {
+  const button = (e.target as HTMLElement).closest<HTMLElement>(".langs button[data-lang]");
+  const next = button?.dataset.lang;
+  if (next === "fr" || next === "en") chooseLang(next);
+});
+
 const narrow = () => desk.layout.narrow();
 const tabs = () => [...document.querySelectorAll<HTMLElement>("#desk-tabs [role=tab]")];
 
-/** A narrow screen's tab: the panel (« Dofight ») or the presentation (« App »). The « App » tab is a step the Back
- * button takes away; the sheets over the panel close as it leaves. `byBack`: the Back button asked. */
-function showTab(tab: "panel" | "app", byBack = false): void {
+type Tab = "info" | "panel";
+/** A narrow screen's tab: the short page (« Dofight ») or the panel (« App », where the page opens). The « Dofight »
+ * tab is a step the Back button takes away; the sheets over the panel close as it shows. `byBack`: Back asked. */
+function showTab(tab: Tab, byBack = false): void {
   if (document.body.dataset.tab === tab) return;
   document.body.dataset.tab = tab;
   for (const el of tabs()) {
@@ -62,14 +84,14 @@ function showTab(tab: "panel" | "app", byBack = false): void {
     el.tabIndex = on ? 0 : -1;
   }
   if (!narrow()) return;
-  if (tab === "app") {
+  if (tab === "info") {
     for (const label of desk.shownSheets()) desk.closeSheet(label);
     back.opened("tab");
   } else if (!byBack) back.closed("tab");
 }
 document.getElementById("desk-tabs")!.addEventListener("click", (e) => {
   const tab = (e.target as HTMLElement).closest<HTMLElement>("[role=tab]")?.dataset.tab;
-  if (tab === "panel" || tab === "app") showTab(tab);
+  if (tab === "panel" || tab === "info") showTab(tab);
 });
 // the keyboard on the tabs, as a tab list is used: the arrows, Home and End move to a tab and show it
 document.getElementById("desk-tabs")!.addEventListener("keydown", (e) => {
@@ -80,16 +102,16 @@ document.getElementById("desk-tabs")!.addEventListener("keydown", (e) => {
   if (to < 0) return;
   e.preventDefault();
   all[to].focus();
-  showTab(all[to].dataset.tab as "panel" | "app");
+  showTab(all[to].dataset.tab as Tab);
 });
-/** The tabs' panels are the panel and the presentation on a narrow screen only (the tabs are hidden otherwise). */
+/** The tabs' panels are the panel and the short page on a narrow screen only (the tabs are hidden otherwise). */
 function markTabPanels(): void {
   for (const id of ["desk-panel", "desk-content"]) {
     const el = document.getElementById(id);
     if (!el) continue;
     if (narrow()) {
       el.setAttribute("role", "tabpanel");
-      el.setAttribute("aria-labelledby", id === "desk-panel" ? "desk-tab-panel" : "desk-tab-app");
+      el.setAttribute("aria-labelledby", id === "desk-panel" ? "desk-tab-panel" : "desk-tab-info");
     } else {
       el.removeAttribute("aria-labelledby");
       el.removeAttribute("role");
@@ -98,7 +120,7 @@ function markTabPanels(): void {
 }
 window.addEventListener("resize", markTabPanels);
 
-/* ---------- the Back button (back.ts): a sheet, the « App » tab, then the place shown ---------- */
+/* ---------- the Back button (back.ts): a sheet, the « Dofight » tab, then the place shown ---------- */
 
 /** The page's address as the panel last wrote it (main.ts showAddress): what an entry Back reaches shows again. */
 let address = location.pathname + location.search + location.hash;
@@ -151,7 +173,7 @@ scrim.addEventListener("click", () => {
   const top = desk.shownSheets().pop();
   if (top) desk.closeSheet(top);
 });
-// Escape on the page itself (the presentation, the tabs) closes the last sheet opened; the panel and the sheets
+// Escape on the page itself (the header, the tabs) closes the last sheet opened; the panel and the sheets
 // handle their own (main.ts, frame.ts)
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
@@ -161,22 +183,8 @@ document.addEventListener("keydown", (e) => {
 
 showTab("panel", true);
 
-// a link to a part of the presentation (the README's and the site's `/app/#ankama`): on a narrow screen it is in the
-// « App » tab, which shows; the browser then scrolls to it (again here, once the tab is shown)
-function showAnchor(): void {
-  const id = presentationAnchor(location.hash);
-  if (!id) return;
-  if (narrow()) showTab("app");
-  document.getElementById(id)?.scrollIntoView({ block: "start" });
-}
-showAnchor();
-window.addEventListener("hashchange", showAnchor);
-
-// the settings' « Voir ce qu'elle ajoute »: the presentation, in its tab on a narrow screen
-desk.bus.listen("web:features", "desk", () => {
-  showTab("app");
-  document.getElementById("features")?.scrollIntoView({ block: "start" });
-});
+// the settings' « Voir ce qu'elle ajoute »: the presentation's sections, on the root's page of the same language
+desk.bus.listen("web:features", "desk", () => location.assign(rootLink(lang, "features")));
 
 // the windows the installed app makes at its start (tauri.conf.json), at their size there, hidden; their pages load
 // once the panel's has (nothing is shown in them before its data is in, which they would slow on a slow network)

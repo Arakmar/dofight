@@ -2814,7 +2814,7 @@ function openLinkedPlace(): void {
   placeShown(place);
   showRoom();
 }
-// the settings' note: the page's presentation of the installed app, beside the panel (web/desk.ts listens)
+// the settings' note: the presentation of the installed app, on the site's root (web/deskPage.ts listens)
 $("web-features").addEventListener("click", () => void emit("web:features"));
 // the cursor in the search from the start: it is how the web version is used; not on a phone or a touch screen,
 // where it would open the keyboard over the page before the visitor asked for anything (site.ts)
