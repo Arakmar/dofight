@@ -51,6 +51,7 @@ import { scanOutcome } from "./screen/scan";
 import { search, type Result } from "./search";
 import { DEFAULTS, loadSettings, TEXT_SIZES, updateSettings, type Settings } from "./settings";
 import { capturing as capturingGame, READING, readingPatch } from "./reading";
+import { host } from "./host";
 import { exportSettings, importSettings } from "./settingsTransfer";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import type { Achievement, Monster, RoomSummary, Snapshot } from "./types";
@@ -818,8 +819,9 @@ window.addEventListener("blur", () => {
 // active application: while the player is in Dofus, the page is told nothing at all, so nothing was hovered until
 // Dofight had been clicked, and a preview already up never went away. Asking for the pointer works whatever has the
 // focus, so the panel looks for itself and feeds the same `hoverOver` the real events do (owner, 2026-11-20).
+// A page in a browser tab (host.windows false) gets its own pointer events: nothing to ask for.
 const POINTER_WATCH = 120; // ms between two looks
-window.setInterval(() => {
+if (host.windows) window.setInterval(() => {
   if (pinned || (!settings.hoverPeek && !peekShown)) return;
   void Promise.all([cursorPosition(), primaryMonitor(), win.innerPosition(), win.innerSize(), win.scaleFactor()])
     .then(([pointer, main, origin, size, scale]) => {
@@ -2663,8 +2665,9 @@ $("update-continue").addEventListener("click", () => {
   $("update").hidden = true;
   for (const id of ["view-main", "view-settings", "view-report", "view-guide"]) $(id).inert = false;
 });
-// the installed Dofight updates through the installer; a copy kept elsewhere (Desktop) replaces its own exe
-void Promise.all([invoke<boolean>("dev_build").catch(() => false), invoke<string>("update_kind").catch(() => "installer")])
+// the installed Dofight updates through the installer; a copy kept elsewhere (Desktop) replaces its own exe (the web
+// page is always the last release: nothing to update)
+if (host.updates) void Promise.all([invoke<boolean>("dev_build").catch(() => false), invoke<string>("update_kind").catch(() => "installer")])
   .then(([dev, kind]) => {
     if (!checksForUpdates(dev)) {
       diag("update", "dev build: no update check");
