@@ -1152,22 +1152,6 @@
   ],
   "status": "draft"
  },
- "gen-131-room": {
-  "title": "Lanterne des Spiritueurs",
-  "gist": "Un sort de personnage facultatif dont la lueur (l'état Lueur d'Externam) affaiblit chaque monstre du donjon à sa façon.",
-  "points": [
-   "Obtenu auprès d'une PNJ. Lancé sur soi, il agit à 3 cases autour du lanceur ; sur une case libre, il invoque la Lanterne (1312 PV) et son glyphe de 3 cases.",
-   "Madura : s'il a lancé Negai, la lueur lui retire son renvoi de dommages. S'il ne l'a pas lancé, la Lanterne ne change rien et le renvoi reste.",
-   "Tsume-bozu : chaque effet de la Lanterne lui retire 2 cumuls. Un personnage en état Lueur d'Externam ne lui donne pas de cumul.",
-   "Tsume-bozu : Bozoeil ne soigne pas un monstre en état Lueur d'Externam.",
-   "Bakaza kopi : il meurt dès qu'il gagne l'état Lueur d'Externam.",
-   "Kitsounebi : il perd 25 % de ses PV actuels en Eau.",
-   "Kaonashi : il n'est pas invisible en état Lueur d'Externam. Noroi ne touche pas un personnage dans cet état, Kaonashi no numa le frappe moins.",
-   "Onigori : il tire au hasard une nouvelle direction Kimon.",
-   "Koumiho : Kaiyo ne frappe pas de 15 % des PV actuels un personnage en état Lueur d'Externam ; gagné juste après Retraite, l'état en enlève les effets."
-  ],
-  "status": "draft"
- },
  "gen-117-room": {
   "title": "Corruption et maladies",
   "gist": "Chaque maladie ajoute un cumul de l'état Corruption à un personnage ; les soins font reculer les maladies, et 4 cumuls donnent l'état GERMINAL.",
@@ -4657,6 +4641,25 @@
   "gist": "Chaque cumul de Nimpatience lui donne +20 % dommages finaux, pour tout le combat.",
   "points": [
    "Ses cumuls (I à V) sont infinis : rien ne les lui retire."
+  ],
+  "status": "draft"
+ },
+ "lanterne-des-spiritueurs": {
+  "title": "Lanterne des Spiritueurs",
+  "gist": "Un sort de personnage facultatif dont la lueur (l'état Lueur d'Externam) affaiblit les monstres de l'île de Grobe, chacun à sa façon.",
+  "points": [
+   "Obtenu auprès d'une PNJ. Lancé sur soi, il agit à 3 cases autour du lanceur ; sur une case libre, il invoque la Lanterne (1312 PV) et son glyphe de 3 cases.",
+   "Un personnage en état Lueur d'Externam subit des dommages réduits, le plus souvent de moitié, des monstres du Cimetière de Grobe et de la Tombe du Shogun.",
+   "Tsucékoi, Jiankor, Tambouille, Onabuémangé et le Shogun Tofugawa : gagner l'état leur retire l'état Intaclable et 50 % d'Esquive PM pendant 1 tour.",
+   "Shogun Tofugawa : gagner l'état lui retire aussi son état Invulnérable pendant 2 tours.",
+   "Madura : s'il a lancé Negai, la lueur lui retire son renvoi de dommages. S'il ne l'a pas lancé, la Lanterne ne change rien et le renvoi reste.",
+   "Tsume-bozu : chaque effet de la Lanterne lui retire 2 cumuls. Bozoeil ne soigne pas un monstre en état Lueur d'Externam.",
+   "Tsume-bozu et Tsumani : un personnage en état Lueur d'Externam ne leur donne pas de cumul.",
+   "Bakaza kopi : il meurt dès qu'il gagne l'état Lueur d'Externam.",
+   "Kitsounebi : il perd 25 % de ses PV actuels en Eau.",
+   "Kaonashi : il n'est pas invisible en état Lueur d'Externam. Noroi ne touche pas un personnage dans cet état, Kaonashi no numa le frappe moins.",
+   "Onigori : il tire au hasard une nouvelle direction Kimon.",
+   "Koumiho : Kaiyo ne frappe pas de 15 % des PV actuels un personnage en état Lueur d'Externam ; gagné juste après Retraite, l'état en enlève les effets."
   ],
   "status": "draft"
  }

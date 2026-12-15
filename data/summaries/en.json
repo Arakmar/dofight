@@ -10396,7 +10396,13 @@
   "Bonus : chaque cumul ajoute ses bonus ; ils s'additionnent, et les cumuls sont infinis.": "Bonus: each stack adds its bonuses; they add up, and the stacks are infinite.",
   "Nimpatience III et IV : chaque monstre peut lancer un sort de plus ; les dommages de ce sort ne lui font pas gagner de cumul.": "Stubbygerness III and IV: each monster can cast one more spell; that spell's damage does not earn it a stack.",
   "Nimpatience V : ce sort passe dans sa version V, relançable à chaque tour, le plus souvent en vol de vie.": "Stubbygerness V: that spell switches to its V version, castable every turn, most often as health steal.",
-  "Chaque ligne de dégâts qu'un Nimbos inflige à un personnage lui donne un cumul de Nimpatience (dommages, puis nouveaux sorts dès Nimpatience III) : les garder à distance, le retrait PM aide.": "Each line of damage a Nimbos deals to a character gives it a Stubbygerness stack (damage, then new spells from Stubbygerness III): keep them at a distance, MP reduction helps."
+  "Chaque ligne de dégâts qu'un Nimbos inflige à un personnage lui donne un cumul de Nimpatience (dommages, puis nouveaux sorts dès Nimpatience III) : les garder à distance, le retrait PM aide.": "Each line of damage a Nimbos deals to a character gives it a Stubbygerness stack (damage, then new spells from Stubbygerness III): keep them at a distance, MP reduction helps.",
+  "Un sort de personnage facultatif dont la lueur (l'état Lueur d'Externam) affaiblit les monstres de l'île de Grobe, chacun à sa façon.": "An optional character spell whose glimmer (the Externam Glimmer state) weakens the monsters of Nolifis Island, each in its own way.",
+  "Un personnage en état Lueur d'Externam subit des dommages réduits, le plus souvent de moitié, des monstres du Cimetière de Grobe et de la Tombe du Shogun.": "A character in the Externam Glimmer state takes reduced damage, most often by half, from the Nolifis Cemetery and Shogun Tofugawa's Tomb monsters.",
+  "Tsucékoi, Jiankor, Tambouille, Onabuémangé et le Shogun Tofugawa : gagner l'état leur retire l'état Intaclable et 50 % d'Esquive PM pendant 1 tour.": "Saywhatinochi, Jianamble, Drumurosh, Onabinge and Shogun Tofugawa: gaining the state removes their Unlockable state and 50% MP Parry for 1 turn.",
+  "Shogun Tofugawa : gagner l'état lui retire aussi son état Invulnérable pendant 2 tours.": "Shogun Tofugawa: gaining the state also removes his Invulnerable state for 2 turns.",
+  "Tsume-bozu : chaque effet de la Lanterne lui retire 2 cumuls. Bozoeil ne soigne pas un monstre en état Lueur d'Externam.": "Tsume-Bozu: each Lantern effect removes 2 stacks from him. Bozeye does not heal a monster in the Externam Glimmer state.",
+  "Tsume-bozu et Tsumani : un personnage en état Lueur d'Externam ne leur donne pas de cumul.": "Tsume-Bozu and Tsumani: a character in the Externam Glimmer state gives them no stack."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",
@@ -10917,6 +10923,11 @@
   "Dommages Critiques autour de soi": "Critical Damage around it",
   "à distance": "at range",
   "2 tours": "2 turns",
-  "en mêlée": "in melee"
+  "en mêlée": "in melee",
+  "ses invocations": "its summons",
+  "soi et ses invocations": "itself and its summons",
+  "ses invocations autour de soi": "its summons around it",
+  "soi et ses invocations autour de soi": "itself and its summons around it",
+  "Hogo": "Hogo"
  }
 }
