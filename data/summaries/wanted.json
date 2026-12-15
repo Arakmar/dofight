@@ -924,7 +924,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "Puissance quand frappé"
+     "param": "Puissance si frappé, PV ≥ 50 %"
     }
    ],
    "detail": "Il invoque 7 doubles de 5000 PV ; les 8 Mouchâmes partagent leurs dommages. Un Mouchâme sous 50 % de ses PV tue avec Herd sa cible 3 tours plus tard, sauf s'il meurt avant.",
