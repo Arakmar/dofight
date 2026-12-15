@@ -2598,7 +2598,7 @@
  },
  "gen-w-04-4507": {
   "title": "Folie",
-  "gist": "Takotak fait monter l'état Folie de sa cible, cumul par cumul, jusqu'à la tuer.",
+  "gist": "Takotak ajoute des cumuls de l'état Folie à sa cible, jusqu'à la tuer.",
   "points": [
    "Chaque Takotak ajoute un cumul de l'état Folie à sa cible (Folie 1/10 au premier).",
    "Dès Folie 2/10 : les dommages qu'un personnage inflige touchent aussi ses alliés à 2 cases ou moins.",

@@ -8310,7 +8310,7 @@
   "Au début de son tour 5, il tue toutes les invocations des joueurs.": "At the start of his turn 5, he kills all players' summons.",
   "À son tour 5, toute l'équipe est désenvoûtée.": "On his turn 5, the whole team is dispelled.",
   "Folie": "Madness",
-  "Takotak fait monter l'état Folie de sa cible, cumul par cumul, jusqu'à la tuer.": "Titfortako raises its target's Madness state, stack by stack, until it kills it.",
+  "Takotak ajoute des cumuls de l'état Folie à sa cible, jusqu'à la tuer.": "Titfortako adds stacks of the Madness state to its target, until it kills it.",
   "Chaque Takotak ajoute un cumul de l'état Folie à sa cible (Folie 1/10 au premier).": "Each Titfortako adds a stack of the Madness state to its target (Madness 1/10 on the first).",
   "Dès Folie 4/10 : soins reçus x50 %.": "From Madness 4/10: heals received x50%.",
   "Dès Folie 6/10 : dommages subis x125 %.": "From Madness 6/10: damage taken x125%.",
