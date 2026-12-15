@@ -19,7 +19,8 @@ export default defineConfig(() => ({
       },
     },
   },
-  test: { environment: "jsdom" },
+  // e2e/: Playwright, in a real browser (pnpm shots)
+  test: { environment: "jsdom", exclude: ["**/node_modules/**", "e2e/**"] },
   clearScreen: false,
   server: {
     port: 1420,

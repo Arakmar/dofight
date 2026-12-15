@@ -2,6 +2,8 @@
 node_modules/
 app/dist/
 app/dist-web/
+app/test-results/
+app/playwright-report/
 app/src-tauri/target/
 __pycache__/
 .venv/

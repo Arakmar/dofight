@@ -11,6 +11,7 @@
     "dev:web": "vite --config vite.web.config.ts",
     "build:web": "tsc -p tsconfig.web.json && vite build --config vite.web.config.ts",
     "preview:web": "vite preview --config vite.web.config.ts",
+    "shots": "playwright test",
     "test": "vitest run"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "@tauri-apps/plugin-window-state": "~2.5.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@tauri-apps/cli": "^2",
     "jsdom": "^26.1.0",
     "typescript": "~6.0.3",

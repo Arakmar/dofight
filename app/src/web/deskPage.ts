@@ -7,7 +7,7 @@ import { BackStack, type Layer } from "./back";
 import { KEY } from "../settings";
 import { pageLang, withoutPlace } from "../site";
 import { COPY } from "./copy";
-import { bannerHtml, presentationHtml } from "./page";
+import { bannerHtml, pictureMissing, presentationHtml } from "./page";
 import type { Lang } from "../i18n";
 
 const base = import.meta.env.BASE_URL;
@@ -35,6 +35,10 @@ function showLang(): void {
   desk.retitle();
 }
 showLang();
+// a picture that does not load (a build without them): its placeholder (« error » does not bubble: caught on its way)
+document.getElementById("desk-content")!.addEventListener("error", (e) => {
+  if (e.target instanceof HTMLImageElement) pictureMissing(e.target);
+}, true);
 // the language changed in the panel's settings (they are saved in the storage every frame shares)
 window.addEventListener("storage", (e) => {
   if (e.key !== KEY) return;

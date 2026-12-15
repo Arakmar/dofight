@@ -21,8 +21,12 @@ export interface Host {
   bundled: boolean;
 }
 
-/** The flags of the installed app (`web` false) or of the web page. */
-export function hostFor(web: boolean): Host {
+/** The flags of the installed app (`web` false) or of the web page. `shots`: the web page made for the
+ * presentation's pictures (`shotsAsked`), which shows what the installed app does with the screen it reads (the zone
+ * line, Songes, « Lecture de l'écran ») and its window's buttons, fed by the pictures' script (e2e/shots.spec.ts)
+ * instead of a screen; nothing else changes. Ignored in the installed app. */
+export function hostFor(web: boolean, shots = false): Host {
+  if (web && shots) return { reads: true, windows: true, updates: false, reports: false, shortcuts: false, bundled: false };
   const able = !web;
   return { reads: able, windows: able, updates: able, reports: able, shortcuts: able, bundled: able };
 }
@@ -30,7 +34,40 @@ export function hostFor(web: boolean): Host {
 /** True in the web build only (`vite.web.config.ts` sets VITE_WEB); never in the installed app. */
 export const WEB = import.meta.env.VITE_WEB === "1";
 
-export const host: Host = hostFor(WEB);
+/** The pictures' page (« ?shots=1 »): in the web build only; nothing links to it. */
+export function shotsAsked(web: boolean, search: string): boolean {
+  return web && new URLSearchParams(search).get("shots") === "1";
+}
+
+/** This page is the pictures' page (always false in the installed app, which never reads its address for it). */
+export const SHOTS = WEB && shotsAsked(WEB, location.search);
+
+export const host: Host = hostFor(WEB, SHOTS);
+
+/** The pictures' page keeps its storage in memory, filled from its address (« &store= », a JSON object of keys and
+ * values: the settings the picture is taken with), so a picture never changes what a visitor has saved. */
+export function shotStorage(search: string): Storage {
+  const items = new Map<string, string>();
+  try {
+    const given = JSON.parse(new URLSearchParams(search).get("store") ?? "{}") as Record<string, unknown>;
+    for (const [k, v] of Object.entries(given)) items.set(k, typeof v === "string" ? v : JSON.stringify(v));
+  } catch {
+    /* nothing given, or not JSON: an empty storage */
+  }
+  return {
+    get length() {
+      return items.size;
+    },
+    clear: () => items.clear(),
+    getItem: (k) => items.get(k) ?? null,
+    key: (i) => [...items.keys()][i] ?? null,
+    removeItem: (k) => void items.delete(k),
+    setItem: (k, v) => void items.set(k, String(v)),
+  };
+}
+
+/** Where this page keeps what it remembers: the browser's storage, or the pictures' page's own (`shotStorage`). */
+export const storage: Storage = SHOTS ? shotStorage(location.search) : localStorage;
 
 export type Ability = keyof Host;
 

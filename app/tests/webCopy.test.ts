@@ -46,9 +46,10 @@ describe("the presentation (web/page.ts)", () => {
       expect(order).toEqual(["feat-follow", "feat-badges", "feat-songes", "feat-spells", "feat-trust", "ankama", "feat-look", "cta", "foot"]);
       expect(doc.querySelectorAll("#ankama .col")).toHaveLength(3);
       expect(doc.querySelectorAll(".tagapp")).toHaveLength(2);
-      // a placeholder per picture, named after the file it waits for, saying what it will show
-      const shots = [...doc.querySelectorAll<HTMLElement>(".shot.ph")];
+      // a picture each, in the page's language, with what it shows (its placeholder's words if it fails to load)
+      const shots = [...doc.querySelectorAll<HTMLElement>(".shot")];
       expect(shots.map((s) => s.dataset.shot)).toEqual(["follow-1", "follow-2", "follow-3", "badges", "songes-1", "songes-2", "spell", "reading", "look-1", "look-2", "look-3"]);
+      expect(shots.every((s) => s.querySelector("img")!.getAttribute("src") === `shots/${lang}/${s.dataset.shot}.webp`)).toBe(true);
       expect(shots.every((s) => s.querySelector("figcaption")!.textContent!.length > 5)).toBe(true);
       expect(doc.querySelector<HTMLAnchorElement>(".cta a")!.getAttribute("href")).toBe(lang === "fr" ? "/#install" : "/en/#install");
       // Ankama's pages open in a new tab

@@ -51,7 +51,7 @@ import { scanOutcome } from "./screen/scan";
 import { search, type Result } from "./search";
 import { DEFAULTS, loadSettings, TEXT_SIZES, updateSettings, type Settings } from "./settings";
 import { capturing as capturingGame, READING, readingPatch } from "./reading";
-import { applyHost, host } from "./host";
+import { applyHost, host, storage } from "./host";
 import { forHost, patchForHost, unusable } from "./hostSettings";
 import { addressOf, focusAtStart, keepPlace, keptPlace, pageLang, placeOfResult, placeOfSearch, resultOfPlace, type Place } from "./site";
 import { exportSettings, importSettings } from "./settingsTransfer";
@@ -80,7 +80,7 @@ const FOLDS = "dofight.cards"; // which settings cards are unfolded, by their da
 const GUIDE = "dofight.guide"; // the getting-started guide was closed once
 /** The very first use of Dofight (read before placeOnce writes PLACED): the guide opens by itself. */
 // (« 0 »: it opened by itself and was not finished, a fight or a quit cut it: it opens again; « 1 »: closed by the player)
-const firstUse = (!localStorage.getItem(PLACED) && localStorage.getItem(GUIDE) === null) || localStorage.getItem(GUIDE) === "0";
+const firstUse = (!storage.getItem(PLACED) && storage.getItem(GUIDE) === null) || storage.getItem(GUIDE) === "0";
 /** The settings were opened from the guide: their back arrow returns to it (and the keyboard to this link). */
 let guideReturn = false;
 let guideReturnFocus = "";
@@ -92,8 +92,8 @@ const win = getCurrentWindow();
 scrollbarsWhileScrolling(); // the panel's scrollbars show only while scrolling (owner, 2026-11-26)
 // what this build cannot do is off, whatever is saved (hostSettings.ts); a page of the site starts in the player's
 // language, else the link's, else the browser's (site.ts)
-let settings: Settings = forHost(loadSettings(localStorage), host);
-if (!host.bundled) settings = { ...settings, lang: pageLang(localStorage, location.search, navigator) };
+let settings: Settings = forHost(loadSettings(storage), host);
+if (!host.bundled) settings = { ...settings, lang: pageLang(storage, location.search, navigator) };
 // the page's own tooltips (tooltip.ts): none on what opens a hover preview while « Aperçu au survol » is on, whose
 // sheet says the same in full beside the panel
 installTooltip(document, {
@@ -213,7 +213,7 @@ const saveGeometry = () => void invoke("save_geometry");
 
 /** First launch only: right side of the screen, almost full height. Afterwards the saved geometry is kept. */
 async function placeOnce(): Promise<void> {
-  if (localStorage.getItem(PLACED)) return;
+  if (storage.getItem(PLACED)) return;
   const monitor = await currentMonitor();
   if (!monitor) return;
   const scale = monitor.scaleFactor;
@@ -221,7 +221,7 @@ async function placeOnce(): Promise<void> {
   const screenH = monitor.size.height / scale;
   await win.setSize(new LogicalSize(320, Math.max(300, screenH - 80)));
   await win.setPosition(new LogicalPosition(monitor.position.x / scale + screenW - 328, monitor.position.y / scale + 40));
-  localStorage.setItem(PLACED, "1");
+  storage.setItem(PLACED, "1");
   saveGeometry();
 }
 
@@ -907,14 +907,14 @@ function debugAreasSwitch(): void {
   $("log-status").after(row);
   const box = $<HTMLInputElement>("debug-areas");
   try {
-    box.checked = localStorage.getItem("dofight.debugAreas") === "1";
+    box.checked = storage.getItem("dofight.debugAreas") === "1";
   } catch {
     /* no storage: off */
   }
   const apply = () => void invoke("set_debug_areas", { on: box.checked });
   box.addEventListener("change", () => {
     try {
-      localStorage.setItem("dofight.debugAreas", box.checked ? "1" : "0");
+      storage.setItem("dofight.debugAreas", box.checked ? "1" : "0");
     } catch {
       /* no storage: for this run only */
     }
@@ -1547,7 +1547,7 @@ function update(patch: Partial<Settings>): void {
   const wasReading = settings.reading;
   // what this build cannot use is never saved, and stays off (hostSettings.ts); a page of the site keeps the language
   // it started in, which the saved settings may not hold yet
-  settings = forHost(updateSettings(localStorage, patchForHost(host.bundled ? patch : { lang: settings.lang, ...patch }, host)), host);
+  settings = forHost(updateSettings(storage, patchForHost(host.bundled ? patch : { lang: settings.lang, ...patch }, host)), host);
   // the window is captured only when something uses it (the switch on, an option or Songe on)
   if (capturingGame(settings) !== wasCapturing) {
     if (readsGame()) void ensureEnglish(); // the reading may find an English client
@@ -1734,7 +1734,7 @@ function openGuide(first = false, restart = true): void {
   guideFirst = first;
   if (first) {
     try {
-      localStorage.setItem(GUIDE, "0"); // opened by itself: until the player closes it, it opens again
+      storage.setItem(GUIDE, "0"); // opened by itself: until the player closes it, it opens again
     } catch {
       // it may not open again
     }
@@ -1753,7 +1753,7 @@ function openGuide(first = false, restart = true): void {
 function closeGuide(seen: boolean): void {
   if (seen) {
     try {
-      localStorage.setItem(GUIDE, "1");
+      storage.setItem(GUIDE, "1");
     } catch {
       // it may open again next launch
     }
@@ -1920,7 +1920,7 @@ if (firstUse && host.reads) openGuide(true);
 
 function unfolded(): Record<string, boolean> {
   try {
-    const saved = JSON.parse(localStorage.getItem(FOLDS) ?? "{}");
+    const saved = JSON.parse(storage.getItem(FOLDS) ?? "{}");
     return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
   } catch {
     return {};
@@ -1934,7 +1934,7 @@ function openCard(card: string, open = true): void {
   fold.setAttribute("aria-expanded", String(open));
   $(`card-${card}`).hidden = !open;
   try {
-    localStorage.setItem(FOLDS, JSON.stringify({ ...unfolded(), [card]: open }));
+    storage.setItem(FOLDS, JSON.stringify({ ...unfolded(), [card]: open }));
   } catch {
     // the state stays for this session
   }
@@ -2765,7 +2765,7 @@ let shownPlace: Place | null = null;
 function placeShown(place: Place | null): void {
   shownPlace = place;
   linkUnknown = false;
-  keepPlace(localStorage, place);
+  keepPlace(storage, place);
   showAddress();
 }
 /** The page's address follows the place shown and the language (the desk's page holds it: the panel is its frame).
@@ -2796,13 +2796,13 @@ if (!host.bundled) void listen("web:leave", leavePlace);
 function openLinkedPlace(): void {
   if (!snap) return;
   const linked = placeOfSearch(location.search);
-  const place = linked ?? keptPlace(localStorage);
+  const place = linked ?? keptPlace(storage);
   if (!place) return;
   const r = resultOfPlace(snap, place);
   if (!r) {
     diag("data", `link to no known place: ${JSON.stringify(place)}`);
     if (linked) linkUnknown = true;
-    else keepPlace(localStorage, null); // a place the data no longer has: the next visit starts empty
+    else keepPlace(storage, null); // a place the data no longer has: the next visit starts empty
     showRoom();
     return;
   }

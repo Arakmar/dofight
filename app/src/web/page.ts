@@ -3,6 +3,7 @@
 import { frenchSpaces, getLang, setLang, type Lang } from "../i18n";
 import { esc } from "../render/html";
 import { COPY, type Copy, type Feature, type Link } from "./copy";
+import { shotPath, shotSize } from "./shots";
 
 /** A text of the page, escaped, with the French typography of the panel (i18n.ts frenchSpaces). */
 const txt = (s: string) => esc(frenchSpaces(s));
@@ -11,19 +12,34 @@ const link = (l: Link, cls = "") => {
   return `<a${cls ? ` class="${cls}"` : ""} href="${esc(l.href)}"${out ? ' target="_blank" rel="noopener"' : ""}>${txt(l.text)}</a>`;
 };
 
-/** A section's pictures: generated at each release (stage 4: `shots/<lang>/<id>.webp`), a placeholder until then
- * that names the picture it waits for and says what it will show. */
-function shots(f: Feature): string {
+/** A section's pictures, generated at each release (e2e/shots.spec.ts), each a link to itself at its full size. A
+ * build without them (a local one, `pnpm dev:web`) shows a placeholder that says what the picture shows: the page
+ * turns a picture that fails to load into it (deskPage.ts). */
+function shots(f: Feature, lang: Lang): string {
   const many = f.shots.length > 1;
   const one = f.shots
-    .map((s, i) => `<figure class="shot ph" data-shot="${esc(s.id)}">${many ? `<b class="n" aria-hidden="true">${i + 1}</b>` : ""}<figcaption>${txt(s.alt)}</figcaption></figure>`)
+    .map((s, i) => {
+      const { width, height } = shotSize(s.id);
+      const src = esc(shotPath(lang, s.id));
+      const n = many ? `<b class="n" aria-hidden="true">${i + 1}</b>` : "";
+      return `<figure class="shot" data-shot="${esc(s.id)}"><a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${txt(s.alt)}" width="${width}" height="${height}" loading="lazy" decoding="async"></a>${n}<figcaption hidden>${txt(s.alt)}</figcaption></figure>`;
+    })
     .join("");
   return `<div class="shots">${one}</div>`;
 }
 
-function feature(f: Feature, c: Copy): string {
+/** A picture that did not load (a build without them): its placeholder, which says what it would show. */
+export function pictureMissing(img: HTMLImageElement): void {
+  const figure = img.closest<HTMLElement>("figure.shot");
+  if (!figure || figure.classList.contains("ph")) return;
+  figure.classList.add("ph");
+  img.closest("a")?.remove();
+  figure.querySelector("figcaption")?.removeAttribute("hidden");
+}
+
+function feature(f: Feature, c: Copy, lang: Lang): string {
   const tag = f.app ? ` <span class="tagapp">${txt(c.appTag)}</span>` : "";
-  return `<article class="feat${f.wide ? " wide" : ""}" id="feat-${esc(f.id)}">${shots(f)}<div class="ft"><h3>${txt(f.title)}${tag}</h3><p>${txt(f.text)}</p></div></article>`;
+  return `<article class="feat${f.wide ? " wide" : ""}" id="feat-${esc(f.id)}">${shots(f, lang)}<div class="ft"><h3>${txt(f.title)}${tag}</h3><p>${txt(f.text)}</p></div></article>`;
 }
 
 function ankama(c: Copy): string {
@@ -45,9 +61,9 @@ export function presentationHtml(lang: Lang): string {
     const [first, last] = [c.features.slice(0, 5), c.features.slice(5)];
     return (
       `<section class="present" id="features" aria-labelledby="features-title"><p class="kicker">${txt(c.kicker)}</p><h2 id="features-title">${txt(c.heading)}</h2><p class="lead">${txt(c.lead)}</p>` +
-      `<div class="feats">${first.map((f) => feature(f, c)).join("")}</div></section>` +
+      `<div class="feats">${first.map((f) => feature(f, c, lang)).join("")}</div></section>` +
       ankama(c) +
-      `<section class="present more"><div class="feats">${last.map((f) => feature(f, c)).join("")}</div>` +
+      `<section class="present more"><div class="feats">${last.map((f) => feature(f, c, lang)).join("")}</div>` +
       `<p class="cta">${link(c.install, "btn")}<span class="sub">${txt(c.installNote)}</span></p></section>` +
       `<footer class="foot">${txt(c.foot)}</footer>`
     );

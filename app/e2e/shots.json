@@ -1,0 +1,201 @@
+{
+  "about": "The presentation's pictures (web/copy.ts, web/page.ts), taken by shots.spec.ts from the built web page in its pictures' mode (?shots=1). Each: the page's link (a place: d dungeon, m monster, z sub-area), what the page remembers (its settings), the steps (what the game's screen would show, then clicks and typing), and what is taken: the panel or the sheet beside it, at the size web/page.ts shows it. The alt texts are those of web/copy.ts.",
+  "shots": [
+    {
+      "id": "follow-1",
+      "alt": {
+        "fr": "La liste d'une sous-zone",
+        "en": "A subarea's list"
+      },
+      "steps": [
+        {
+          "tick": [
+            "Île de Pwâk (Jardins à la Crème)",
+            "-1, -5 - Niveau 170"
+          ]
+        }
+      ],
+      "take": "panel"
+    },
+    {
+      "id": "follow-2",
+      "alt": {
+        "fr": "Une autre sous-zone : la liste a suivi",
+        "en": "Another subarea: the list has followed"
+      },
+      "steps": [
+        {
+          "tick": [
+            "Île de Pwâk (Jardins à la Crème)",
+            "-1, -5 - Niveau 170"
+          ]
+        },
+        {
+          "tick": [
+            "Île de Pwâk (Laboratoires des Chocomanciens)",
+            "-2, -9 - Niveau 180"
+          ]
+        }
+      ],
+      "take": "panel"
+    },
+    {
+      "id": "follow-3",
+      "alt": {
+        "fr": "Une recherche, avec le filtre",
+        "en": "A search, with the filter"
+      },
+      "steps": [
+        {
+          "type": "#q",
+          "text": {
+            "fr": "Cour du Bouftou Royal",
+            "en": "Royal Gobball's Court"
+          }
+        },
+        {
+          "click": "#results .res-item"
+        },
+        {
+          "type": "#find-q",
+          "text": {
+            "fr": "attire",
+            "en": "pulls"
+          }
+        }
+      ],
+      "take": "panel"
+    },
+    {
+      "id": "badges",
+      "link": "?m=3416",
+      "alt": {
+        "fr": "La fiche d'un boss et ses badges",
+        "en": "A boss's card and its badges"
+      },
+      "steps": [],
+      "take": "panel"
+    },
+    {
+      "id": "songes-1",
+      "alt": {
+        "fr": "Le mode Songes attend un groupe",
+        "en": "Dreams mode waiting for a group"
+      },
+      "steps": [
+        {
+          "tick": [
+            "Pensées oniriques",
+            "Palier I · Profondeur 1"
+          ]
+        }
+      ],
+      "take": "panel"
+    },
+    {
+      "id": "songes-2",
+      "alt": {
+        "fr": "Un groupe survolé, à son niveau",
+        "en": "A hovered group, at its level"
+      },
+      "steps": [
+        {
+          "tick": [
+            "Pensées oniriques",
+            "Palier I · Profondeur 1"
+          ]
+        },
+        {
+          "songe": [
+            "Niveau 860",
+            "412 380 XP",
+            "Volkorne pourpre sauvage (215)",
+            "Volkorne ébène sauvage (215)",
+            "Volkorne ébène sauvage (215)",
+            "Volkorne orchidée sauvage (215)"
+          ]
+        }
+      ],
+      "take": "panel"
+    },
+    {
+      "id": "spell",
+      "link": "?m=5819",
+      "alt": {
+        "fr": "La fiche d'un sort : sa grille et ses effets",
+        "en": "A spell's sheet: its grid and its effects"
+      },
+      "steps": [
+        {
+          "click": "#room .mob.boss .sp:not(.passive)"
+        }
+      ],
+      "take": "sheet"
+    },
+    {
+      "id": "reading",
+      "alt": {
+        "fr": "Paramètres : Lecture de l'écran",
+        "en": "Settings: Screen reading"
+      },
+      "store": {
+        "dofight.cards": {
+          "reading": true
+        }
+      },
+      "steps": [
+        {
+          "tick": [
+            "Île de Pwâk (Jardins à la Crème)",
+            "-1, -5 - Niveau 170"
+          ]
+        },
+        {
+          "click": "#gear"
+        }
+      ],
+      "take": "panel"
+    },
+    {
+      "id": "look-1",
+      "link": "?d=93",
+      "alt": {
+        "fr": "Le thème par défaut",
+        "en": "The default theme"
+      },
+      "steps": [],
+      "take": "panel"
+    },
+    {
+      "id": "look-2",
+      "link": "?d=93",
+      "alt": {
+        "fr": "Un autre thème, un texte plus grand",
+        "en": "Another theme, a larger text"
+      },
+      "settings": {
+        "theme": "brakmar",
+        "textSize": 110
+      },
+      "steps": [],
+      "take": "panel"
+    },
+    {
+      "id": "look-3",
+      "link": "?d=93",
+      "alt": {
+        "fr": "Des éléments masqués",
+        "en": "Elements hidden"
+      },
+      "settings": {
+        "thumbnails": false,
+        "resistances": false,
+        "roomSummary": false,
+        "spells": false,
+        "tagsMechanic": false
+      },
+      "steps": [],
+      "take": "panel"
+    }
+  ]
+}
