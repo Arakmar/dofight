@@ -128,3 +128,10 @@ export function focusAtStart(page: Window): boolean {
     return true; // a page of another origin around it: the panel's own choice
   }
 }
+
+/** The part of the presentation a link names (`/app/#ankama`, `#features`, as the README and the site link to it),
+ * which a narrow screen keeps in its « App » tab; null for any other address. */
+export function presentationAnchor(hash: string): "ankama" | "features" | null {
+  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  return id === "ankama" || id === "features" ? id : null;
+}

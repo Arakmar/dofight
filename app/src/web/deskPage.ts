@@ -5,7 +5,7 @@
 import { Desk, installDesk } from "./desk";
 import { BackStack, type Layer } from "./back";
 import { KEY } from "../settings";
-import { pageLang, withoutPlace } from "../site";
+import { pageLang, presentationAnchor, withoutPlace } from "../site";
 import { COPY } from "./copy";
 import { bannerHtml, pictureMissing, presentationHtml } from "./page";
 import type { Lang } from "../i18n";
@@ -160,6 +160,17 @@ document.addEventListener("keydown", (e) => {
 });
 
 showTab("panel", true);
+
+// a link to a part of the presentation (the README's and the site's `/app/#ankama`): on a narrow screen it is in the
+// « App » tab, which shows; the browser then scrolls to it (again here, once the tab is shown)
+function showAnchor(): void {
+  const id = presentationAnchor(location.hash);
+  if (!id) return;
+  if (narrow()) showTab("app");
+  document.getElementById(id)?.scrollIntoView({ block: "start" });
+}
+showAnchor();
+window.addEventListener("hashchange", showAnchor);
 
 // the settings' « Voir ce qu'elle ajoute »: the presentation, in its tab on a narrow screen
 desk.bus.listen("web:features", "desk", () => {
