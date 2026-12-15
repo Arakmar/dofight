@@ -40,3 +40,11 @@ export function overBudget(sizes: Sizes, budget: Sizes = BUDGET): string[] {
     .filter((k) => sizes[k] > budget[k])
     .map((k) => `${k}: ${kb(sizes[k])} > ${kb(budget[k])}`);
 }
+
+/** The presentation's budget (the root's pages, vite.web.config.ts and tools/web_check.mjs, which keeps the same
+ * numbers): each page, with its style and scripts, gzipped; and what its first screen loads (the page, the logo, the
+ * hero's backdrop and picture). Nothing from another site, no file of the web page but its pictures. */
+export const SITE_BUDGET = {
+  html: 40 * 1024,
+  firstScreen: 300 * 1024,
+};

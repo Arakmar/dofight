@@ -1,5 +1,7 @@
-/** The web page's own words (the desk around the panel: banner, tabs, presentation, Ankama's rules, foot), French
- * then English. The panel's texts are in i18n.ts like the installed app's. The owner decided every one of them
+/** The site's own words, French then English: the page around the panel at /app/ (its header, the two tabs of a
+ * phone, the « Dofight » tab, its foot) and the short texts of the presentation at the root (/, /en/: its head, its
+ * header, the six sections and Ankama's rules, rendered at build time by web/sitePage.ts). The presentation's long
+ * texts are HTML in app/site/<lang>/. The panel's texts are in i18n.ts like the installed app's. The owner decided every one of them
  * (2026-12-14); none says « automatisation » or « automatiser », Dofight is masculine, the list follows a
  * « sous-zone » (never a « carte »), and « Songes » is always plural. */
 import type { Lang } from "../i18n";
@@ -31,17 +33,26 @@ export interface Copy {
   /** The page's title and description (what a search engine or a link's preview shows). */
   title: string;
   description: string;
+  /** The whole sentence (the « Dofight » tab of a phone); the header says « webTag », then « headerLine ». */
   banner: string;
+  webTag: string;
+  headerLine: string;
   install: Link;
-  /** The two tabs of a narrow screen: the panel, then the presentation. */
+  support: string;
+  /** The two tabs of a narrow screen, in their order: the short page (« Dofight »), then the panel (« App »). */
   tabs: [string, string];
+  /** The links from the page at /app/ to the presentation's parts, named after their headings. */
+  goTo: { features: string; reads: string; ankama: string; faq: string };
+  /** The presentation at the root: what a search engine and a link's preview read, and its header's links. */
+  site: { title: string; description: string; locale: string; imageAlt: string; nav: { features: string; reads: string; ankama: string; install: string; faq: string }; webVersion: string };
   /** What a screen reader calls the frames over the page (stage 3, new): a sheet, the settings' example. */
   frames: { sheet: string; example: string };
   kicker: string;
   heading: string;
   lead: string;
   appTag: string;
-  /** The six sections, in the owner's order; the Ankama block comes after the fifth. */
+  /** The six sections. The presentation shows the first four and the sixth together, then the fifth beside « Ce que
+   * Dofight lit », then Ankama's rules (owner, 2026-12-15). */
   features: Feature[];
   installNote: string;
   ankama: {
@@ -62,12 +73,24 @@ const fr: Copy = {
   title: "Dofight, version web : les monstres de Dofus, leurs dangers, résistances et sorts",
   description: "Cherche un monstre, une sous-zone ou un donjon de Dofus 3 et vois le détail des monstres : dangers, résistances, sorts. Sans rien installer.",
   banner: "Ceci est la version web. Installe l'application pour que les monstres s'affichent tout seuls pendant que tu joues.",
+  webTag: "Version web",
+  headerLine: "Installe l'application pour que les monstres s'affichent tout seuls pendant que tu joues.",
   install: { text: "Installer l'application", href: "/#install" },
+  support: "Soutenir",
   tabs: ["Dofight", "App"],
+  goTo: { features: "Ce que fait Dofight", reads: "Ce que Dofight lit", ankama: "Ce que disent les règles d'Ankama", faq: "Questions fréquentes" },
+  site: {
+    title: "Dofight · L'assistant de combat pour Dofus 3",
+    description: "Dofight : un panneau à côté de Dofus 3 qui te montre le détail des monstres autour de toi. Gratuit, open source, lecture de l'écran uniquement.",
+    locale: "fr_FR",
+    imageAlt: "Dofight ouvert à côté d'un combat de Dofus 3",
+    nav: { features: "Fonctions", reads: "Ce qu'il lit", ankama: "Règles d'Ankama", install: "Installation", faq: "Questions" },
+    webVersion: "Version web",
+  },
   frames: { sheet: "Fiche", example: "Exemple des réglages" },
   kicker: "Ce que fait Dofight",
   heading: "Tu joues, Dofight affiche les monstres autour de toi",
-  lead: "Cette page te donne la recherche. Installé sur ton ordinateur, Dofight lit le coin en haut à gauche de la fenêtre Dofus pour savoir où tu es : les monstres s'affichent sans que tu tapes rien.",
+  lead: "Pour chaque monstre autour de toi, tu vois son détail : ce qui est dangereux, ses résistances et ses sorts.",
   appTag: "Avec l'application",
   features: [
     {
@@ -106,7 +129,7 @@ const fr: Copy = {
     {
       id: "trust",
       title: "Gratuit, code public, rien n'est envoyé",
-      text: "Dofight est gratuit et son code est public. Rien n'est envoyé pendant que tu joues : pas de compte, pas de statistiques, et les captures ne quittent jamais ton ordinateur. La lecture de l'écran se coupe dans les paramètres. Ce que disent les règles d'Ankama est juste en dessous.",
+      text: "Dofight est gratuit et son code est public. Rien n'est envoyé pendant que tu joues : pas de compte, pas de statistiques, et les captures ne quittent jamais ton ordinateur. La lecture de l'écran se coupe dans les paramètres. Ce que disent les règles d'Ankama est plus bas.",
       wide: true,
       shots: [{ id: "reading", alt: "Paramètres : Lecture de l'écran" }],
     },
@@ -125,7 +148,7 @@ const fr: Copy = {
   installNote: "Gratuit · Windows et Mac · code public",
   ankama: {
     title: "Logiciels tiers : ce que disent les règles d'Ankama",
-    lead: "L'application installée lit un coin de la fenêtre Dofus, et rien d'autre ; cette page ne lit rien. À toi de décider.",
+    lead: "L'application installée lit un coin de la fenêtre Dofus, et rien d'autre ; la version web ne lit rien. À toi de décider.",
     rules: {
       title: "Les règles d'Ankama",
       items: [
@@ -145,7 +168,7 @@ const fr: Copy = {
     does: {
       title: "Ce que fait Dofight",
       text: "Il lit l'écran, et rien d'autre : il ne clique pas, n'envoie rien au jeu, et ne lit ni sa mémoire, ni ses fichiers, ni ses échanges avec les serveurs. Les captures ne quittent jamais ton ordinateur.",
-      link: { text: "Ce qu'il lit, en détail", href: "/#reads" },
+      link: { text: "Ce qu'il lit, en détail", href: "#reads" },
     },
     view: {
       title: "Notre avis",
@@ -157,7 +180,7 @@ const fr: Copy = {
     choose: {
       title: "Tu choisis ce que Dofight lit",
       rows: [
-        ["Cette page.", "Rien n'est installé, rien n'est lu."],
+        ["La version web.", "Rien n'est installé, rien n'est lu."],
         ["L'application, « Lecture de l'écran » coupée.", "Elle ne capture la fenêtre Dofus que lorsque tu cliques sur « Scanner ma sous-zone »."],
         ["L'application, « Lecture de l'écran » activée.", "Dofight suit ta sous-zone, s'ouvre au début du combat, et le mode Songes fonctionne."],
       ],
@@ -170,12 +193,24 @@ const en: Copy = {
   title: "Dofight, web version: Dofus monsters, their dangers, resistances and spells",
   description: "Search for a Dofus 3 monster, subarea or dungeon and see the monsters' details: dangers, resistances, spells. Nothing to install.",
   banner: "This is the web version. Install the app and the monsters show up by themselves as you play.",
+  webTag: "Web version",
+  headerLine: "Install the app and the monsters show up by themselves as you play.",
   install: { text: "Install the app", href: "/en/#install" },
+  support: "Support",
   tabs: ["Dofight", "App"],
+  goTo: { features: "What Dofight does", reads: "What Dofight reads", ankama: "What Ankama's rules say", faq: "Frequently asked questions" },
+  site: {
+    title: "Dofight · The fight assistant for Dofus 3",
+    description: "Dofight: a panel next to Dofus 3 that shows you the details of the monsters around you. Free, open source, it only reads the screen.",
+    locale: "en_US",
+    imageAlt: "Dofight open next to a Dofus 3 fight",
+    nav: { features: "Features", reads: "What it reads", ankama: "Ankama's rules", install: "Install", faq: "FAQ" },
+    webVersion: "Web version",
+  },
   frames: { sheet: "Sheet", example: "Settings example" },
   kicker: "What Dofight does",
   heading: "You play, Dofight shows the monsters around you",
-  lead: "This page gives you the search. Installed on your computer, Dofight reads the top-left corner of the Dofus window to know where you are: the monsters show up with nothing to type.",
+  lead: "For each monster around you, you see its details: what is dangerous, its resistances and its spells.",
   appTag: "With the app",
   features: [
     {
@@ -214,7 +249,7 @@ const en: Copy = {
     {
       id: "trust",
       title: "Free, public code, nothing is sent",
-      text: "Dofight is free and its code is public. Nothing is sent while you play: no account, no statistics, and the captures never leave your computer. Screen reading can be turned off in the settings. What Ankama's rules say is just below.",
+      text: "Dofight is free and its code is public. Nothing is sent while you play: no account, no statistics, and the captures never leave your computer. Screen reading can be turned off in the settings. What Ankama's rules say is further down.",
       wide: true,
       shots: [{ id: "reading", alt: "Settings: Screen reading" }],
     },
@@ -233,7 +268,7 @@ const en: Copy = {
   installNote: "Free · Windows and Mac · public code",
   ankama: {
     title: "Third-party software: what Ankama's rules say",
-    lead: "The installed app reads one corner of the Dofus window, and nothing else; this page reads nothing. The choice is yours.",
+    lead: "The installed app reads one corner of the Dofus window, and nothing else; the web version reads nothing. The choice is yours.",
     rules: {
       title: "Ankama's rules",
       note: "(our translation; the texts are in French)",
@@ -254,7 +289,7 @@ const en: Copy = {
     does: {
       title: "What Dofight does",
       text: "It reads the screen, and nothing else: it does not click, sends nothing to the game, and reads neither the game's memory, nor its files, nor its exchanges with the servers. The captures never leave your computer.",
-      link: { text: "What it reads, in detail", href: "/en/#reads" },
+      link: { text: "What it reads, in detail", href: "#reads" },
     },
     view: {
       title: "Our view",
@@ -266,7 +301,7 @@ const en: Copy = {
     choose: {
       title: "You choose what Dofight reads",
       rows: [
-        ["This page.", "Nothing is installed, nothing is read."],
+        ["The web version.", "Nothing is installed, nothing is read."],
         ["The app, with \"Screen reading\" off.", "It captures the Dofus window only when you click \"Scan my subarea\"."],
         ["The app, with \"Screen reading\" on.", "Dofight follows your subarea, opens when a fight starts, and Dreams mode works."],
       ],

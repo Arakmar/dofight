@@ -1,0 +1,25 @@
+<h2 id="reads-title">Ce que Dofight lit</h2>
+<p class="lead">Ce n'est ni un bot ni un mod. Environ trois fois par seconde, Dofight capture la fenêtre Dofus quand elle est au premier plan, et n'en lit que le coin en haut à gauche (et, en mode Songes, les infobulles de groupes de monstres, où qu'elles soient dans la fenêtre).</p>
+<figure class="corner">
+  <img src="/images/corner-fr.png" width="230" height="89" alt="Le coin en haut à gauche de Dofus : la barre d'icônes, puis le nom de la sous-zone et les coordonnées de la carte" loading="lazy">
+  <figcaption>Le coin que Dofight lit : la barre d'icônes (l'œil hors combat ; en combat, le cœur, ou le « + » seul si elle est repliée), le nom de ta sous-zone et les coordonnées de la carte.</figcaption>
+</figure>
+<div class="lists">
+  <div class="yes">
+    <h3>Comment il lit</h3>
+    <ul>
+      <li>Si Dofus est en arrière-plan, il ne capture rien.</li>
+      <li>En combat, il lit surtout la barre d'icônes, pour voir quand le combat se termine ; s'il ne connaît pas encore ta sous-zone (Dofight ouvert en plein combat), il relit le nom de la sous-zone plus souvent, jusqu'à la trouver.</li>
+      <li>En mode Songes, hors combat, quand ta souris s'arrête, il cherche les infobulles de groupes de monstres dans toute la fenêtre du jeu : elles s'affichent où se trouve le groupe, et le jeu peut toutes les montrer d'un coup. Il n'en retient que leur texte, et rien d'autre de l'écran n'est gardé ni envoyé : ni le tchat, ni les noms de joueurs, de guilde ou d'alliance, ni ton inventaire.</li>
+      <li>Les captures ne quittent jamais ton ordinateur : c'est Windows, ou macOS sur Mac, qui y reconnaît le texte.</li>
+    </ul>
+  </div>
+  <div class="no">
+    <h3>Ce qu'il ne fait jamais</h3>
+    <ul>
+      <li>Cliquer ou jouer à ta place.</li>
+      <li>Envoyer quoi que ce soit au jeu, ou le modifier.</li>
+      <li>Lire la mémoire du jeu, ses fichiers ou son trafic réseau.</li>
+    </ul>
+  </div>
+</div>

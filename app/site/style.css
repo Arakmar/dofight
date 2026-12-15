@@ -1,0 +1,160 @@
+/* The presentation (/, /en/): written into each page by the site's build (web/sitePage.ts). Dofight's own slate and
+   gold (app/src/styles.css, the « Défaut » theme). */
+:root{
+  --page:#1e2831; --bar:#3e4650; --card:#21303c; --line:#3a4856; --fg:#e8edf2; --muted:#9aa6b2;
+  --gold:#e3b54f; --gold-soft:rgba(227,181,79,.16); --danger-fg:#ff9d92;
+  --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--fg);font:16px/1.6 var(--body);-webkit-text-size-adjust:100%}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:650;margin-bottom:10px}
+h3{font-size:17px;font-weight:650}
+p{margin:0 0 12px}
+.lead{color:var(--muted);max-width:62ch;margin-bottom:28px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+
+/* the header: anchors, then « Version web », Discord, Soutenir, FR/EN */
+.top{position:sticky;top:0;z-index:5;background:rgba(30,40,49,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--fg);font-weight:700;font-size:18px;text-decoration:none;flex:none}
+.brand img{width:32px;height:32px}
+.top nav{display:flex;gap:18px;margin-right:auto}
+.top nav a{color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap}
+.top nav a:hover{color:var(--fg)}
+.toplinks{display:flex;gap:8px;margin-left:auto}
+.top nav+.toplinks{margin-left:0}
+.tl{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
+.tl svg{width:16px;height:16px;flex:none}
+.tl-discord svg{color:#8b95f7}
+.tl-support .tl-ic{display:inline-flex;color:#f08aa0}
+.tl.tl-web{border-color:var(--gold);color:var(--gold)}
+.tl:hover,.tl:focus-visible{border-color:var(--gold);background:rgba(255,255,255,.03)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.langs button{font:600 13px var(--body);color:var(--muted);background:none;border:0;padding:7px 12px;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--gold-soft);color:var(--gold)}
+@media (max-width:1060px){.top nav{display:none}}
+@media (max-width:680px){.tl-discord span,.tl-support span:not(.tl-ic){display:none}.tl-discord,.tl-support{padding:0 9px}.top .wrap{gap:10px}}
+@media (max-width:430px){.tl-discord,.tl-support{display:none}}
+
+/* hero: text left; right, the game's backdrop with the panel's picture over it (made at each release) */
+.hero{border-top:0;padding:72px 0 80px;position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(30,40,49,.94) 0%,rgba(30,40,49,.86) 45%,rgba(30,40,49,.72) 100%),
+    linear-gradient(180deg,transparent 55%,#1e2831 100%),
+    url(/images/hero-bg.jpg) left bottom/cover no-repeat}
+@media (max-width:860px){section{padding:48px 0}.hero{padding:40px 0 48px}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,46px);font-weight:700;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{font-size:clamp(17px,2vw,20px);color:var(--fg);margin:16px 0 26px;max-width:34ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1e2831;font-weight:700;font-size:17px;text-decoration:none;padding:13px 22px;border-radius:10px}
+.btn:hover{filter:brightness(1.08)}
+.btn svg{flex:none}
+.btn.ghost{background:none;color:var(--gold);border:1.5px solid var(--gold);padding:11.5px 20.5px;margin-left:10px}
+.btn.ghost:hover{filter:none;background:var(--gold-soft)}
+@media (max-width:520px){.btn.ghost{margin:10px 0 0}}
+.facts{color:var(--muted);font-size:14.5px;margin:14px 0 0}
+.promise{margin-top:26px;padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;font-size:15.5px;max-width:52ch}
+.promise a{white-space:nowrap;font-weight:600}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+.stage{margin:0;min-width:0}
+.stage figcaption,.corner figcaption{color:var(--muted);font-size:13.5px;margin-top:10px;line-height:1.45}
+.scene{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4);
+  background:linear-gradient(90deg,transparent 40%,rgba(16,22,28,.35)),url(/images/hero-bg.jpg) center/cover no-repeat,var(--card)}
+.scene img{position:absolute;right:5%;top:6%;height:88%;width:auto;max-width:none;border-radius:8px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+.scene img.gone{display:none}
+
+/* « Ce que fait Dofight »: the sections and their pictures (web/page.ts) */
+.kicker{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin:0 0 4px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.feat.wide{grid-column:1/-1;flex-direction:row}
+.feat.wide .shots{flex:0 0 56%}
+.feat.wide .ft{align-self:center}
+.shots{display:flex;justify-content:center;align-items:flex-start;gap:8px;background:#10161c;padding:12px}
+.shot{flex:1 1 0;min-width:0;max-width:230px;position:relative;margin:0;overflow:hidden;border-radius:6px;border:1px solid var(--line);background:#1a232c}
+.shot a{display:block}
+.shot img{display:block;width:100%;height:auto}
+.shot.ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;line-height:1.35;padding:22px 8px 8px;border-style:dashed;min-height:196px}
+.shot .n{position:absolute;left:6px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#1e2831;font-size:11px;line-height:18px;text-align:center}
+.ft h3{margin:12px 14px 4px;font-size:17px}
+.ft p{margin:0 14px 14px;color:#cdd5dd;font-size:15px}
+.tagapp{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:600;vertical-align:2px;white-space:nowrap}
+.also{font-size:15px;margin:28px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:#cdd5dd}
+@media (max-width:960px){.feats{grid-template-columns:1fr}.feat.wide{flex-direction:column}.feat.wide .shots{flex:none}}
+@media (max-width:520px){.shots{gap:6px;padding:8px}.shot.ph{font-size:10.5px;padding:20px 4px 4px;min-height:130px}}
+
+/* trust: the fifth section beside « Ce que Dofight lit » */
+.trust .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.trust .feat .shots{padding:16px}
+.corner{margin:0 0 24px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.corner img{display:block;border-radius:4px}
+@media (min-width:1100px){.corner{display:flex;gap:20px;align-items:center}.corner img{flex:none}.corner figcaption{margin-top:0}}
+.lists{display:grid;gap:22px}
+.lists h3{margin-bottom:8px}
+.lists ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.lists li{padding-left:26px;position:relative;font-size:15.5px}
+.lists li::before{position:absolute;left:0;top:0;font-weight:700}
+.yes li::before{content:"✓";color:#7fd67f}
+.no li::before{content:"✕";color:var(--danger-fg)}
+@media (max-width:900px){.trust .wrap{grid-template-columns:1fr;gap:32px}}
+
+/* Ankama's rules (web/page.ts) */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.col h3{margin:0 0 6px;font-size:16px}
+.col h3 .note{font-weight:400;color:var(--muted);font-size:13px}
+.col h3.second{margin-top:16px}
+.col ul{margin:0;padding-left:18px}
+.col li{margin:0 0 6px}
+.col p{margin:8px 0 0}
+.col .src{margin-top:10px;color:var(--muted);font-size:13px}
+.col table{border-collapse:collapse;width:100%}
+.col th,.col td{text-align:left;vertical-align:top;padding:6px 0;border-top:1px solid var(--line)}
+.col tr:first-child th,.col tr:first-child td{border-top:0}
+.col th{width:42%;padding-right:10px;font-weight:600}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}}
+
+/* install */
+.need{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:26px;font-size:15.5px}
+.need p{margin:0}
+.need p+p{margin-top:8px}
+.web{margin:-8px 0 22px;font-size:15.5px;color:var(--muted)}
+.web a{font-weight:600;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:18px;max-width:70ch}
+.steps li{counter-increment:s;position:relative;padding-left:48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:700;display:grid;place-items:center}
+.steps h3{margin:3px 0 5px}
+.steps p{margin:0;color:#cdd5dd;font-size:15.5px}
+.done{margin:26px 0 0;max-width:70ch}
+
+/* FAQ */
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:15px 34px 15px 0;font-weight:650;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:11px;color:var(--gold);font-size:22px;font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details>div{padding:0 0 16px;color:#cdd5dd;font-size:15.5px;max-width:68ch}
+.faq details>div p:last-child{margin-bottom:0}
+.faq ol{margin:0 0 12px;padding-left:22px}
+.faq li{margin-bottom:4px}
+.faq summary:hover{color:var(--gold)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:13.5px}
+footer p{margin:0 0 8px;max-width:86ch}
+footer a{color:var(--muted)}
+.footlinks a{color:var(--fg)}

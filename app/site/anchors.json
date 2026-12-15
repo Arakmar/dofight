@@ -1,0 +1,5 @@
+{
+  "about": "Every anchor of the presentation that a link may name (the README, the Discord messages, the web page, what players shared): each must stay on its page. Read by tests/sitePage.test.ts and tools/web_check.mjs. English has one more question than French.",
+  "fr": ["top", "features", "reads", "ankama", "install", "faq", "faq-allowed", "faq-reads", "faq-internet", "faq-windows", "faq-mac", "faq-nothing", "faq-accounts", "faq-shortcut", "faq-songe", "faq-updates", "faq-suggestion", "faq-uninstall"],
+  "en": ["top", "features", "reads", "ankama", "install", "faq", "faq-allowed", "faq-reads", "faq-internet", "faq-windows", "faq-mac", "faq-nothing", "faq-accounts", "faq-shortcut", "faq-songe", "faq-english", "faq-updates", "faq-suggestion", "faq-uninstall"]
+}
