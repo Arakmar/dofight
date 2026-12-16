@@ -7,10 +7,17 @@ const lvl = (value: string) => `<div class="lvl stats"><span class="lvlrow"><lab
 const res = '<div class="resrow"><span class="r">2 %</span></div>';
 
 describe("drawCard (F7: a monster's card in its own window)", () => {
-  it("puts its bar on top the first time", () => {
+  it("puts its bar on top the first time, its name in it as every sheet's title", () => {
     const box = document.createElement("div");
-    drawCard(box, card(lvl("")));
-    expect(box.querySelector(".mob > .peek-bar")).not.toBeNull();
+    drawCard(box, card(lvl("")).replace('<div class="mh">Bwork</div>', '<div class="mh"><span class="mname">Bwork</span><small class="mkind">Invocation</small></div>'));
+    expect(box.querySelector(".mob > .peek-bar .bar-head")?.innerHTML).toBe('<b>Bwork</b><small class="mkind">Invocation</small>');
+  });
+
+  it("writes its name again in the bar when the card comes back in another language", () => {
+    const box = document.createElement("div");
+    drawCard(box, card(lvl("")).replace('<div class="mh">Bwork</div>', '<div class="mh"><span class="mname">Bouftou</span></div>'));
+    drawCard(box, card(lvl("")).replace('<div class="mh">Bwork</div>', '<div class="mh"><span class="mname">Gobball</span></div>'));
+    expect(box.querySelector(".bar-head")?.textContent).toBe("Gobball");
   });
 
   it("keeps the level field being typed in, its bar, and « + N autres sorts » opened", () => {

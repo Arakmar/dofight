@@ -844,3 +844,8 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 .mh:hover .mdetach,.mdetach:focus-visible{visibility:visible}
 .mdetach:hover{color:var(--fg);border-color:var(--muted)}
 #peek .mdetach,#preview .mdetach{display:none}
+/* its title in its bar, as every sheet's (owner, 2026-12-16): the card's own header is not shown in its window */
+.mob.card-own>.mh{display:none}
+.peek-bar .bar-head .thumb{width:22px;height:22px;align-self:center}
+.peek-bar .bar-head .mkind{align-self:center;white-space:nowrap}
+.peek-bar .bar-head .achv{flex:none;align-self:center;font-size:12.5px}

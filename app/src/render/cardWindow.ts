@@ -1,8 +1,21 @@
 import { patchStats } from "./monster";
 import { sheetBar } from "./sheetBar";
+import { esc } from "./html";
 
 // A monster's card in a window of its own (F7, owner 2026-12-16): the panel sends it drawn again whenever what it shows
 // changes; the window lays it out in place.
+
+/** The card's title, in its bar as every sheet's is (owner, 2026-12-16): its picture, its name, its kind
+ * (« Invocation », « Avis de recherche »…) and an anomaly boss's « Succès »; the card's own header is not shown there
+ * (styles.css .card-own). */
+export function cardHead(card: Element): string {
+  const mh = card.querySelector(":scope > .mh");
+  if (!mh) return "";
+  const thumb = mh.querySelector(".thumb")?.outerHTML ?? "";
+  const kind = mh.querySelector(".mkind")?.outerHTML ?? "";
+  const achv = mh.querySelector(".achv")?.outerHTML ?? "";
+  return `${thumb}<b>${esc(mh.querySelector(".mname")?.textContent ?? "")}</b>${kind}${achv}`;
+}
 
 /** Lays the card out: the first time with its bar, then in place, keeping what the player is doing in it (the level
  * field being typed in, « + N autres sorts » opened, the scroll). */
@@ -14,7 +27,7 @@ export function drawCard(box: HTMLElement, html: string): void {
   const old = box.firstElementChild instanceof HTMLElement && box.firstElementChild.classList.contains("mob") ? box.firstElementChild : null;
   if (!old) {
     box.replaceChildren(fresh);
-    fresh.insertAdjacentHTML("afterbegin", sheetBar(true));
+    fresh.insertAdjacentHTML("afterbegin", sheetBar(true, cardHead(fresh)));
     return;
   }
   const stats = old.querySelector<HTMLElement>(".lvlstats");
@@ -27,6 +40,8 @@ export function drawCard(box: HTMLElement, html: string): void {
   }
   if (old.querySelector<HTMLDetailsElement>("details.spmore")?.open) fresh.querySelector<HTMLDetailsElement>("details.spmore")?.setAttribute("open", "");
   const bar = old.querySelector(":scope > .peek-bar");
+  const head = bar?.querySelector(".bar-head");
+  if (head) head.innerHTML = cardHead(fresh); // its name in the language shown
   if (bar) fresh.prepend(bar);
   fresh.classList.toggle("sb-overlay", old.classList.contains("sb-overlay"));
   const scroll = old.scrollTop;
