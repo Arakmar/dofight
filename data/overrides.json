@@ -105,6 +105,26 @@
     ],
     "why": "event creatures; the monsters (Leprechaun, Bouftou and Tofu d'Halouine, Ballotin le Bouftou) are filed under an ordinary family and met in ordinary zones (owner, 2026-11-09)"
   },
+  "songesText": {
+    "869": {
+      "monster": "Chalœil",
+      "replace": {
+        "fr": [
+          [
+            "donner 5% à 30% de dommages finaux",
+            "donner 20% de dommages finaux"
+          ]
+        ],
+        "en": [
+          [
+            "give 5% to 30% final damage",
+            "give 20% final damage"
+          ]
+        ]
+      },
+      "why": "The game's description says 5 % to 30 % for a double; its data gives a flat +20 % on all six doubles (spell 31807 grade 5). Owner, 2026-12-16."
+    }
+  },
   "spells": {
     "1074": {
       "maxAlive": 1,
