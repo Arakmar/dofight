@@ -16,6 +16,7 @@ export const FRENCH_DATA = [
   "snapshot/grades.json",
   "snapshot/achievements.json",
   "snapshot/boss-achievements.json",
+  "snapshot/songes.json",
   "summaries/index.json",
   "summaries/vocabulary.json",
   "summaries/monsters.json",

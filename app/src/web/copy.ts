@@ -113,7 +113,7 @@ const fr: Copy = {
     {
       id: "songes",
       title: "Le mode Songes",
-      text: "Dans les Songes, le mode s'active tout seul si l'option « Mode Songes automatique » est activée. Survole un groupe de monstres sur la carte : il s'affiche dans la liste, à son niveau, avant le combat.",
+      text: "Dans les Songes, le mode s'active tout seul si l'option « Mode Songes automatique » est activée. Survole un groupe de monstres sur la carte : il s'affiche dans la liste, à son niveau, avant le combat. Sur la fiche d'un boss que les Songes changent, le bloc « En Songes » dit ce qui change.",
       app: true,
       shots: [
         { id: "songes-1", alt: "Le mode Songes attend un groupe" },
@@ -233,7 +233,7 @@ const en: Copy = {
     {
       id: "songes",
       title: "Dreams mode",
-      text: "Inside the Dreams, the mode turns on by itself if the “Automatic Dreams mode” option is on. Hover over a monster group on the map: it shows up in the list, at its level, before the fight.",
+      text: "Inside the Dreams, the mode turns on by itself if the “Automatic Dreams mode” option is on. Hover over a monster group on the map: it shows up in the list, at its level, before the fight. On the card of a boss the Dreams change, the “In the Dreams” block says what changes.",
       app: true,
       shots: [
         { id: "songes-1", alt: "Dreams mode waiting for a group" },

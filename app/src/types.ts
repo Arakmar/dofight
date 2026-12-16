@@ -191,6 +191,19 @@ export interface Achievement {
 }
 
 /** A mechanic too big for a badge (data/summaries/mechanics.json): its sheet, shown on hovering its chip. */
+/** What a boss does differently in the Songes: the game's own « Aberration de … » text (data/snapshot/songes.json, from
+ * the client's spellpairs; private/tools/client_snapshot.py songes_rows), its « ennemis » and « alliés » said from the
+ * player's seat. One per monster, by its id. */
+export interface Aberration {
+  id: number;
+  /** The game's pair id, the same for every monster it is about (the Krobes). */
+  pair: number;
+  /** As the game writes it: « Aberration de Kabahal », "Kabaal Aberration". */
+  title: string;
+  /** Its lines, « \n » between them. */
+  text: string;
+}
+
 export interface Mechanic {
   title: string;
   gist: string;
@@ -262,6 +275,8 @@ export interface Snapshot {
   achievements?: Map<number, Achievement[]>;
   /** The anomaly bosses' own challenge achievements, by monster id (data/snapshot/boss-achievements.json). */
   bossAchievements?: Map<number, Achievement[]>;
+  /** What the Songes change for a boss, by monster id (data/snapshot/songes.json). */
+  songes?: Map<number, Aberration>;
   /** Mechanic sheets by id (data/summaries/mechanics.json). */
   mechanics?: Map<string, Mechanic>;
   /** Written summaries of zones (guild expeditions), keyed by the zone name. */
@@ -297,6 +312,8 @@ export interface Display {
   showArch?: boolean; // archmonsters in zone lists; false hides them
   showWanted?: boolean; // wanted-poster monsters (avis de recherche) in zone lists; false hides them
   showEvent?: boolean; // event creatures (Halouine, Nowel, Leprechauns…) in zone lists; false hides them
+  songe?: boolean; // « Songes » mode on (Settings.songe): a boss's « En Songes » block unfolded, not its chip
+  songesBlock?: boolean; // « Particularités des Songes »: the block or chip of a boss the Songes change; false hides both
 }
 
 /** A monster's dungeon mates by id (outsideDungeon.ts dungeonMates), worked out when a card asks. */

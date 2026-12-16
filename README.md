@@ -78,7 +78,8 @@ glisse Dofight d'Applications à la Corbeille.
   Spécial…) avec l'icône et la règle du jeu.
 - **Mode Songes** : il s'active tout seul quand tu entres dans les Songes, si l'option « Mode Songes automatique »
   est activée ; survole un groupe de monstres sur la carte, ou affiche-les tous avec la touche du jeu, et Dofight
-  les affiche avant le combat.
+  les affiche avant le combat. Sur la fiche d'un boss que les Songes changent, un bloc « En Songes » reprend ce
+  qu'en dit le jeu (« Aberration de … »).
 - **Recherche** d'un donjon, d'une sous-zone ou d'un monstre (Ctrl+F dans Dofight) ; pour un donjon, « Aller en
   [x,y] » copie la commande de voyage à coller dans le tchat.
 - **Filtrer les résultats** : tape un sort, un badge ou un effet (« pousse », « PA »…) pour ne garder que les
@@ -180,7 +181,8 @@ Applications to the Trash.
   Special…) with the game's icon and rule.
 - **Dreams mode**: it turns on by itself when you enter the Dreams, if the “Automatic Dreams mode” option is on;
   hover over a monster group on the map, or show them all with the game's own key, and Dofight shows them before the
-  fight.
+  fight. On the card of a boss the Dreams change, an “In the Dreams” block gives what the game says
+  about it (“… Aberration”).
 - **Search** for a dungeon, a subarea or a monster (Ctrl+F in Dofight); for a dungeon, “Go to [x,y]” copies the
   travel command to paste in the chat.
 - **Filter the results**: type a spell, a badge or an effect (“push”, “AP”…) to keep only the monsters concerned

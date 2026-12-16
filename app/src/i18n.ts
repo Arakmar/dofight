@@ -218,6 +218,11 @@ const fr = {
   "opt.autoSonge.info": "Le mode Songes s'active tout seul quand tu entres dans les Songes et se désactive quand tu en sors. Dofight reconnaît les Songes aux lignes « Palier » et « Profondeur » en haut à gauche du jeu.",
   "opt.tagsDanger": "Danger",
   "opt.tagsMechanic": "Mécanique",
+  "opt.songesBlock": "Particularités des Songes",
+  "opt.songesBlock.info": "Sur la fiche d'un boss que les Songes changent, ce qu'en dit le jeu (son « Aberration »). En mode Songes, c'est affiché sous son résumé ; ailleurs, un bouton « Songes » l'ouvre.",
+  // what the Songes change for a boss (F15): the block's header, the chip
+  "songes.block": "En Songes",
+  "songes.chip": "Songes",
   // shortcut keys
   "key.none": "Aucun",
   "key.shift": "Maj",
@@ -656,6 +661,10 @@ const en: Record<Key, string> = {
   "opt.autoSonge.info": "Dreams mode turns on by itself when you enter the Dreams and off when you leave them. Dofight recognises the Dreams from the “Bracket” and “Depth” lines in the top-left corner of the game (“Palier”, “Profondeur” on a French client).",
   "opt.tagsDanger": "Danger",
   "opt.tagsMechanic": "Mechanic",
+  "opt.songesBlock": "Dreams specifics",
+  "opt.songesBlock.info": "On the card of a boss the Dreams change, what the game says about it (its “Aberration”). In Dreams mode it shows under its summary; elsewhere, a “Dreams” button opens it.",
+  "songes.block": "In the Dreams",
+  "songes.chip": "Dreams",
   "key.none": "None",
   "key.shift": "Shift",
   "key.numpad": "Numpad ",

@@ -1,8 +1,8 @@
 import { frenchSpaces, getLang, kindName, t, type Key } from "../i18n";
 import { levelRange } from "../search";
 import { cardStats, defaultGrade, distinctGrades, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
-import type { Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
-import { renderMechanicChips } from "./mechanic";
+import type { Aberration, Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
+import { renderMechanicChips, renderSongesBlock, songesChip } from "./mechanic";
 import { SHOW_DEDUCTIONS } from "../report";
 import { achievementsButton } from "../travel";
 import { CATEGORY_ICON, categoryName, esc, escText, img, prose, type IconUrl } from "./html";
@@ -105,6 +105,8 @@ export function renderMonster(
   songe = false,
   /** The slider and the field: not in the hover preview, which the pointer never reaches. */
   controls = true,
+  /** What the Songes change for it (data/snapshot/songes.json): a block in Songes mode, else a chip. */
+  aberration?: Aberration,
 ): string {
   const parts: string[] = [];
   const kind = summon ? t("monster.summonOf") : kindTag(m.kind ?? "normal");
@@ -140,12 +142,16 @@ export function renderMonster(
     const unsure = SHOW_DEDUCTIONS ? (summary.deductions ?? []).filter((d) => d.status !== "validé").map((d) => frenchSpaces(d.text)) : [];
     parts.push(prose(frenchSpaces(summary.detail), "detail", unsure));
   }
-  const chips = renderMechanicChips(summary?.mechanics, mechanics);
+  // what the Songes change (F15, owner 2026-12-15): in Songes mode a block, unfolded, before the spells; elsewhere one
+  // chip « Songes » after its mechanic chips; neither with « Particularités des Songes » off
+  const songes = aberration && show.songesBlock !== false ? aberration : undefined;
+  const chips = renderMechanicChips(summary?.mechanics, mechanics, songes && !show.songe ? songesChip(songes) : "");
   if (chips) parts.push(chips);
   // a monster with its own guide (a wanted poster's « On recherche » guide page)
   if (summary?.guide && /^https:\/\//.test(summary.guide)) {
     parts.push(`<a class="guide" href="${esc(summary.guide)}" target="_blank" rel="noopener">${t("room.guide")}${navIcon("external")}</a>`);
   }
+  if (songes && show.songe) parts.push(renderSongesBlock(songes));
   const spellBox = renderSpells(m, at, spells, show, icon);
   if (spellBox) parts.push(spellBox);
   return `<div class="${cls}" data-monster="${m.id}"${more} data-open="true">${parts.join("")}</div>`;
@@ -165,8 +171,8 @@ export function passiveSpell(m: Monster, spells: Map<number, Spell>): Spell | nu
 /** The preview shown beside the panel when a folded monster is hovered: its whole card, as it reads unfolded (its
  * numbers, resistances, badges, summary and spells; owner, 2026-11-26: the badges alone left the spells out). The
  * chevron is hidden there (styles.css `.mob.peek`). */
-export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: MonsterSummary | undefined, show: Display, icon: IconUrl, vocab: Vocabulary, at?: CardLevel, songe = false): string {
-  const card = renderMonster(m, spells, summary, show, icon, true, vocab, undefined, undefined, undefined, undefined, undefined, at, songe, false);
+export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: MonsterSummary | undefined, show: Display, icon: IconUrl, vocab: Vocabulary, at?: CardLevel, songe = false, aberration?: Aberration): string {
+  const card = renderMonster(m, spells, summary, show, icon, true, vocab, undefined, undefined, undefined, undefined, undefined, at, songe, false, aberration);
   // a preview cannot be clicked (the pointer never reaches it): « + N autres sorts » comes unfolded
   return card.replace(/^<div class="mob\b/, '<div class="mob peek').replace(/<details class="spmore"/g, '<details class="spmore" open');
 }

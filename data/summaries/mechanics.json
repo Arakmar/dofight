@@ -459,7 +459,6 @@
    "Au début du combat, en état Timide : 3 PA, 1 PM.",
    "Au début de son premier tour, l'état Audacieux remplace l'état Timide : il passe à 6 PA et 3 PM, avec 50 Puissance et 20 % Vitalité.",
    "2 ou 3 tours après, l'état Intrépide remplace l'état Audacieux et ses bonus : 9 PA, 5 PM, 100 Puissance et 20 % Vitalité au total, et de nouveaux sorts.",
-   "Uniquement en Songes : en passant en état Intrépide, il frappe tes personnages et donne 2 PA et 2 PM aux autres monstres, à 8 cases ou moins, tant qu'il vit.",
    "Le Dragoeuf Albâtre ne change pas d'état ; il donne 100 Puissance à un type de Dragoeuf par tour."
   ],
   "status": "draft"
@@ -1052,8 +1051,7 @@
    "Chaque infection ajoute un cumul de l'état Corruption. États 1, 2, 3 : soins reçus x85, x70, x55 %, dommages subis x125, x150, x175 %, Érosion 10, 20, 30 %.",
    "À Corruption 4, l'état GERMINAL remplace tout : soins reçus x40 %, dommages subis x200 %, Érosion 40 %, et un Germinial apparaît dans ton camp.",
    "Au début de son premier tour, le premier de tes personnages qui joue invoque le Feu primordial (état Feu primordial invocateur), qui renforce toute ton équipe.",
-   "Le Feu primordial est Invulnérable et meurt avec son invocateur. Sa mort tue tous tes personnages et invocations : garder son invocateur en vie.",
-   "Uniquement en Songes : -10 % à -40 % de Vitalité selon l'état Corruption, et les monstres gagnent des dommages finaux quand un de tes personnages s'infecte."
+   "Le Feu primordial est Invulnérable et meurt avec son invocateur. Sa mort tue tous tes personnages et invocations : garder son invocateur en vie."
   ],
   "status": "draft"
  },
@@ -1167,7 +1165,7 @@
    "Brutalyte : dommages subis x120 %, +20 % dommages finaux ; chaque sort de dommages ou coup d'arme du porteur touche tes personnages en cercle de 3 cases.",
    "Tétanyte : dommages fixes à chaque déplacement. Gangrainyte : fixes en fin de tour, -200 Soins. Parasityte : fixes au porteur seul en début de tour.",
    "Au 4e cumul de l'état Corruption d'un personnage : maladies retirées, état GERMINAL (soins reçus x40 %, dommages subis x200 %, érosion 40 %), Germinial invoqué.",
-   "Chaque soin retire un cumul de l'état GERMINAL (3 au départ) ; au dernier, tous ses effets sont retirés. Uniquement en Songes : Vitalité -10, -20, -30, -40 %."
+   "Chaque soin retire un cumul de l'état GERMINAL (3 au départ) ; au dernier, tous ses effets sont retirés."
   ],
   "status": "draft"
  },
@@ -1181,7 +1179,7 @@
    "Frappée au corps à corps sans être tuée, une Bombombre à Eau téléporte l'attaquant derrière elle, malgré l'état Pesanteur : c'est ainsi qu'on atteint l'îlot.",
    "Hors de ma vue frappe en Air un personnage de l'îlot qui n'est pas à son contact, puis le téléporte hors de l'îlot, malgré l'état Pesanteur.",
    "Colère bouillonnante frappe en Feu au corps à corps, jusqu'à 3 fois par tour, une fois par personnage.",
-   "Eau fraîche, une fois par tour, soigne ses alliés (pas les invocations) de 25 % de leurs PV max. Uniquement en Songes : 38, 50 ou 63 %.",
+   "Eau fraîche, une fois par tour, soigne ses alliés (pas les invocations) de 25 % de leurs PV max.",
    "À partir de son tour 2, puis tous les 2 tours, Hatsunamiku frappe en Eau tous tes personnages, sur toute la carte.",
    "À sa mort, tous, personnages et monstres, à 6 cases ou moins d'elle sont téléportés dans une zone fixe de la carte."
   ],
@@ -1677,8 +1675,7 @@
    "Ses monstres perdent 2 PM pour tout le combat et gagnent 4 PM au début de chacun de leurs tours, sauf en état Nécrophage Rassasié.",
    "Quand un personnage ou un monstre meurt, il invoque une Charogne. Les Charognes sont tuées au début de son tour et du tour de chacun de ses monstres.",
    "La mort d'une Charogne soigne ses monstres de 25 % de leurs PV max, les met en état Nécrophage Rassasié et donne un bouclier à Misère pour tout le combat.",
-   "Sous 50 % PV : Invulnérable 1 tour, 4 PM, Intaclable, Cavalier. Au lieu de Dakhma : Funérailles Célestes (échange), Grand Urubu (-150 rés. poussée, repousse 6).",
-   "Uniquement en Songes : la mort d'une Charogne inflige des dommages Neutre aux personnages à 4 cases ou moins d'elle."
+   "Sous 50 % PV : Invulnérable 1 tour, 4 PM, Intaclable, Cavalier. Au lieu de Dakhma : Funérailles Célestes (échange), Grand Urubu (-150 rés. poussée, repousse 6)."
   ],
   "status": "draft"
  },
@@ -2766,8 +2763,6 @@
    "Les dommages subis par l'un sont partagés avec l'autre, dans les deux sens.",
    "Sous 75 % puis sous 25 % de ses PV, le Shihan gagne 2 PM pendant 2 tours.",
    "Sous 50 % puis sous 25 % de ses PV, le Hanshi gagne 4 PM et 20 % de dommages en mêlée pendant 2 tours.",
-   "Uniquement en Songes : à chaque seuil, les autres monstres reçoivent un bouclier égal à 100 % des PV max du boss pendant 3 tours (désenvoûtable).",
-   "Uniquement en Songes : à chaque seuil, le boss gagne aussi 2, 4, 6 ou 8 PA et PM et 20, 40, 60 ou 80 % de dommages finaux pendant 3 tours, selon un palier.",
    "Frapper le Shihan en mêlée et le Hanshi à distance : chacun résiste à 50 % à l'autre forme de dommages."
   ],
   "status": "draft"

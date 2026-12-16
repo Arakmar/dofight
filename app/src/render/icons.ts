@@ -44,6 +44,25 @@ const PATHS = {
   noSight:"M10.7 5.1A10.7 10.7 0 0 1 22 11.7a1 1 0 0 1 0 .7 10.7 10.7 0 0 1-1.4 2.5M14.1 14.2a3 3 0 0 1-4.2-4.2M17.5 17.5A10.7 10.7 0 0 1 2.1 12.3a1 1 0 0 1 0-.7 10.7 10.7 0 0 1 4.4-5.1M2 2l20 20",
 } as const;
 
+/** The spiral of the « Songes » button (moved here from index.html, F15): also the « En Songes » block's, its chip's
+ * and its sheet's, so all of them draw the same picture. Its own 20-unit box and a 2.1 stroke, as drawn for the
+ * button; gold on the button, teal on a card (styles.css). */
+const SONGES =
+  "M9.40 10.00 L9.32 9.89 L9.27 9.76 L9.24 9.60 L9.25 9.44 L9.29 9.26 L9.37 9.09 L9.49 8.93 L9.64 8.78 L9.83 8.65 " +
+  "L10.05 8.56 L10.30 8.50 L10.56 8.49 L10.84 8.52 L11.12 8.61 L11.39 8.75 L11.64 8.94 L11.87 9.19 L12.05 9.47 " +
+  "L12.20 9.80 L12.28 10.16 L12.31 10.54 L12.27 10.94 L12.17 11.33 L11.99 11.72 L11.74 12.08 L11.43 12.40 L11.06 12.68 " +
+  "L10.64 12.90 L10.17 13.04 L9.67 13.12 L9.16 13.11 L8.64 13.01 L8.13 12.82 L7.64 12.55 L7.20 12.19 L6.81 11.75 " +
+  "L6.49 11.25 L6.25 10.69 L6.11 10.08 L6.06 9.45 L6.12 8.80 L6.29 8.16 L6.56 7.54 L6.94 6.96 L7.41 6.44 L7.98 6.00 " +
+  "L8.62 5.64 L9.32 5.40 L10.07 5.26 L10.84 5.25 L11.61 5.37 L12.37 5.61 L13.10 5.98 L13.76 6.47 L14.35 7.07 " +
+  "L14.84 7.76 L15.21 8.54 L15.46 9.39 L15.58 10.27 L15.54 11.18 L15.36 12.08 L15.03 12.95 L14.56 13.77 L13.96 14.52 " +
+  "L13.23 15.16 L12.39 15.69 L11.47 16.08 L10.49 16.32 L9.46 16.40 L8.42 16.32 L7.40 16.06 L6.42 15.64 L5.51 15.06 " +
+  "L4.69 14.33 L4.00 13.47 L3.44 12.49 L3.04 11.43 L2.82 10.30 L2.78 9.14 L2.93 7.97 L3.27 6.83 L3.79 5.75 L4.49 4.75 " +
+  "L5.35 3.87 L6.35 3.13 L7.47 2.56 L8.67 2.16 L9.94 1.97 L11.24 1.98 L12.53 2.20";
+
+/** The spiral as an icon of the panel (`ic ic-songes`), or as the button draws it (`songe-icon`, 15 px). */
+export const songesIcon = (cls = "ic ic-songes"): string =>
+  `<svg class="${cls}" viewBox="0 0 20 20"${cls === "songe-icon" ? ' width="15" height="15"' : ""} aria-hidden="true" focusable="false"><path d="${SONGES}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 export type IconName = keyof typeof PATHS;
 
 /** The « ⓘ » is one filled shape (its « i » a hole, even-odd), the others are strokes. */
@@ -55,7 +74,8 @@ export const icon = (name: IconName): string =>
 /** Draws the icon named by `data-icon` inside each element of the page that asks for one. */
 export function applyIcons(root: ParentNode): void {
   root.querySelectorAll<HTMLElement>("[data-icon]").forEach((el) => {
-    const name = el.dataset.icon as IconName;
-    if (name in PATHS) el.innerHTML = icon(name);
+    const name = el.dataset.icon as IconName | "songes";
+    if (name === "songes") el.innerHTML = songesIcon("songe-icon");
+    else if (name in PATHS) el.innerHTML = icon(name);
   });
 }

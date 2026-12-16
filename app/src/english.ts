@@ -5,7 +5,7 @@
  * dungeon, zone and spell names from data/snapshot/en (same ids), and our summaries through a translation table
  * (data/summaries/en.json: whole texts, plus the pieces of the badge parameters derived from spells). */
 import type { FetchJson } from "./load";
-import type { Achievement, Dungeon, Mechanic, Monster, MonsterSummary, RoomSummary, Snapshot, Spell, Tag } from "./types";
+import type { Aberration, Achievement, Dungeon, Mechanic, Monster, MonsterSummary, RoomSummary, Snapshot, Spell, Tag } from "./types";
 
 export interface Translations {
   /** A French summary text (strategy, detail, written badge parameter) → its English. */
@@ -22,6 +22,8 @@ export interface English {
   /** The dungeons' achievements in the English client's words (data/snapshot/en/achievements.json). */
   achievements: Map<number, Achievement[]>;
   bossAchievements: Map<number, Achievement[]>;
+  /** What the Songes change for a boss, in the English client's words (data/snapshot/en/songes.json). */
+  songes?: Map<number, Aberration>;
   /** French zone (sub-area) name → English, and back. */
   zoneEn: Map<string, string>;
   zoneFr: Map<string, string>;
@@ -37,6 +39,7 @@ export interface EnglishFiles {
   translations: Translations | null;
   achievements: Record<string, Achievement[]> | null;
   bossAchievements: Record<string, Achievement[]> | null;
+  songes?: Aberration[] | null;
 }
 
 /** Fetches the English files. They need nothing from the French snapshot, so an English interface fetches them
@@ -45,15 +48,16 @@ export interface EnglishFiles {
  * ones are on the web (load.ts loadSnapshot): they come later (load.ts loadSpells). */
 export async function fetchEnglish(fetchJson: FetchJson, withSpells = true): Promise<EnglishFiles> {
   const optional = (path: string) => fetchJson(path).catch(() => null);
-  const [monsters, dungeons, spells, translations, achievements, bossAchievements] = await Promise.all([
+  const [monsters, dungeons, spells, translations, achievements, bossAchievements, songes] = await Promise.all([
     fetchJson("snapshot/en/monsters.json") as Promise<Monster[]>,
     fetchJson("snapshot/en/dungeons.json") as Promise<Dungeon[]>,
     withSpells ? (fetchJson("snapshot/en/spells.json") as Promise<Spell[]>) : Promise.resolve([] as Spell[]),
     optional("summaries/en.json") as Promise<Translations | null>,
     optional("snapshot/en/achievements.json") as Promise<Record<string, Achievement[]> | null>,
     optional("snapshot/en/boss-achievements.json") as Promise<Record<string, Achievement[]> | null>,
+    optional("snapshot/en/songes.json") as Promise<Aberration[] | null>,
   ]);
-  return { monsters, dungeons, spells, translations, achievements, bossAchievements };
+  return { monsters, dungeons, spells, translations, achievements, bossAchievements, songes };
 }
 
 export async function loadEnglish(fetchJson: FetchJson, fr: Snapshot): Promise<English> {
@@ -62,7 +66,7 @@ export async function loadEnglish(fetchJson: FetchJson, fr: Snapshot): Promise<E
 
 /** The English view's data: the fetched files, matched with the French snapshot (the zones' names). */
 export function englishOf(files: EnglishFiles, fr: Snapshot): English {
-  const { monsters, dungeons, spells, translations, achievements, bossAchievements } = files;
+  const { monsters, dungeons, spells, translations, achievements, bossAchievements, songes } = files;
   const en: English = {
     monsters: new Map(monsters.map((m) => [m.id, m])),
     dungeons: new Map(dungeons.map((d) => [d.id, d])),
@@ -70,6 +74,7 @@ export function englishOf(files: EnglishFiles, fr: Snapshot): English {
     translations: translations ?? { text: {}, token: {} },
     achievements: new Map(Object.entries(achievements ?? {}).map(([id, list]) => [Number(id), list])),
     bossAchievements: new Map(Object.entries(bossAchievements ?? {}).map(([id, list]) => [Number(id), list])),
+    songes: new Map((songes ?? []).map((a) => [a.id, a])),
     zoneEn: new Map(),
     zoneFr: new Map(),
   };
@@ -157,7 +162,10 @@ export function englishView(fr: Snapshot, en: English): Snapshot {
   for (const [id, list] of fr.achievements ?? []) achievements.set(id, en.achievements.get(id) ?? list);
   const bossAchievements = new Map<number, Achievement[]>();
   for (const [id, list] of fr.bossAchievements ?? []) bossAchievements.set(id, en.bossAchievements.get(id) ?? list);
-  return { ...fr, monsters, dungeons, spells, summaries, zoneSummaries, monsterSummaries, mechanics, achievements, bossAchievements };
+  // the game's own English for what the Songes change; a boss the English file lacks keeps its French text
+  const songes = new Map<number, Aberration>();
+  for (const [id, a] of fr.songes ?? []) songes.set(id, en.songes?.get(id) ?? a);
+  return { ...fr, monsters, dungeons, spells, summaries, zoneSummaries, monsterSummaries, mechanics, achievements, bossAchievements, songes };
 }
 
 /** A zone's name in English (the French one when unknown). */

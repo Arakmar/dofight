@@ -1,6 +1,6 @@
 import type { Access } from "./access";
 import { areasOf, emptyPlacesOf, placesOf, type Travel } from "./travel";
-import type { Achievement, Combat, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
+import type { Aberration, Achievement, Combat, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
 import { dataUrl } from "./dataUrl";
 import { WEB } from "./host";
 
@@ -49,7 +49,7 @@ function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
  * list without waiting for them (9 MB, the heaviest file by far). The installed app reads them with the rest. */
 export async function loadSnapshot(fetchJson: FetchJson, opts: { spells?: boolean } = {}): Promise<Snapshot> {
   const optional = (path: string) => fetchJson(path).catch(() => null);
-  const [dungeons, monsters, spells, summaries, vocabulary, icons, perMonster, zones, travel, mechanics, access, achievements, bossAchievements] = await Promise.all([
+  const [dungeons, monsters, spells, summaries, vocabulary, icons, perMonster, zones, travel, mechanics, access, achievements, bossAchievements, songes] = await Promise.all([
     fetchJson("snapshot/dungeons.json") as Promise<Dungeon[]>,
     fetchJson("snapshot/monsters.json") as Promise<Monster[]>,
     opts.spells === false ? Promise.resolve([] as Spell[]) : (fetchJson("snapshot/spells.json") as Promise<Spell[]>),
@@ -63,6 +63,7 @@ export async function loadSnapshot(fetchJson: FetchJson, opts: { spells?: boolea
     optional("access.json") as Promise<Access | null>,
     optional("snapshot/achievements.json") as Promise<Record<string, Achievement[]> | null>,
     optional("snapshot/boss-achievements.json") as Promise<Record<string, Achievement[]> | null>,
+    optional("snapshot/songes.json") as Promise<Aberration[] | null>,
   ]);
   const grades = (await optional("snapshot/grades.json")) as Record<string, PackedGrades> | null;
   if (grades) for (const m of monsters) unpackGrades(m, grades[m.id]);
@@ -77,6 +78,7 @@ export async function loadSnapshot(fetchJson: FetchJson, opts: { spells?: boolea
     mechanics: new Map(Object.entries(mechanics ?? {})),
     achievements: new Map(Object.entries(achievements ?? {}).map(([id, list]) => [Number(id), list])),
     bossAchievements: new Map(Object.entries(bossAchievements ?? {}).map(([id, list]) => [Number(id), list])),
+    songes: new Map((songes ?? []).map((a) => [a.id, a])),
     monsterSummaries: new Map(Object.entries(perMonster ?? {}).map(([id, m]) => [Number(id), m])),
     ...(access ? { access } : {}),
     ...(travel ? { travel, places: placesOf(travel), areas: areasOf(travel), emptyAt: emptyPlacesOf(travel) } : {}),

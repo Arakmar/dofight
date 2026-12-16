@@ -1,17 +1,40 @@
 import { frenchSpaces, t } from "../i18n";
-import type { Mechanic } from "../types";
+import type { Aberration, Mechanic } from "../types";
 import { withPositions } from "../travel";
 import { esc, escText } from "./html";
-import { icon as navIcon } from "./icons";
+import { icon as navIcon, songesIcon } from "./icons";
 
 /** The chips of a room's mechanics (« ⓘ Cycle lunaire »), in the room header; ids with no sheet are skipped. "" when
  * there is none. Hovering a chip previews its sheet beside the panel, a click pins it (main.ts). */
-export function renderMechanicChips(ids: string[] | undefined, mechanics: Map<string, Mechanic> | undefined): string {
+export function renderMechanicChips(ids: string[] | undefined, mechanics: Map<string, Mechanic> | undefined, extra = ""): string {
   const chips = (ids ?? [])
     .filter((id) => mechanics?.has(id))
     .map((id) => `<button class="mech" aria-expanded="false" data-mechanic="${esc(id)}">${navIcon("info")}${esc(mechanics!.get(id)!.title)}</button>`);
+  if (extra) chips.push(extra);
   return chips.length ? `<div class="mechs">${chips.join("")}</div>` : "";
 }
+
+/* ---------- « En Songes » (F15, owner 2026-12-15): what the Songes change for a boss, the game's own words ---------- */
+
+/** The chip of a boss the Songes change, outside Songes mode: last in its mechanic chips' row, the spiral instead of
+ * the « i ». It is a `.mech`: hovering it previews its sheet, a click pins it, as a mechanic chip (main.ts). */
+export const songesChip = (a: Aberration): string =>
+  `<button class="mech songes" aria-expanded="false" data-songes="${a.id}">${songesIcon()}${esc(t("songes.chip"))}</button>`;
+
+/** The header, the game's title and one paragraph per line of its text: the block's, and the chip's sheet's. */
+function songesBody(a: Aberration): string {
+  const lines = a.text.split("\n").map((l) => l.trim()).filter(Boolean);
+  return `<div class="songes-head">${songesIcon()}<span>${esc(t("songes.block"))}</span></div>`
+    + `<b class="songes-title">${esc(a.title)}</b>`
+    + lines.map((l) => `<p${/^[•·-]\s/.test(l) ? ' class="pt"' : ""}>${escText(frenchSpaces(l))}</p>`).join("");
+}
+
+/** In Songes mode, on the boss's card, unfolded: between its summary (and mechanic chips) and its spells. */
+export const renderSongesBlock = (a: Aberration): string =>
+  `<section class="songes-block" aria-label="${esc(t("songes.block"))}">${songesBody(a)}</section>`;
+
+/** The chip's sheet, beside the panel: the same as the block, in a mechanic sheet's frame. */
+export const renderSongesSheet = (a: Aberration): string => `<div class="mob peek mech-sheet songes-sheet">${songesBody(a)}</div>`;
 
 /** A point of a sheet: the term before its first colon (« Pleine lune : … ») in bold, to scan the list. */
 function point(text: string): string {

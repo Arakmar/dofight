@@ -43,7 +43,7 @@ import { retarget, shownMonster } from "./sheetLevel";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
 import { scrollbarsWhileScrolling } from "./scrollbars";
-import { renderMechanicSheet } from "./render/mechanic";
+import { renderMechanicSheet, renderSongesSheet } from "./render/mechanic";
 import { achievementsOf, renderAchievementsSheet } from "./render/achievements";
 import { iconResolver, restoreRoom, roomFor, saveRoom, shownAfterZoneRead, type Room } from "./room";
 import { SEARCH_EVERY_MS, searchState, type SearchState } from "./screen/fightSearch";
@@ -70,7 +70,8 @@ const COMBAT: Flag[] = READING;
 const DISPLAY: Flag[] = ["roomSummary", "expandAll", "hoverPeek"];
 const KINDS_SHOWN: Flag[] = ["showArch", "showWanted", "showSpecial", "showEvent"];
 const CARD: Flag[] = ["thumbnails", "details", "resistances"];
-const CARD_AFTER_BADGES: Flag[] = ["spells", "spellBadges", "computedDamage"];
+// « Particularités des Songes » first: its block comes before the spells on the card
+const CARD_AFTER_BADGES: Flag[] = ["songesBlock", "spells", "spellBadges", "computedDamage"];
 const BADGES: Flag[] = ["tagsDanger", "tagsMechanic"]; // danger, mechanic (owner, 2026-11-24; tips removed 2026-11-30)
 const BADGE_COLOUR: Partial<Record<Flag, string>> = { tagsDanger: "danger", tagsMechanic: "mechanic" };
 const PREVIEW_DUNGEON = "Tertre du long sommeil"; // the preview always shows this one dungeon as its example
@@ -1147,7 +1148,7 @@ function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: re
   const v = view ?? snap;
   const m = v.monsters.get(id);
   const summary = cardIn(v, roomSummary, here, id);
-  const html = m ? renderPeek(m, v.spells, summary, settings, iconResolver(v), v.vocabulary, levels.get(id), wasDreaming) : "";
+  const html = m ? renderPeek(m, v.spells, summary, settings, iconResolver(v), v.vocabulary, levels.get(id), wasDreaming, v.songes?.get(id)) : "";
   if (!html) return hidePeek();
   void toSide({ token: ++peekToken, html });
 }
@@ -1238,10 +1239,12 @@ function showMechanic(mech: HTMLElement, delay: number, pin = false): void {
   peekRow = mech;
   if (pin) setPinned(mech);
   peekTimer = window.setTimeout(() => {
+    // a boss's « Songes » chip (F15): what the Songes change for it, in the same frame
+    const songes = mech.dataset.songes ? (view ?? snap)?.songes?.get(Number(mech.dataset.songes)) : undefined;
     const sheet = (view ?? snap)?.mechanics?.get(mech.dataset.mechanic ?? "");
-    if (!sheet) return;
+    if (!sheet && !songes) return;
     peekAnchor = { base: win, top: mech.getBoundingClientRect().top };
-    void toSide({ token: ++peekToken, html: renderMechanicSheet(sheet, { link: pin }), pinned: pin });
+    void toSide({ token: ++peekToken, html: songes ? renderSongesSheet(songes) : renderMechanicSheet(sheet!, { link: pin }), pinned: pin });
   }, delay);
 }
 

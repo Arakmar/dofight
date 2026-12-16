@@ -2,6 +2,8 @@ import type { Lang } from "./i18n";
 import type { Display } from "./types";
 
 export type Settings = Display & {
+  /** « Particularités des Songes »: a boss's « En Songes » block, or its chip outside Songes mode (on by default). */
+  songesBlock: boolean;
   showSpecial: boolean;
   showArch: boolean;
   showWanted: boolean;
@@ -65,6 +67,7 @@ export const DEFAULTS: Settings = {
   spellBadges: true,
   computedDamage: true, // owner, 2026-12-12: on by default
   details: true,
+  songesBlock: true, // owner, 2026-12-15
   showSpecial: false,
   showArch: false,
   showWanted: true,
