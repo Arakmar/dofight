@@ -190,9 +190,9 @@ describe("the hourglass on the spell's row", () => {
     expect(marks.length).toBe(4);
     const glass = marks[3];
     expect(glass.classList.contains("disp")).toBe(true);
-    expect(glass.getAttribute("title")).toBe("Donne un bonus désenvoûtable");
+    expect(glass.getAttribute("title")).toBe("Désenvoûtable");
     expect(glass.querySelector("img")!.getAttribute("src")).toBe("icons/spell/dispell/1.webp");
-    expect(row(el, 1).getAttribute("aria-label")).toBe("Loin · 2–8 · En ligne · En diagonale · Sans ligne de vue · bonus désenvoûtable");
+    expect(row(el, 1).getAttribute("aria-label")).toBe("Loin · 2–8 · En ligne · En diagonale · Sans ligne de vue · désenvoûtable");
     expect(row(el, 2).querySelector(".mks .disp")).not.toBeNull(); // on itself: no range mark, the hourglass alone
     expect(row(el, 3).querySelector(".disp")).toBeNull();
   });
@@ -200,8 +200,8 @@ describe("the hourglass on the spell's row", () => {
   it("says it in English", () => {
     setLang("en");
     const el = dom(renderSpells(mob, undefined, spells, ALL, everyIcon));
-    expect(row(el, 2).querySelector(".disp")!.getAttribute("title")).toBe("Gives a dispellable bonus");
-    expect(row(el, 2).getAttribute("aria-label")).toBe("Près · 0 · dispellable bonus");
+    expect(row(el, 2).querySelector(".disp")!.getAttribute("title")).toBe("Dispellable");
+    expect(row(el, 2).getAttribute("aria-label")).toBe("Près · 0 · dispellable");
   });
 
   it("tells the card how many marks its widest row has, the folded rows included, so the column widens for all", () => {
@@ -220,7 +220,7 @@ describe("the hourglass on the spell's row", () => {
   it("puts the gate before the hourglass in the label", () => {
     const both = spell({ ...far, id: 4, conditions: ["Posséder l'état Invulnérable"] });
     const el2 = dom(renderSpells(monster({ id: 9, name: "M", spellIds: [4] }), undefined, new Map([[4, both]]), ALL, everyIcon));
-    expect(row(el2, 4).getAttribute("aria-label")).toBe("Loin · 2–8 · En ligne · En diagonale · Sans ligne de vue · seulement en état Invulnérable · bonus désenvoûtable");
+    expect(row(el2, 4).getAttribute("aria-label")).toBe("Loin · 2–8 · En ligne · En diagonale · Sans ligne de vue · seulement en état Invulnérable · désenvoûtable");
   });
 });
 
