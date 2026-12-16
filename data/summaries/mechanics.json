@@ -1,21 +1,4 @@
 {
- "lunar-cycle": {
-  "title": "Cycle lunaire",
-  "gist": "Chaque tour, tous les monstres gagnent le bonus de la phase en cours. Tuer un monstre donne ce bonus aux autres pour tout le combat.",
-  "points": [
-   "Nouvelle lune : frapper un monstre renvoie 20 % des dégâts aux alliés à 2 cases de toi ; tuer un monstre soigne les autres.",
-   "Premier croissant : les monstres subissent 20 % de dommages en moins.",
-   "Premier quartier : 500 de bouclier.",
-   "Gibbeuse montante : +2 PM.",
-   "Pleine lune : renvoie 200 dommages ; tuer un monstre soigne les autres.",
-   "Gibbeuse descendante : +2 PA.",
-   "Dernier quartier : +50 dommages.",
-   "Dernier croissant : +20 % de dommages finaux.",
-   "Ne pas tuer de monstre en Pleine lune (surtout) ni en Premier croissant."
-  ],
-  "guide": "https://www.dofuspourlesnoobs.com/sanctuaire-de-torkelonia.html#fonctionnement-cycle-lunaire",
-  "status": "draft"
- },
  "sphincter-turtles": {
   "title": "Tortues du Sphincter Cell",
   "gist": "Le Sphincter Cell a 200 % de résistances partout : ses Tortues les lui retirent, une couleur par élément.",
@@ -906,6 +889,7 @@
    "en Pleine lune, ils renvoient 200 dommages ; en Nouvelle lune, tes personnages à 1 ou 2 cases d'un monstre frappé subissent aussi 20 % de ses dommages.",
    "Contre Torkélonia, chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase et regagnent le bonus de leur nouvelle phase."
   ],
+  "guide": "https://www.dofuspourlesnoobs.com/sanctuaire-de-torkelonia.html#fonctionnement-cycle-lunaire",
   "status": "draft"
  },
  "gen-83-3726": {

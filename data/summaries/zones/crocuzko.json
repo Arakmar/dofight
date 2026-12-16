@@ -6,7 +6,7 @@
  "dungeon": "Sanctuaire de Torkélonia",
  "status": "draft",
  "mechanics": [
-  "lunar-cycle"
+  "gen-114-room"
  ],
  "monsters": {
   "5808": {

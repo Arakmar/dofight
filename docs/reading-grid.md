@@ -96,7 +96,7 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 - Form: `title`, `gist` (one sentence: what the mechanic is), `points` (1 to 12, one row each, at most 160
   characters, in the order the fight follows), `guide` (the guide's section, with its anchor), `status` (`draft` until
   the owner reviews it).
-- One sheet for one mechanic, shared by every room that has it (Torkélonia and Crocuzko share `lunar-cycle`).
+- One sheet for one mechanic, shared by every room that has it (Torkélonia and Crocuzko share `gen-114-room`).
 - A mechanic of one monster (most often the boss) goes on that monster, not the room: its entry lists the id in
   `"mechanics"` and the chip shows on its card. The room header keeps the sheets that concern every monster of the
   room (lunar cycle, seasonal reaction, dice). Hovering a chip previews its sheet (no link); a click or Enter
