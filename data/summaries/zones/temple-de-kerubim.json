@@ -83,7 +83,28 @@
    ]
   },
   "4329": {
-   "tags": []
+   "tags": [
+    {
+     "id": "kill_condition",
+     "param": "en tuer un tue les trois"
+    },
+    {
+     "id": "inflicts",
+     "param": "Pacifiste, toute l'équipe"
+    },
+    {
+     "id": "summons",
+     "param": "Chi et Mi"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Chi et Mi, s'il est frappé"
+    }
+   ],
+   "detail": "Il invoque Chi et Mi au début du combat. Frappé par un personnage sans l'état Pierre, il met tes personnages en état Pacifiste 3 tours. Quand l'un des trois meurt, les deux autres meurent aussi.",
+   "mechanics": [
+    "gen-w-05-4329"
+   ]
   }
  }
 }

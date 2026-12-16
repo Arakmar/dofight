@@ -286,3 +286,22 @@ def test_build_monsters_derives_a_la_source_monster_from_its_adventure_spells(tm
     build_monsters(folder, snap, tmp_path / "monsters.json")
     data = json.loads((tmp_path / "monsters.json").read_text(encoding="utf-8"))
     assert data["8379"]["tags"][0]["id"] == "removes"
+
+
+def test_no_zone_card_derived_from_spells_hides_a_written_one():
+    """A zone file's card wins over wanted.json and monsters-written.json (build_monsters). A copy made of badges
+    derived from the spells hid the Œuf de Pwâk doré's written card, and nine others (Fable's review, 2026-12-15)."""
+    root = Path(__file__).resolve().parents[2] / "data" / "summaries"
+    written = {}
+    for name in ("wanted.json", "monsters-written.json"):
+        for mid, entry in json.loads((root / name).read_text(encoding="utf-8"))["monsters"].items():
+            written.setdefault(mid, entry)
+
+    def derived(entry):
+        return not entry.get("detail") and not entry.get("mechanics") \
+            and all(t.get("source") == "spells" for t in entry.get("tags") or [])
+
+    hidden = [(f.name, mid) for f in sorted((root / "zones").glob("*.json"))
+              for mid, entry in json.loads(f.read_text(encoding="utf-8"))["monsters"].items()
+              if derived(entry) and mid in written and not derived(written[mid])]
+    assert hidden == []

@@ -99,20 +99,29 @@
   "7895": {
    "tags": [
     {
-     "id": "heals",
-     "param": "soi et ses alliés",
-     "source": "spells"
+     "id": "invulnerable",
+     "param": "à distance, tout le combat"
     },
     {
-     "id": "buffs_allies",
-     "param": "Bouclier, Résistance, PM, PA",
-     "source": "spells"
+     "id": "phase",
+     "param": "à 1 % PV"
     },
     {
      "id": "moves",
-     "param": "attire, pousse",
-     "source": "spells"
+     "param": "attire de 4 cases"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "Coup de Pression"
+    },
+    {
+     "id": "heals",
+     "param": "ses alliés"
     }
+   ],
+   "detail": "Coup de Pression donne au hasard à un autre monstre : 40 % de résistances, ou 6 PA, 6 PM et l'état Intaclable, ou 100 % de dommages finaux, ou lui fait passer son tour. Chauffe qui peut attire sa cible de 4 cases.",
+   "mechanics": [
+    "gen-z-03-7895"
    ]
   }
  }

@@ -2647,7 +2647,13 @@
      "param": "30 % au CaC, se cumule"
     }
    ],
-   "detail": "À la fin de son tour, il gagne 1 PM pour ses 2 tours suivants (jusqu'à 2 de plus). Quand il subit des dommages de poussée, il perd 1 PM non esquivable (2 tours). Téwatif frappe aussi en Air à 25 % des PV érodés des personnages touchés."
+   "detail": "À la fin de son tour, il gagne 1 PM pour ses 2 tours suivants (jusqu'à 2 de plus). Quand il subit des dommages de poussée, il perd 1 PM non esquivable (2 tours). Téwatif frappe aussi en Air à 25 % des PV érodés des personnages touchés.",
+   "deductions": [
+    {
+     "text": "À la fin de son tour, il gagne 1 PM pour ses 2 tours suivants (jusqu'à 2 de plus).",
+     "status": "à vérifier"
+    }
+   ]
   },
   "3468": {
    "tags": [
