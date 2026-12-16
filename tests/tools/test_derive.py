@@ -267,3 +267,18 @@ def test_a_monster_whose_starting_passive_hurts_is_not_harmless():
     assert derive([], passive)["harmless"] is False
     healing = {**passive, "effects": [{"text": "Soin : 20% des PV max", "target": "allies", "zone": "cercle 3"}]}
     assert derive([], healing)["harmless"] is True  # only a hit counts here; its badges stay the written ones
+
+
+def test_only_a_real_hit_in_a_passive_makes_it_not_harmless():
+    # a portal's « +0% dommages », an interception, a share, a push « sans dommages », pushback damage: no hit on a
+    # character (Totem Eliotrope, 5726, Esprit Torturé, 8347, Flamme du Volcan; Fable's review, 2026-12-16)
+    for text in ("Pose un portail (+0% dommages)", "Intercepte les dommages", "Partage les dommages",
+                 "Repousse de 2 cases (sans dommages)", "2000 Dommages Poussée"):
+        passive = {"id": 1, "name": "P", "rangeMin": 0, "rangeMax": 0, "categories": [],
+                   "effects": [{"text": text, "target": "enemies", "zone": "cercle 2"}]}
+        assert derive([], passive)["harmless"] is True, text
+    for text in ("21 à 30 dommages Feu", "Dommages Neutre : 20% PV de la cible", "10 à 12 vol Air", "Tue la cible",
+                 "Dommages : 50% des dommages finaux subis", "8 à 10 dommages du meilleur élément", "Dommages subis x120%"):
+        passive = {"id": 1, "name": "P", "rangeMin": 0, "rangeMax": 0, "categories": [],
+                   "effects": [{"text": text, "target": "enemies", "zone": "cercle 2"}]}
+        assert derive([], passive)["harmless"] is False, text

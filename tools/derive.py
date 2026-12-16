@@ -22,8 +22,12 @@ _NOT_A_STAT = re.compile(r"^-?0(?: à -?0)? |\b(?:dommages|vol) (?:Neutre|Terre|
 _HEALS_CUT = re.compile(r"^Soins reçus x(\d+)%")
 # « 12 dommages Feu pour 1 PA utilisé (2 tours) »: the target loses life for each PA (or PM) it spends
 _POISON = re.compile(r"^\d+ dommages (\w+) pour \d+ (PA|PM) utilisé")
-# a hit on whoever it reaches: damage, a steal, a kill
-_HIT = re.compile(r"\b[Dd]ommages\b|\bvol\b|^Vole |^Tue la cible")
+# a hit on whoever it reaches: elemental damage (« 21 à 30 dommages Feu », « Dommages Neutre : 20% PV de la cible »,
+# « dommages du meilleur élément »), damage in percent (« Dommages : 50% des dommages finaux subis », « Dommages subis
+# x120% »), a steal (« vol Air », « Vole »), a kill. Not a portal's « +0% dommages », « Intercepte » or « Partage les
+# dommages », « Repousse … (sans dommages) », « 2000 Dommages Poussée » (Fable's review, 2026-12-16)
+_ELEMENTS = "(?:Neutre|Terre|Feu|Eau|Air|du meilleur élément)"
+_HIT = re.compile(rf"\b[Dd]ommages {_ELEMENTS}|^Dommages : \d+ ?%|^Dommages subis x\d|\bvol {_ELEMENTS}|^Vole |^Tue la cible")
 # states that hinder a player (the others in the game data are mostly internal markers)
 HINDERING_STATES = ["Pesanteur", "Insoignable", "Affaibli", "Pacifiste", "Enraciné", "Infecté", "Lourd", "Silencieux",
                     "Maudit", "Endormi", "Empoisonné", "Indéplaçable", "Intacleur"]
