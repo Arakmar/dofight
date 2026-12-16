@@ -255,3 +255,15 @@ def test_a_kill_on_its_enemies_is_a_one_shot_not_on_itself_nor_a_summon_swap():
     assert any(t["id"] == "one_shot" for t in derive([s])["tags"])
     s["effects"] = [eff("Tue la cible", "self"), eff("Tue la cible et remplace par l'invocation : X", "enemies")]
     assert not any(t["id"] == "one_shot" for t in derive([s])["tags"])
+
+
+def test_a_monster_whose_starting_passive_hurts_is_not_harmless():
+    # the Poissons Lanternes have no spell, only a passive that takes 20 % of their life from the characters within 3
+    # cells: read without it they were « harmless » (guide check, 2026-12-16)
+    passive = {"id": 1031888, "name": "Poisson Lanterne", "rangeMin": 0, "rangeMax": 0, "categories": [], "effects": [
+        {"text": "Poisson Lanterne (exécuté par la cible)", "target": "self", "zone": None, "then": [
+            {"text": "Dommages Neutre : 20% PV de la cible", "target": "enemies", "zone": "cercle 3"}]}]}
+    assert derive([])["harmless"] is True
+    assert derive([], passive)["harmless"] is False
+    healing = {**passive, "effects": [{"text": "Soin : 20% des PV max", "target": "allies", "zone": "cercle 3"}]}
+    assert derive([], healing)["harmless"] is True  # only a hit counts here; its badges stay the written ones

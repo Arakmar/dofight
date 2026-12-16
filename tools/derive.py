@@ -22,6 +22,8 @@ _NOT_A_STAT = re.compile(r"^-?0(?: à -?0)? |\b(?:dommages|vol) (?:Neutre|Terre|
 _HEALS_CUT = re.compile(r"^Soins reçus x(\d+)%")
 # « 12 dommages Feu pour 1 PA utilisé (2 tours) »: the target loses life for each PA (or PM) it spends
 _POISON = re.compile(r"^\d+ dommages (\w+) pour \d+ (PA|PM) utilisé")
+# a hit on whoever it reaches: damage, a steal, a kill
+_HIT = re.compile(r"\b[Dd]ommages\b|\bvol\b|^Vole |^Tue la cible")
 # states that hinder a player (the others in the game data are mostly internal markers)
 HINDERING_STATES = ["Pesanteur", "Insoignable", "Affaibli", "Pacifiste", "Enraciné", "Infecté", "Lourd", "Silencieux",
                     "Maudit", "Endormi", "Empoisonné", "Indéplaçable", "Intacleur"]
@@ -72,7 +74,24 @@ def _sorted_stats(stats: list) -> list:
     return sorted(stats, key=lambda s: (_STAT_ORDER.index(s) if s in _STAT_ORDER else 9, stats.index(s)))
 
 
-def derive(spells: list) -> dict:
+def _flat(effects: list) -> list:
+    """Effects and, under each relay, the effects it casts: a passive's work is in its sub-spells."""
+    out = []
+    for e in effects:
+        out.append(e)
+        out += _flat(e.get("then") or [])
+    return out
+
+
+def hurts(passive: dict | None) -> bool:
+    """The monster's starting passive (`startSpellId`), its sub-spells opened, hits its enemies. The Poissons Lanternes
+    have no spell but a passive that takes 20 % of their life from the characters within 3 cells: read without it,
+    they were « harmless » (guide check, 2026-12-16). Only the harmless flag reads it: its badges are written."""
+    return any(e.get("target") in ("enemies", "all") and _HIT.search(e["text"])
+               for e in _flat((passive or {}).get("effects") or []))
+
+
+def derive(spells: list, passive: dict | None = None) -> dict:
     pairs = [(s, e) for s in spells for e in s.get("effects", [])]
     texts = [e["text"] for _, e in pairs]
     cats = {c for s in spells for c in s.get("categories", [])}
@@ -249,5 +268,5 @@ def derive(spells: list) -> dict:
     if any("glyph" in s.get("categories", []) and lays_glyph(s) for s in spells):
         add("glyphs")  # what the glyph does is not in the spell data: no parameter rather than a placeholder
 
-    harmless = melee_only and not tags and not (cats & _DANGEROUS_CATEGORIES)
+    harmless = melee_only and not tags and not (cats & _DANGEROUS_CATEGORIES) and not hurts(passive)
     return {"harmless": harmless, "tags": tags}  # no limit (owner, 2026-11-24)

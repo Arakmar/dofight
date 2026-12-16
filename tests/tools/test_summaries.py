@@ -137,6 +137,19 @@ def test_build_monsters_uses_dungeon_entries_then_spells(tmp_path):
     assert data["12"] == {"tags": []}  # a ranged hit alone: no badge, not harmless, but still an entry
 
 
+def test_build_monsters_reads_the_starting_passive(tmp_path):
+    # a monster with no spell but a passive that hurts (the Poissons Lanternes): not harmless (guide check, 2026-12-16)
+    from tools.summaries import build_monsters
+    folder = tmp_path / "dungeons"
+    folder.mkdir()
+    hit = {"text": "Poisson (exécuté par la cible)", "target": "self", "then": [{"text": "Dommages Neutre : 20% PV de la cible", "target": "enemies", "zone": "cercle 3"}]}
+    snap = {"monsters": [{"id": 30, "spellIds": []}, {"id": 31, "spellIds": [], "startSpellId": 7}],
+            "spells": [{"id": 7, "name": "Poisson", "rangeMin": 0, "rangeMax": 0, "categories": [], "effects": [hit]}]}
+    build_monsters(folder, snap, tmp_path / "monsters.json")
+    data = json.loads((tmp_path / "monsters.json").read_text(encoding="utf-8"))
+    assert data["30"] == {"tags": [], "harmless": True} and data["31"] == {"tags": []}
+
+
 def test_build_monsters_writes_an_entry_for_every_monster(tmp_path):
     from tools.summaries import build_monsters
     folder = tmp_path / "dungeons"

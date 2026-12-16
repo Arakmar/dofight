@@ -275,7 +275,8 @@ def build_monsters(folder: Path, snapshot: dict, out: Path) -> int:
         else:
             # La Source: met in the open sub-areas in Aventure only (snapshot `adventure`), its spells there
             own = (m.get("adventure") or m)["spellIds"]
-            derived = derive([spells[i] for i in own if i in spells])
+            # its starting passive too: a monster with none but a passive that hurts is not harmless
+            derived = derive([spells[i] for i in own if i in spells], spells.get((m.get("adventure") or m).get("startSpellId")))
             result[key] = {"tags": derived["tags"], **({"harmless": True} if derived["harmless"] else {})}
         # the damage it sends back (a stat of the monster, not a spell: Gros Med 50), when it hurts. No cap on the
         # badges: the card shows them all. A « reflect » badge written with no value takes the stat's (the Chevalier
