@@ -25,18 +25,23 @@ export interface PointerSource {
 }
 
 export const POINTER_WATCH = 120; // ms between two looks
+
+/** A Mac: the only system where a window without the focus is told nothing of the pointer. Elsewhere the real events
+ * come, and a watch beside them only costs calls (and answers for a window another one covers: Fable, 2026-12-16). */
+export const onMac = (agent = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean => /Macintosh|Mac OS X/.test(agent);
 /** The window's geometry is asked again at least this often, whatever it said. */
 export const GEOMETRY_REFRESH = 3000;
 
 /** Every `every` ms while `active()` holds: `seen` gets the pointer in the page's CSS pixels, or null when it is
- * outside the window; nothing when neither the pointer nor the window changed since the last look. Returns a stop. */
+ * outside the window; nothing when neither the pointer nor the window changed since the last look. Returns `again`,
+ * for the page drawn anew under a still pointer (the next look tells it), and `stop`. */
 export function watchPointer(
   win: WatchedWindow,
   source: PointerSource,
   active: () => boolean,
   seen: (at: { x: number; y: number } | null) => void,
   every = POINTER_WATCH,
-): () => void {
+): { again: () => void; stop: () => void } {
   type Geometry = { origin: { x: number; y: number }; size: { width: number; height: number }; scale: number; main: number };
   let geometry: Geometry | null = null;
   let asked = 0; // when the geometry was last asked (Date.now)
@@ -76,7 +81,7 @@ export function watchPointer(
     }
   };
   const timer = setInterval(() => void look(), every);
-  return () => clearInterval(timer);
+  return { again: () => (last = ""), stop: () => clearInterval(timer) };
 }
 
 /** What CSS :hover cannot show in a window without the focus (macOS gives it no pointer at all): `cls` moves from the

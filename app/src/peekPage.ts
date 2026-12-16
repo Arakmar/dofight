@@ -11,7 +11,7 @@ import { KEY, loadSettings } from "./settings";
 import { host } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
-import { watchPointer } from "./pointerWatch";
+import { onMac, watchPointer } from "./pointerWatch";
 import { resizedByPlayer, type CardOfWindow, type CardSheetAsk } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
@@ -280,8 +280,12 @@ document.addEventListener("pointerleave", () => hoverAt(null));
 // the pointer does to the key window, so while the player is in Dofus a card window was told nothing and its spells
 // showed no sheet on hover (owner's Mac, 2026-12-16). Asked only while its card is shown, the window does not have
 // the focus (then the real events come) and the hover preview is on; one call a look (pointerWatch.ts).
-if (host.windows) {
-  watchPointer(getCurrentWindow(), { cursorPosition, primaryMonitor }, () => !!card && !document.hasFocus() && loadSettings(localStorage).hoverPeek, (at) =>
+// Only on a Mac: elsewhere the real events come, and a watch would answer for a card another window covers (Fable,
+// 2026-12-16). The hover preview's setting is kept, not read again at every look.
+let hoverPeek = loadSettings(localStorage).hoverPeek;
+window.addEventListener("storage", (e) => e.key === KEY && (hoverPeek = loadSettings(localStorage).hoverPeek));
+if (host.windows && onMac()) {
+  watchPointer(getCurrentWindow(), { cursorPosition, primaryMonitor }, () => !!card && !document.hasFocus() && hoverPeek, (at) =>
     hoverAt(at ? document.elementFromPoint(at.x, at.y) : null),
   );
 }

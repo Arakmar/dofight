@@ -426,6 +426,15 @@ pub fn run() {
             }
             Ok(())
         })
+        // a side window gone some other way than its ✕ (Alt+F4 on a card's window, which may take the keyboard): the
+        // panel forgets it, or its label, free again, was taken for a ready window (main.ts side:gone)
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::Destroyed = event {
+                if window.label().starts_with("peek-") {
+                    let _ = window.app_handle().emit("side:gone", window.label());
+                }
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             quit,
             side_window,

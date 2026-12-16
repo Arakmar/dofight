@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { GEOMETRY_REFRESH, markHovered, watchPointer, type PointerSource, type WatchedWindow } from "../src/pointerWatch";
+import { GEOMETRY_REFRESH, markHovered, onMac, watchPointer, type PointerSource, type WatchedWindow } from "../src/pointerWatch";
 
 function fakes() {
   const calls = { geometry: 0, pointer: 0 };
@@ -24,7 +24,7 @@ describe("watchPointer (owner, 2026-12-16: kept light)", () => {
   it("asks the window's geometry once, then only the pointer, a look at a time", async () => {
     const f = fakes();
     const seen: unknown[] = [];
-    const stop = watchPointer(f.win, f.source, () => true, (at) => seen.push(at), 100);
+    const { stop } = watchPointer(f.win, f.source, () => true, (at) => seen.push(at), 100);
     await vi.advanceTimersByTimeAsync(1000);
     stop();
     expect(f.calls.geometry).toBe(1);
@@ -81,5 +81,12 @@ describe("markHovered (a Mac: no :hover without the focus)", () => {
     marked = markHovered(marked, null);
     expect(b.classList.contains("hovered")).toBe(false);
     expect(marked).toBeNull();
+  });
+});
+
+describe("onMac", () => {
+  it("tells a Mac's web view from Windows' one", () => {
+    expect(onMac("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15")).toBe(true);
+    expect(onMac("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Edg/131.0")).toBe(false);
   });
 });

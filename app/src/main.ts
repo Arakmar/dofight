@@ -20,8 +20,8 @@ import { looksLikeName, nameIndex, readGroups, songeLevels } from "./screen/song
 import { inDream } from "./screen/dream";
 import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind } from "./screen/status";
 import type { OcrLine } from "./screen/ocr";
-import { currentMonitor, cursorPosition, getCurrentWindow, LogicalPosition, LogicalSize, primaryMonitor, Window } from "@tauri-apps/api/window";
-import { markHovered, watchPointer } from "./pointerWatch";
+import { currentMonitor, cursorPosition, getCurrentWindow, LogicalPosition, LogicalSize, monitorFromPoint, primaryMonitor, Window } from "@tauri-apps/api/window";
+import { markHovered, onMac, watchPointer } from "./pointerWatch";
 import { SideReadiness } from "./sideReady";
 import { rectInUnits, toUnits, unitPosition, unitSize, unitsPerPx } from "./screenUnits";
 import { awayFromPanel, cardPlace, GAP, narrowed, previewRect, sideHeight, sideTop, widened, type Rect } from "./previewSide";
@@ -211,6 +211,8 @@ let peekTimer: number | undefined;
 let peekRow: HTMLElement | null = null;
 let peekToken = 0;
 let peekShown = false;
+/** The panel's pointer watch (pointerWatch.ts), told when the list is drawn anew under a still pointer. */
+let panelWatch: { again: () => void } | null = null;
 
 // saved by Rust on the main thread: the plugin's own JS call deadlocked macOS while the panel moved (see save_geometry)
 const saveGeometry = () => void invoke("save_geometry");
@@ -663,6 +665,7 @@ function showRoom(): void {
   reset.hidden = !(settings.songe && room !== null && room === songeRoom);
   if (!reset.hidden) document.querySelector("#room .roomhead .dj")?.append(reset);
   refreshCards(); // the cards in their own windows follow what the list shows (F7)
+  panelWatch?.again(); // the rows drawn anew under a still pointer: the next look tells what is under it
 }
 
 /* ---------- « Filtrer les résultats »: the list keeps the monsters whose card holds the text ---------- */
@@ -865,13 +868,15 @@ window.addEventListener("blur", () => {
 // Dofight had been clicked, and a preview already up never went away. Asking for the pointer works whatever has the
 // focus, so the panel looks for itself and feeds the same `hoverOver` the real events do (owner, 2026-11-20).
 // A page in a browser tab (host.windows false) gets its own pointer events: nothing to ask for.
-// the card header under the pointer, marked for its button (styles.css .mh.hovered): :hover is not there without
-// the focus on a Mac
+// On a Mac it also marks the card header under the pointer, for its button (styles.css .mh.hovered): :hover is not
+// there without the focus; elsewhere :hover is, and the watch only runs for the previews.
 let headUnder: Element | null = null;
-if (host.windows) watchPointer(win, { cursorPosition, primaryMonitor }, () => true, (at) => {
+const MAC = onMac();
+const previewsWatched = () => !pinned && (settings.hoverPeek || peekShown);
+if (host.windows) panelWatch = watchPointer(win, { cursorPosition, primaryMonitor }, () => MAC || previewsWatched(), (at) => {
   const under = at ? document.elementFromPoint(at.x, at.y) : null;
-  headUnder = markHovered(headUnder, under?.closest("#room .mh") ?? null);
-  if (pinned || !(settings.hoverPeek || peekShown)) return;
+  if (MAC) headUnder = markHovered(headUnder, under?.closest("#room .mh") ?? null);
+  if (!previewsWatched()) return;
   if (!at) {
     // a preview from the settings' example window is that window's: the pointer is on it, not on the panel, and
     // it says itself when the pointer leaves (owner, 2026-11-25: it closed the instant it showed)
@@ -1105,6 +1110,9 @@ function toSide(payload: { token: number; html: string; pinned?: boolean; width?
 void listen<{ label: string }>("peek:ready", ({ payload }) => {
   readySides.said(payload.label);
   if (payload.label === sideLabel) sideIsReady();
+  // a card's page loaded again (its window reloaded): it is sent its card again, where it is (Fable, 2026-12-16)
+  const card = cardWins.get(payload.label);
+  if (card?.placed && card.html) void emit("card:render", { to: payload.label, html: card.html, card: cardOf(card) });
 });
 function sideIsReady(): void {
   if (sideReady) return;
@@ -1166,6 +1174,7 @@ function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: re
 // the settings' example window: a folded row hovered there (or null when the pointer leaves) shows the same preview,
 // on the far side of that window
 void listen<{ id?: number; spell?: number; mechanic?: string; songes?: number; top: number } | null>("preview:peek", async ({ payload }) => {
+  if (cardPin) return; // a sheet pinned from a card's window stays, as one pinned from the panel (Fable, 2026-12-16)
   hidePeek();
   if (!payload || !snap || !settings.hoverPeek) return;
   const base = await Window.getByLabel("preview");
@@ -1192,7 +1201,8 @@ void listen<{ token: number; height: number; width?: number; minWidth?: number; 
   const anchor = peekAnchor;
   if (payload.token !== peekToken || payload.label !== sideLabel || !anchor) return;
   const peek = await Window.getByLabel(sideLabel);
-  const monitor = await currentMonitor();
+  // the screen of the window it sits beside: a card's window dragged to another screen than the panel's
+  const monitor = anchor.base === win ? await currentMonitor() : await monitorUnder(anchor.base);
   if (!peek || !monitor) return;
   // everything in the same screen units (pixels on Windows, points on a Mac: see screenUnits.ts); the sheet's own
   // measures are CSS pixels of the window it sits beside
@@ -1213,7 +1223,7 @@ void listen<{ token: number; height: number; width?: number; minWidth?: number; 
   if (anchor.base !== win) {
     // beside the example window, on the side away from the panel (kept on screen)
     const panelX = toUnits((await win.innerPosition()).x, await win.scaleFactor());
-    side = { ...side, x: awayFromPanel(base, panelX, screen, gap) };
+    side = { ...side, x: awayFromPanel(base, panelX, screen, gap, await cardRects(anchor.base.label)) };
   }
   // a sheet with its own width, as it measured itself, text size included: « Succès » narrower than the panel, a
   // spell's sheet (its drawing) wider
@@ -1488,11 +1498,9 @@ document.addEventListener("mouseup", (e) => {
 // the close button of a pinned sheet (owner, 2026-11-20)
 void listen<{ label: string }>("peek:close", ({ payload }) => {
   if (payload.label === sideLabel) return hidePeek(true);
-  const wasCard = cardWins.delete(payload.label);
-  // its sheet goes with it (pinned from it, or shown beside it)
-  if (wasCard && (cardPin?.label === payload.label || (exampleShown && peekAnchor?.base.label === payload.label))) hidePeek(true);
-  if (!detachedSheets.delete(payload.label) && !wasCard) return;
-  readySides.closed(payload.label); // its label names the next window made (sideReady.ts)
+  if (!cardWins.has(payload.label) && !detachedSheets.has(payload.label)) return;
+  // its sheet goes with it (pinned from it, or shown beside it); its label names the next window made (sideReady.ts)
+  forgetSide(payload.label);
   void Window.getByLabel(payload.label).then((w) => w?.close());
 });
 // a pinned sheet dragged away: that window is the player's now (left alone until its ✕); the next sheet goes to a new
@@ -1589,27 +1597,75 @@ function refreshCards(): void {
   }
 }
 
+/** Monsters whose window is being made: a double click opens one, not two. */
+const cardsOpening = new Set<number>();
+
 async function openCardWindow(mob: HTMLElement): Promise<void> {
-  if (!snap || !room) return;
-  hidePeek(true);
-  if (!haveSpells) await whenSpells().catch(() => {});
+  // what the card is, read now: the list may show another room by the time the spells and the window are there
+  const here = room;
   const id = Number(mob.dataset.monster);
-  const c: CardOfWindow = { id, dungeon: room.dungeon?.id ?? null, zone: room.dungeon ? null : room.title, here: room.monsters.map((m) => m.id), level: levels.get(id) };
-  const html = cardWindowHtml(c);
-  if (!html) return;
-  const top = mob.getBoundingClientRect().top;
-  let label: string;
+  if (!snap || !here || cardsOpening.has(id)) return;
+  cardsOpening.add(id);
   try {
-    label = await invoke<string>("side_window");
-  } catch (e) {
-    diag("sheet", `card window not made: ${e}`);
-    return;
+    hidePeek(true);
+    const c: CardOfWindow = { id, dungeon: here.dungeon?.id ?? null, zone: here.dungeon ? null : here.title, here: here.monsters.map((m) => m.id), level: levels.get(id) };
+    const top = mob.getBoundingClientRect().top;
+    if (!haveSpells) await whenSpells().catch(() => {});
+    let label: string;
+    try {
+      label = await invoke<string>("side_window");
+    } catch (e) {
+      diag("sheet", `card window not made: ${e}`);
+      return;
+    }
+    const fit = await Promise.all([win.innerSize(), win.scaleFactor()]).then(([size, scale]) => size.width / scale).catch(() => undefined);
+    if (!(await readySides.when(label))) {
+      // its page never said it was ready: what it is sent would be lost, and the window would stay hidden, its label
+      // taken (Fable, 2026-12-16)
+      diag("sheet", `card window ${label} never ready: closed`);
+      void Window.getByLabel(label).then((w) => w?.close());
+      return;
+    }
+    // drawn now, so a redraw while the window was being made is not sent over by an older drawing
+    const html = cardWindowHtml(c);
+    if (!html) return void Window.getByLabel(label).then((w) => w?.close());
+    cardWins.set(label, { ...c, html, top, placed: false });
+    diag("sheet", `monster ${id} in its own window ${label}`);
+    void emit("card:render", { to: label, html, card: c, fit });
+  } finally {
+    cardsOpening.delete(id);
   }
-  await readySides.when(label);
-  cardWins.set(label, { ...c, html, top, placed: false });
-  const fit = await Promise.all([win.innerSize(), win.scaleFactor()]).then(([size, scale]) => size.width / scale).catch(() => undefined);
-  diag("sheet", `monster ${id} in its own window ${label}`);
-  void emit("card:render", { to: label, html, card: c, fit });
+}
+
+/** A side window gone: what the panel knew of it is forgotten, its label being free for the next one. */
+function forgetSide(label: string): void {
+  const wasCard = cardWins.delete(label);
+  if (wasCard && (cardPin?.label === label || (exampleShown && peekAnchor?.base.label === label))) hidePeek(true);
+  detachedSheets.delete(label);
+  readySides.closed(label);
+}
+// gone some other way than its ✕ (Alt+F4 on a card's window): lib.rs says so
+void listen<string>("side:gone", ({ payload }) => {
+  if (payload !== sideLabel) forgetSide(payload);
+});
+
+
+/** Where the cards' windows are on screen (screen units), but `except`'s. */
+async function cardRects(except: string): Promise<Rect[]> {
+  const rects: Rect[] = [];
+  for (const [label, o] of cardWins) {
+    const w = label !== except && o.placed ? await Window.getByLabel(label) : null;
+    if (!w) continue;
+    const [pos, size, k] = await Promise.all([w.innerPosition(), w.innerSize(), w.scaleFactor()]).catch(() => [null, null, 1] as const);
+    if (pos && size) rects.push(rectInUnits({ x: pos.x, y: pos.y, width: size.width, height: size.height }, k));
+  }
+  return rects;
+}
+
+/** The screen a window's middle is on; the panel's when it cannot be told. */
+async function monitorUnder(w: Window): Promise<Awaited<ReturnType<typeof currentMonitor>>> {
+  const [pos, size] = await Promise.all([w.innerPosition(), w.innerSize()]);
+  return (await monitorFromPoint(pos.x + size.width / 2, pos.y + size.height / 2).catch(() => null)) ?? currentMonitor();
 }
 
 // the card measured itself: beside the panel, one step further out than the sheets (a sheet shown beside the panel
@@ -1632,13 +1688,7 @@ void listen<{ label: string; height: number }>("card:size", async ({ payload }) 
   const screen = rectInUnits({ x: area.position.x, y: area.position.y, width: area.size.width, height: area.size.height }, monitor.scaleFactor);
   const gap = Math.round(GAP * px);
   const height = sideHeight(payload.height, px, screen.height);
-  const others: Rect[] = [];
-  for (const [label, o] of cardWins) {
-    const w = o !== c && o.placed ? await Window.getByLabel(label) : null;
-    if (!w) continue;
-    const [pos, size, k] = await Promise.all([w.innerPosition(), w.innerSize(), w.scaleFactor()]).catch(() => [null, null, 1] as const);
-    if (pos && size) others.push(rectInUnits({ x: pos.x, y: pos.y, width: size.width, height: size.height }, k));
-  }
+  const others = await cardRects(payload.label);
   const near = previewRect(base, screen, gap);
   const top = base.y + Math.round(c.top * drawnScale(document) * px);
   const { x, y } = cardPlace(base, near, screen, gap, height, sideTop(top, height, base, screen), others, Math.round(CARD_CASCADE * px));

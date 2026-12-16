@@ -22,14 +22,14 @@ describe("SideReadiness (a closed window's label names the next one)", () => {
     const sides = new SideReadiness();
     sides.said("peek-2");
     expect(sides.has("peek-2")).toBe(true);
-    await expect(sides.when("peek-2")).resolves.toBeUndefined();
+    await expect(sides.when("peek-2")).resolves.toBe(true);
   });
 
-  it("gives up waiting after its timeout", async () => {
+  it("gives up waiting after its timeout, and says the page never spoke", async () => {
     const sides = new SideReadiness();
-    let ready = false;
-    void sides.when("peek-3", 5000).then(() => (ready = true));
+    let answer: boolean | null = null;
+    void sides.when("peek-3", 5000).then((ok) => (answer = ok));
     await vi.advanceTimersByTimeAsync(5000);
-    expect(ready).toBe(true);
+    expect(answer).toBe(false);
   });
 });

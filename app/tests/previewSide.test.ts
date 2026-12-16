@@ -98,3 +98,17 @@ describe("cardPlace (F7: a monster's card in its own window)", () => {
     expect(cardPlace(panel, near, screen, 8, 300, 100, full, 24)).toEqual({ x: 854, y: 174 });
   });
 });
+
+describe("awayFromPanel with other cards' windows (Fable, 2026-12-16)", () => {
+  const screen = { x: 0, y: 0, width: 1900, height: 1000 };
+  it("takes the other side rather than cover the next card", () => {
+    const card = { x: 854, y: 200, width: 340, height: 400 };
+    const next = { x: 506, y: 200, width: 340, height: 400 }; // further from the panel, on its right
+    expect(awayFromPanel(card, 1550, screen, 8, [next])).toBe(1202);
+  });
+  it("still takes the side away from the panel when the other side is no better", () => {
+    const card = { x: 854, y: 200, width: 340, height: 400 };
+    const both = [{ x: 506, y: 200, width: 340, height: 400 }, { x: 1202, y: 200, width: 340, height: 400 }];
+    expect(awayFromPanel(card, 1550, screen, 8, both)).toBe(506);
+  });
+});

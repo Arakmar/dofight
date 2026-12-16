@@ -26,13 +26,14 @@ export class SideReadiness {
     return this.ready.has(label);
   }
 
-  /** Once the window's page said it is ready (`timeout` ms at most). */
-  when(label: string, timeout = 5000): Promise<void> {
-    if (this.ready.has(label)) return Promise.resolve();
+  /** Once the window's page said it is ready: true; false when it did not within `timeout` ms (the caller closes
+   * that window rather than send it what would be lost). */
+  when(label: string, timeout = 5000): Promise<boolean> {
+    if (this.ready.has(label)) return Promise.resolve(true);
     return new Promise((done) => {
-      const finish = () => done();
+      const finish = () => done(true);
       this.waiting.set(label, [...(this.waiting.get(label) ?? []), finish]);
-      setTimeout(finish, timeout);
+      setTimeout(() => done(this.ready.has(label)), timeout);
     });
   }
 }

@@ -156,6 +156,11 @@ export async function primaryMonitor(): Promise<Monitor | null> {
   return monitor();
 }
 
+/** One screen: the browser's page. */
+export async function monitorFromPoint(_x: number, _y: number): Promise<Monitor | null> {
+  return monitor();
+}
+
 /** The pointer in the desk's page, as the frames last saw it (frame.ts). */
 export async function cursorPosition(): Promise<PhysicalPosition> {
   const p = deskOf().pointer();

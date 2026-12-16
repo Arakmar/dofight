@@ -20,13 +20,16 @@ export function previewRect(overlay: Rect, screen: Rect, gap = 0): Rect {
 
 /** A sheet beside another window than the panel (the settings' example, a monster's card in its own window, F7): on
  * the side away from the panel, or on the other side when it does not fit there (a card window dragged to the screen's
- * edge: its sheet covered it); kept on screen. The sheet is as wide as `base`. */
-export function awayFromPanel(base: Rect, panelX: number, screen: Rect, gap: number): number {
+ * edge: its sheet covered it); kept on screen. The sheet is as wide as `base`. A side that would cover one of `avoid`
+ * (the other cards' windows, beside it: Fable, 2026-12-16) is taken only when the other one is no better. */
+export function awayFromPanel(base: Rect, panelX: number, screen: Rect, gap: number, avoid: Rect[] = []): number {
   const right = base.x + base.width + gap;
   const left = base.x - base.width - gap;
   const fits = (x: number) => x >= screen.x && x + base.width <= screen.x + screen.width;
+  const covers = (x: number) => avoid.some((o) => x < o.x + o.width && o.x < x + base.width && base.y < o.y + o.height && o.y < base.y + base.height);
   const [first, second] = panelX < base.x ? [right, left] : [left, right];
-  const x = fits(first) || !fits(second) ? first : second;
+  const good = (x: number) => fits(x) && !covers(x);
+  const x = good(first) ? first : good(second) ? second : fits(first) || !fits(second) ? first : second;
   return Math.min(Math.max(x, screen.x), screen.x + screen.width - base.width);
 }
 
