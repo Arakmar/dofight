@@ -59,7 +59,7 @@
 
       #desk-tabs { display: none; }
       #desk-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 364px minmax(0, 1fr); }
-      #desk-panel { display: block; width: 340px; height: calc(100% - 24px); margin: 12px; border: 0; background: transparent; color-scheme: normal; }
+      #desk-panel { display: block; width: 340px; height: calc(100% - 24px); margin: 12px; border: 0; background: transparent; color-scheme: dark; }
       /* beside the panel: empty but for the pinned sheets (in the layer) and a quiet line at its foot */
       #desk-content { overflow-y: auto; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 24px 16px 12px; }
       #desk-info { display: none; }
@@ -71,10 +71,16 @@
       .desk-window { position: fixed; pointer-events: auto; overflow: hidden; }
       .desk-window[style*="visibility: hidden"] { pointer-events: none; }
       .desk-window.resizable { resize: both; }
+      /* its corner still pulls it, without the browser's grip drawn over the sheet's rounded corner: the app's own
+         windows show none either (owner, 2026-12-16) */
+      .desk-window.resizable::-webkit-resizer { background: transparent; }
       /* under a sheet over the panel of a narrow screen (desk.ts): the panel dimmed, a tap closes the sheet */
       #desk-scrim { position: fixed; inset: 0; pointer-events: auto; background: rgba(8, 12, 16, .55); z-index: 1; }
       #desk-scrim[hidden] { display: none; }
-      .desk-window > iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: normal; }
+      /* the frames take the pages' own scheme (styles.css :root, dark): a frame whose scheme differs from its page is
+         painted opaque by the browser, and the rounded corners of the panel and of every sheet showed black (owner,
+         2026-12-16) */
+      .desk-window > iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; color-scheme: dark; }
 
       /* a narrow screen (owner, 2026-12-14 and 2026-12-15): no header, two tabs; « App » the panel at the whole width
          (the page opens on it), « Dofight » a short page: the header's content, laid out for a thumb */
