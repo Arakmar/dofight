@@ -44,7 +44,13 @@
      "param": "-1 tour aux effets de sa cible"
     }
    ],
-   "detail": "Il se tue au début de son 4e tour. Sa Puissance monte de 150 au début de chacun de ses tours, sans limite. Dès qu'un personnage est soigné, ce délai repart et il perd cette Puissance."
+   "detail": "Il se tue au début de son 4e tour. Sa Puissance monte de 150 au début de chacun de ses tours, sans limite. Dès qu'un personnage est soigné, ce délai repart et il perd cette Puissance. Échange subtil peut relancer le délai du Virustine.",
+   "deductions": [
+    {
+     "text": "Échange subtil peut relancer le délai du Virustine.",
+     "status": "à vérifier"
+    }
+   ]
   },
   "3824": {
    "tags": [
@@ -193,6 +199,10 @@
     {
      "text": "Pour lui donner l'état Infection : le frapper en étant aligné avec lui, sur la case voisine d'un Protoglyphe infectieux, pour qu'il soit attiré dessus.",
      "status": "validé"
+    },
+    {
+     "text": "à nouveau dès qu'il prend l'état Infection",
+     "status": "à vérifier"
     }
    ]
   },

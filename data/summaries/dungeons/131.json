@@ -193,7 +193,7 @@
      "param": "PM et PO"
     }
    ],
-   "detail": "Rester hors de sa ligne de vue : chaque personnage en vue au début de son tour lui donne un cumul (10 au plus). Par cumul : bouclier de 10 % de ses PV max, +10 % de dommages finaux, +2 PO. À 6 cumuls, états Lourd et Indéplaçable.",
+   "detail": "Rester hors de sa ligne de vue : chaque personnage en vue au début de son tour lui donne un cumul (10 au plus). Par cumul : bouclier de 10 % de ses PV max, +10 % de dommages finaux, +2 PO. Dès 6 cumuls, états Lourd et Indéplaçable.",
    "deductions": [
     {
      "text": "Rester hors de sa ligne de vue : chaque personnage en vue au début de son tour lui donne un cumul.",

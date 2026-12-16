@@ -97,7 +97,7 @@
      "param": "attire, téléporte l'empoisonné"
     }
    ],
-   "detail": "Attirance de l'invisible attire jusqu'à lui. Poison pétrifiant (2 tours) : dommages Eau par PM utilisé (PA en Cible lunaire) ; sans en utiliser, sa cible est téléportée près d'une entité. Son piège Traquenard reptilien attire de 2 cases."
+   "detail": "Attirance de l'invisible attire jusqu'à lui. Poison pétrifiant (2 tours) : dommages Eau par PM utilisé (PA en Cible lunaire) ; sinon, sa cible est téléportée près de l'entité la plus proche. Son piège Traquenard reptilien attire de 2 cases."
   },
   "5808": {
    "tags": [
@@ -120,7 +120,7 @@
     },
     {
      "id": "glyphs",
-     "param": "Prison sanguine"
+     "param": "10 % PV actuels à qui y passe"
     }
    ],
    "detail": "Dagyde ensorcelée met sa cible en état Cible lunaire, qui renforce les sorts des monstres. Prison sanguine : au début du tour de sa cible, glyphes autour d'elle ; si elle finit son tour sur sa case, -20 % résistances et état Cible lunaire."

@@ -4,7 +4,7 @@
  "guide": "https://www.dofuspourlesnoobs.com/chambre-des-malefices.html",
  "guideUpdated": "02/03/2026",
  "status": "draft",
- "strategy": "Au début de son tour, un Protecteur qui voit un personnage à 5 cases ou plus se téléporte à son contact, le met en Pesanteur et gagne l'état Férocité des Protecteurs. Rester à moins de 5 cases ou hors de sa vue l'évite.",
+ "strategy": "Au début de son tour, un Protecteur se téléporte à côté du plus proche personnage vu à 5 cases ou plus, le met en Pesanteur et gagne l'état Férocité des Protecteurs. Rester à moins de 5 cases ou hors de sa vue l'évite.",
  "monsters": {
   "7210": {
    "tags": [

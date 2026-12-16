@@ -103,7 +103,7 @@
     },
     {
      "id": "glyphs",
-     "param": "piège qui attire de 1 case"
+     "param": "piège qui ramène en son centre"
     },
     {
      "id": "removes",
@@ -118,6 +118,10 @@
    "deductions": [
     {
      "text": "le frapper entre ses tours l'en empêche",
+     "status": "validé"
+    },
+    {
+     "text": "piège qui ramène en son centre",
      "status": "validé"
     }
    ]
@@ -137,7 +141,7 @@
      "param": "avance de 4 cases"
     }
    ],
-   "detail": "Harpon-éclair tue un personnage en état Affaibli. Chaque Harpon-éclair ou Charge Frontale laisse sur la case du Rilur, tant qu'il vit, un glyphe qui met en Pesanteur et un glyphe-aura qui inflige des dommages Feu."
+   "detail": "Harpon-éclair tue un personnage en état Affaibli. Chaque Harpon-éclair ou Charge Frontale laisse sur la case du Rilur, tant qu'il vit, un glyphe qui met en Pesanteur qui y passe et un glyphe-aura qui inflige des dommages Feu."
   },
   "4443": {
    "tags": [

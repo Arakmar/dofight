@@ -184,7 +184,7 @@
      "param": "Minogolems et Murs"
     }
    ],
-   "detail": "1 PV, 0 PM. Il pose le glyphe Labyrinthe : qui touche ce glyphe lance Sortie, et Sortie tue le Minogolem séculaire. Il prend l'état Sang, Sel ou Or et échange sa place avec le Minogolem de cette couleur.",
+   "detail": "1 PV, 0 PM. Il pose le glyphe Labyrinthe : qui entre dans ce glyphe ou le traverse lance Sortie, et Sortie tue le Minogolem séculaire. Il prend l'état Sang, Sel ou Or et échange sa place avec le Minogolem de cette couleur.",
    "mechanics": [
     "gen-53-3740"
    ],

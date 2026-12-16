@@ -565,10 +565,10 @@
   "title": "Labyrinthe",
   "gist": "Le Minogolem séculaire meurt quand une entité atteint un glyphe Labyrinthe ; il échange de place avec ses Minogolems et pose des Murs.",
   "points": [
-   "Au début du combat, il invoque un Minogolem de sel, un d'or, un de sang et pose un glyphe Labyrinthe (tout le combat), chacun sur une case fixe.",
-   "Quand une entité se trouve sur un glyphe Labyrinthe, elle lance Sortie, qui tue le Minogolem séculaire.",
-   "Dès son 2e tour, il est à chaque tour dans un des états Sang, Sel ou Or (1 tour), dans un ordre tiré au hasard tous les 4 tours.",
-   "Dès son 2e tour, Remplacement l'échange de place avec le Minogolem de la couleur de son état (Sang, Or ou Sel).",
+   "Au début du combat, il invoque un Minogolem de sel, un d'or, un de sang et pose un glyphe Labyrinthe (tant qu'il est en vie), chacun sur une case fixe.",
+   "Quand une entité entre dans un glyphe Labyrinthe ou le traverse, elle lance Sortie, qui tue le Minogolem séculaire.",
+   "Dès son 3e tour, il est à chaque tour dans un des états Sang, Sel ou Or (1 tour), dans un ordre tiré au hasard tous les 4 tours.",
+   "Dès son 3e tour, Remplacement l'échange de place avec le Minogolem de la couleur de son état (Sang, Or ou Sel).",
    "Dès son 2e tour, il invoque des Murs (ligne de 2 cases), n'importe où sur la carte et sans ligne de vue.",
    "Les Minogolems et les Murs sont statiques, avec 1 PV."
   ],
@@ -747,7 +747,7 @@
    "Pendant les 2 tours qui suivent Bravoure, un personnage sans l'état Brave qui frappe Guerre passe en état Pacifiste 1 tour.",
    "Avec l'état Brave, il peut lancer Impact (Érosion) et Lynchage au CaC ; sans l'état Brave, Magmaléfice et Martyre, en vol de vie.",
    "Magmaléfice de phase 2 : pendant 2 tours, à la fin du tour de chaque personnage touché, ce personnage et ceux à 2 cases de lui subissent des dommages Feu.",
-   "Célérité (phase 2, sans Brave) : il échange sa place avec une arme géante, qui frappe aussitôt, et avec un personnage n'importe où ; glyphe Feu autour de lui.",
+   "Célérité (phase 2, sans Brave) : il échange avec l'arme la plus proche de la case visée, qui frappe, puis avec ton personnage le plus proche ; glyphe Feu.",
    "Qui soigne Guerre perd 99 % de ses PV actuels."
   ],
   "status": "draft"
@@ -889,8 +889,8 @@
    "en Pleine lune, ils renvoient 200 dommages ; en Nouvelle lune, tes personnages à 1 ou 2 cases d'un monstre frappé subissent aussi 20 % de ses dommages.",
    "Contre Torkélonia, chaque fois que la Lunorbe est frappée, tous les autres monstres avancent d'une phase et regagnent le bonus de leur nouvelle phase."
   ],
-  "guide": "https://www.dofuspourlesnoobs.com/sanctuaire-de-torkelonia.html#fonctionnement-cycle-lunaire",
-  "status": "draft"
+  "status": "draft",
+  "guide": "https://www.dofuspourlesnoobs.com/sanctuaire-de-torkelonia.html#fonctionnement-cycle-lunaire"
  },
  "gen-83-3726": {
   "title": "Bonbombes",
@@ -915,7 +915,7 @@
   "points": [
    "Chaque personnage ou monstre qui finit son tour prend l'état Dé du numéro de sa case (Dé 1 à Dé 6).",
    "Dès son tour 2, au début du tour de chaque monstre, tes personnages sur le numéro de ce monstre subissent 20 % d'Érosion et des dommages d'un élément au hasard.",
-   "À la fin de son tour, selon le numéro et la couleur de sa case, le Chalœil invoque des Dés statiques et pose des glyphes sur des cases du même numéro.",
+   "À la fin de son tour, sur les cases du même numéro que la sienne, le Chalœil invoque des Dés statiques sur les paires et pose des glyphes sur les impaires.",
    "Un personnage qui finit son tour sur un de ces glyphes est soigné de tous ses PV et l'état Pacifiste d'En plein cœur lui est retiré.",
    "Au début du tour suivant du Chalœil, les Dés sont tués et les glyphes disparaissent.",
    "Gros Yeux (dès son tour 3, relance 3 tours) : chaque monstre gagne un bonus selon le numéro de sa case.",
@@ -1058,7 +1058,7 @@
   "gist": "Quand il ne reste aucun autre monstre, le Wa Wabbit prend l'état Wa Wabbit solo : ses sorts ont des effets en plus.",
   "points": [
    "Awmuwe Woyale : il subit 30 % de dommages en moins pendant 2 tours ; désenvoûtable.",
-   "Tant qu'un autre monstre vit, Awmuwe Woyale réduit aussi de 30 % pendant 2 tours les dommages subis par un autre monstre (pas une invocation).",
+   "Tant qu'un autre monstre vit, Awmuwe Woyale réduit aussi de 30 % pendant 2 tours les dommages subis par le monstre le plus proche de lui (pas une invocation).",
    "Abwutissement : tes personnages perdent 150 Puissance pendant 1 tour, sur toute la carte ; se cumule sans limite.",
    "Il invoque une Cawotte Woyale, statique.",
    "Sur le glyphe de la Cawotte Woyale (carré de 1 case), qui commence ou finit son tour : un monstre est soigné, un personnage rendu insoignable 2 tours.",
@@ -1505,9 +1505,9 @@
  },
  "gen-z-01-8288": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, il se téléporte à côté d'un de tes personnages qu'il voit à 5 cases ou plus, puis se repose au tour suivant.",
+  "gist": "Au début de son tour, il se téléporte à côté du plus proche de tes personnages qu'il voit à 5 cases ou plus, puis se repose au tour suivant.",
   "points": [
-   "Au début de son tour, il choisit un de tes personnages en ligne de vue, à 5 cases ou plus, pas une invocation.",
+   "Au début de son tour, il choisit le plus proche de tes personnages en ligne de vue, à 5 cases ou plus, pas une invocation.",
    "Il se téléporte à côté de lui, le met en Pesanteur 2 tours et lui inflige des dommages d'un élément au hasard.",
    "Pour ce tour, il prend l'état Férocité des Protecteurs, l'état Intaclable, 3 PA et 30 % de Dommages finaux.",
    "Avec Férocité des Protecteurs, Nœudasse et Polyflore frappent en vol de vie, et Polyflore donne 2 PA et 2 PM à un autre monstre.",
@@ -1602,10 +1602,10 @@
   "title": "Labyrinthe",
   "gist": "Le Minogolem séculaire meurt quand son glyphe Labyrinthe est déclenché ; il change de place et invoque des Murs.",
   "points": [
-   "Au début du combat, il invoque les Minogolems de sel, d'or et de sang et pose le glyphe Labyrinthe pour tout le combat, chacun sur une case fixe.",
-   "Qui touche le glyphe Labyrinthe lance Sortie, et Sortie tue le Minogolem séculaire.",
-   "De son tour 2 à son tour 5, il prend l'état Sang, Sel ou Or pour 1 tour, un par tour, dans un ordre au hasard ; puis il recommence tous les 4 tours.",
-   "Remplacement, dès son tour 2 : il échange sa place avec le Minogolem de la couleur de son état.",
+   "Au début du combat, il invoque les Minogolems de sel, d'or et de sang et pose le glyphe Labyrinthe, qui reste tant qu'il est en vie, chacun sur une case fixe.",
+   "Qui entre dans le glyphe Labyrinthe ou le traverse lance Sortie, et Sortie tue le Minogolem séculaire.",
+   "De son tour 3 à son tour 6, il prend l'état Sang, Sel ou Or pour 1 tour, un par tour, dans un ordre au hasard ; puis il recommence tous les 4 tours.",
+   "Remplacement, dès son tour 3 : il échange sa place avec le Minogolem de la couleur de son état.",
    "Mur, dès son tour 2 : il invoque des Murs statiques sur la case visée et celle derrière, n'importe où sur la carte."
   ],
   "status": "draft"
@@ -1924,7 +1924,7 @@
    "Drâkéron : dommages Air et -3 PM (1 tour), en carré de 1 case autour de la cible.",
    "Amertume de la Psychopompe : vol de vie dans son meilleur élément, en croix diagonale de 1 case autour de la cible.",
    "Possessombre de l'Amertume : l'Ombrâme la plus proche gagne 2 PM (désenvoûtable), suit le personnage le plus proche et lance Résonance des Âmes sur lui.",
-   "Une Ombrâme tuée laisse un glyphe sur sa case : le premier qui y entre prend l'état Amalgâme et le glyphe disparaît.",
+   "Une Ombrâme tuée laisse un glyphe sur sa case : le premier qui y entre ou le traverse prend l'état Amalgâme et le glyphe disparaît.",
    "Une Ombrâme qui y entre prend aussi l'état Amalgâme : +20 % de Vitalité, vol de vie Neutre en plus sur ses attaques, et son sort de soutien soigne.",
    "L'état Amalgâme sur un personnage : +2 PA tout le combat, et il subit moins de dommages. Une seule fois par personnage.",
    "En mode Aventure : ni glyphe ni état Amalgâme ; attaques synchronisées plus faibles, sans vol de vie Neutre, et moins de PM retirés par le Drâkéron."
@@ -2070,7 +2070,7 @@
   "gist": "Invulnérable tout le combat, il ne meurt qu'au bout de 6 tours passés en état Infection, qu'il prend en entrant dans un Protoglyphe infectieux.",
   "points": [
    "Quand un de tes personnages subit des dommages, un Protoglyphe infectieux (1 tour) est posé sous lui, une fois par personnage et par tour.",
-   "Ce glyphe inflige des dommages Air à tes personnages qui s'y trouvent ; le Protozorreur qui y est prend l'état Infection pour 3 tours.",
+   "Ce glyphe agit sur qui y entre ou le traverse : dommages Air à tes personnages, état Infection pour 3 tours au Protozorreur.",
    "Hors état Infection, il peut être poussé, attiré, porté et jeté.",
    "Chaque fois qu'un personnage le déplace, ce personnage reçoit un poison Air qui le blesse au début de son tour suivant ; il se cumule à chaque déplacement.",
    "Frappé en ligne, il est attiré au contact de celui qui le frappe, à chaque coup, même en état Infection.",
@@ -2093,7 +2093,7 @@
    "Tabacille : meurt au début de son tour 4 ; soigner un de tes personnages (pas une invocation) relance son délai.",
    "Verminocule : meurt au début de son tour 4 ; son délai est relancé à son tour si aucun de tes personnages n'est à son contact, ou si elle est portée.",
    "Bacterrib : meurt au début de son tour 4 ; son délai est relancé à son tour si un de tes personnages est à 5 cases ou moins d'elle.",
-   "Virustine : meurt au début de son tour 4 ; le déplacer, le porter ou tenter de lui retirer des PM relance son délai.",
+   "Virustine : meurt au début de son tour 4 ; le déplacer, le porter ou tenter de lui retirer des PM relance son délai et lui rend les PM perdus par poussée.",
    "Pataugerme : meurt au début de son tour 4 ; délai relancé à son tour s'il n'a pas été frappé en Feu, Eau, Air et Terre au tour précédent, ou s'il est porté.",
    "Protozorreur : meurt après 6 tours en état Infection, qu'il prend dans un Protoglyphe infectieux (voir sa fiche)."
   ],
@@ -2106,9 +2106,9 @@
    "Au début du combat, il invoque la Malamibe.",
    "Sa Puissance monte de 100 au début de chacun de ses tours ; hors état Infection, Jet Proto gagne 5 dommages de base à chaque lancer.",
    "Quand un personnage subit des dommages (une fois par tour pour chacun), un Protoglyphe infectieux est posé sous lui pour 1 tour.",
-   "Le glyphe fait des dommages Air aux personnages dedans ; le Protozorreur qui s'y trouve prend l'état Infection (3 tours).",
+   "Le glyphe fait des dommages Air aux personnages qui y entrent ou le traversent ; le Protozorreur qui y entre ou le traverse prend l'état Infection (3 tours).",
    "Pendant le tour où il lance Infection, un personnage qui subit des dommages ne reçoit aucun glyphe.",
-   "Quand un attaquant aligné avec lui le frappe (une fois par tour), il est attiré vers cet attaquant, malgré l'état Indéplaçable.",
+   "Frappé par un attaquant aligné (une fois par tour, à nouveau dès qu'il prend l'état Infection), il est attiré vers cet attaquant, malgré l'état Indéplaçable.",
    "Pour lui donner l'état Infection : le frapper en étant aligné avec lui, sur la case voisine d'un Protoglyphe infectieux, pour qu'il soit attiré dessus.",
    "Quand il prend l'état Infection, il entre en Déphasage : son bonus de Puissance repart de zéro, il gagne 2 PM et il se tue au bout de 6 tours.",
    "S'il n'a plus l'état Infection à la fin de son tour, le Déphasage s'arrête et ce délai repart de zéro.",
@@ -2162,7 +2162,8 @@
    "Brouillard Empoisonné met à tes personnages un poison par élément dont le Scarafeuille est mort : il frappe au début du tour de chacun, pendant 3 tours.",
    "Il invoque un Scarafeuille Immature tous les 5 tours au plus. Après 2 tours, celui-ci devient le Scarafeuille d'un élément perdu et en rend l'état au boss.",
    "Si le Scarabosse Doré a les quatre états, l'Immature devient un Scarafeuille Noir ; sinon, il a une petite chance de le devenir.",
-   "Se tenir loin des obstacles près de lui : Libération repousse de 4 cases, et il gagne des Dommages Poussée quand un Scarafeuille de couleur meurt."
+   "Se tenir loin des obstacles près de lui : Libération repousse de 4 cases, et il gagne des Dommages Poussée quand un Scarafeuille de couleur meurt.",
+   "Tant que le Scarabosse Doré vit, ne tuer que les Scarafeuilles des éléments que ton équipe frappe, et pas le Scarafeuille Noir : chaque mort renforce le boss."
   ],
   "status": "draft"
  },
@@ -2393,7 +2394,7 @@
    "Un Zœuf tué, ou dont l'invocateur meurt, explose sur toute sa zone : celui de Balebz échange de place avec le plus proche, les autres touchent autour d'eux.",
    "Si le Supervizœuf est dans cette zone (s'il est le plus proche, pour le Zœuf de Balebz), il gagne un cumul de Zœuf'd (I à IV).",
    "À l'état Zœuf'd IV, l'état Invulnérable lui est retiré pour tout le combat : c'est la phase 2.",
-   "Phase 2 : au début de son tour, il se téléporte au contact d'un personnage. Il gagne 10 % de dommages finaux et 20 % de Critique.",
+   "Phase 2 : au début de son tour, il se téléporte au contact du personnage ou de l'invocation la plus proche. Il gagne 10 % de dommages finaux, 20 % de Critique.",
    "Phase 2 : l'état Pesanteur lui est retiré dès qu'il le reçoit. Il n'invoque plus de monstres. Tué, il frappe 4 fois tous ceux à 3 cases (Terre, Feu, Eau, Air).",
    "Phase 2 : Bzélan attire de 2 cases vers lui, Abzlation retire 1 PO, Carapabz lui donne un bouclier de plus et les monstres à l'état Bébé le rejoignent.",
    "Phase 2 : Bzovolution se relance à chaque tour et réduit d'un tour la relance des sorts qui invoquent les Zœufs.",
@@ -2669,7 +2670,7 @@
   "gist": "Le Light Count de Willorque, réglé par les Poissons Lanternes allumés ou éteints, décide de ses dommages, de ses PM et de ses résistances.",
   "points": [
    "Il commence à l'état Light Count 40 %. Chaque Poisson Lanterne commence allumé (état Light ON) ou éteint (état Light OFF).",
-   "Écholok frappe sa cible en Feu puis bascule un Poisson Lanterne et jusqu'à 4 autres en ligne. C'est assez bascule les Poissons de la même façon.",
+   "Écholok frappe en Feu et bascule le Poisson le plus proche de sa cible ; C'est assez, le plus proche de lui. Puis 4 autres au plus, les plus proches en ligne.",
    "Un Poisson qui s'allume monte le Light Count de 10 % ; un Poisson qui s'éteint le baisse de 10 %.",
    "Un Poisson qui s'allume soigne de 20 % de leurs PV max les monstres à 3 cases ou moins de lui.",
    "Un Poisson qui s'éteint retire 20 % de leurs PV actuels aux personnages à 3 cases ou moins de lui.",
@@ -2785,7 +2786,7 @@
    "Ensuite, un personnage déjà Traître qui frappe un autre de tes personnages gagne un cumul par ligne de dommages, jusqu'à 5. Le personnage frappé ne gagne rien.",
    "Chaque ligne de dommages qu'un personnage inflige à Servitude consomme un de ses cumuls de Traître ; sans aucun cumul, Servitude lui renvoie 200 % des dommages.",
    "À 50 % de ses PV, il passe en phase 2 : Asservissement vole 1 PM, Joug Protecteur lui donne 1000 Bouclier, Trahison attire tous les personnages en état Traître.",
-   "Tyrannie en phase 2 : les monstres à 1 ou 2 cases de lui échangent leur place avec tes personnages, puis il frappe Eau autour de lui et vole 1 PA.",
+   "Tyrannie en phase 2 : chaque monstre à 1 ou 2 cases de lui échange sa place avec ton personnage le plus proche, puis il frappe Eau autour de lui et vole 1 PA.",
    "La première fois que ses PV tombent à 0, il se soigne de 25 % de ses PV max et chaque combattant est téléporté à sa propre case de début de combat."
   ],
   "status": "draft"
@@ -2815,7 +2816,7 @@
    "Au début du combat, il est Invulnérable et Indéplaçable ; les autres monstres reçoivent l'état Compagnon de combat.",
    "Au début de son tour, si plus aucun monstre n'a l'état Compagnon de combat, l'état Invulnérable est retiré et il passe en phase 2.",
    "À 80, 60, 40 et 20 % de ses PV, il invoque une Épée, un Marteau, une Hache puis un Morgenstern Géant, statiques, qui frappent autour d'eux à leur tour.",
-   "Célérité : il échange sa place avec une arme, qui frappe aussitôt ; en phase 2, il échange aussi sa place avec un de tes personnages, n'importe où.",
+   "Célérité (phase 2) : il échange sa place avec l'arme la plus proche de la case visée, qui frappe aussitôt, et avec ton personnage le plus proche de lui.",
    "Une arme morte lui donne pour tout le combat 2 PM, 3 PA, 100 Tacle, 100 Fuite, 10 % de dommages finaux et de résistances, 1000 Bouclier ; soin de 5 % PV max.",
    "Ce bonus ne vient que si l'arme était déjà en vie à la fin d'un tour de Guerre : une arme tuée avant la fin de son tour suivant ne lui donne rien.",
    "Bravoure (phase 2, dès son tour 3) : lui et sa cible sont Brave 2 tours, sa cible en Pesanteur et Insoignable ; qui le frappe sans être Brave devient Pacifiste.",
@@ -2903,8 +2904,8 @@
    "À la fin de chacun de ses tours, Zuhul marque des cases ; à son tour suivant, ceux qui y sont subissent le sort : Pourpre, Émeraude, Ocre, puis Ébène.",
    "Éruption Pourpre : dommages Feu et l'état Brûlure Pourpre, qui augmente les dommages de Calcination.",
    "Ouragan Émeraude : dommages Air et repousse de 10 cases ceux qui sont sur les cases marquées. Geyser Ocre : dommages Terre sur les cases marquées.",
-   "Rupture Ébène tue ceux qui sont sur les cases marquées, désactive ces cases, tue les Morceaux de dard et invoque deux Vestiges Ébène.",
-   "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui y entre, y commence ou y finit son tour ; pas de Vortex.",
+   "Rupture Ébène tue ceux des cases marquées, désactive ces cases, tue les Morceaux de dard, invoque deux Vestiges Ébène et pose deux glyphes qui téléportent.",
+   "Puis, à chacun de ses tours, de nouvelles cases marquées deviennent des glyphes qui tuent qui y passe, y commence ou y finit son tour ; pas de Vortex.",
    "Le Dard d'Ivoire mort, Zuhul perd l'état Invulnérable jusqu'à Rupture Ébène, qui le lui rend ; le Dard, s'il vit, y est Invulnérable et ne joue plus.",
    "Les deux Vestiges Ébène morts, Rupture Ébène prend fin : ses glyphes, son état Invulnérable et le seuil à 20 % des PV de Zuhul sont retirés ; le cycle reprend.",
    "Typhon : 2 personnages au hasard prennent Bourrasque Émeraude ; au tour suivant de Zuhul, ceux à 3 cases ou moins de chacun subissent des dommages Air.",
@@ -2936,7 +2937,7 @@
    "Enchantement fatal donne bouclier, PM et PO à tous les monstres. Charme maléfique soigne un monstre et lui donne des dommages finaux.",
    "Quand un monstre meurt, elle gagne un cumul d'Ensorcellement (I, II, III) : ses boucliers, soins, bonus et explosions grandissent.",
    "Sans Ensorcellement, puis I, II, III : bouclier 2, 4, 6, 8 % de ses PV max ; +1, 2, 3, 4 PM et PO ; soin 10, 12, 14, 18 % ; dommages finaux +10, 13, 16, 22 %.",
-   "Ensorcellement explosif (désenvoûtable) marque un monstre : 2 tours après, au début de son tour, il explose (Feu, cercle de 1 à 2 cases). Poussé, il gagne 3 PM.",
+   "Ensorcellement explosif (désenvoûtable) marque le monstre le plus proche d'elle, qui explose au début de son tour 2 tours après (Feu, 1-2 cases). Poussé, +3 PM.",
    "Le premier tour, le premier personnage qui frappe le monstre marqué échange sa place avec lui, au centre de l'explosion. Pesanteur ou Enraciné l'en empêchent.",
    "Tant qu'elle est sur son îlot, un personnage en ligne de vue quand elle joue reçoit le Glyphe de condamnation : poison Neutre par PA utilisé, glyphe en étoile.",
    "Ce glyphe en étoile ne couvre pas sa case : il tue un personnage qui y commence son tour. La ligne de vue ne tue pas directement.",
@@ -2965,7 +2966,7 @@
  },
  "gen-115-5820": {
   "title": "Caméléomanie",
-  "gist": "Au début de son tour, le Dragoss Protéiforme copie un autre monstre du combat et prend l'état qui lui correspond, qui change l'élément et l'effet de ses sorts.",
+  "gist": "Au début de son tour, le Dragoss Protéiforme copie le monstre le plus proche et prend l'état qui lui correspond, qui change l'élément et l'effet de ses sorts.",
   "points": [
    "Il prend l'état Calcaire, Charbon, Argile ou Ardoise selon le Dragoss qu'il copie, ou l'état Gardien s'il copie le Kharnozor.",
    "Calcaire : Hyoïde en Terre attire de 1 case vers sa cible tes personnages à 2 cases d'elle ; Engouement donne de la Force aux autres monstres (1 tour).",
@@ -3047,6 +3048,8 @@
    "Entre 50 et 25 % : la Puissance de Crocoburio, et +100 % de dommages finaux 1 tour. Sous 25 % : l'Esprit, 1000 Esquive PA et PM, Crocoryza sans ligne de vue.",
    "À chaque seuil, ses glyphes et les Bourbiers disparaissent, et une Âme de Guerrier Crocodaille apparaît à 2 ou 3 cases de lui.",
    "L'Attribut (Force, Puissance ou Esprit de Crocoburio) est invulnérable et le rend invulnérable tant qu'il vit.",
+   "Pour ce combat, ton personnage a Planter Crocobur (pose l'épée Crocobur) et Récupérer Crocobur ; l'épée vole 16 à 20 PV aux monstres collés à elle.",
+   "Au début de son tour, l'épée tue l'Attribut collé à elle : Crocoburio n'est plus invulnérable. Si l'épée meurt, Planter Crocobur ne revient que dans 3 tours.",
    "Si l'Attribut finit son tour collé à lui, il est soigné de 25 % de ses PV max, reprend sa phase, +200 Puissance, perd l'état Invulnérable ; l'Attribut meurt.",
    "Phase par phase : aura de 5, 8 puis 11 cases ; Fuite -50, -75, -100 ; soins reçus x75 %, x50 %, puis l'état Insoignable ; Érosion 10, 20, 30 %.",
    "Sous 25 % de ses PV, sans l'état Esprit de Crocoburio : plus d'aura ni de Bourbier, et ses sorts n'ont plus leurs malus de Fuite, de soins ni d'Érosion.",
@@ -3058,6 +3061,7 @@
   "title": "Glutins",
   "gist": "Gronchon résiste à 200 % ; ses quatre Glutins font baisser, chacun dans son élément, la résistance de tout ce qui les touche.",
   "points": [
+   "En plus de ses 200 % de résistance partout, Gronchon a 100 de résistance aux critiques.",
    "Au début du combat, il invoque quatre Glutins : colérique (Feu), acariâtre (Eau), morose (Air) et boudeur (Terre).",
    "Chaque Glutin résiste à 100 % partout sauf dans son élément, à 0 %.",
    "Au début de son propre tour, chaque Glutin retire 40 % de résistance dans son élément à tout ce qui l'entoure en croix de 1 case, pour tout le combat, en cumul.",
@@ -3096,9 +3100,9 @@
    "Naissance : l'Autel rejoue sur elle la réaction de la Voracle, qui la rend invisible ; les dommages qui la rendent visible lui retirent l'état Invulnérable.",
    "Chasse : l'Autel rejoue sur un personnage ou la Domptueuse sa réaction (échange à 4 cases ou plus) ; échangée, la Déchireuse perd l'état Invulnérable.",
    "Repos : l'Autel rejoue sur un personnage la réaction de l'Ébourifauve (Ripochet, renvoi des sorts) ; son saut est renvoyé, elle perd l'état Invulnérable.",
-   "Au début de son tour, elle se téléporte à côté d'un personnage en ligne de vue (jamais une invocation), le frappe en Feu et lui donne l'état Espèce Menacée.",
+   "Au début de son tour, elle saute à côté du personnage le plus proche en ligne de vue (pas une invocation), le frappe en Feu et lui donne l'état Espèce Menacée.",
    "Le saut rebondit ensuite sur d'autres cibles, une fois sur chacune.",
-   "Un personnage qui a déjà l'état Espèce Menacée est tué ; elle saute alors sur un autre personnage pas encore visé ce tour.",
+   "Un personnage qui a déjà l'état Espèce Menacée est tué ; elle saute alors sur le plus proche en ligne de vue pas encore visé ce tour.",
    "Rompre la ligne de vue avec elle au début de son tour : chaque saut marque ou tue un personnage.",
    "Si on la rend Insoignable, tes personnages sont Insoignables 1 tour à sa place.",
    "Dès son deuxième tour, au début de son tour, elle gagne 1 PM pour tout le combat par autre monstre en ligne avec elle ; ces PM s'additionnent.",
@@ -3178,15 +3182,15 @@
  },
  "gen-z-02-8332": {
   "title": "Phases de Crustank",
-  "gist": "À chaque palier de PV, il prend des phases qui changent ses effets et sa Bisque.",
+  "gist": "À chaque seuil de PV, il prend une phase au hasard qui change ses effets et sa Bisque.",
   "points": [
-   "Au début du combat, Idées noires lui donne pour tout le combat de la Vitalité, de la Puissance et des PM.",
+   "Idées noires, selon la luminosité : intensité 4 rien ; 3 : 20 % Vitalité, 100 Puissance ; 2 : 50 %, 250 ; 1 : 100 %, 500, 1 PM ; 0 : 200 %, 1000, 2 PM.",
    "Hors phase, Bisque frappe un seul personnage en Neutre.",
-   "Sous 80 % : il renvoie 20 % des dommages finaux, gagne 5000 Bouclier ; tes personnages en vue perdent leur PO 2 tours, ceux alignés avec lui sont attirés.",
-   "Sous 60, 40 et 20 % : il passe d'une phase à l'autre, une seule à la fois.",
+   "Sous 80, 60, 40 et 20 % : il prend une seule des quatre phases, au hasard, jamais deux fois la même ; l'ordre change à chaque raid.",
+   "Chaque nouvelle phase lui retire les effets de la précédente.",
    "Phase Oursin : Bisque frappe en Air, en étoile de 4 cases ; ne pas le frapper : il renvoie 20 % des dommages finaux à qui le frappe.",
    "Phase Coquillage : il gagne 5000 Bouclier, cumulable ; Bisque frappe en Terre, en cercle de 3 cases.",
-   "Phase Perle : tes personnages collés à lui, en ligne de vue, perdent toute leur PO 2 tours ; Bisque frappe en Feu, en carré de 3 cases.",
+   "Phase Perle : tes personnages en vue perdent toute leur PO 2 tours (au seuil de 80 %, partout ; aux suivants, collés à lui) ; Bisque en Feu, carré de 3 cases.",
    "Phase Poulpe : il attire tes personnages alignés avec lui, en ligne ou en diagonale ; Bisque frappe en Eau, en cône de 4 cases."
   ],
   "status": "draft"
@@ -3267,12 +3271,12 @@
   "title": "Détection des Protecteurs",
   "gist": "Au début de son tour, il se téléporte sur un personnage éloigné et prend l'état Férocité des Protecteurs.",
   "points": [
-   "Au début de son tour, sans l'état Protecteur au repos, il choisit un personnage en ligne de vue à 5 cases ou plus, sans l'état Détecté (pas une invocation).",
+   "Au début de son tour, sans l'état Protecteur au repos, il vise le plus proche personnage à 5 cases ou plus en vue, sans l'état Détecté (pas une invocation).",
    "Il se téléporte au contact de ce personnage, le frappe et le met en Pesanteur 2 tours et en état Détecté 1 tour.",
    "Pour ce tour, il prend l'état Férocité des Protecteurs : Intaclable, 3 PA et 30 % de Dommages finaux ; Zéphyris et Bastonille volent de la vie.",
    "À la fin de ce tour, il prend l'état Protecteur au repos et perd 20 % de résistances pour 1 tour.",
    "S'il ne trouve personne, il gagne 2 PO et 1 PM pour 1 tour.",
-   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages."
+   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages."
   ],
   "status": "draft"
  },
@@ -3280,12 +3284,12 @@
   "title": "Détection des Protecteurs",
   "gist": "Au début de son tour, il se téléporte sur un personnage éloigné et prend l'état Férocité des Protecteurs.",
   "points": [
-   "Au début de son tour, sans l'état Protecteur au repos, il choisit un personnage en ligne de vue à 5 cases ou plus, sans l'état Détecté (pas une invocation).",
+   "Au début de son tour, sans l'état Protecteur au repos, il vise le plus proche personnage à 5 cases ou plus en vue, sans l'état Détecté (pas une invocation).",
    "Il se téléporte au contact de ce personnage, le frappe et le met en Pesanteur 2 tours et en état Détecté 1 tour.",
    "Pour ce tour, il prend l'état Férocité des Protecteurs : Intaclable, 3 PA et 30 % de Dommages finaux ; Zéphyris et Bastonille volent de la vie.",
    "À la fin de ce tour, il prend l'état Protecteur au repos et perd 20 % de résistances pour 1 tour.",
    "S'il ne trouve personne, il gagne 2 PO et 1 PM pour 1 tour.",
-   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages."
+   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages."
   ],
   "status": "draft"
  },
@@ -3293,12 +3297,12 @@
   "title": "Détection des Protecteurs",
   "gist": "Au début de son tour, il se téléporte sur un personnage éloigné et prend l'état Férocité des Protecteurs.",
   "points": [
-   "Au début de son tour, sans l'état Protecteur au repos, il choisit un personnage en ligne de vue à 5 cases ou plus, sans l'état Détecté (pas une invocation).",
+   "Au début de son tour, sans l'état Protecteur au repos, il vise le plus proche personnage à 5 cases ou plus en vue, sans l'état Détecté (pas une invocation).",
    "Il se téléporte au contact de ce personnage, le frappe et le met en Pesanteur 2 tours et en état Détecté 1 tour.",
    "Pour ce tour, il prend l'état Férocité des Protecteurs : Intaclable, 3 PA et 30 % de Dommages finaux ; Zéphyris et Bastonille volent de la vie.",
    "À la fin de ce tour, il prend l'état Protecteur au repos et perd 20 % de résistances pour 1 tour.",
    "S'il ne trouve personne, il gagne 2 PO et 1 PM pour 1 tour.",
-   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages."
+   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages."
   ],
   "status": "draft"
  },
@@ -3306,12 +3310,12 @@
   "title": "Détection des Protecteurs",
   "gist": "Au début de son tour, il se téléporte sur un personnage éloigné et prend l'état Férocité des Protecteurs.",
   "points": [
-   "Au début de son tour, sans l'état Protecteur au repos, il choisit un personnage en ligne de vue à 5 cases ou plus, sans l'état Détecté (pas une invocation).",
+   "Au début de son tour, sans l'état Protecteur au repos, il vise le plus proche personnage à 5 cases ou plus en vue, sans l'état Détecté (pas une invocation).",
    "Il se téléporte au contact de ce personnage, le frappe et le met en Pesanteur 2 tours et en état Détecté 1 tour.",
    "Pour ce tour, il prend l'état Férocité des Protecteurs : Intaclable, 3 PA et 30 % de Dommages finaux ; Zéphyris et Bastonille volent de la vie.",
    "À la fin de ce tour, il prend l'état Protecteur au repos et perd 20 % de résistances pour 1 tour.",
    "S'il ne trouve personne, il gagne 2 PO et 1 PM pour 1 tour.",
-   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages."
+   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages."
   ],
   "status": "draft"
  },
@@ -3319,12 +3323,12 @@
   "title": "Détection des Protecteurs",
   "gist": "Au début de son tour, il se téléporte sur un personnage éloigné et prend l'état Férocité des Protecteurs.",
   "points": [
-   "Au début de son tour, sans l'état Protecteur au repos, il choisit un personnage en ligne de vue à 5 cases ou plus, sans l'état Détecté (pas une invocation).",
+   "Au début de son tour, sans l'état Protecteur au repos, il vise le plus proche personnage à 5 cases ou plus en vue, sans l'état Détecté (pas une invocation).",
    "Il se téléporte au contact de ce personnage, le frappe et le met en Pesanteur 2 tours et en état Détecté 1 tour.",
    "Pour ce tour, il prend l'état Férocité des Protecteurs : Intaclable, 3 PA et 30 % de Dommages finaux ; Zéphyris et Bastonille volent de la vie.",
    "À la fin de ce tour, il prend l'état Protecteur au repos et perd 20 % de résistances pour 1 tour.",
    "S'il ne trouve personne, il gagne 2 PO et 1 PM pour 1 tour.",
-   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages."
+   "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages."
   ],
   "status": "draft"
  },
@@ -3344,9 +3348,9 @@
  },
  "gen-z-03-8255": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3358,9 +3362,9 @@
  },
  "gen-z-03-8256": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3372,9 +3376,9 @@
  },
  "gen-z-03-8257": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3386,9 +3390,9 @@
  },
  "gen-z-03-8258": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3400,9 +3404,9 @@
  },
  "gen-z-03-8285": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3414,9 +3418,9 @@
  },
  "gen-z-03-8268": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3428,9 +3432,9 @@
  },
  "gen-z-03-8269": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3442,9 +3446,9 @@
  },
  "gen-z-03-8270": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3456,9 +3460,9 @@
  },
  "gen-z-03-8271": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3470,9 +3474,9 @@
  },
  "gen-z-03-8287": {
   "title": "Détection des Protecteurs",
-  "gist": "Au début de son tour, s'il n'a pas l'état Protecteur au repos, il se téléporte au contact d'un de tes personnages éloigné et gagne des bonus pour ce tour.",
+  "gist": "Au début de son tour, sans l'état Protecteur au repos, il se téléporte au contact du plus proche de tes personnages à 5 cases ou plus, avec des bonus.",
   "points": [
-   "Au début de son tour, il vise un de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
+   "Au début de son tour, il vise le plus proche de tes personnages en ligne de vue, à 5 cases ou plus de lui, sans l'état Détecté ; jamais une invocation.",
    "Il se téléporte au contact de ce personnage, qui prend l'état Détecté (1 tour), l'état Pesanteur (2 tours) et des dommages d'un élément au hasard.",
    "Ce tour-là, il a les états Férocité des Protecteurs et Intaclable, 3 PA et 30 % de dommages finaux en plus.",
    "En état Férocité des Protecteurs, ses sorts de dommages volent de la vie.",
@@ -3492,7 +3496,7 @@
    "Sous l'état Aigre, +30 % de Critique, mais un personnage qui fait un coup critique perd 1 PM non esquivable (2 tours).",
    "Frappé à distance, il échange sa place avec l'attaquant (forcé) et pose sur la case qu'il quitte un glyphe pour tout le combat : l'attaquant y arrive.",
    "Au même moment, tous ceux à 1 ou 2 cases de sa nouvelle case (monstres compris) prennent 40 % d'érosion et 200 % des dommages finaux qu'il a subis, en Air.",
-   "Le glyphe inflige des dégâts Neutre (10 % des PV érodés) et retire 100 Fuite et 100 Tacle ; les glyphes se cumulent sans limite.",
+   "Le glyphe inflige à qui y entre ou le traverse des dégâts Neutre (10 % des PV érodés) et retire 100 Fuite et 100 Tacle ; les glyphes se cumulent sans limite.",
    "À la fin du tour d'un joueur, les joueurs en croix de 1 case autour de ce joueur sont tués : ne jamais finir son tour collé à un autre joueur.",
    "Tours 3, 5, 7 puis 9 (qui revient tous les 2 tours) : tes personnages prennent -200 Fuite, puis -200 Tacle, puis Pesanteur, puis Insoignable (2 tours).",
    "Aux mêmes tours, tes personnages à 12, 10, 8 puis 6 cases ou plus de lui prennent l'état Pacifiste (2 tours).",
@@ -3538,7 +3542,7 @@
    "Amer : +10 % Soins finaux ; chaque soin qu'un personnage lance lui fait perdre 5 % de ses PV actuels en dommages Neutre.",
    "Aigre : +30 % Critique ; chaque coup critique d'un personnage lui retire 1 PM non esquivable (2 tours).",
    "Frappé à distance, il échange sa place avec l'attaquant et pose sur sa case de départ un glyphe Ovagodra (tout le combat).",
-   "Le glyphe Ovagodra fait des dommages Neutre selon les PV érodés (10 %) et retire 100 Fuite et 100 Tacle à tes personnages.",
+   "Le glyphe Ovagodra fait des dommages Neutre selon les PV érodés (10 %) et retire 100 Fuite et 100 Tacle à tes personnages qui y entrent ou le traversent.",
    "Après l'échange, tout ce qui est à 1 ou 2 cases de lui subit 40 % d'Érosion (1 tour) et 200 % des dommages qu'il a reçus, en Air.",
    "À la fin du tour d'un de tes personnages, tes autres personnages à son contact (croix de 1 case) sont tués.",
    "Son tour 3 : Pacifiste à 12 cases ou plus de lui, -200 Fuite à tous. Son tour 5 : Pacifiste à 10 cases ou plus, -200 Tacle à tous.",
@@ -3777,7 +3781,7 @@
    "Prendre l'état Traître avant de le frapper : sinon il renvoie 200 % des dommages à celui qui frappe.",
    "Sous 50 % de ses PV, il passe en phase 2 (l'état Servitude Phase 2) et prend l'état Servitude Blocage Seuil pour 1 tour.",
    "Phase 2 : Asservissement vole aussi 1 PM, Joug Protecteur lui donne aussi 1000 de bouclier et 1 PM, Tyrannie vole 1 PA autour de lui.",
-   "Phase 2 : quand il lance Tyrannie, chaque monstre à 1 ou 2 cases de lui échange sa place avec un de tes personnages pas encore échangé, où qu'il soit.",
+   "Phase 2 : quand il lance Tyrannie, chaque monstre à 1 ou 2 cases de lui échange sa place avec ton personnage le plus proche de ce monstre, pas encore échangé.",
    "Quand ses PV tombent à 0 sans l'état Servitude Blocage Seuil, il se soigne de 25 % de ses PV max et téléporte tout le monde à sa position de début de combat."
   ],
   "status": "draft"
@@ -3952,9 +3956,9 @@
   "gist": "Le Protozorreur reste invulnérable. Il meurt seul après 6 tours dans l'état Infection, qu'il prend dans son propre glyphe.",
   "points": [
    "Sans l'état Infection, il gagne de la Puissance au début de chacun de ses tours, et Jet Proto gagne des dommages chaque fois qu'il le lance, sans limite.",
-   "Une fois par tour, quand un personnage subit des dommages, un Protoglyphe infectieux (1 tour) est posé sous lui : dommages Air à tes personnages dedans.",
+   "Une fois par tour, quand un personnage subit des dommages, un Protoglyphe infectieux (1 tour) est posé sous lui : dommages Air à tes personnages qui y passent.",
    "Une fois par tour, à la première frappe reçue, même non alignée : si son auteur est aligné avec lui, il est attiré jusqu'à lui, malgré l'état Indéplaçable.",
-   "S'il est dans un Protoglyphe infectieux, il prend l'état Infection pour 3 tours.",
+   "S'il entre dans un Protoglyphe infectieux ou le traverse, il prend l'état Infection pour 3 tours.",
    "Pour lui donner l'état Infection, l'amener dans un Protoglyphe infectieux : frappé depuis une case alignée, il est attiré vers son attaquant.",
    "Quand il prend l'état Infection, il entre en Déphasage : la Puissance gagnée est retirée, il gagne 2 PM et meurt seul au bout de 6 tours.",
    "Quand il prend l'état Infection, son passif repart du début : une nouvelle frappe alignée l'attire encore.",
@@ -4061,7 +4065,7 @@
   "points": [
    "Le Boubourse est Lourd et Insoignable.",
    "Au début de son tour : 300 Puissance et 50 % de critique au Roi Nidas, 200 et 30 % aux autres monstres de son camp (1 tour).",
-   "Ramené à 0 PV, il passe dans ton camp : il est soigné entièrement, prend l'état Invulnérable 2 tours et se téléporte près d'une cible.",
+   "Ramené à 0 PV, il passe dans ton camp : il est soigné entièrement, prend l'état Invulnérable 2 tours et se téléporte près de la cible la plus proche de lui.",
    "Dans ton camp, son bouclier de début de tour (500, désenvoûtable) va à tes personnages.",
    "Au début de son tour, il tue les invocations de son camp en croix de 1 case autour de lui : les tiennes quand il est dans ton camp.",
    "2 tours plus tard, il repasse dans le camp des monstres et se téléporte à côté du Roi Nidas.",
@@ -4640,6 +4644,88 @@
    "Kaonashi : il n'est pas invisible en état Lueur d'Externam. Noroi ne touche pas un personnage dans cet état, Kaonashi no numa le frappe moins.",
    "Onigori : il tire au hasard une nouvelle direction Kimon.",
    "Koumiho : Kaiyo ne frappe pas de 15 % des PV actuels un personnage en état Lueur d'Externam ; gagné juste après Retraite, l'état en enlève les effets."
+  ],
+  "status": "draft"
+ },
+ "gen-z-02-4399": {
+  "title": "Combat de quête",
+  "gist": "Un combat de quête qui se gagne en atteignant une case bleue, pas en tuant les monstres.",
+  "points": [
+   "Combat de quête (Alignement 84, en forme d'Arakne) : il se gagne en atteignant une case bleue en haut de la carte, pas en tuant les monstres.",
+   "Le glyphe Piétinement tue qui y entre ou y commence son tour.",
+   "Petite Course, le sort de la forme d'Arakne (+2 PM, état Intaclable), permet de passer sur le glyphe Piétinement sans mourir.",
+   "Deux cases à glyphe marron rendent invulnérable tant qu'on reste dessus."
+  ],
+  "status": "draft"
+ },
+ "gen-z-02-8328": {
+  "title": "Idées noires",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage.",
+  "points": [
+   "La luminosité de l'étage se règle avec les Luminomachines.",
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
+  ],
+  "status": "draft"
+ },
+ "gen-z-02-8365": {
+  "title": "Idées noires",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage.",
+  "points": [
+   "La luminosité de l'étage se règle avec les Luminomachines.",
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
+  ],
+  "status": "draft"
+ },
+ "gen-z-03-4398": {
+  "title": "Combat de quête",
+  "gist": "Combat de l'Alignement 84, en forme d'Arakne : il se gagne en atteignant une case bleue en haut de la carte, pas en tuant les monstres.",
+  "points": [
+   "Deux cases à glyphe marron rendent invulnérable tant qu'on reste dessus ; le glyphe Piétinement ne tue pas un personnage en état Invulnérable.",
+   "Petite Course, le sort de la forme d'Arakne (+2 PM, état Intaclable), permet de passer sur le glyphe Piétinement sans mourir."
+  ],
+  "status": "draft"
+ },
+ "gen-z-03-8324": {
+  "title": "Idées noires",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
+  "points": [
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
+  ],
+  "status": "draft"
+ },
+ "gen-z-03-8325": {
+  "title": "Idées noires",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
+  "points": [
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
+  ],
+  "status": "draft"
+ },
+ "gen-z-03-8333": {
+  "title": "Idées noires",
+  "gist": "Au début du combat, elle gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
+  "points": [
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
   ],
   "status": "draft"
  }

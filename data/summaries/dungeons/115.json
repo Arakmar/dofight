@@ -70,7 +70,7 @@
     },
     {
      "id": "state",
-     "param": "copie un autre monstre"
+     "param": "copie le monstre le plus proche"
     },
     {
      "id": "moves",

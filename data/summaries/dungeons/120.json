@@ -95,7 +95,7 @@
      "param": "Frappe Cardinale, rebondit"
     }
    ],
-   "detail": "Frappe Cardinale touche en Feu un personnage en ligne de vue n'importe où, puis rebondit sur trois autres (Air, Terre, Eau). Chaque fois qu'un personnage inflige des dommages à Ravalame, la relance de Frappe Cardinale baisse d'un tour."
+   "detail": "Frappe Cardinale touche en Feu ton personnage en ligne de vue le plus proche, puis rebondit sur trois autres (Air, Terre, Eau). Chaque fois qu'un personnage inflige des dommages à Ravalame, la relance de Frappe Cardinale baisse d'un tour."
   },
   "6022": {
    "tags": [

@@ -326,7 +326,7 @@
    "deductions": [
     {
      "text": "sauf en état Courageux",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -740,7 +740,7 @@
      "param": "bouclier"
     }
    ],
-   "detail": "Idées noires, au début du combat : il gagne de la Vitalité, de la Puissance et des PM pour tout le combat. Armucus donne un bouclier à un autre monstre, à 2 monstres différents par tour au plus ; désenvoûtable."
+   "detail": "Idées noires, selon la luminosité de l'étage (Luminomachines) : rien à l'intensité 4 ; à 0, 200 % de Vitalité, 1000 Puissance et 2 PM. Armucus donne un bouclier à un autre monstre, à 2 monstres différents par tour au plus ; désenvoûtable."
   },
   "982": {
    "tags": [
@@ -1074,7 +1074,7 @@
     },
     {
      "id": "one_shot",
-     "param": "début de tour collé à lui"
+     "param": "sur les cases collées à lui"
     },
     {
      "id": "glyphs",
@@ -1085,11 +1085,14 @@
      "param": "Fioléum"
     }
    ],
-   "detail": "À la fin de son tour, il pose autour de lui, en croix de 1 case, le glyphe Piétinement (1 tour) : il tue qui commence son tour dessus, sauf un personnage invulnérable. Ne pas finir ton tour collé à lui : le glyphe t'y tuerait.",
+   "detail": "À la fin de son tour, il pose en croix de 1 case autour de lui le glyphe Piétinement (1 tour) : il tue qui y entre ou y commence son tour, sauf un personnage invulnérable. Ne pas passer ni rester collé à lui : le glyphe t'y tuerait.",
+   "mechanics": [
+    "gen-z-02-4399"
+   ],
    "deductions": [
     {
-     "text": "Ne pas finir ton tour collé à lui : le glyphe t'y tuerait.",
-     "status": "à vérifier"
+     "text": "Ne pas passer ni rester collé à lui : le glyphe t'y tuerait.",
+     "status": "validé"
     }
    ]
   },
@@ -1272,11 +1275,17 @@
      "param": "PM"
     }
    ],
-   "detail": "Au début du combat, Idées noires lui donne pour tout le combat de la Vitalité, de la Puissance et des PM. Férosignal retire 1 PM non esquivable à tous tes personnages et donne 1 PM à un monstre par personnage."
+   "detail": "Au début du combat, Idées noires lui donne un bonus pour tout le combat selon la luminosité de l'étage. Férosignal retire 1 PM non esquivable à tous tes personnages et donne 1 PM au monstre le plus proche de chacun d'eux.",
+   "mechanics": [
+    "gen-z-02-8328"
+   ]
   },
   "8365": {
    "tags": [],
-   "detail": "Au début du combat, Idées noires lui donne pour tout le combat de la Vitalité, de la Puissance et des PM."
+   "detail": "Au début du combat, Idées noires lui donne un bonus pour tout le combat selon la luminosité de l'étage.",
+   "mechanics": [
+    "gen-z-02-8365"
+   ]
   },
   "8332": {
    "tags": [
@@ -1297,7 +1306,7 @@
      "param": "PO"
     }
    ],
-   "detail": "À 80, 60, 40 et 20 % de ses PV, il change de phase (Oursin, Coquillage, Perle ou Poulpe), et Bisque d'élément et de zone. En Oursin, ne pas le frapper : il renvoie 20 % des dommages finaux à qui le frappe. Encornage repousse de 7 cases.",
+   "detail": "À 80, 60, 40 et 20 % PV, il change au hasard de phase (Oursin, Coquillage, Perle ou Poulpe), et Bisque d'élément et de zone. En Oursin, ne pas le frapper : il renvoie 20 % des dommages finaux à qui le frappe. Encornage repousse de 7 cases.",
    "mechanics": [
     "gen-z-02-8332"
    ],
@@ -1527,13 +1536,13 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
    "mechanics": [
     "gen-z-02-8259"
    ],
    "deductions": [
     {
-     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages.",
+     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
      "status": "à vérifier"
     }
    ]
@@ -1553,13 +1562,13 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
    "mechanics": [
     "gen-z-02-8260"
    ],
    "deductions": [
     {
-     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages.",
+     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
      "status": "à vérifier"
     }
    ]
@@ -1579,13 +1588,13 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
    "mechanics": [
     "gen-z-02-8261"
    ],
    "deductions": [
     {
-     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages.",
+     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
      "status": "à vérifier"
     }
    ]
@@ -1605,13 +1614,13 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
    "mechanics": [
     "gen-z-02-8262"
    ],
    "deductions": [
     {
-     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages.",
+     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
      "status": "à vérifier"
     }
    ]
@@ -1631,13 +1640,13 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
    "mechanics": [
     "gen-z-02-8286"
    ],
    "deductions": [
     {
-     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur un de tes personnages.",
+     "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
      "status": "à vérifier"
     }
    ]
@@ -1893,7 +1902,7 @@
    "deductions": [
     {
      "text": "Ne jamais lui donner de PA.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1908,7 +1917,7 @@
    "deductions": [
     {
      "text": "Ne jamais lui donner de PA.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1923,7 +1932,7 @@
    "deductions": [
     {
      "text": "Ne jamais lui donner de PA.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1938,7 +1947,7 @@
    "deductions": [
     {
      "text": "Ne jamais lui donner de PA.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1953,7 +1962,7 @@
    "deductions": [
     {
      "text": "Ne jamais lui donner de PA.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1968,7 +1977,7 @@
    "deductions": [
     {
      "text": "Ne jamais lui donner de PA.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2021,7 +2030,7 @@
    "deductions": [
     {
      "text": "Rester hors de sa ligne à 3 cases : sinon il vole 10 PA.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2150,7 +2159,7 @@
    "deductions": [
     {
      "text": "Le tuer avant son 6e tour.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2179,18 +2188,21 @@
     },
     {
      "id": "one_shot",
-     "param": "au contact, fin de son tour"
+     "param": "sur les cases collées à lui"
     },
     {
      "id": "summons",
      "param": "Fioléum"
     }
    ],
-   "detail": "Il est en état Invulnérable tout le combat. À la fin de son tour, il pose en croix de 1 case autour de lui un glyphe qui tue tes personnages qui s'y trouvent, puis ceux qui y commencent leur tour. Ne pas rester à côté de lui.",
+   "detail": "Il est en état Invulnérable tout le combat. À la fin de son tour, il pose en croix de 1 case autour de lui un glyphe (1 tour) qui tue tes personnages qui y entrent, le traversent ou y commencent leur tour. Ne pas rester à côté de lui.",
+   "mechanics": [
+    "gen-z-03-4398"
+   ],
    "deductions": [
     {
      "text": "Ne pas rester à côté de lui.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2270,7 +2282,7 @@
    "deductions": [
     {
      "text": "coups d'arme",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2292,7 +2304,7 @@
    "deductions": [
     {
      "text": "coups d'arme",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2571,7 +2583,10 @@
      "param": "attire vers sa cible"
     }
    ],
-   "detail": "Idées noires, au début du combat : il gagne de la Vitalité, de la Puissance et des PM pour tout le combat. Récidif : tous ceux en croix de 4 cases autour de sa cible, tes personnages comme les monstres, sont attirés de 4 cases vers elle."
+   "detail": "Récidif : tous ceux en croix de 4 cases autour de sa cible, tes personnages comme les monstres, sont attirés de 4 cases vers elle.",
+   "mechanics": [
+    "gen-z-03-8324"
+   ]
   },
   "8325": {
    "tags": [
@@ -2584,7 +2599,10 @@
      "param": "avance de 5 cases"
     }
    ],
-   "detail": "Idées noires, au début du combat : il gagne de la Vitalité, de la Puissance et des PM pour tout le combat. Branchiche frappe en Feu en ligne droite depuis lui et laisse un glyphe sur la ligne, 2 tours. Absolutte le fait avancer de 5 cases."
+   "detail": "Branchiche frappe en Feu en ligne droite depuis lui et laisse sur la ligne, 2 tours, un glyphe qui frappe en Feu qui y entre ou le traverse. Absolutte le fait avancer de 5 cases.",
+   "mechanics": [
+    "gen-z-03-8325"
+   ]
   },
   "8333": {
    "tags": [
@@ -2593,7 +2611,10 @@
      "param": "Murare"
     }
    ],
-   "detail": "Au début de son tour, elle gagne 100 Puissance par Murare présent. Quand elle subit des dommages, ceux en état Corroside (posé par les Murares) subissent des dommages Feu en vol de vie. Cuirage donne un bouclier aux Murares."
+   "detail": "Au début de son tour, elle gagne 100 Puissance par Murare présent. Chaque fois que la cible du Corroside d'un Murare subit des dommages, elle subit aussi des dommages Feu qui soignent la Mureine. Cuirage donne un bouclier aux Murares.",
+   "mechanics": [
+    "gen-z-03-8333"
+   ]
   },
   "182": {
    "tags": [
@@ -2636,7 +2657,7 @@
    "deductions": [
     {
      "text": "ne pas le pousser à ce moment-là, il disparaît",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2683,7 +2704,7 @@
    "deductions": [
     {
      "text": "ne pas le frapper en Feu à ce moment-là, chaque coup le renforce",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2747,7 +2768,7 @@
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2758,13 +2779,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5732": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2775,13 +2796,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5733": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2792,13 +2813,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5734": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2809,13 +2830,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5735": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2826,13 +2847,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5736": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2843,13 +2864,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5737": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2860,13 +2881,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5738": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2877,13 +2898,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5739": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2894,13 +2915,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5740": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2911,13 +2932,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5741": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2928,13 +2949,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5742": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2945,13 +2966,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5743": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2962,13 +2983,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5744": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2979,13 +3000,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5745": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -2996,13 +3017,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5746": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -3013,13 +3034,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5747": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -3030,13 +3051,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5748": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -3047,13 +3068,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5756": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -3064,13 +3085,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5757": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -3081,13 +3102,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5758": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -3098,13 +3119,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5759": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -3115,7 +3136,7 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "8327": {
    "tags": [
@@ -3124,13 +3145,7 @@
      "param": "repousse de 3, en ligne"
     }
    ],
-   "detail": "Au début du combat, Idées noires lui donne pour tout le combat 370 % de Vitalité, 1850 Puissance et 3 PM : ses coups font près de 20 fois leurs dommages de base. Enfourchage repousse de 3 cases tous ceux de la ligne, monstres compris.",
-   "deductions": [
-    {
-     "text": "ses coups font près de 20 fois leurs dommages de base",
-     "status": "à vérifier"
-    }
-   ]
+   "detail": "Idées noires : un palier selon la lumière de l'étage, de rien (intensité 4) à 200 % de Vitalité, 1000 Puissance et 2 PM. Enfourchage repousse de 3 cases tous ceux de la ligne, monstres compris."
   },
   "2452": {
    "tags": [
@@ -4033,6 +4048,53 @@
     }
    ],
    "detail": "Oblativité : pendant 2 tours, les dommages que subissent les monstres à 2 cases d'elle lui sont redirigés ; c'est désenvoûtable. Reconstitution Cellulaire soigne 15 % des PV max d'elle ou d'un autre monstre."
+  },
+  "5397": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "kill_condition",
+     "param": "l'épée Crocobur au contact"
+    }
+   ],
+   "detail": "Tant qu'elle vit, Crocoburio est invulnérable. Collée à lui à la fin de son tour, elle le soigne de 25 % de ses PV max, lui rend l'état Force de Crocoburio et +200 Puissance (1 tour), puis meurt."
+  },
+  "5398": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "kill_condition",
+     "param": "l'épée Crocobur au contact"
+    }
+   ],
+   "detail": "Tant qu'elle vit, Crocoburio est invulnérable. Collée à lui à la fin de son tour, elle le soigne de 25 % de ses PV max, lui rend l'état Puissance de Crocoburio et +200 Puissance (1 tour), puis meurt."
+  },
+  "5399": {
+   "tags": [
+    {
+     "id": "invulnerable",
+     "param": "tout le combat"
+    },
+    {
+     "id": "kill_condition",
+     "param": "l'épée Crocobur au contact"
+    }
+   ],
+   "detail": "Tant que l'Esprit vit, Crocoburio est invulnérable. Collé à lui en fin de tour, l'Esprit lui rend 25 % de ses PV max, l'état Esprit de Crocoburio et +200 Puissance (1 tour), puis meurt. S'il meurt après son premier tour, Crocoburio meurt."
+  },
+  "8266": {
+   "tags": [],
+   "detail": "Il commence allumé (état Light ON). Quand il s'allume, il soigne de 20 % de leurs PV max les monstres à 3 cases ou moins ; s'il s'éteint, il retire 20 % de leurs PV actuels aux personnages à 3 cases ou moins. Il meurt avec Willorque."
+  },
+  "8267": {
+   "tags": [],
+   "detail": "Il commence éteint (état Light OFF). Quand il s'allume, il soigne de 20 % de leurs PV max les monstres à 3 cases ou moins ; s'il s'éteint, il retire 20 % de leurs PV actuels aux personnages à 3 cases ou moins. Il meurt avec Willorque."
   }
  }
 }

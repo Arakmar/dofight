@@ -56,7 +56,7 @@
      "param": "Pesanteur"
     }
    ],
-   "detail": "Déchiquetterat touche toute sa ligne, autres monstres compris. Stabiliserat peut viser un monstre. Le glyphe Confinerat, sur les 4 cases autour de la case visée, ramène un personnage à sa position précédente et touche tout le monde."
+   "detail": "Déchiquetterat touche toute sa ligne, autres monstres compris. Stabiliserat peut viser un monstre. Le glyphe Confinerat (4 cases autour de la case visée) touche qui y entre ou le traverse, et renvoie un personnage à sa case précédente."
   },
   "7915": {
    "tags": [

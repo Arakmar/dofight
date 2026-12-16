@@ -14,7 +14,7 @@
   "xelorium-modifiers"
  ],
  "status": "draft",
- "strategy": "Au début de son tour, chaque monstre sauf Vortex pose un Glyphe téléporteur sur sa case. Un personnage qui y entre échange sa place avec ce monstre : tous deux en gagnent le bonus et l'Auroraire avance d'une Heure.",
+ "strategy": "Au début de son tour, chaque monstre sauf Vortex pose un Glyphe téléporteur sur sa case. Un personnage qui y passe échange sa place avec ce monstre : tous deux en gagnent le bonus et l'Auroraire avance d'une Heure.",
  "monsters": {
   "3835": {
    "tags": [
@@ -106,7 +106,7 @@
      "param": "le retuer à la même Heure"
     }
    ],
-   "detail": "Son Glyphe téléporteur donne +1 PM (1 tour) à lui et au personnage qui y entre. Le tour après Attraction ailée, il frappe en Air à 3 cases ou moins autour de lui et perd 10 PM (1 tour) par personnage dans la zone.",
+   "detail": "Son Glyphe téléporteur donne +1 PM (1 tour) à lui et au personnage qui y passe. Le tour après Attraction ailée, il frappe en Air à 3 cases ou moins autour de lui et perd 10 PM (1 tour) par personnage dans la zone.",
    "deductions": [
     {
      "text": "le retuer à la même Heure",
@@ -133,7 +133,7 @@
      "param": "le retuer à la même Heure"
     }
    ],
-   "detail": "Son Glyphe téléporteur soigne lui et le personnage qui y entre de 10 % de leurs PV max. Plumière : sa cible subit x150 % de dommages (1 tour). Envolupté l'échange avec un autre monstre et repousse tes personnages autour de la case visée.",
+   "detail": "Son Glyphe téléporteur soigne lui et le personnage qui y passe de 10 % de leurs PV max. Plumière : sa cible subit x150 % de dommages (1 tour). Envolupté l'échange avec un autre monstre et repousse tes personnages autour de la case visée.",
    "deductions": [
     {
      "text": "le retuer à la même Heure",
@@ -183,7 +183,7 @@
      "param": "le retuer à la même Heure"
     }
    ],
-   "detail": "Son Glyphe téléporteur réduit les dommages subis (x50 %, 1 tour) de lui et du personnage qui y entre. Sous Bouclier absorbant, chaque coup à distance qu'il reçoit lui donne 100 Puissance et 1 PM (2 tours), cumulable 3 fois.",
+   "detail": "Son Glyphe téléporteur réduit les dommages subis (x50 %, 1 tour) de lui et du personnage qui y passe. Sous Bouclier absorbant, chaque coup à distance qu'il reçoit lui donne 100 Puissance et 1 PM (2 tours), cumulable 3 fois.",
    "deductions": [
     {
      "text": "le retuer à la même Heure",

@@ -120,7 +120,7 @@
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -131,13 +131,13 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "5759": {
    "tags": [
     {
      "id": "invisible",
-     "param": "si frappé, sauf en Neutre"
+     "param": "si frappé dans les 4 éléments"
     },
     {
      "id": "buffs_allies",
@@ -148,7 +148,7 @@
      "param": "soi-même"
     }
    ],
-   "detail": "Quand il subit des dommages Eau, Feu, Air ou Terre, il prend l'état de cet élément et l'état Invisible. Au début de son tour suivant, il perd l'état de l'élément et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
+   "detail": "Chaque élément qui le frappe (Eau, Feu, Air, Terre) lui donne son état. Avec les quatre, il prend l'état Invisible et, au début de son tour, perd les quatre et devient invisible 2 tours (désenvoûtable). Ovation se cumule sans limite."
   },
   "6389": {
    "tags": [

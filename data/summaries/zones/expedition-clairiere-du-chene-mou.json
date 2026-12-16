@@ -26,7 +26,7 @@
      "param": "+3 PM aux Branches"
     }
    ],
-   "detail": "À sa mort, l'état Invulnérable est retiré à la Branche Invocatrice et à la Branche Soignante. Écorçage vole 2 PM à un personnage, 3 fois par tour ; se cumule sans limite. Branchele-Bas donne 3 PM à une Branche et échange de place avec elle."
+   "detail": "À sa mort, l'état Invulnérable est retiré à la Branche Invocatrice et à la Branche Soignante. Écorçage vole 2 PM à un personnage, 3 fois par tour ; se cumule sans limite. Branchele-Bas échange avec la Branche la plus proche, qui gagne 3 PM."
   },
   "7920": {
    "tags": [
@@ -60,11 +60,11 @@
      "param": "soi et ses alliés"
     }
    ],
-   "detail": "Graine Vitalisante la soigne, elle ou un autre monstre. Ne pas utiliser ses PM pendant 1 tour après Entrave Vampirique : sinon le personnage touché lance un soin de 10 % des PV max sur une cible de la carte.",
+   "detail": "Graine Vitalisante la soigne, elle ou un autre monstre. Ne pas utiliser ses PM pendant 1 tour après Entrave Vampirique : sinon le personnage touché lance un soin de 10 % des PV max sur la cible la plus proche de ce personnage.",
    "deductions": [
     {
-     "text": "Ne pas utiliser ses PM pendant 1 tour après Entrave Vampirique : sinon le personnage touché lance un soin de 10 % des PV max sur une cible de la carte.",
-     "status": "validé"
+     "text": "Ne pas utiliser ses PM pendant 1 tour après Entrave Vampirique : sinon le personnage touché lance un soin de 10 % des PV max sur la cible la plus proche de ce personnage.",
+     "status": "à vérifier"
     }
    ]
   },
