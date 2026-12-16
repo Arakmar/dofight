@@ -648,7 +648,6 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .songes-title{color:var(--fg);font-weight:700;font-size:13px}
 .songes-block p,.songes-sheet p{margin:0;overflow-wrap:anywhere}
 .songes-block p.pt,.songes-sheet p.pt{padding-left:.9em;text-indent:-.9em} /* the game's « • » lines (Chalœil) hang */
-.songes-sheet .songes-head{font-size:12px}
 /* « Comment y aller » (render/accessSheet.ts): the requirements, then the route, as a mechanic sheet */
 .access-sheet{display:grid;gap:8px;font-size:13px}
 .access-sheet .title{color:var(--yellow);font-size:14px}

@@ -70,8 +70,7 @@ const COMBAT: Flag[] = READING;
 const DISPLAY: Flag[] = ["roomSummary", "expandAll", "hoverPeek"];
 const KINDS_SHOWN: Flag[] = ["showArch", "showWanted", "showSpecial", "showEvent"];
 const CARD: Flag[] = ["thumbnails", "details", "resistances"];
-// « Particularités des Songes » first: its block comes before the spells on the card
-const CARD_AFTER_BADGES: Flag[] = ["songesBlock", "spells", "spellBadges", "computedDamage"];
+const CARD_AFTER_BADGES: Flag[] = ["spells", "spellBadges", "computedDamage"];
 const BADGES: Flag[] = ["tagsDanger", "tagsMechanic"]; // danger, mechanic (owner, 2026-11-24; tips removed 2026-11-30)
 const BADGE_COLOUR: Partial<Record<Flag, string>> = { tagsDanger: "danger", tagsMechanic: "mechanic" };
 const PREVIEW_DUNGEON = "Tertre du long sommeil"; // the preview always shows this one dungeon as its example
@@ -1155,7 +1154,7 @@ function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: re
 
 // the settings' example window: a folded row hovered there (or null when the pointer leaves) shows the same preview,
 // on the far side of that window
-void listen<{ id?: number; spell?: number; mechanic?: string; top: number } | null>("preview:peek", async ({ payload }) => {
+void listen<{ id?: number; spell?: number; mechanic?: string; songes?: number; top: number } | null>("preview:peek", async ({ payload }) => {
   hidePeek();
   if (!payload || !snap || !settings.hoverPeek) return;
   const base = await Window.getByLabel("preview");
@@ -1170,7 +1169,9 @@ void listen<{ id?: number; spell?: number; mechanic?: string; top: number } | nu
   }
   const sheet = payload.mechanic !== undefined ? (view ?? snap).mechanics?.get(payload.mechanic) : undefined;
   const spell = payload.spell !== undefined ? (view ?? snap).spells.get(payload.spell) : undefined;
-  if (sheet) void toSide({ token: ++peekToken, html: renderMechanicSheet(sheet) });
+  const songes = payload.songes !== undefined ? (view ?? snap).songes?.get(payload.songes) : undefined;
+  if (payload.songes !== undefined) { if (songes) void toSide({ token: ++peekToken, html: renderSongesSheet(songes) }); }
+  else if (sheet) void toSide({ token: ++peekToken, html: renderMechanicSheet(sheet) });
   else if (spell) void toSide({ token: ++peekToken, html: renderSpellSheet(spell, iconResolver(snap)), width: SPELL_WIDTH });
   else if (payload.id !== undefined) renderPeekOf(payload.id, d ? (view ?? snap).summaries.get(d.id) : undefined);
 });
@@ -1821,10 +1822,13 @@ const TOUR: { sel: string; key: Key }[] = [
   { sel: ".roomhead .dj", key: "guide.tour.head" },
   { sel: ".roomhead .mech", key: "guide.tour.mech" },
   // the open card from its top down, as it is drawn (owner, 2026-11-28): its level, HP, AP, MP, initiative and resistances ringed
-  // together (owner, 2026-11-18), the states it keeps the whole fight, its badges, then its spells, its passive first
+  // together (owner, 2026-11-18), the states it keeps the whole fight, its badges, its summary and chips, then its
+  // spells, its passive first
   { sel: '.mob.boss[data-open="true"] .stats, .mob.boss[data-open="true"] .resrow', key: "guide.tour.stats" },
   { sel: '.mob.boss[data-open="true"] .states', key: "guide.tour.states" },
   { sel: '.mob.boss[data-open="true"] .tags', key: "guide.tour.badges" },
+  // its summary and, below it, its chips: a mechanic of its own, the « Songes » one (owner, 2026-12-16)
+  { sel: '.mob.boss[data-open="true"] .detail, .mob.boss[data-open="true"] .mechs', key: "guide.tour.summary" },
   { sel: '.mob.boss[data-open="true"] .spells', key: "guide.tour.spells" },
   { sel: '.mob[data-open="false"] .mh', key: "guide.tour.folded" },
   // then the gear (the settings), the padlock, and last where to find the guide again: the menu

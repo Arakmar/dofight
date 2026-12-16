@@ -21,20 +21,22 @@ export function renderMechanicChips(ids: string[] | undefined, mechanics: Map<st
 export const songesChip = (a: Aberration): string =>
   `<button class="mech songes" aria-expanded="false" data-songes="${a.id}">${songesIcon()}${esc(t("songes.chip"))}</button>`;
 
-/** The header, the game's title and one paragraph per line of its text: the block's, and the chip's sheet's. */
-function songesBody(a: Aberration): string {
-  const lines = a.text.split("\n").map((l) => l.trim()).filter(Boolean);
-  return `<div class="songes-head">${songesIcon()}<span>${esc(t("songes.block"))}</span></div>`
-    + `<b class="songes-title">${esc(a.title)}</b>`
-    + lines.map((l) => `<p${/^[•·-]\s/.test(l) ? ' class="pt"' : ""}>${escText(frenchSpaces(l))}</p>`).join("");
-}
+/** One paragraph per line of the game's text: the block's and the chip's sheet's. */
+const songesLines = (a: Aberration): string =>
+  a.text.split("\n").map((l) => l.trim()).filter(Boolean)
+    .map((l) => `<p${/^[•·-]\s/.test(l) ? ' class="pt"' : ""}>${escText(frenchSpaces(l))}</p>`).join("");
 
-/** In Songes mode, on the boss's card, unfolded: between its summary (and mechanic chips) and its spells. */
+/** In Songes mode, on the boss's card, unfolded: between its summary (and mechanic chips) and its spells. Its header
+ * « En Songes » with the spiral, the game's title, its lines. */
 export const renderSongesBlock = (a: Aberration): string =>
-  `<section class="songes-block" aria-label="${esc(t("songes.block"))}">${songesBody(a)}</section>`;
+  `<section class="songes-block" aria-label="${esc(t("songes.block"))}">`
+  + `<div class="songes-head">${songesIcon()}<span>${esc(t("songes.block"))}</span></div>`
+  + `<b class="songes-title">${esc(a.title)}</b>${songesLines(a)}</section>`;
 
-/** The chip's sheet, beside the panel: the same as the block, in a mechanic sheet's frame. */
-export const renderSongesSheet = (a: Aberration): string => `<div class="mob peek mech-sheet songes-sheet">${songesBody(a)}</div>`;
+/** The chip's sheet, beside the panel: the game's title first, as a mechanic sheet's (pinned, barHead moves it into
+ * its bar), then its lines. No « En Songes » header: the Aberration says it already (owner, 2026-12-16). */
+export const renderSongesSheet = (a: Aberration): string =>
+  `<div class="mob peek mech-sheet songes-sheet"><b>${esc(a.title)}</b>${songesLines(a)}</div>`;
 
 /** A point of a sheet: the term before its first colon (« Pleine lune : … ») in bold, to scan the list. */
 function point(text: string): string {

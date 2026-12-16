@@ -87,7 +87,7 @@ it("shows ✓ once the coordinates and the icon bar are seen in the game, not be
 });
 
 it("goes step by step: the setup in the game's corner, then the panel's tour, « C'est parti » at the end", async () => {
-  await vi.waitFor(() => expect(count()).toBe("Étape 1 / 16")); // 4 setup steps, 12 for the panel (Torkélonia has them all)
+  await vi.waitFor(() => expect(count()).toBe("Étape 1 / 17")); // 4 setup steps, 13 for the panel (Torkélonia has them all)
   expect((document.getElementById("tour-prev") as HTMLButtonElement).disabled).toBe(true);
   expect(document.getElementById("guide-top")!.hidden).toBe(false); // the language and the intro: step 1 only
   expect(last().sel).toBe('.corner-part[data-part="all"]');
@@ -112,7 +112,7 @@ it("goes step by step: the setup in the game's corner, then the panel's tour, «
   click("tour-next");
   expect(last().sel).toBe(".tour-filter"); // right after the search, just under it (owner, 2026-11-28)
   for (let i = 0; i < 3; i++) click("tour-next");
-  expect(count()).toBe("Étape 9 / 16");
+  expect(count()).toBe("Étape 9 / 17");
   expect(last().sel).toBe(".roomhead .mech");
   expect(last().html).toContain('class="mech"');
   expect(plain(document.getElementById("tour-text")!.textContent)).toBe(plain(last().text)); // the same text in the panel
@@ -123,16 +123,23 @@ it("goes step by step: the setup in the game's corner, then the panel's tour, «
   expect(last().sel).toContain(".resrow");
   click("tour-next");
   expect(last().sel).toContain(".tags");
+  // its summary and its chips, the « Songes » one with them (owner, 2026-12-16)
+  click("tour-next");
+  expect(last().sel).toBe('.mob.boss[data-open="true"] .detail, .mob.boss[data-open="true"] .mechs');
+  expect(plain(last().text)).toBe(plain("Son résumé dit l'essentiel de ce qu'il fait. En dessous, ses pastilles : une mécanique qui lui est propre et, si les Songes le changent, la pastille « Songes ». Survole-en une pour un aperçu, clique pour l'épingler."));
+  const boss = document.createElement("div");
+  boss.innerHTML = last().html;
+  expect(boss.querySelector('.mob.boss[data-open="true"] .mechs .mech.songes')).not.toBeNull();
   click("tour-next");
   expect(last().sel).toContain(".spells");
   expect(document.getElementById("guide-skip")!.hidden).toBe(false);
   toLast();
-  expect(count()).toBe("Étape 16 / 16");
+  expect(count()).toBe("Étape 17 / 17");
   expect(last().sel).toBe(".tour-menu"); // last: where to find the guide again
   expect(document.getElementById("guide-skip")!.hidden).toBe(true);
   expect(plain(document.getElementById("tour-next")!.textContent)).toBe("C'est parti");
   click("tour-prev");
-  expect(count()).toBe("Étape 15 / 16");
+  expect(count()).toBe("Étape 16 / 17");
   expect(last().sel).toBe(".tour-lock"); // the step before: the padlock
   click("tour-prev");
   expect(last().sel).toBe(".tour-gear"); // and before it the gear, the settings
@@ -150,7 +157,7 @@ it("goes to a setting and comes back to the guide, at the same step, with the se
   expect(document.activeElement).toBe(document.getElementById("shortcut"));
   click("back");
   expect(view().hidden).toBe(false);
-  expect(count()).toBe("Étape 15 / 16"); // at the same step
+  expect(count()).toBe("Étape 16 / 17"); // at the same step
   expect(document.activeElement).toBe(document.getElementById("guide-to-shortcut")); // back on the link it left by
 });
 
@@ -159,8 +166,8 @@ it("switches language from the guide itself, staying at its step; the game's cor
   expect(plain(document.getElementById("guide-title")!.textContent)).toBe("Getting started");
   expect(document.querySelector('#guide-lang .lang[data-lang="en"]')!.getAttribute("aria-checked")).toBe("true");
   expect(document.querySelector('#guide-lang .lang[data-lang="fr"]')!.getAttribute("aria-checked")).toBe("false");
-  expect(count()).toBe("Step 15 of 16");
-  for (let i = 0; i < 15; i++) click("tour-prev");
+  expect(count()).toBe("Step 16 of 17");
+  for (let i = 0; i < 16; i++) click("tour-prev");
   expect(last().html).toContain("/guide/corner-en.png");
   (document.querySelector('#guide-lang .lang[data-lang="fr"]') as HTMLButtonElement).click();
   expect(plain(document.getElementById("guide-title")!.textContent)).toBe("Bien démarrer");

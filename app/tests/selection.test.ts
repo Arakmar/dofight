@@ -5,6 +5,7 @@ import { copyableSelection, SELECTABLE, selectionTouches, takeSelection } from "
 import { showToast } from "../src/render/toast";
 import { barHead, sheetBar, startsSheetDrag } from "../src/render/sheetBar";
 import { renderSpellSheet } from "../src/render/spellSheet";
+import { renderSongesSheet } from "../src/render/mechanic";
 import { spell } from "./fixtures";
 import { setLang } from "../src/i18n";
 import { renderRoute } from "../src/travel";
@@ -165,6 +166,13 @@ it("puts every pinned sheet's title in its bar: a mechanic's, « Comment y aller
     card.insertAdjacentHTML("afterbegin", sheetBar(true, head));
     expect(card.querySelector(".peek-bar .bar-head b")?.textContent).toBe(title);
   }
+});
+
+it("puts a pinned « Songes » sheet's title, the Aberration, in its bar (owner, 2026-12-16)", () => {
+  const card = mount(renderSongesSheet({ id: 6654, pair: 861, title: "Aberration de Kabahal", text: "Ligne un.\nLigne deux." }));
+  const head = barHead(card);
+  expect(head).toBe("<b>Aberration de Kabahal</b>");
+  expect([...card.children].map((c) => c.tagName)).toEqual(["P", "P"]);
 });
 
 it("gives a pinned sheet's bar a fold button (shown once detached) before its ✕", () => {

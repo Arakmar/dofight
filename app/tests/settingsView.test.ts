@@ -819,6 +819,18 @@ it("a preview from the settings' example window stays while the pointer is on th
   await handler("preview:peek")({ payload: null }); // the pointer leaves the example: it goes
 });
 
+it("a boss's « Songes » chip in the settings' example previews its Aberration (Fable, 2026-12-16)", async () => {
+  emitted.length = 0;
+  await handler("preview:peek")({ payload: { songes: 6654, top: 10 } });
+  const render = await vi.waitFor(() => {
+    const r = emitted.find((e) => e.event === "peek:render");
+    expect(r).toBeDefined();
+    return r!;
+  });
+  expect((render.payload as { html: string }).html).toContain("songes-sheet");
+  await handler("preview:peek")({ payload: null });
+});
+
 it("« Comment y aller » previews on hover, unpinned (owner, 2026-11-25)", async () => {
   if (!document.getElementById("view-settings")!.hidden) (document.getElementById("back") as HTMLButtonElement).click();
   const q = document.getElementById("q") as HTMLInputElement;

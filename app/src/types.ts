@@ -313,7 +313,6 @@ export interface Display {
   showWanted?: boolean; // wanted-poster monsters (avis de recherche) in zone lists; false hides them
   showEvent?: boolean; // event creatures (Halouine, Nowel, Leprechauns…) in zone lists; false hides them
   songe?: boolean; // « Songes » mode on (Settings.songe): a boss's « En Songes » block unfolded, not its chip
-  songesBlock?: boolean; // « Particularités des Songes »: the block or chip of a boss the Songes change; false hides both
 }
 
 /** A monster's dungeon mates by id (outsideDungeon.ts dungeonMates), worked out when a card asks. */

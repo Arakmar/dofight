@@ -6,7 +6,8 @@ import { loadSnapshot } from "../src/load";
 import { renderSongesSheet } from "../src/render/mechanic";
 import { renderMonster, renderPeek } from "../src/render/monster";
 import { renderRoom } from "../src/render/panel";
-import { DEFAULTS } from "../src/settings";
+import { DEFAULTS, loadSettings } from "../src/settings";
+import { importSettings } from "../src/settingsTransfer";
 import type { Aberration, Display, RoomSummary } from "../src/types";
 import { makeSnapshot, monster, plain, spell, VOCAB } from "./fixtures";
 
@@ -68,14 +69,16 @@ describe("the « En Songes » block", () => {
     expect([...el.querySelectorAll(".mechs .mech")].map((c) => plain(c.textContent))).toEqual(["Songes"]);
   });
 
-  it("the setting off: neither block nor chip; a monster with no Aberration: nothing", () => {
+  it("always shown, no setting (owner, 2026-12-16): an old saved « songesBlock » is dropped; no Aberration, nothing", () => {
+    const saved = loadSettings({ getItem: () => JSON.stringify({ songesBlock: false }) });
+    expect("songesBlock" in saved).toBe(false);
+    const imported = importSettings(JSON.stringify({ dofight: "settings", version: 1, settings: { songesBlock: false } }), DEFAULTS);
+    expect(imported.ok && "songesBlock" in imported.settings).toBe(false);
     for (const songe of [true, false]) {
-      const off = card({ ...ALL, songe, songesBlock: false });
-      expect(off.querySelector(".songes-block, .mech.songes")).toBeNull();
+      expect(card({ ...ALL, songe, ...({ songesBlock: false } as object) }).querySelector(".songes-block, .mech.songes")).not.toBeNull();
       const none = card({ ...ALL, songe }, null as unknown as undefined);
       expect(none.querySelector(".songes-block, .mech.songes")).toBeNull();
     }
-    expect(DEFAULTS.songesBlock).toBe(true); // on by default (owner, 2026-12-15)
   });
 
   it("the hover preview of a folded boss shows the same: the block in Songes mode, the chip elsewhere", () => {
@@ -97,13 +100,15 @@ describe("the « En Songes » block", () => {
     expect(el.querySelector('.mob[data-monster="6654"] .songes-block')).not.toBeNull();
   });
 
-  it("the chip's sheet: the same header, title and lines", () => {
+  it("the chip's sheet: the Aberration as its title, first, as a mechanic sheet's (its bar takes it when pinned); no header", () => {
     const el = document.createElement("div");
     el.innerHTML = renderSongesSheet(kabahal);
-    expect(el.querySelector(".mech-sheet.songes-sheet")).not.toBeNull();
-    expect(plain(el.querySelector(".songes-head")?.textContent)).toBe("En Songes");
-    expect(el.querySelector(".songes-title")?.textContent).toBe("Aberration de Kabahal");
-    expect(el.querySelectorAll("p")).toHaveLength(2);
+    const sheet = el.querySelector(".mech-sheet.songes-sheet")!;
+    expect(sheet).not.toBeNull();
+    expect(sheet.querySelector(".songes-head")).toBeNull();
+    expect(sheet.firstElementChild?.tagName).toBe("B");
+    expect(sheet.firstElementChild?.textContent).toBe("Aberration de Kabahal");
+    expect(sheet.querySelectorAll(":scope > p")).toHaveLength(2);
   });
 
   it("in English: « In the Dreams », the chip « Dreams »", () => {
@@ -153,7 +158,12 @@ describe("the Songes data", () => {
     }
     // the game's « ennemis » and « alliés », said from the player's seat (reading grid, 2026-12-01)
     const fr = JSON.parse(readFileSync("../data/snapshot/songes.json", "utf8")) as Aberration[];
-    for (const r of fr) expect(r.text, r.title).not.toMatch(/\b(ennemis?|alliés?)\b/);
+    for (const r of fr) expect(r.text, r.title).not.toMatch(/alli|ennemi/i);
+    const en = JSON.parse(readFileSync("../data/snapshot/en/songes.json", "utf8")) as Aberration[];
+    for (const r of en) expect(r.text, r.title).not.toMatch(/\ball(y|ies)\b|\benem/i);
+    // the wanted posters' Aberration (owner, 2026-12-16), on each of the posters the game's spell names
+    expect(fr.filter((r) => r.title === "Aberration des avis de recherche").length).toBeGreaterThan(60);
+    expect(en.find((r) => r.pair === 898)?.title).toBe("Wanted Monster Aberration");
   });
 });
 

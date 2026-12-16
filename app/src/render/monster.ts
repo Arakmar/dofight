@@ -143,8 +143,8 @@ export function renderMonster(
     parts.push(prose(frenchSpaces(summary.detail), "detail", unsure));
   }
   // what the Songes change (F15, owner 2026-12-15): in Songes mode a block, unfolded, before the spells; elsewhere one
-  // chip « Songes » after its mechanic chips; neither with « Particularités des Songes » off
-  const songes = aberration && show.songesBlock !== false ? aberration : undefined;
+  // chip « Songes » after its mechanic chips; always, no setting (owner, 2026-12-16)
+  const songes = aberration;
   const chips = renderMechanicChips(summary?.mechanics, mechanics, songes && !show.songe ? songesChip(songes) : "");
   if (chips) parts.push(chips);
   // a monster with its own guide (a wanted poster's « On recherche » guide page)
