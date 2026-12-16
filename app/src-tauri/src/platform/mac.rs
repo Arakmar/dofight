@@ -856,9 +856,47 @@ fn to_overlay_panel(window: &tauri::WebviewWindow) {
         panel.set_accepts_mouse_moved_events(true);
         let closing = window.clone();
         window.on_window_event(move |event| {
-            if let tauri::WindowEvent::CloseRequested { .. } = event {
-                restore_panel(&closing.app_handle().clone(), closing.label());
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if is_key(&closing) {
+                    api.prevent_close();
+                    close_key_panel(&closing);
+                } else {
+                    restore_panel(&closing.app_handle().clone(), closing.label());
+                }
             }
+        });
+    });
+}
+
+/// How long a key window closed is left hidden before it goes: AppKit lets go of it on its next display cycle.
+const KEY_LET_GO: std::time::Duration = std::time::Duration::from_millis(150);
+
+fn is_key(window: &tauri::WebviewWindow) -> bool {
+    let Ok(ptr) = window.ns_window() else { return false };
+    // SAFETY: the window's own NSWindow, alive, on the main thread (window events are)
+    unsafe { (ptr as *const NSWindow).as_ref() }.is_some_and(|ns| ns.isKeyWindow())
+}
+
+/// Closes the key window (a detached sheet or a card window, closed by its ✕ or Escape) in two steps. On a Mac with
+/// a Touch Bar, AppKit observes the key window, and only lets go of it on the next display cycle: turned back into a
+/// plain window before that (restore_panel swaps its class), the observation was lost, AppKit raised an exception
+/// letting go of it and Dofight died (owner's MacBook Pro, 2026-12-16: « Cannot remove an observer
+/// <_NSTouchBarFinderObservation> for the key path "nextResponder" »). Hidden first, it is no longer key; given back to
+/// Tauri and destroyed once AppKit has let go.
+fn close_key_panel(window: &tauri::WebviewWindow) {
+    if let Ok(ptr) = window.ns_window() {
+        // SAFETY: as in is_key
+        if let Some(ns) = unsafe { (ptr as *const NSWindow).as_ref() } {
+            ns.orderOut(None);
+        }
+    }
+    let window = window.clone();
+    std::thread::spawn(move || {
+        std::thread::sleep(KEY_LET_GO);
+        let closing = window.clone();
+        let _ = window.run_on_main_thread(move || {
+            restore_panel(closing.app_handle(), closing.label());
+            let _ = closing.destroy();
         });
     });
 }
