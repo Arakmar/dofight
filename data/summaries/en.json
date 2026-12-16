@@ -10955,6 +10955,10 @@
   "soi et ses invocations": "itself and its summons",
   "ses invocations autour de soi": "its summons around it",
   "soi et ses invocations autour de soi": "itself and its summons around it",
-  "Hogo": "Hogo"
+  "Hogo": "Hogo",
+  "les invocations": "summons",
+  "soi et les invocations": "itself and summons",
+  "les invocations autour de soi": "summons around it",
+  "soi et les invocations autour de soi": "itself and summons around it"
  }
 }

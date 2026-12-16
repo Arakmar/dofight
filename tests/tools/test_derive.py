@@ -106,6 +106,10 @@ def test_a_heal_on_its_summons_says_its_summons():
     assert tags(eff("Soin : 20% des PV max", "ally_summons"))["heals"] == "ses invocations"
     assert tags(eff("Soin : 20% des PV max", "self"), eff("Soin : 10% des PV max", "ally_summons"))["heals"] \
         == "soi et ses invocations"
+    # summons of both sides: « les invocations », never « ses alliés » (Fable's review, 2026-12-15)
+    assert tags(eff("Soin : 20% des PV max", "summons"))["heals"] == "les invocations"
+    assert tags(eff("Soin : 20% des PV max", "self"), eff("Soin : 10% des PV max", "summons"))["heals"] \
+        == "soi et les invocations"
     # healing the players' summons is not a heal of its side
     assert "heals" not in tags(eff("Soin : 20% des PV max", "enemy_summons"))
 

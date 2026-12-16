@@ -147,6 +147,11 @@ def derive(spells: list) -> dict:
             who = "ses invocations"
         elif targets <= {"self", "ally_summons"}:
             who = "soi et ses invocations"
+        # summons of both sides (« I,i », « J,j »): not « ses alliés » (Fable's review, 2026-12-15)
+        elif targets <= {"summons", "ally_summons"}:
+            who = "les invocations"
+        elif targets <= {"self", "summons", "ally_summons"}:
+            who = "soi et les invocations"
         else:
             who = "soi et ses alliés"
         if who != "soi ou ses alliés" and all(_around(s, e) for s, e in heals):
