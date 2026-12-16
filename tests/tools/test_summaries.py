@@ -148,6 +148,27 @@ def test_build_monsters_writes_an_entry_for_every_monster(tmp_path):
     assert all("tags" in entry for entry in data.values())
 
 
+def test_build_monsters_gives_the_native_reflect_its_value(tmp_path):
+    """The Chevalier de Glace (reflect 100) had a « Renvoie » badge with no value from his wanted poster, and Dremoan
+    (reflect 50) none at all because his card had seven badges: the card shows them all, so no cap."""
+    from tools.summaries import build_monsters
+    folder = tmp_path / "dungeons"
+    folder.mkdir()
+    many = [{"id": i} for i in ("one_shot", "invulnerable", "team_damage", "removes", "revives", "summons", "heals")]
+    monsters = {"30": {"tags": [{"id": "one_shot", "param": "dommages de poussée"}, {"id": "reflect"}]},
+                "31": {"tags": many},
+                "32": {"tags": [{"id": "reflect", "param": "50 % des dommages"}]}}
+    (folder / "1.json").write_text(json.dumps({"dungeonId": 1, "monsters": monsters}), encoding="utf-8")
+    snap = {"monsters": [{"id": 30, "spellIds": [], "reflect": 100}, {"id": 31, "spellIds": [], "reflect": 50},
+                         {"id": 32, "spellIds": [], "reflect": 30}], "spells": []}
+    build_monsters(folder, snap, tmp_path / "monsters.json")
+    data = json.loads((tmp_path / "monsters.json").read_text(encoding="utf-8"))
+    assert data["30"]["tags"][1] == {"id": "reflect", "param": "100 dommages", "source": "stat"}
+    assert data["31"]["tags"][-1] == {"id": "reflect", "param": "50 dommages", "source": "stat"}
+    assert data["32"]["tags"] == monsters["32"]["tags"]  # a written value stays
+    assert monsters["30"]["tags"][1] == {"id": "reflect"}  # the source entry is not changed in place
+
+
 def test_build_monsters_takes_written_entries_over_spells_but_after_dungeons(tmp_path):
     from tools.summaries import build_monsters
     folder = tmp_path / "dungeons"

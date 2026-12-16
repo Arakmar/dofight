@@ -23,6 +23,12 @@ describe("English summaries", () => {
     // one unknown piece: the French parameter, rather than a half-translated one
     expect(translateParam(t, "PA, Inconnu")).toBe("PA, Inconnu");
   });
+
+  it("translates the native reflect's value, a number then a known word (« Renvoie · 100 dommages »)", () => {
+    const withDamage = { ...t, token: { ...t.token, dommages: "damage" } };
+    expect(translateParam(withDamage, "100 dommages")).toBe("100 damage");
+    expect(translateParam(withDamage, "100 inconnus")).toBe("100 inconnus");
+  });
 });
 
 describe("English view of the game data", () => {

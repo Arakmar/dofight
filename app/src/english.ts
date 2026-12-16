@@ -108,7 +108,12 @@ export function translateText(t: Translations, text: string): string {
 export function translateParam(t: Translations, param: string): string {
   if (t.text[param]) return t.text[param];
   const pieces = param.split(", ");
-  const done = pieces.map((p) => t.token[p.trim()] ?? (/^\d+$/.test(p.trim()) ? p : null));
+  // a piece is a known token, a number, or a number then a known token (the native reflect's « 100 dommages »)
+  const piece = (p: string): string | null => {
+    const n = /^(\d+) (.+)$/.exec(p);
+    return t.token[p] ?? (/^\d+$/.test(p) ? p : n && t.token[n[2]] ? `${n[1]} ${t.token[n[2]]}` : null);
+  };
+  const done = pieces.map((p) => piece(p.trim()));
   if (done.some((p) => p === null)) return param;
   const out = done.join(", ");
   return out.length > PARAM_MAX ? out.slice(0, PARAM_MAX) : out;

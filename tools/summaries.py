@@ -260,14 +260,19 @@ def build_monsters(folder: Path, snapshot: dict, out: Path) -> int:
             own = (m.get("adventure") or m)["spellIds"]
             derived = derive([spells[i] for i in own if i in spells])
             result[key] = {"tags": derived["tags"], **({"harmless": True} if derived["harmless"] else {})}
-        # the damage it sends back (a stat of the monster, not a spell: Gros Med 50), when it hurts
+        # the damage it sends back (a stat of the monster, not a spell: Gros Med 50), when it hurts. No cap on the
+        # badges: the card shows them all. A « reflect » badge written with no value takes the stat's (the Chevalier
+        # de Glace's wanted poster said « Renvoie » alone).
         reflect = m.get("reflect", 0)
         tags = result[key].get("tags") or []
-        if reflect >= REFLECT_BADGE and not any(t["id"] == "reflect" for t in tags) and len(tags) < 6:
-            entry = dict(result[key])
-            entry["tags"] = tags + [{"id": "reflect", "param": f"{reflect} dommages", "source": "stat"}]
-            entry.pop("harmless", None)
-            result[key] = entry
+        stat = {"id": "reflect", "param": f"{reflect} dommages", "source": "stat"}
+        if reflect >= REFLECT_BADGE:
+            bare = [i for i, t in enumerate(tags) if t["id"] == "reflect" and not (t.get("param") or "").strip()]
+            if bare or not any(t["id"] == "reflect" for t in tags):
+                entry = dict(result[key])
+                entry["tags"] = [stat if i in bare else t for i, t in enumerate(tags)] + ([] if bare else [stat])
+                entry.pop("harmless", None)
+                result[key] = entry
     Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(result)
 
