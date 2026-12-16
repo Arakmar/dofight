@@ -1,7 +1,7 @@
-/* The presentation (/, /en/): written into each page by the site's build (web/sitePage.ts). Dofight's own slate and
-   gold (app/src/styles.css, the « Défaut » theme). */
+/* The presentation (/, /en/): written into each page by the site's build (web/sitePage.ts). Dofight's own gold
+   (app/src/styles.css, the « Défaut » theme) on a neutral graphite (owner, 2026-12-16: the old slate read too blue). */
 :root{
-  --page:#1e2831; --bar:#3e4650; --card:#21303c; --line:#3a4856; --fg:#e8edf2; --muted:#9aa6b2;
+  --page:#30343a; --bar:#464c54; --card:#3a3f46; --line:#525961; --fg:#eef1f4; --muted:#adb4bc;
   --gold:#e3b54f; --gold-soft:rgba(227,181,79,.16); --danger-fg:#ff9d92;
   --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
   color-scheme:dark;
@@ -24,7 +24,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;white-space:nowrap}
 
 /* the header: anchors, then « Version web », Discord, Soutenir, FR/EN */
-.top{position:sticky;top:0;z-index:5;background:rgba(30,40,49,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:rgba(48,52,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;height:56px}
 .brand{display:flex;align-items:center;gap:9px;color:var(--fg);font-weight:700;font-size:18px;text-decoration:none;flex:none}
 .brand img{width:32px;height:32px}
@@ -50,8 +50,8 @@ kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line
 .hero{border-top:0;padding:72px 0 80px;position:relative;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;
   background:
-    linear-gradient(90deg,rgba(30,40,49,.94) 0%,rgba(30,40,49,.86) 45%,rgba(30,40,49,.72) 100%),
-    linear-gradient(180deg,transparent 55%,#1e2831 100%),
+    linear-gradient(90deg,rgba(48,52,58,.94) 0%,rgba(48,52,58,.86) 45%,rgba(48,52,58,.72) 100%),
+    linear-gradient(180deg,transparent 55%,var(--page) 100%),
     url(/images/hero-bg.jpg) left bottom/cover no-repeat}
 @media (max-width:860px){section{padding:48px 0}.hero{padding:40px 0 48px}}
 .hero .wrap{display:grid;grid-template-columns:minmax(390px,.74fr) minmax(0,1.26fr);gap:48px;align-items:center}
@@ -97,9 +97,9 @@ kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line
 .shot.ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:12px;line-height:1.35;padding:22px 8px 8px;border-style:dashed;min-height:196px}
 .shot .n{position:absolute;left:6px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#1e2831;font-size:11px;line-height:18px;text-align:center}
 .ft h3{margin:12px 14px 4px;font-size:17px}
-.ft p{margin:0 14px 14px;color:#cdd5dd;font-size:15px}
+.ft p{margin:0 14px 14px;color:#d5dae0;font-size:15px}
 .tagapp{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:600;vertical-align:2px;white-space:nowrap}
-.also{font-size:15px;margin:28px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:#cdd5dd}
+.also{font-size:15px;margin:28px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:#d5dae0}
 @media (max-width:960px){.feats{grid-template-columns:1fr}.feat.wide{flex-direction:column}.feat.wide .shots{flex:none}}
 @media (max-width:520px){.shots{gap:6px;padding:8px}.shot.ph{font-size:10.5px;padding:20px 4px 4px;min-height:130px}}
 
@@ -144,7 +144,7 @@ kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line
 .steps li{counter-increment:s;position:relative;padding-left:48px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:700;display:grid;place-items:center}
 .steps h3{margin:3px 0 5px}
-.steps p{margin:0;color:#cdd5dd;font-size:15.5px}
+.steps p{margin:0;color:#d5dae0;font-size:15.5px}
 .done{margin:26px 0 0;max-width:70ch}
 
 /* FAQ */
@@ -155,7 +155,7 @@ kbd{font:600 .88em var(--body);background:var(--bar);border:1px solid var(--line
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:6px;top:11px;color:var(--gold);font-size:22px;font-weight:400}
 .faq details[open] summary::after{content:"–"}
-.faq details>div{padding:0 0 16px;color:#cdd5dd;font-size:15.5px;max-width:68ch}
+.faq details>div{padding:0 0 16px;color:#d5dae0;font-size:15.5px;max-width:68ch}
 .faq details>div p:last-child{margin-bottom:0}
 .faq ol{margin:0 0 12px;padding-left:22px}
 .faq li{margin-bottom:4px}

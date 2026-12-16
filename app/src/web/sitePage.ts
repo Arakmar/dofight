@@ -90,7 +90,7 @@ function head(lang: Lang): string {
     '<meta property="og:image:height" content="630">',
     `<meta property="og:image:alt" content="${esc(s.imageAlt)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
-    '<meta name="theme-color" content="#1e2831">',
+    '<meta name="theme-color" content="#30343a">',
     `<meta name="google-site-verification" content="${SEARCH_CONSOLE}">`,
     `<script type="application/ld+json">${JSON.stringify(app).replace(/</g, "\\u003c")}</script>`,
     '<link rel="icon" href="/images/favicon.png">',
