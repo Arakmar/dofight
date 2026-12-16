@@ -7,7 +7,7 @@
  *
  * 300 ms before the first, at once while moving between targets (500 ms after one closes) and on keyboard focus;
  * above the target, below when there is no room, always inside the window; closed by leaving, a press, a scroll,
- * Escape or the window losing focus. Positions go through stylePx: WebView2 counts the page zoom in a rectangle,
+ * Escape or the window losing focus (but see hoverOutlivesBlur). Positions go through stylePx: WebView2 counts the page zoom in a rectangle,
  * WebKit does not (theme.ts). */
 import { stylePx } from "./theme";
 
@@ -54,9 +54,22 @@ export function nextDelay(now: number, showing: boolean, warmUntil: number, firs
   return showing || now < warmUntil ? 0 : first;
 }
 
+/** Whether a tooltip the pointer opened may outlive the window losing the focus: where the page still gets the
+ * pointer's moves without the focus, its leaving closes it. True on Windows and in a browser. Not in the Mac's app: its
+ * page gets nothing from the pointer once another window is the key one (main.ts, where the pointer is), so a tooltip
+ * kept would stay drawn; its side windows never take the focus (platform/mac.rs show_side), so it never lost one. */
+export function hoverOutlivesBlur(userAgent: string, app: boolean): boolean {
+  return !app || !/Mac/.test(userAgent);
+}
+
 export interface TooltipOptions {
   /** True when this element must get no tooltip now (it opens a hover preview, which says the same in full). */
   suppress?: (el: HTMLElement) => boolean;
+  /** A tooltip opened by the pointer stays when the window or its focused element loses the focus, until the pointer
+   * leaves it (hoverOutlivesBlur). Owner, 2026-12-15: a spell clicked twice (pinned, unpinned) left the panel with
+   * the focus, and the preview's window, shown on the next hover, took it: the phase chip's tooltip showed, then went
+   * as the preview came up. */
+  hoverOutlivesBlur?: boolean;
   firstDelay?: number;
   warm?: number;
   now?: () => number;
@@ -78,6 +91,7 @@ export function installTooltip(doc: Document, options: TooltipOptions = {}): () 
   let timer = 0;
   let warmUntil = 0;
   let showing = false;
+  let byPointer = false; // the tooltip under way was opened by the pointer, not by the keyboard's focus
 
   // the text of an element's tooltip, its `title` taken away so the system's cannot show too
   const take = (el: HTMLElement): string => {
@@ -135,6 +149,7 @@ export function installTooltip(doc: Document, options: TooltipOptions = {}): () 
     const text = take(el);
     if (!text) return;
     current = el;
+    byPointer = !keyboard;
     const wait = keyboard ? 0 : nextDelay(now(), wasShowing, warmUntil, first);
     timer = win.setTimeout(() => show(el, text, keyboard), wait);
   };
@@ -153,15 +168,21 @@ export function installTooltip(doc: Document, options: TooltipOptions = {}): () 
     if (el && el.matches(":focus-visible")) arm(el, true);
   };
   const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+  // the focus going: the keyboard's tooltip goes with it; the pointer's stays while the pointer is on it, where its
+  // leaving is still told (a press, a scroll or Escape close it as ever)
+  const lostFocus = () => {
+    if (current && byPointer && options.hoverOutlivesBlur) return;
+    close();
+  };
   doc.addEventListener("pointerover", over);
   doc.addEventListener("pointerout", out);
   doc.addEventListener("pointerdown", close);
   doc.addEventListener("focusin", focusIn);
-  doc.addEventListener("focusout", close);
+  doc.addEventListener("focusout", lostFocus);
   doc.addEventListener("keydown", key);
   doc.addEventListener("scroll", close, true);
   doc.addEventListener("wheel", close, { passive: true });
-  win.addEventListener("blur", close);
+  win.addEventListener("blur", lostFocus);
   return () => {
     close();
     tip.remove();
@@ -169,10 +190,10 @@ export function installTooltip(doc: Document, options: TooltipOptions = {}): () 
     doc.removeEventListener("pointerout", out);
     doc.removeEventListener("pointerdown", close);
     doc.removeEventListener("focusin", focusIn);
-    doc.removeEventListener("focusout", close);
+    doc.removeEventListener("focusout", lostFocus);
     doc.removeEventListener("keydown", key);
     doc.removeEventListener("scroll", close, true);
     doc.removeEventListener("wheel", close);
-    win.removeEventListener("blur", close);
+    win.removeEventListener("blur", lostFocus);
   };
 }

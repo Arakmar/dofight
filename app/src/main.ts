@@ -1,6 +1,6 @@
 import { hideDeductions, withEdits, type TextEdit } from "./deductions";
 import { cardIn, dungeonMates } from "./outsideDungeon";
-import { installTooltip, opensPreview } from "./tooltip";
+import { hoverOutlivesBlur, installTooltip, opensPreview } from "./tooltip";
 import { emit, listen } from "@tauri-apps/api/event";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { getVersion } from "@tauri-apps/api/app";
@@ -95,9 +95,11 @@ scrollbarsWhileScrolling(); // the panel's scrollbars show only while scrolling 
 let settings: Settings = forHost(loadSettings(storage), host);
 if (!host.bundled) settings = { ...settings, lang: pageLang(storage, location.search, navigator) };
 // the page's own tooltips (tooltip.ts): none on what opens a hover preview while « Aperçu au survol » is on, whose
-// sheet says the same in full beside the panel
+// sheet says the same in full beside the panel; one the pointer opened stays when the preview's window takes the
+// focus (owner, 2026-12-15: a phase chip's tooltip went as the spell's preview came up)
 installTooltip(document, {
   suppress: (el) => settings.hoverPeek && opensPreview(el),
+  hoverOutlivesBlur: hoverOutlivesBlur(navigator.userAgent, host.windows),
 });
 setLang(settings.lang);
 applyI18n(document);

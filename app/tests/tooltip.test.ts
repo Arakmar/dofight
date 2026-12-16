@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { installTooltip, nextDelay, placeTip } from "../src/tooltip";
+import { hoverOutlivesBlur, installTooltip, nextDelay, placeTip } from "../src/tooltip";
 
 // owner, 2026-12-07, on Fable's design: the page draws its own tooltip from the `title` texts (the system's does not
 // show on the Mac while Dofus has focus)
@@ -106,6 +106,54 @@ describe("installTooltip", () => {
       over(document.getElementById("a")!); // leave b, so the next round hovers it anew
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     }
+  });
+
+  // owner, 2026-12-15: a spell clicked (pinned), clicked again (unpinned), then its phase chip hovered: the chip's
+  // tooltip showed, then went the instant the spell's preview came up. The click had given the panel the focus, and
+  // showing the preview's window takes it (main.ts, the window's blur): the window's blur and the focused row's
+  // focusout closed a tooltip the pointer was still on. Where the page keeps getting the pointer without the focus,
+  // a tooltip opened by the pointer stays until the pointer leaves it.
+  it("keeps a tooltip opened by the pointer when the panel loses the focus to the preview, until the pointer leaves", () => {
+    off();
+    off = installTooltip(document, { now: () => Date.now(), hoverOutlivesBlur: true });
+    document.body.insertAdjacentHTML("beforeend", `<button class="sp" id="row"><span class="gates" id="gate" title="Seulement en phases 1 et 3"><span class="gate ph">P1·3</span></span></button>`);
+    const row = document.getElementById("row")!;
+    const gate = document.getElementById("gate")!;
+    row.focus(); // the click that pinned, then unpinned
+    over(gate.firstElementChild!);
+    vi.advanceTimersByTime(300);
+    expect(tip().classList.contains("on")).toBe(true);
+    // the preview's window shows and takes the focus: the panel's window blurs, its focused row lets it go
+    row.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    window.dispatchEvent(new Event("blur"));
+    expect(tip().classList.contains("on")).toBe(true);
+    expect(tip().textContent).toBe("Seulement en phases 1 et 3");
+    // the pointer leaving still closes it
+    gate.dispatchEvent(new MouseEvent("pointerout", { bubbles: true, relatedTarget: document.body }));
+    expect(tip().classList.contains("on")).toBe(false);
+  });
+
+  it("still closes a tooltip opened by the keyboard when the focus goes", () => {
+    off();
+    off = installTooltip(document, { now: () => Date.now(), hoverOutlivesBlur: true });
+    const b = document.getElementById("b")!;
+    b.tabIndex = 0;
+    const visible = vi.spyOn(b, "matches").mockImplementation((sel: string) => sel === ":focus-visible" || Element.prototype.matches.call(b, sel));
+    b.focus();
+    b.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+    vi.advanceTimersByTime(0);
+    expect(tip().classList.contains("on")).toBe(true);
+    b.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    expect(tip().classList.contains("on")).toBe(false);
+    visible.mockRestore();
+  });
+
+  it("keeps the pointer's tooltip past a blur where the page still gets the pointer: Windows and browsers, not a Mac app", () => {
+    expect(hoverOutlivesBlur("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0", true)).toBe(true);
+    // the Mac's app: its page gets nothing from the pointer once another app has the focus, so a tooltip kept stays
+    // drawn; its side windows never take the focus (platform/mac.rs show_side), so it never had the bug
+    expect(hoverOutlivesBlur("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)", true)).toBe(false);
+    expect(hoverOutlivesBlur("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15", false)).toBe(true);
   });
 
   // owner, 2026-12-08: native tooltips still showed: a suppressed element kept its `title`, so the system drew it
