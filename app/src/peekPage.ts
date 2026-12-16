@@ -2,7 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { updateEffects } from "./sheetLevel";
 import { emit, listen } from "@tauri-apps/api/event";
 import { cursorPosition, getCurrentWindow, primaryMonitor } from "@tauri-apps/api/window";
-import { setLang, t } from "./i18n";
+import { setLang, t, type Lang } from "./i18n";
 import { takeSelection } from "./selection";
 import { barHead, followScrollbar, foldedHeight, measureBarWidth, sheetBar, sheetHeight, startsSheetDrag } from "./render/sheetBar";
 import { showToast } from "./render/toast";
@@ -235,9 +235,10 @@ void listen<{ html: string; card: CardOfWindow; fit?: number; to: string }>("car
   detach(false); // the player's own window from the start: resizable, closed by its ✕ or Escape
   void emit("card:size", { label, height });
 });
-void listen<{ html: string; card: CardOfWindow; to: string }>("card:update", ({ payload }) => {
+void listen<{ html: string; card: CardOfWindow; lang?: Lang; to: string }>("card:update", ({ payload }) => {
   if (payload.to !== label || !card) return;
   card = payload.card; // its level too, for a reload of the panel
+  if (payload.lang && host.bundled) setLang(payload.lang); // the panel's language, for its bar's words
   drawCard(document.getElementById("peek")!, payload.html);
   padForScrollbar(document.getElementById("peek")!.firstElementChild as HTMLElement); // a new element (drawCard)
 });

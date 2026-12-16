@@ -1066,7 +1066,7 @@ interface CardWin extends CardOfWindow {
 }
 const cardWins = new Map<string, CardWin>();
 /** A sheet pinned from a card's window: which window, which of its spells or chips (`spell`: the spell's key). */
-let cardPin: { label: string; key: string; spell?: number } | null = null;
+let cardPin: { label: string; key: string; spell?: number; ask: NonNullable<CardSheetAsk>; html: string } | null = null;
 
 // a mechanic's chip or a spell whose sheet a click pinned beside the panel: it stays (hovering elsewhere does not
 // replace it) until a second click on it, a click elsewhere, Escape or a scroll
@@ -1593,8 +1593,38 @@ function refreshCards(): void {
     const html = cardWindowHtml(c);
     if (!html || html === c.html) continue;
     c.html = html;
-    void emit("card:update", { to: label, html, card: cardOf(c) });
+    // its language with it: the page's own storage event may come after this (its bar's words, cardWindow.ts)
+    void emit("card:update", { to: label, html, card: cardOf(c), lang: settings.lang });
   }
+  // a sheet pinned from a card's window follows as the card does (the language, the data in English: Fable,
+  // 2026-12-16); it stays where it is
+  const c = cardPin && cardWins.get(cardPin.label);
+  if (!cardPin || !c) return;
+  const sheet = cardSheet(c, cardPin.ask, true);
+  if (!sheet || sheet.html === cardPin.html) return;
+  cardPin.html = sheet.html;
+  void toSide({ token: ++peekToken, html: sheet.html, pinned: true, width: sheet.width });
+}
+
+/** The sheet of a spell, a chip or « Succès » of a card's window, as it reads now. */
+function cardSheet(c: CardWin, ask: NonNullable<CardSheetAsk>, pin: boolean): { html: string; width?: number } | null {
+  if (!snap) return null;
+  const v = view ?? snap;
+  if ("spell" in ask) {
+    const spell = v.spells.get(ask.spell);
+    const m = cardMonster(c);
+    return spell ? { html: renderSpellSheet(spell, iconResolver(snap), m ? { combat: cardCombat(m, c.level), computed: settings.computedDamage } : undefined), width: SPELL_WIDTH } : null;
+  }
+  if ("songes" in ask) {
+    const songes = v.songes?.get(ask.songes);
+    return songes ? { html: renderSongesSheet(songes) } : null;
+  }
+  if ("mechanic" in ask) {
+    const sheet = v.mechanics?.get(ask.mechanic);
+    return sheet ? { html: renderMechanicSheet(sheet, { link: pin }) } : null;
+  }
+  const list = v.bossAchievements?.get(c.id) ?? [];
+  return list.length ? { html: renderAchievementsSheet(list), width: ACHIEVEMENTS_WIDTH } : null;
 }
 
 /** Monsters whose window is being made: a double click opens one, not two. */
@@ -1724,8 +1754,11 @@ void listen<{ label: string; grade: boolean; value: string; commit: boolean }>("
   const now = target && v.spells.get(Number(target.dataset.spell));
   if (!now) return hidePeek(true);
   const sheet = renderSpellSheet(now, iconResolver(snap), { combat: cardCombat(m, c.level), computed: settings.computedDamage });
-  if (now.id === cardPin.spell) return void emit("peek:update", { to: sideLabel, html: sheet });
-  cardPin = { ...cardPin, key: `s${now.id}`, spell: now.id };
+  if (now.id === cardPin.spell) {
+    cardPin.html = sheet;
+    return void emit("peek:update", { to: sideLabel, html: sheet });
+  }
+  cardPin = { ...cardPin, key: `s${now.id}`, spell: now.id, ask: { spell: now.id }, html: sheet };
   void toSide({ token: ++peekToken, html: sheet, pinned: true, width: SPELL_WIDTH });
 });
 
@@ -1749,30 +1782,13 @@ void listen<({ label: string; top: number; pin?: boolean } & NonNullable<CardShe
     await whenSpells().catch(() => {});
     if (token !== peekToken || !snap) return;
   }
-  const v = view ?? snap;
-  let html = "";
-  let width: number | undefined;
-  if ("spell" in payload) {
-    const spell = v.spells.get(payload.spell);
-    const m = cardMonster(c);
-    if (spell) html = renderSpellSheet(spell, iconResolver(snap), m ? { combat: cardCombat(m, c.level), computed: settings.computedDamage } : undefined);
-    width = SPELL_WIDTH;
-  } else if ("songes" in payload) {
-    const songes = v.songes?.get(payload.songes);
-    if (songes) html = renderSongesSheet(songes);
-  } else if ("mechanic" in payload) {
-    const sheet = v.mechanics?.get(payload.mechanic);
-    if (sheet) html = renderMechanicSheet(sheet, { link: pin });
-  } else {
-    const list = v.bossAchievements?.get(c.id) ?? [];
-    if (list.length) html = renderAchievementsSheet(list);
-    width = ACHIEVEMENTS_WIDTH;
-  }
-  if (!html) return;
+  const ask: NonNullable<CardSheetAsk> = "spell" in payload ? { spell: payload.spell } : "songes" in payload ? { songes: payload.songes } : "mechanic" in payload ? { mechanic: payload.mechanic } : { achievements: true };
+  const sheet = cardSheet(c, ask, pin);
+  if (!sheet) return;
   peekAnchor = { base, top: payload.top };
   exampleShown = true; // beside another window: the pointer leaving the panel does not close it
-  if (pin) cardPin = { label: payload.label, key, ...("spell" in payload ? { spell: payload.spell } : {}) };
-  void toSide({ token: ++peekToken, html, pinned: pin, width });
+  if (pin) cardPin = { label: payload.label, key, ask, html: sheet.html, ...("spell" in ask ? { spell: ask.spell } : {}) };
+  void toSide({ token: ++peekToken, html: sheet.html, pinned: pin, width: sheet.width });
 });
 
 // the « Guide » link of a pinned sheet, clicked in the preview window (which can only talk to the panel)

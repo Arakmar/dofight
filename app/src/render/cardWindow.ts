@@ -1,6 +1,7 @@
 import { patchStats } from "./monster";
 import { sheetBar } from "./sheetBar";
 import { esc } from "./html";
+import { t } from "../i18n";
 
 // A monster's card in a window of its own (F7, owner 2026-12-16): the panel sends it drawn again whenever what it shows
 // changes; the window lays it out in place.
@@ -15,6 +16,18 @@ export function cardHead(card: Element): string {
   const kind = mh.querySelector(".mkind")?.outerHTML ?? "";
   const achv = mh.querySelector(".achv")?.outerHTML ?? "";
   return `${thumb}<b>${esc(mh.querySelector(".mname")?.textContent ?? "")}</b>${kind}${achv}`;
+}
+
+/** Its bar's buttons, their words in the language now shown (the language changed while the window was open: Fable,
+ * 2026-12-16). The card's window is always detached: closed by its ✕ or Escape; folded or not. */
+function barWords(bar: Element): void {
+  const say = (el: Element | null, word: string) => {
+    el?.setAttribute("title", word);
+    el?.setAttribute("aria-label", word);
+  };
+  say(bar.querySelector(".peek-close"), t("peek.closeDetached"));
+  const fold = bar.querySelector(".peek-fold");
+  say(fold, t(fold?.getAttribute("aria-expanded") === "false" ? "peek.unfold" : "peek.fold"));
 }
 
 /** Lays the card out: the first time with its bar, then in place, keeping what the player is doing in it (the level
@@ -42,6 +55,7 @@ export function drawCard(box: HTMLElement, html: string): void {
   const bar = old.querySelector(":scope > .peek-bar");
   const head = bar?.querySelector(".bar-head");
   if (head) head.innerHTML = cardHead(fresh); // its name in the language shown
+  if (bar) barWords(bar);
   if (bar) fresh.prepend(bar);
   fresh.classList.toggle("sb-overlay", old.classList.contains("sb-overlay"));
   const scroll = old.scrollTop;
