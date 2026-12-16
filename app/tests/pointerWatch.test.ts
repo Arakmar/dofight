@@ -1,5 +1,6 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { GEOMETRY_REFRESH, watchPointer, type PointerSource, type WatchedWindow } from "../src/pointerWatch";
+import { GEOMETRY_REFRESH, markHovered, watchPointer, type PointerSource, type WatchedWindow } from "../src/pointerWatch";
 
 function fakes() {
   const calls = { geometry: 0, pointer: 0 };
@@ -66,5 +67,19 @@ describe("watchPointer (owner, 2026-12-16: kept light)", () => {
     on = true;
     await vi.advanceTimersByTimeAsync(100);
     expect(seen).toHaveLength(2);
+  });
+});
+
+describe("markHovered (a Mac: no :hover without the focus)", () => {
+  it("moves the mark from the header left to the one under the pointer, and off when it leaves", () => {
+    const a = document.createElement("div");
+    const b = document.createElement("div");
+    let marked = markHovered(null, a);
+    expect(a.classList.contains("hovered")).toBe(true);
+    marked = markHovered(marked, b);
+    expect([a.classList.contains("hovered"), b.classList.contains("hovered")]).toEqual([false, true]);
+    marked = markHovered(marked, null);
+    expect(b.classList.contains("hovered")).toBe(false);
+    expect(marked).toBeNull();
   });
 });

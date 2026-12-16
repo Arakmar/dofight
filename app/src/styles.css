@@ -841,7 +841,7 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 .mdetach{position:absolute;top:50%;transform:translateY(-50%);right:20px;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--muted);cursor:pointer;visibility:hidden;box-shadow:-6px 0 6px var(--card)}
 .mdetach .ic{width:13px;height:13px}
 .mh:has(.mkind) .mdetach{top:0;transform:none} /* a kind under the name: level with the name's line */
-.mh:hover .mdetach,.mdetach:focus-visible{visibility:visible}
+.mh:hover .mdetach,.mh.hovered .mdetach,.mdetach:focus-visible{visibility:visible} /* .hovered: the panel's pointer watch, where :hover is not (a Mac, the panel without the focus) */
 .mdetach:hover{color:var(--fg);border-color:var(--muted)}
 #peek .mdetach,#preview .mdetach{display:none}
 /* its title in its bar, as every sheet's (owner, 2026-12-16): the card's own header is not shown in its window */

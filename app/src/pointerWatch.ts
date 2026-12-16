@@ -78,3 +78,13 @@ export function watchPointer(
   const timer = setInterval(() => void look(), every);
   return () => clearInterval(timer);
 }
+
+/** What CSS :hover cannot show in a window without the focus (macOS gives it no pointer at all): `cls` moves from the
+ * element marked so far to `next` (null: to none). The panel marks the card header under the pointer, so its button
+ * to open the card in its own window shows (owner's Mac, 2026-12-16). Returns the element now marked. */
+export function markHovered(marked: Element | null, next: Element | null, cls = "hovered"): Element | null {
+  if (marked === next) return marked;
+  marked?.classList.remove(cls);
+  next?.classList.add(cls);
+  return next;
+}

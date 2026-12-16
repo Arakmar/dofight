@@ -21,7 +21,7 @@ import { inDream } from "./screen/dream";
 import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind } from "./screen/status";
 import type { OcrLine } from "./screen/ocr";
 import { currentMonitor, cursorPosition, getCurrentWindow, LogicalPosition, LogicalSize, primaryMonitor, Window } from "@tauri-apps/api/window";
-import { watchPointer } from "./pointerWatch";
+import { markHovered, watchPointer } from "./pointerWatch";
 import { rectInUnits, toUnits, unitPosition, unitSize, unitsPerPx } from "./screenUnits";
 import { awayFromPanel, cardPlace, GAP, narrowed, previewRect, sideHeight, sideTop, widened, type Rect } from "./previewSide";
 import { openUrl } from "@tauri-apps/plugin-opener";
@@ -864,14 +864,19 @@ window.addEventListener("blur", () => {
 // Dofight had been clicked, and a preview already up never went away. Asking for the pointer works whatever has the
 // focus, so the panel looks for itself and feeds the same `hoverOver` the real events do (owner, 2026-11-20).
 // A page in a browser tab (host.windows false) gets its own pointer events: nothing to ask for.
-if (host.windows) watchPointer(win, { cursorPosition, primaryMonitor }, () => !pinned && (settings.hoverPeek || peekShown), (at) => {
+// the card header under the pointer, marked for its button (styles.css .mh.hovered): :hover is not there without
+// the focus on a Mac
+let headUnder: Element | null = null;
+if (host.windows) watchPointer(win, { cursorPosition, primaryMonitor }, () => true, (at) => {
+  const under = at ? document.elementFromPoint(at.x, at.y) : null;
+  headUnder = markHovered(headUnder, under?.closest("#room .mh") ?? null);
+  if (pinned || !(settings.hoverPeek || peekShown)) return;
   if (!at) {
     // a preview from the settings' example window is that window's: the pointer is on it, not on the panel, and
     // it says itself when the pointer leaves (owner, 2026-11-25: it closed the instant it showed)
     if (peekShown && !pinned && !exampleShown) hidePeek();
     return;
   }
-  const under = document.elementFromPoint(at.x, at.y);
   // only ever used to show something: were the two coordinate systems ever to disagree, the real pointer events
   // keep working as they always did instead of this hiding what they just opened (owner, 2026-11-20)
   if (under instanceof HTMLElement && $("room").contains(under)) hoverOver(under);
