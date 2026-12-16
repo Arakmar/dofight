@@ -1,10 +1,10 @@
 /** How a monster's spells reach you: their range and its shape under each spell, and their order, the furthest reaching
  * first (walking with all its PM, then casting at its longest range, its area reaching further still; owner,
  * 2026-11-09: to pick where to end a turn). Walls, obstacles and line of sight are not counted. */
-import { t } from "./i18n";
+import { t, type Key } from "./i18n";
 import type { IconName } from "./render/icons";
 import { parseZone } from "./render/zone";
-import type { Spell, SpellEffect } from "./types";
+import type { Spell, SpellEffect, SpellGate } from "./types";
 
 /** An effect that can land on a player: aimed at the enemies (or everyone), and not the monster summoning. */
 const onYou = (e: SpellEffect) => (e.target === undefined || e.target === "enemies" || e.target === "all") &&
@@ -79,14 +79,14 @@ export function rangeMarks(sp: Spell): { icon: IconName; label: string }[] {
   return marks;
 }
 
-/** A state the monster must have, or must not have, to cast a spell: the Invulnérable family (F2 step 1, owner
- * 2026-12-15), the monster's own mode and the fact that decides whether the spell exists this turn. `state` is the
- * client's own name in the language of the snapshot; `condition` the casting condition it was read from. */
-export interface Gate {
-  state: string;
-  has: boolean;
-  condition: string;
-}
+/** What decides whether the monster can cast a spell this turn (F2, owner 2026-12-15): a state of the Invulnérable
+ * family it must have or not have, the monster's own mode (`state` the client's own name in the snapshot's language;
+ * `condition` the casting condition it was read from, on an older snapshot), or the phases of the fight it casts it
+ * in (step 2). */
+export type Gate = { state: string; has: boolean; condition?: string } | Extract<SpellGate, { phases: string[] }>;
+export type StateGate = Extract<Gate, { state: string }>;
+export type PhaseGate = Extract<Gate, { phases: string[] }>;
+export const isPhase = (g: Gate): g is PhaseGate => "phases" in g;
 
 // the casting conditions as the snapshot writes them, French and English (data/snapshot spells.json `conditions`):
 // Invulnérable, Invulnérable en Mêlée, Invulnérable à Distance, and never Vulnérable, a state of its own
@@ -97,8 +97,10 @@ const GATES: [RegExp, boolean][] = [
   [/^Do not have the state (Invulnerable(?: in Close Combat| at Range)?)$/, false],
 ];
 
-/** The spell's gates, in the order of its conditions; [] when it has none. */
+/** The spell's gates, in the order of its conditions; [] when it has none. The snapshot's `gate` when it has one (step
+ * 2); else, on an older snapshot, the Invulnérable family read off the condition strings. */
 export function spellGate(sp: Spell): Gate[] {
+  if (sp.gate) return sp.gate;
   const out: Gate[] = [];
   for (const condition of sp.conditions) {
     for (const [re, has] of GATES) {
@@ -112,16 +114,42 @@ export function spellGate(sp: Spell): Gate[] {
   return out;
 }
 
-/** The gates in words: « Seulement en état Invulnérable », « Seulement en état X, sans l'état Y ». */
-export function gateText(gates: Gate[]): string {
-  return gates
-    .map((g, k) => t(k === 0 ? (g.has ? "gate.has" : "gate.hasNot") : g.has ? "gate.andHas" : "gate.andHasNot", { state: g.state }))
-    .join("");
+/** « 1, 2 et 4 », "1, 2 and 4". */
+const listed = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")}${t("gate.and")}${items[items.length - 1]}` : (items[0] ?? "");
+
+/** One gate in words, as the first (« Seulement en phase 1 ») or after another (« , en phase 1 »). */
+function oneGate(g: Gate, first: boolean): string {
+  const key = (k: string) => (first ? `gate.${k}` : `gate.and${k.charAt(0).toUpperCase()}${k.slice(1)}`) as Key;
+  if (!isPhase(g)) return t(key(g.has ? "has" : "hasNot"), { state: g.state });
+  if (g.named) return g.phases.length ? t(key("phaseNamed"), { phase: listed(g.phases) }) : t(key("beforePhases"));
+  return t(key(g.phases.length > 1 ? "phases" : "phase"), { phase: listed(g.phases) });
 }
 
-/** The casting conditions left once the gate has said its own (the sheet's « Condition de lancer »). */
+/** The gates in words: « Seulement en état Invulnérable », « Seulement en état X, sans l'état Y », « Seulement en
+ * phases 1 et 3 ». */
+export function gateText(gates: Gate[]): string {
+  return gates.map((g, k) => oneGate(g, k === 0)).join("");
+}
+
+/** The chip of a phase gate, in the slot of the Invulnérable mark: « P1 », « P2–3 » (a run), « P1·3 » (apart), the
+ * phase's name for a boss whose phases are named, « Début » before its first. */
+export function phaseChip(g: PhaseGate): string {
+  if (g.named) return g.phases.length ? g.phases.join("·") : t("gate.beforeChip");
+  const runs: number[][] = [];
+  for (const n of g.phases.map(Number)) {
+    const last = runs[runs.length - 1];
+    if (last && n === last[last.length - 1] + 1) last.push(n);
+    else runs.push([n]);
+  }
+  return `P${runs.map((r) => (r.length > 1 ? `${r[0]}–${r[r.length - 1]}` : `${r[0]}`)).join("·")}`;
+}
+
+/** The casting conditions left once the gate has said its own (the sheet's « Condition de lancer »): the snapshot's
+ * builder took them out already when it wrote `gate`. */
 export function castConditions(sp: Spell): string[] {
-  const said = new Set(spellGate(sp).map((g) => g.condition));
+  if (sp.gate) return sp.conditions;
+  const said = new Set(spellGate(sp).map((g) => (isPhase(g) ? undefined : g.condition)));
   return sp.conditions.filter((c) => !said.has(c));
 }
 

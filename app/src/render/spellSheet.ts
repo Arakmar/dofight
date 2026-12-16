@@ -1,7 +1,8 @@
 import { t, type Key } from "../i18n";
 import { lineText } from "../damage";
 import type { CardCombat } from "../levels";
-import { castConditions, gateText, mainZone, rangeMarks, rangeSpan, spellGate } from "../reach";
+import { castConditions, gateText, isPhase, mainZone, rangeMarks, rangeSpan, spellGate } from "../reach";
+import { gateMark } from "./monster";
 import { icon as navIcon } from "./icons";
 import type { Spell, SpellEffect } from "../types";
 import { esc, img, type IconUrl } from "./html";
@@ -78,8 +79,10 @@ export function renderSpellSheet(
   // the gate (Invulnérable or not) at the top, under the name: it decides whether the spell exists this turn (F2,
   // owner 2026-12-15); the conditions at the bottom keep only the rest, and go when nothing is left
   const gates = spellGate(sp);
+  // the same mark as the row's (the Invulnérable icon, a phase chip), then the words; struck when it says « without »
+  const not = gates.every((g) => !isPhase(g) && !g.has) ? " not" : "";
   const gate = gates.length
-    ? `<span class="shape warn pgate${gates.every((g) => !g.has) ? " not" : ""}"><span class="gate${gates.every((g) => !g.has) ? " not" : ""}">${img(icon, "states/stateInvulnerable.webp")}</span>${esc(gateText(gates))}</span>`
+    ? `<span class="shape warn pgate${not}">${gateMark(gates, icon).replace(/ title="[^"]*"/g, "")}${esc(gateText(gates))}</span>`
     : "";
   const rest = castConditions(sp);
   const conditions = rest.length

@@ -158,8 +158,15 @@ export interface Spell {
   effects: SpellEffect[];
   /** The lines only a critical hit has (another element, an extra or stronger effect): shown under the effects. */
   critEffects?: SpellEffect[];
+  /** The casting conditions, without what `gate` says. */
   conditions: string[];
+  /** What decides whether the monster can cast it this turn (F2, owner 2026-12-15), written by the snapshot's
+   * builder: a state of the Invulnérable family it must have or not have, or the phases of the fight it casts it in
+   * (« 1 », « 3 », or the client's names for a boss whose phases are named; none named: before the first). */
+  gate?: SpellGate[];
 }
+
+export type SpellGate = { state: string; has: boolean } | { phases: string[]; named?: boolean };
 
 export type TagKind = "danger" | "mechanic";
 

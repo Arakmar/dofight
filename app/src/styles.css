@@ -708,6 +708,15 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 .gate img{width:14px;height:14px}
 .gate.not img{opacity:.6}
 .gate.not::after{content:"";position:absolute;left:6px;top:-2px;width:2px;height:18px;border-radius:1px;background:var(--fg);box-shadow:0 0 0 1px var(--bg);transform:rotate(45deg)}
+/* F2 step 2: a boss's phases, a text chip in the same slot (« P1 », « P2–3 », « P1·3 », « Coquillage »): as wide as
+   its text, never shrunk or wrapped; the name ellipsises first */
+.gate.ph{width:auto;height:14px;align-items:center;padding:0 3px;border-radius:3px;background:var(--line);color:var(--fg);font-size:10px;font-weight:700;line-height:14px;white-space:nowrap}
+/* a phase by name (the Exécrabe's « Coquillage », 56 px) is the one chip that can outgrow the row: on a 240 px panel
+   at 110 % it left its spell no name at all. There the name gives way first, down to its first letter, then the
+   chip ellipsises, its full words in its tooltip (its five « Bisque » rows differ by the chip alone); a number chip
+   never does */
+.spn:has(.gate.ph.named) .spt{flex:0 1000 auto;min-width:1.4em}
+.gate.ph.named{display:block;flex:0 1 auto;min-width:2.6em;overflow:hidden;text-overflow:ellipsis}
 /* a dispellable bonus: the game's hourglass, last after the range marks. The marks' column widens for the whole card
    when a row has three glyphs or four (render/monster.ts data-mks), 13 px a glyph, so the ranges stay lined up */
 .mks .disp img{width:12px;height:12px;display:block}

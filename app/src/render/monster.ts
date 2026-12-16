@@ -7,7 +7,7 @@ import { SHOW_DEDUCTIONS } from "../report";
 import { achievementsButton } from "../travel";
 import { CATEGORY_ICON, categoryName, esc, escText, img, prose, type IconUrl } from "./html";
 import { icon as navIcon } from "./icons";
-import { dispellableBoost, gateText, rangeCaption, rangeMarks, spellGate, spellOrder, type Gate } from "../reach";
+import { dispellableBoost, gateText, isPhase, phaseChip, rangeCaption, rangeMarks, spellGate, spellOrder, type Gate } from "../reach";
 
 // danger, then mechanics, then tips (owner, 2026-11-24)
 const TAG_ORDER: TagKind[] = ["danger", "mechanic"];
@@ -31,11 +31,15 @@ const SPELL_BADGES = 3;
 
 /** The gate's mark after a spell's name (F2, owner 2026-12-15): the game's Invulnérable icon, struck through when the
  * spell is cast only without the state; its own tooltip, hover preview on or off. Plain when any gate asks for the
- * state (Asservissement d'Erazal: in melee, not at range). */
-function gateMark(gates: Gate[], icon: IconUrl): string {
+ * state (Asservissement d'Erazal: in melee, not at range). A boss's phases (step 2): a text chip in the same slot,
+ * « P1 », « P2–3 », « P1·3 », the Exécrabe's by name. Exported for the spell's sheet, which shows the same. */
+export function gateMark(gates: Gate[], icon: IconUrl): string {
   if (!gates.length) return "";
-  const not = gates.every((g) => !g.has) ? " not" : "";
-  return `<span class="gate${not}" title="${esc(gateText(gates))}">${img(icon, "states/stateInvulnerable.webp") || "⛨"}</span>`;
+  const title = esc(gateText(gates));
+  const states = gates.filter((g) => !isPhase(g));
+  const not = states.length && states.every((g) => !isPhase(g) && !g.has) ? " not" : "";
+  const mark = states.length ? `<span class="gate${not}" title="${title}">${img(icon, "states/stateInvulnerable.webp") || "⛨"}</span>` : "";
+  return mark + gates.filter(isPhase).map((g) => `<span class="gate ph${g.named ? " named" : ""}" title="${title}">${esc(phaseChip(g))}</span>`).join("");
 }
 
 /** The glyphs after a row's range: its range marks, then the hourglass of a dispellable bonus. */

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { setLang } from "../src/i18n";
-import { castConditions, dispellableBoost, gateText, spellGate } from "../src/reach";
+import { castConditions, dispellableBoost, gateText, phaseChip, spellGate } from "../src/reach";
 import { renderSpells } from "../src/render/monster";
 import { renderSpellSheet } from "../src/render/spellSheet";
 import type { Display, Spell, SpellEffect } from "../src/types";
@@ -251,5 +251,100 @@ describe("a narrow panel keeps the gate, the range, its marks and the hourglass"
     // a card with a wider marks' column lets its badges go 13 px sooner, so its names keep the same room
     expect(css).toContain('@container (max-width:228px){.spellbox[data-mks="3"] .spells .sp{grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w)}.spellbox[data-mks="3"] .spells .cats{display:none}}');
     expect(css).toContain('@container (max-width:241px){.spellbox[data-mks="4"] .spells .sp{grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w)}.spellbox[data-mks="4"] .spells .cats{display:none}}');
+  });
+});
+
+// F2 step 2 (owner, 2026-12-15): a boss's phases. The snapshot's builder writes the spell's `gate` (the Invulnérable
+// family and the phases, complemented within their family) and takes it out of the conditions; the app reads it, and
+// falls back to the strings for an older snapshot. The chip goes in the gate's slot: « P1 », « P2–3 », « P1·3 », the
+// Exécrabe's phases by name.
+describe("the phase gates from the snapshot's `gate`", () => {
+  const phased = (id: number, gate: Spell["gate"], conditions: string[] = [], extra: Partial<Spell> = {}) =>
+    spell({ id, name: `Sort ${id}`, rangeMin: 1, rangeMax: 6, effects: [hit], conditions, gate, ...extra });
+
+  it("reads the field rather than the strings, and leaves the conditions as the builder trimmed them", () => {
+    const sp = phased(1, [{ phases: ["1"] }], ["Ne pas posséder l'état Trahison"]);
+    expect(spellGate(sp)).toEqual([{ phases: ["1"] }]);
+    expect(castConditions(sp)).toEqual(["Ne pas posséder l'état Trahison"]);
+    const inv = phased(2, [{ state: "Invulnérable", has: false }]);
+    expect(gateText(spellGate(inv)).replaceAll("’", "'")).toBe("Seulement sans l'état Invulnérable");
+    expect(castConditions(inv)).toEqual([]);
+  });
+
+  it("writes the chip: a phase, a run of phases, phases apart, a name, before the first phase", () => {
+    expect(phaseChip({ phases: ["1"] })).toBe("P1");
+    expect(phaseChip({ phases: ["2", "3"] })).toBe("P2–3");
+    expect(phaseChip({ phases: ["1", "3"] })).toBe("P1·3");
+    expect(phaseChip({ phases: ["1", "2", "4"] })).toBe("P1–2·4");
+    expect(phaseChip({ phases: ["Coquillage"], named: true })).toBe("Coquillage");
+    expect(phaseChip({ phases: [], named: true })).toBe("Début");
+    setLang("en");
+    expect(phaseChip({ phases: [], named: true })).toBe("Start");
+  });
+
+  it("says it in words, French then English", () => {
+    const say = (gate: Spell["gate"]) => plain(gateText(spellGate(phased(1, gate))));
+    expect(say([{ phases: ["1"] }])).toBe("Seulement en phase 1");
+    expect(say([{ phases: ["2", "3"] }])).toBe("Seulement en phases 2 et 3");
+    expect(say([{ phases: ["1", "2", "4"] }])).toBe("Seulement en phases 1, 2 et 4");
+    expect(say([{ phases: ["Perle"], named: true }])).toBe("Seulement en phase Perle");
+    expect(say([{ phases: [], named: true }])).toBe("Seulement avant la première phase");
+    expect(say([{ state: "Invulnérable", has: true }, { phases: ["2"] }])).toBe("Seulement en état Invulnérable, en phase 2");
+    setLang("en");
+    expect(say([{ phases: ["1"] }])).toBe("Only in phase 1");
+    expect(say([{ phases: ["1", "3"] }])).toBe("Only in phases 1 and 3");
+    expect(say([{ phases: ["Pearl"], named: true }])).toBe("Only in the Pearl phase");
+    expect(say([{ phases: [], named: true }])).toBe("Only before the first phase");
+  });
+
+  const mob = monster({ id: 9, name: "Belladone", spellIds: [1, 2, 3] });
+  const row = (el: Element, id: number) => el.querySelector(`.sp[data-spell="${id}"]`)!;
+
+  it("puts the chip in the gate's slot after the name, with its own tooltip and the words in the row's label", () => {
+    const a = phased(1, [{ phases: ["1", "3"] }], [], { categories: ["dmg_f", "boost", "hinder", "move"] });
+    const b = phased(2, [{ state: "Invulnérable", has: true }]);
+    const c = phased(3, undefined);
+    for (const hoverPeek of [false, true]) {
+      const el = dom(renderSpells(mob, undefined, new Map([a, b, c].map((s) => [s.id, s])), { ...ALL, hoverPeek }, everyIcon));
+      const chip = row(el, 1).querySelector(".spn .gate.ph")!;
+      expect(chip.textContent).toBe("P1·3");
+      expect(chip.getAttribute("title")).toBe("Seulement en phases 1 et 3");
+      expect(chip.querySelector("img")).toBeNull();
+      expect(chip.classList.contains("not")).toBe(false);
+      expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · 1–6 · seulement en phases 1 et 3");
+      // a gated row: two effect badges at most, as for the Invulnérable mark
+      expect(row(el, 1).querySelectorAll(".cats img").length).toBe(1);
+      expect(row(el, 1).querySelector(".cats .more")!.textContent).toBe("+3");
+      // the Invulnérable mark from the field, as from the strings
+      expect(row(el, 2).querySelector(".spn .gate img")!.getAttribute("src")).toBe("icons/states/stateInvulnerable.webp");
+      expect(row(el, 2).querySelector(".gate.ph")).toBeNull();
+      expect(row(el, 3).querySelector(".gate")).toBeNull();
+    }
+    setLang("en");
+    const el = dom(renderSpells(mob, undefined, new Map([[1, phased(1, [{ phases: ["Pearl"], named: true }])]]), ALL, everyIcon));
+    expect(row(el, 1).querySelector(".gate.ph.named")!.textContent).toBe("Pearl");
+    expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · 1–6 · only in the Pearl phase");
+  });
+
+  it("says it at the top of the sheet, the chip with the words, and keeps the other conditions at the bottom", () => {
+    const sheet = dom(renderSpellSheet(phased(1, [{ phases: ["2"] }], ["Ne pas posséder l'état Trahison"]), everyIcon));
+    const line = sheet.querySelector(".pname + .shape.warn.pgate")!;
+    expect(line.querySelector(".gate.ph")!.textContent).toBe("P2");
+    expect(plain(line.textContent)).toBe("P2Seulement en phase 2");
+    expect(line.querySelector("img")).toBeNull();
+    expect(line.classList.contains("not")).toBe(false);
+    expect(plain(sheet.querySelector(".pcond")!.textContent)).toContain("Ne pas posséder l'état Trahison");
+    expect(dom(renderSpellSheet(phased(2, [{ phases: ["1"] }]), everyIcon)).querySelector(".pcond")).toBeNull();
+  });
+
+  it("keeps the chip whole on a narrow panel: it never shrinks, wraps or goes", () => {
+    const css = readFileSync("src/styles.css", "utf8");
+    expect(css).toMatch(/\.gate\.ph\{[^}]*width:auto/);
+    expect(css).toMatch(/\.gate\.ph\{[^}]*white-space:nowrap/);
+    expect(css).not.toMatch(/\.ph\b[^{]*\{[^}]*display:none/);
+    // a number chip never shrinks (.gate's flex:none); a name may ellipsise, after the spell's name keeps its first letters
+    expect(css).toMatch(/\.gate\.ph\.named\{[^}]*text-overflow:ellipsis/);
+    expect(css).toMatch(/\.spn:has\(\.gate\.ph\.named\) \.spt\{[^}]*min-width:/);
+    expect(css).not.toMatch(/\.gate\.ph\{[^}]*flex:/);
   });
 });
