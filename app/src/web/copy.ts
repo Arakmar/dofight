@@ -90,7 +90,7 @@ const fr: Copy = {
   frames: { sheet: "Fiche", example: "Exemple des réglages" },
   kicker: "Ce que fait Dofight",
   heading: "Tu joues, Dofight affiche les monstres autour de toi",
-  lead: "Pour chaque monstre autour de toi, tu vois son détail : ce qui est dangereux, ses résistances et ses sorts.",
+  lead: "Dofight affiche le détail des monstres de l'endroit où tu es : sous-zone, donjon, expédition… Cela marche aussi quand tu survoles une zone sur la carte du monde.",
   appTag: "Avec l'application",
   features: [
     {
@@ -107,13 +107,13 @@ const fr: Copy = {
     {
       id: "badges",
       title: "Badges de danger et fiches de mécanique",
-      text: "Chaque monstre porte ses badges, de deux types : Danger et Mécanique. Ouvre sa fiche pour ses résistances et ses sorts. Les grosses mécaniques d'un donjon ou d'une zone (cycle lunaire, vagues de monstres…) ont leur propre fiche : survole la pastille « ⓘ », clique pour l'épingler.",
+      text: "Chaque monstre porte ses badges, de deux types : Danger et Mécanique. Ouvre sa fiche pour ses résistances et ses sorts. Les grosses mécaniques de donjon ou de zone (cycle lunaire, vagues de monstres…) ont leur propre fiche : survole la pastille « ⓘ », clique pour l'épingler.",
       shots: [{ id: "badges", alt: "La fiche d'un boss et ses badges" }],
     },
     {
       id: "songes",
       title: "Le mode Songes",
-      text: "Dans les Songes, le mode s'active tout seul. Survole un groupe de monstres sur la carte : il s'affiche dans la liste, à son niveau, avant le combat.",
+      text: "Dans les Songes, le mode s'active tout seul si l'option « Mode Songes automatique » est activée. Survole un groupe de monstres sur la carte : il s'affiche dans la liste, à son niveau, avant le combat.",
       app: true,
       shots: [
         { id: "songes-1", alt: "Le mode Songes attend un groupe" },
@@ -123,13 +123,13 @@ const fr: Copy = {
     {
       id: "spells",
       title: "Les fiches de sort",
-      text: "Clique sur un sort : sa portée et sa zone sont dessinées sur une grille, et ses effets sont écrits dans les mots du jeu. Les dégâts et les soins sont calculés au niveau du monstre.",
+      text: "Clique sur un sort : sa portée et sa zone sont dessinées sur une grille, et ses effets sont tirés des données du jeu. Les dégâts et les soins affichés tiennent compte du niveau du monstre.",
       shots: [{ id: "spell", alt: "La fiche d'un sort : sa grille et ses effets" }],
     },
     {
       id: "trust",
       title: "Gratuit, code public, rien n'est envoyé",
-      text: "Dofight est gratuit et son code est public. Rien n'est envoyé pendant que tu joues : pas de compte, pas de statistiques, et les captures ne quittent jamais ton ordinateur. La lecture de l'écran se coupe dans les paramètres. Ce que disent les règles d'Ankama est plus bas.",
+      text: "Dofight est gratuit et son code est public. Rien n'est envoyé pendant que tu joues : pas de compte, pas de statistiques, et les captures de texte ne quittent jamais ton ordinateur. La lecture de l'écran se coupe dans les paramètres.",
       wide: true,
       shots: [{ id: "reading", alt: "Paramètres : Lecture de l'écran" }],
     },
@@ -167,22 +167,22 @@ const fr: Copy = {
     },
     does: {
       title: "Ce que fait Dofight",
-      text: "Il lit l'écran, et rien d'autre : il ne clique pas, n'envoie rien au jeu, et ne lit ni sa mémoire, ni ses fichiers, ni ses échanges avec les serveurs. Les captures ne quittent jamais ton ordinateur.",
+      text: "Il lit l'écran, et rien d'autre : il ne clique pas, n'envoie rien au jeu, et ne lit ni sa mémoire, ni ses fichiers, ni ses échanges avec les serveurs. Les captures de texte ne quittent jamais ton ordinateur.",
       link: { text: "Ce qu'il lit, en détail", href: "#reads" },
     },
     view: {
       title: "Notre avis",
       paras: [
-        "Pour nous, c'est une zone grise. Ankama n'a ni validé ni approuvé Dofight, et décide seul de ce qu'il sanctionne.",
+        "Pour nous, la lecture de l'écran est une zone grise. Ankama n'a ni validé ni approuvé Dofight, et décide seul de ce qu'il sanctionne.",
         "Ankama peut bannir définitivement un compte pour un programme tiers non autorisé. Nous ne connaissons aucun cas public de sanction visant un outil qui se contente de lire l'écran ; cela ne garantit rien. Tu utilises Dofight sous ta propre responsabilité.",
       ],
     },
     choose: {
       title: "Tu choisis ce que Dofight lit",
       rows: [
-        ["La version web.", "Rien n'est installé, rien n'est lu."],
-        ["L'application, « Lecture de l'écran » coupée.", "Elle ne capture la fenêtre Dofus que lorsque tu cliques sur « Scanner ma sous-zone »."],
-        ["L'application, « Lecture de l'écran » activée.", "Dofight suit ta sous-zone, s'ouvre au début du combat, et le mode Songes fonctionne."],
+        ["La version web.", "Rien n'est installé, rien n'est lu : c'est un site web, pas un programme tiers."],
+        ["L'application, « Lecture de l'écran » coupée.", "Dofight ne lit rien : tu cherches toi-même, comme sur la version web. Il ne capture la fenêtre Dofus que lorsque tu cliques sur « Scanner ma sous-zone »."],
+        ["L'application, « Lecture de l'écran » activée.", "Dofight suit ta sous-zone, s'ouvre au début du combat, et le mode Songes fonctionne. C'est ici qu'il lit l'écran pendant que tu joues : la zone grise dont parle notre avis ne concerne que cette lecture."],
       ],
     },
   },
@@ -210,7 +210,7 @@ const en: Copy = {
   frames: { sheet: "Sheet", example: "Settings example" },
   kicker: "What Dofight does",
   heading: "You play, Dofight shows the monsters around you",
-  lead: "For each monster around you, you see its details: what is dangerous, its resistances and its spells.",
+  lead: "Dofight shows the details of the monsters where you are: subarea, dungeon, expedition… It also works when you hover over a zone on the world map.",
   appTag: "With the app",
   features: [
     {
@@ -227,13 +227,13 @@ const en: Copy = {
     {
       id: "badges",
       title: "Danger badges and mechanic sheets",
-      text: "Each monster carries its badges, of two kinds: Danger and Mechanic. Open its card for its resistances and its spells. The big mechanics of a dungeon or a zone (the lunar cycle, monster waves…) have a sheet of their own: hover over the “ⓘ” chip, click to pin it.",
+      text: "Each monster carries its badges, of two kinds: Danger and Mechanic. Open its card for its resistances and its spells. Big dungeon or zone mechanics (the lunar cycle, monster waves…) have a sheet of their own: hover over the “ⓘ” chip, click to pin it.",
       shots: [{ id: "badges", alt: "A boss's card and its badges" }],
     },
     {
       id: "songes",
       title: "Dreams mode",
-      text: "Dreams mode turns on by itself inside the Dreams. Hover over a monster group on the map: it shows up in the list, at its level, before the fight.",
+      text: "Inside the Dreams, the mode turns on by itself if the “Automatic Dreams mode” option is on. Hover over a monster group on the map: it shows up in the list, at its level, before the fight.",
       app: true,
       shots: [
         { id: "songes-1", alt: "Dreams mode waiting for a group" },
@@ -243,13 +243,13 @@ const en: Copy = {
     {
       id: "spells",
       title: "Spell sheets",
-      text: "Click a spell: its range and its area are drawn on a grid, and its effects are written in the game's own words. Damage and healing are computed at the monster's level.",
+      text: "Click a spell: its range and its area are drawn on a grid, and its effects come from the game's data. The damage and healing shown take the monster's level into account.",
       shots: [{ id: "spell", alt: "A spell's sheet: its grid and its effects" }],
     },
     {
       id: "trust",
       title: "Free, public code, nothing is sent",
-      text: "Dofight is free and its code is public. Nothing is sent while you play: no account, no statistics, and the captures never leave your computer. Screen reading can be turned off in the settings. What Ankama's rules say is further down.",
+      text: "Dofight is free and its code is public. Nothing is sent while you play: no account, no statistics, and the text captures never leave your computer. Screen reading can be turned off in the settings.",
       wide: true,
       shots: [{ id: "reading", alt: "Settings: Screen reading" }],
     },
@@ -288,22 +288,22 @@ const en: Copy = {
     },
     does: {
       title: "What Dofight does",
-      text: "It reads the screen, and nothing else: it does not click, sends nothing to the game, and reads neither the game's memory, nor its files, nor its exchanges with the servers. The captures never leave your computer.",
+      text: "It reads the screen, and nothing else: it does not click, sends nothing to the game, and reads neither the game's memory, nor its files, nor its exchanges with the servers. The text captures never leave your computer.",
       link: { text: "What it reads, in detail", href: "#reads" },
     },
     view: {
       title: "Our view",
       paras: [
-        "To us it is a grey area. Ankama has neither reviewed nor approved Dofight, and decides alone what it sanctions.",
+        "To us, screen reading is a grey area. Ankama has neither reviewed nor approved Dofight, and decides alone what it sanctions.",
         "Ankama may permanently ban an account over an unauthorised third-party program. We know of no public case of a sanction against a tool that only reads the screen; that guarantees nothing. You use Dofight at your own risk.",
       ],
     },
     choose: {
       title: "You choose what Dofight reads",
       rows: [
-        ["The web version.", "Nothing is installed, nothing is read."],
-        ["The app, with \"Screen reading\" off.", "It captures the Dofus window only when you click \"Scan my subarea\"."],
-        ["The app, with \"Screen reading\" on.", "Dofight follows your subarea, opens when a fight starts, and Dreams mode works."],
+        ["The web version.", "Nothing is installed, nothing is read: it is a website, not a third-party program."],
+        ["The app, with \"Screen reading\" off.", "Dofight reads nothing: you search by yourself, as on the web version. It captures the Dofus window only when you click \"Scan my subarea\"."],
+        ["The app, with \"Screen reading\" on.", "Dofight follows your subarea, opens when a fight starts, and Dreams mode works. This is where it reads the screen while you play: the grey area in our view is about that reading only."],
       ],
     },
   },

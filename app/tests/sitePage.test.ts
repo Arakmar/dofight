@@ -109,10 +109,10 @@ describe("the presentation's pages", () => {
   it("says what the owner approved where the page changed (table 3.4)", () => {
     const fr = doc("fr");
     const en = doc("en");
-    expect(plain(fr.querySelector("#features .lead")!.textContent)).toBe("Pour chaque monstre autour de toi, tu vois son détail : ce qui est dangereux, ses résistances et ses sorts.");
-    expect(plain(en.querySelector("#features .lead")!.textContent)).toBe("For each monster around you, you see its details: what is dangerous, its resistances and its spells.");
-    expect(plain(fr.querySelector("#feat-trust p")!.textContent)).toMatch(/Ce que disent les règles d'Ankama est plus bas\.$/);
-    expect(plain(en.querySelector("#feat-trust p")!.textContent)).toMatch(/What Ankama's rules say is further down\.$/);
+    expect(plain(fr.querySelector("#features .lead")!.textContent)).toBe("Dofight affiche le détail des monstres de l'endroit où tu es : sous-zone, donjon, expédition… Cela marche aussi quand tu survoles une zone sur la carte du monde.");
+    expect(plain(en.querySelector("#features .lead")!.textContent)).toBe("Dofight shows the details of the monsters where you are: subarea, dungeon, expedition… It also works when you hover over a zone on the world map.");
+    expect(plain(fr.querySelector("#feat-trust p")!.textContent)).toMatch(/les captures de texte ne quittent jamais ton ordinateur\. La lecture de l'écran se coupe dans les paramètres\.$/);
+    expect(plain(en.querySelector("#feat-trust p")!.textContent)).toMatch(/the text captures never leave your computer\. Screen reading can be turned off in the settings\.$/);
     expect(plain(fr.querySelector("#ankama .lead")!.textContent)).toBe("L'application installée lit un coin de la fenêtre Dofus, et rien d'autre ; la version web ne lit rien. À toi de décider.");
     expect(plain(en.querySelector("#ankama .lead")!.textContent)).toBe("The installed app reads one corner of the Dofus window, and nothing else; the web version reads nothing. The choice is yours.");
     expect(plain(fr.querySelector("#ankama table th")!.textContent)).toBe("La version web.");
@@ -121,8 +121,8 @@ describe("the presentation's pages", () => {
     expect(plain(fr.querySelector("#faq-allowed p:last-child")!.textContent)).toBe("Les règles d'Ankama interdisent les programmes tiers non autorisés et ne nomment pas la lecture d'écran : les textes, cités, et notre avis sont plus haut.");
     expect(plain(en.querySelector("#faq-allowed p:last-child")!.textContent)).toBe("Ankama's rules forbid unauthorised third-party programs and do not name screen reading: the texts, quoted, and our view are above.");
     expect(fr.querySelectorAll("#faq-reads a[href='#reads']")).toHaveLength(1);
-    expect(plain(fr.querySelector(".stage figcaption")!.textContent)).toBe("Dofight à côté du jeu. Hors combat, il peut rester caché.");
-    expect(plain(en.querySelector(".stage figcaption")!.textContent)).toBe("Dofight next to the game. Outside fights, it can stay hidden.");
+    expect(plain(fr.querySelector(".stage figcaption")!.textContent)).toBe("Dofight à côté du jeu.");
+    expect(plain(en.querySelector(".stage figcaption")!.textContent)).toBe("Dofight next to the game.");
     expect([...fr.querySelectorAll(".top nav a")].map((a) => plain(a.textContent))).toEqual(["Fonctions", "Ce qu'il lit", "Règles d'Ankama", "Installation", "Questions"]);
     expect([...en.querySelectorAll(".top nav a")].map((a) => a.textContent)).toEqual(["Features", "What it reads", "Ankama's rules", "Install", "FAQ"]);
   });

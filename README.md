@@ -30,8 +30,9 @@ aussi les infobulles de groupes de monstres dans toute la fenêtre, et n'en gard
 coupe cette lecture (Paramètres → « Lecture de l'écran »). Il ne joue pas à ta place, n'envoie rien au jeu et ne
 lit ni sa mémoire, ni ses fichiers, ni son trafic réseau.
 
-Pour chaque monstre autour de toi, tu vois son détail : ce qui est dangereux (un one-shot, une invulnérabilité, une
-mécanique), ses résistances et ses sorts.
+Dofight affiche le détail des monstres de l'endroit où tu es (sous-zone, donjon, expédition…) : ce qui est dangereux
+(un one-shot, une invulnérabilité, une mécanique), leurs résistances et leurs sorts. Cela marche aussi quand tu
+survoles une zone sur la carte du monde.
 
 ## Avant de commencer
 
@@ -42,7 +43,7 @@ mécanique), ses résistances et ses sorts.
 
 1. Ouvre la page de la [dernière version](https://github.com/dofight/dofight/releases/latest) et télécharge, sur
    Windows, le fichier `Dofight_…_x64-setup.exe`, ou sur Mac, le fichier `Dofight_…_universal.dmg` (Mac Intel et
-   Apple Silicon). Les autres fichiers servent aux mises à jour.
+   Apple Silicon).
 2. **Sur Windows**, lance-le. Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations
    complémentaires », puis sur « Exécuter quand même » : Dofight est un petit projet, qui n'a pas de certificat
    payant.
@@ -53,10 +54,9 @@ mécanique), ses résistances et ses sorts.
    système » sur macOS 15 et plus récent), puis quitte et rouvre-le.
 3. Dans Dofus, active **« Afficher les coordonnées de la carte »** dans les options (Interface → Cartes) : Dofight lit le nom de la
    sous-zone juste au-dessus des coordonnées.
-4. Garde visible la barre d'icônes en haut à gauche du jeu, dépliée ou repliée (l'œil hors combat ;
-   en combat, le cœur, ou le « + » seul si elle est repliée) : c'est elle qui indique à Dofight qu'un combat
-   commence. Rien du jeu ne doit couvrir ce coin ni les coordonnées ; les autres fenêtres, Dofight compris, ne
-   gênent pas.
+4. Garde visible la barre d'icônes en haut à gauche du jeu, dépliée ou repliée : c'est elle qui indique à Dofight
+   qu'un combat commence. Rien du jeu ne doit couvrir ce coin ni les coordonnées ; les autres fenêtres, Dofight
+   compris, ne gênent pas.
 
 Lance Dofus : Dofight affiche les monstres de ta sous-zone et s'ouvre tout seul en combat. **Ctrl+Maj+D**
 (⌃⇧D sur Mac) l'affiche ou le cache (raccourci modifiable dans les paramètres). Sur Mac, Dofight vit dans la barre des menus, sans icône dans le Dock : clique son icône pour afficher ou masquer le panneau.
@@ -76,8 +76,9 @@ glisse Dofight d'Applications à la Corbeille.
   la pastille « ⓘ » pour un aperçu, clique pour l'épingler.
 - **Les succès du donjon** : le bouton « Succès » 🏆 de l'en-tête liste ses succès (Premier, Duo,
   Spécial…) avec l'icône et la règle du jeu.
-- **Mode Songes** : il s'active tout seul quand tu entres dans les Songes ; survole un groupe de monstres sur la carte,
-  ou affiche-les tous avec la touche du jeu, et Dofight les affiche avant le combat.
+- **Mode Songes** : il s'active tout seul quand tu entres dans les Songes, si l'option « Mode Songes automatique »
+  est activée ; survole un groupe de monstres sur la carte, ou affiche-les tous avec la touche du jeu, et Dofight
+  les affiche avant le combat.
 - **Recherche** d'un donjon, d'une sous-zone ou d'un monstre (Ctrl+F dans Dofight) ; pour un donjon, « Aller en
   [x,y] » copie la commande de voyage à coller dans le tchat.
 - **Filtrer les résultats** : tape un sort, un badge ou un effet (« pousse », « PA »…) pour ne garder que les
@@ -94,12 +95,11 @@ glisse Dofight d'Applications à la Corbeille.
 **C'est autorisé ?** Dofight n'est ni un bot ni un mod : il ne clique pas, n'envoie rien au jeu et ne modifie rien.
 Il capture la fenêtre Dofus, seulement quand elle est au premier plan, et en lit le coin en haut à gauche (le nom
 de la sous-zone, les coordonnées de la carte et la barre d'icônes). En combat, il lit surtout la barre
-d'icônes ; s'il ne connaît pas encore ta sous-zone (Dofight ouvert en plein combat), il relit le nom de la
-sous-zone plus souvent, jusqu'à la trouver. En mode Songes, hors combat, quand ta souris s'arrête, il cherche les
-infobulles de groupes de monstres dans toute la fenêtre du jeu : elles s'affichent où se trouve le groupe, et le
-jeu peut toutes les montrer d'un coup. Il n'en retient que leur texte, et rien d'autre de l'écran n'est gardé ni
-envoyé : ni le tchat, ni les noms de joueurs, de guilde ou d'alliance, ni ton inventaire. Les captures ne quittent
-jamais ton ordinateur. Tu peux couper cette lecture dans Paramètres → « Lecture de l'écran » : Dofight ne capture alors la
+d'icônes ; si tu ouvres Dofight en plein combat, il lit aussi le nom de ta sous-zone, le temps de la trouver. En
+mode Songes, hors combat, quand ta souris s'arrête, il cherche les infobulles de groupes de monstres dans toute la
+fenêtre du jeu. Il n'en retient que leur texte, et rien d'autre de l'écran n'est gardé ni envoyé : ni le tchat, ni
+les noms de joueurs, de guilde ou d'alliance, ni ton inventaire. Les captures de texte ne quittent jamais ton
+ordinateur. Tu peux couper cette lecture dans Paramètres → « Lecture de l'écran » : Dofight ne capture alors la
 fenêtre Dofus que lorsque tu cliques sur « Scanner ma sous-zone ». Ce qu'il affiche est public (données du jeu,
 guides). C'est un outil fait par des fans, sans lien avec Ankama, qui ne l'a ni validé ni approuvé : tu l'utilises
 sous ta propre responsabilité. Les règles d'Ankama ([CGU](https://www.dofus.com/fr/cgu), art. 5.2.5, et
@@ -148,8 +148,7 @@ memory, files or network traffic.
 ### Install
 
 1. Open the [latest release](https://github.com/dofight/dofight/releases/latest) and download
-   `Dofight_…_x64-setup.exe` on Windows, or `Dofight_…_universal.dmg` on a Mac (Intel and Apple Silicon). The other
-   files are for updates.
+   `Dofight_…_x64-setup.exe` on Windows, or `Dofight_…_universal.dmg` on a Mac (Intel and Apple Silicon).
 2. **On Windows**, run it. If Windows shows “Windows protected your PC”, click “More info”, then “Run anyway”:
    Dofight is a small project without a paid certificate.
    **On a Mac**, open the `.dmg` and drag Dofight to Applications. Open Dofight once: macOS refuses, for the same
@@ -157,9 +156,9 @@ memory, files or network traffic.
    “Open Anyway”. Then allow Dofight in System Settings → Privacy & Security → Screen Recording (“Screen & System
    Audio Recording” on macOS 15 and later), and quit and reopen it.
 3. In Dofus, turn on **“Show map coordinates”** in the options: Dofight reads the subarea name just above them.
-4. Keep the icon bar in the game's top-left corner in sight, expanded or collapsed (the eye out of a fight; in a
-   fight, the heart, or the + alone when collapsed): it tells Dofight when a fight starts. Nothing in the game
-   should cover that corner or the coordinates; other windows, Dofight included, don't get in the way.
+4. Keep the icon bar in the game's top-left corner in sight, expanded or collapsed: it tells Dofight when a fight
+   starts. Nothing in the game should cover that corner or the coordinates; other windows, Dofight included, don't
+   get in the way.
 
 Start Dofus: Dofight shows your subarea's monsters and opens by itself in fights.
 **Ctrl+Shift+D** (⌃⇧D on a Mac) shows or hides it (you can change it in the settings). On a Mac, Dofight lives in the menu bar, with no Dock icon: click its icon to show or hide the panel.
@@ -179,8 +178,9 @@ Applications to the Trash.
   preview, click to pin it.
 - **The dungeon's achievements**: the header's “Achievements” 🏆 button lists its achievements (First, Duo,
   Special…) with the game's icon and rule.
-- **Dreams mode**: it turns on by itself when you enter the Dreams; hover over a monster group on the map, or show
-  them all with the game's own key, and Dofight shows them before the fight.
+- **Dreams mode**: it turns on by itself when you enter the Dreams, if the “Automatic Dreams mode” option is on;
+  hover over a monster group on the map, or show them all with the game's own key, and Dofight shows them before the
+  fight.
 - **Search** for a dungeon, a subarea or a monster (Ctrl+F in Dofight); for a dungeon, “Go to [x,y]” copies the
   travel command to paste in the chat.
 - **Filter the results**: type a spell, a badge or an effect (“push”, “AP”…) to keep only the monsters concerned
@@ -198,12 +198,11 @@ Summaries are available in English; the linked guides are in French.
 
 **Is it allowed?** Dofight is neither a bot nor a mod: it does not click, sends nothing to the game and changes
 nothing. It captures the Dofus window, only while it's in the foreground, and reads its top-left corner (the
-subarea name, the map coordinates and the icon bar). In a fight it mostly reads the icon bar; if it doesn't know
-your subarea yet (Dofight opened mid-fight), it re-reads the subarea name more often until it finds it. In Dreams
-mode, out of a fight, when your mouse stops, it looks for monster group tooltips anywhere in the game window: they
-appear where the group is, and the game can show them all at once. It keeps only their text, and nothing else on
-screen is kept or sent: not the chat, not player, guild or alliance names, not your inventory. The captures never
-leave your computer. You can turn this off in Settings → “Screen reading”: Dofight then captures the Dofus window only
+subarea name, the map coordinates and the icon bar). In a fight it mostly reads the icon bar; if you open
+Dofight mid-fight, it also reads your subarea name, until it finds it. In Dreams mode, out of a fight, when your
+mouse stops, it looks for monster group tooltips anywhere in the game window. It keeps only their text, and nothing
+else on screen is kept or sent: not the chat, not player, guild or alliance names, not your inventory. The text
+captures never leave your computer. You can turn this off in Settings → “Screen reading”: Dofight then captures the Dofus window only
 when you click “Scan my subarea”. What it shows is public (game data, guides). It is a fan-made tool, not
 affiliated with, reviewed or approved by Ankama: you use it at your own risk. Ankama's rules (the
 [terms of use](https://www.dofus.com/fr/cgu), art. 5.2.5, and the
