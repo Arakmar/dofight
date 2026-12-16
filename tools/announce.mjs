@@ -26,7 +26,9 @@ const fr = section("Français");
 const en = section("English");
 const embeds = [];
 if (fr && lang !== "en") embeds.push({ title: `🇫🇷 Dofight ${tag} est sorti`, url, description: `${fr}\n\n[Notes complètes et téléchargement](${url})`, color: 0xe7b43c });
-if (en && lang !== "fr") embeds.push({ title: `🇬🇧 Dofight ${tag} is out`, url, description: `${en}\n\n[Full notes and download](${url})`, color: 0xe7b43c });
+// Discord shows embeds that share a url as one, the first only: the English one has none when both are posted
+// together (v1.24.3 to v1.26.0 showed only the French in #news)
+if (en && lang !== "fr") embeds.push({ title: `🇬🇧 Dofight ${tag} is out`, ...(embeds.length ? {} : { url }), description: `${en}\n\n[Full notes and download](${url})`, color: 0xe7b43c });
 // notes without language sections: the whole text once
 if (!embeds.length) embeds.push({ title: `Dofight ${tag}`, url, description: text.trim().slice(0, 3800), color: 0xe7b43c });
 

@@ -21,3 +21,10 @@ test("one language per channel, both for a shared one", () => {
   assert.deepEqual(run("en"), ["🇬🇧 Dofight v9.9.9 is out"]);
   assert.deepEqual(run(), ["🇫🇷 Dofight v9.9.9 est sorti", "🇬🇧 Dofight v9.9.9 is out"]);
 });
+
+test("two embeds in one post never share a url (Discord would show the first only)", () => {
+  const out = join(dir, "urls.json");
+  execFileSync(process.execPath, ["tools/announce.mjs", "v9.9.9", notes, out]);
+  const urls = JSON.parse(readFileSync(out, "utf8")).embeds.map((e) => e.url).filter(Boolean);
+  assert.equal(new Set(urls).size, urls.length);
+});
