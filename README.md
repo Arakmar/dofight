@@ -59,7 +59,8 @@ mécanique), ses résistances et ses sorts.
    gênent pas.
 
 Lance Dofus : Dofight affiche les monstres de ta sous-zone et s'ouvre tout seul en combat. **Ctrl+Maj+D**
-(⌃⇧D sur Mac) l'affiche ou le cache (raccourci modifiable dans les paramètres). Les mises à jour se font toutes seules.
+(⌃⇧D sur Mac) l'affiche ou le cache (raccourci modifiable dans les paramètres). Sur Mac, Dofight vit dans la barre des menus, sans icône dans le Dock : clique son icône pour afficher ou masquer le panneau.
+Les mises à jour se font toutes seules.
 
 **Désinstaller :** Paramètres Windows → Applications → Applications installées → Dofight → Désinstaller. Sur Mac,
 glisse Dofight d'Applications à la Corbeille.
@@ -161,7 +162,8 @@ memory, files or network traffic.
    should cover that corner or the coordinates; other windows, Dofight included, don't get in the way.
 
 Start Dofus: Dofight shows your subarea's monsters and opens by itself in fights.
-**Ctrl+Shift+D** (⌃⇧D on a Mac) shows or hides it (you can change it in the settings). Updates install themselves.
+**Ctrl+Shift+D** (⌃⇧D on a Mac) shows or hides it (you can change it in the settings). On a Mac, Dofight lives in the menu bar, with no Dock icon: click its icon to show or hide the panel.
+Updates install themselves.
 The interface is in French by default: switch to English in Paramètres → Langue.
 
 **Uninstall:** Windows Settings → Apps → Installed apps → Dofight → Uninstall. On a Mac, drag Dofight from
