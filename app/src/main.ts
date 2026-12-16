@@ -22,6 +22,7 @@ import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind }
 import type { OcrLine } from "./screen/ocr";
 import { currentMonitor, cursorPosition, getCurrentWindow, LogicalPosition, LogicalSize, primaryMonitor, Window } from "@tauri-apps/api/window";
 import { markHovered, watchPointer } from "./pointerWatch";
+import { SideReadiness } from "./sideReady";
 import { rectInUnits, toUnits, unitPosition, unitSize, unitsPerPx } from "./screenUnits";
 import { awayFromPanel, cardPlace, GAP, narrowed, previewRect, sideHeight, sideTop, widened, type Rect } from "./previewSide";
 import { openUrl } from "@tauri-apps/plugin-opener";
@@ -1081,7 +1082,7 @@ function setPinned(el: HTMLElement | null): void {
  * page says so; a sheet asked for before that waits for it. */
 let sideLabel = "peek";
 let sideReady = true;
-const readySides = new Set<string>(); // pages that said they are ready (before or after their label came back)
+const readySides = new SideReadiness(); // pages that said they are ready (before or after their label came back)
 let sideWaiting: { token: number; html: string; pinned?: boolean; width?: number } | null = null;
 const detachedSheets = new Set<string>();
 let sidePinned = false; // the sheet last sent is pinned: shown resizable, its edges detach it (owner, 2026-11-24)
@@ -1102,12 +1103,9 @@ function toSide(payload: { token: number; html: string; pinned?: boolean; width?
     .then((fit) => emit("peek:render", { ...payload, fit, to }));
 }
 void listen<{ label: string }>("peek:ready", ({ payload }) => {
-  readySides.add(payload.label);
-  readyWaiters.get(payload.label)?.();
+  readySides.said(payload.label);
   if (payload.label === sideLabel) sideIsReady();
 });
-/** Who waits for a side window's page to say it is ready (a monster's card window, F7). */
-const readyWaiters = new Map<string, () => void>();
 function sideIsReady(): void {
   if (sideReady) return;
   sideReady = true;
@@ -1494,6 +1492,7 @@ void listen<{ label: string }>("peek:close", ({ payload }) => {
   // its sheet goes with it (pinned from it, or shown beside it)
   if (wasCard && (cardPin?.label === payload.label || (exampleShown && peekAnchor?.base.label === payload.label))) hidePeek(true);
   if (!detachedSheets.delete(payload.label) && !wasCard) return;
+  readySides.closed(payload.label); // its label names the next window made (sideReady.ts)
   void Window.getByLabel(payload.label).then((w) => w?.close());
 });
 // a pinned sheet dragged away: that window is the player's now (left alone until its ✕); the next sheet goes to a new
@@ -1590,19 +1589,6 @@ function refreshCards(): void {
   }
 }
 
-/** The window a page made: its label once its page said it is ready (five seconds at most). */
-function sideReadyFor(label: string): Promise<void> {
-  if (readySides.has(label)) return Promise.resolve();
-  return new Promise((done) => {
-    const finish = () => {
-      readyWaiters.delete(label);
-      done();
-    };
-    readyWaiters.set(label, finish);
-    window.setTimeout(finish, 5000);
-  });
-}
-
 async function openCardWindow(mob: HTMLElement): Promise<void> {
   if (!snap || !room) return;
   hidePeek(true);
@@ -1619,7 +1605,7 @@ async function openCardWindow(mob: HTMLElement): Promise<void> {
     diag("sheet", `card window not made: ${e}`);
     return;
   }
-  await sideReadyFor(label);
+  await readySides.when(label);
   cardWins.set(label, { ...c, html, top, placed: false });
   const fit = await Promise.all([win.innerSize(), win.scaleFactor()]).then(([size, scale]) => size.width / scale).catch(() => undefined);
   diag("sheet", `monster ${id} in its own window ${label}`);
