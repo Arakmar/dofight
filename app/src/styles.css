@@ -834,3 +834,13 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 .mh:has(.mkind)>.mdanger{grid-column:3;grid-row:1;margin-left:8px}
 .mh:has(.mkind)>.chev{grid-column:4;grid-row:1;align-self:center;margin-left:8px} /* on the name's line, with the danger icons: centred on name and kind, it sat under them (owner, 2026-11-28) */
 .mh:has(.mkind)>.mdanger+.chev{margin-left:2px}
+/* F7: a monster's card into a window of its own. The button sits over the header's right end, left of the chevron,
+   shown while the header is hovered (owner, 2026-12-16), so it takes no room from the name the rest of the time; in
+   the card's own window, the settings' example and a hover preview there is nothing to detach */
+.mh{position:relative}
+.mdetach{position:absolute;top:50%;transform:translateY(-50%);right:20px;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--muted);cursor:pointer;visibility:hidden;box-shadow:-6px 0 6px var(--card)}
+.mdetach .ic{width:13px;height:13px}
+.mh:has(.mkind) .mdetach{top:0;transform:none} /* a kind under the name: level with the name's line */
+.mh:hover .mdetach,.mdetach:focus-visible{visibility:visible}
+.mdetach:hover{color:var(--fg);border-color:var(--muted)}
+#peek .mdetach,#preview .mdetach{display:none}

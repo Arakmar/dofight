@@ -18,6 +18,32 @@ export function previewRect(overlay: Rect, screen: Rect, gap = 0): Rect {
   return { x, y: overlay.y, width: overlay.width, height: overlay.height };
 }
 
+/** A sheet beside another window than the panel (the settings' example, a monster's card in its own window, F7): on
+ * the side away from the panel, or on the other side when it does not fit there (a card window dragged to the screen's
+ * edge: its sheet covered it); kept on screen. The sheet is as wide as `base`. */
+export function awayFromPanel(base: Rect, panelX: number, screen: Rect, gap: number): number {
+  const right = base.x + base.width + gap;
+  const left = base.x - base.width - gap;
+  const fits = (x: number) => x >= screen.x && x + base.width <= screen.x + screen.width;
+  const [first, second] = panelX < base.x ? [right, left] : [left, right];
+  const x = fits(first) || !fits(second) ? first : second;
+  return Math.min(Math.max(x, screen.x), screen.x + screen.width - base.width);
+}
+
+/** Where a monster's card opened in its own window goes (F7): beside the panel one step further out than the sheets
+ * (`near` is where a sheet goes), so the sheets shown beside the panel do not cover it; then further out, one card's
+ * width at a time, past the cards already open (`others`); when none of those places is free on screen, the first
+ * one, `cascade` lower than the lowest card there. `y` is where its row puts it. */
+export function cardPlace(panel: Rect, near: Rect, screen: Rect, gap: number, height: number, y: number, others: Rect[], cascade: number): { x: number; y: number } {
+  const step = (near.width + gap) * (near.x < panel.x ? -1 : 1);
+  const onScreen = (x: number) => x >= screen.x && x + near.width <= screen.x + screen.width;
+  const overlaps = (x: number, top: number) => others.some((o) => x < o.x + o.width && o.x < x + near.width && top < o.y + o.height && o.y < top + height);
+  for (let x = near.x + step; onScreen(x); x += step) if (!overlaps(x, y)) return { x, y };
+  const first = Math.min(Math.max(near.x + step, screen.x), screen.x + screen.width - near.width);
+  const below = others.filter((o) => o.x < first + near.width && first < o.x + o.width).reduce((m, o) => Math.max(m, o.y + cascade), y);
+  return { x: first, y: Math.min(below, screen.y + screen.height - height) };
+}
+
 /** A sheet narrower than the panel (« Succès », owner 2026-11-25): `width` at most, never wider than `side`. A sheet
  * on the panel's left keeps its edge next to the panel (at `panelX`); one on the right is cut from its far edge. */
 export function narrowed(side: Rect, panelX: number, width: number): Rect {

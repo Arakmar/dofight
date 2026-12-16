@@ -119,7 +119,10 @@ export function renderMonster(
   const cue = open ? "" : dangerCue(summary, vocab, show, icon);
   // an anomaly boss's own achievements: « Succès » next to its name (owner, 2026-11-25), folded or open
   const achv = achievements?.length ? achievementsButton(m.id) : "";
-  parts.push(`<div class="mh" role="button" tabindex="0" aria-expanded="${open}">${thumb}<span class="mtitle"><span class="mline"><span class="mname">${esc(m.name)}</span>${count && count > 1 ? `<small class="mcount">×${count}</small>` : ""}${achv}</span>${kind ? `<small class="mkind"${kindTitle}>${esc(kind)}</small>` : ""}</span>${cue}<span class="chev" aria-hidden="true">${navIcon("chevron")}</span></div>`);
+  // F7 (owner, 2026-12-16): the card into a window of its own, from a button shown when the header is hovered, folded
+  // or open; never in the hover preview (`controls` off), which the pointer never reaches
+  const detach = controls ? `<button type="button" class="mdetach" data-monster="${m.id}" title="${esc(t("monster.detach"))}" aria-label="${esc(t("monster.detach"))}">${navIcon("popout")}</button>` : "";
+  parts.push(`<div class="mh" role="button" tabindex="0" aria-expanded="${open}">${thumb}<span class="mtitle"><span class="mline"><span class="mname">${esc(m.name)}</span>${count && count > 1 ? `<small class="mcount">×${count}</small>` : ""}${achv}</span>${kind ? `<small class="mkind"${kindTitle}>${esc(kind)}</small>` : ""}</span>${cue}${detach}<span class="chev" aria-hidden="true">${navIcon("chevron")}</span></div>`);
   if (!open) return `<div class="${cls}" data-monster="${m.id}"${more} data-open="false">${parts.join("")}</div>`;
   const stats = renderStats(m, at, songe, icon, show, summary, controls);
   if (stats) parts.push(stats);

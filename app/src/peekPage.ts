@@ -11,9 +11,10 @@ import { KEY, loadSettings } from "./settings";
 import { host } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
-import { resizedByPlayer } from "./sides";
+import { resizedByPlayer, type CardOfWindow, type CardSheetAsk } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
+import { drawCard } from "./render/cardWindow";
 
 installTooltip(document); // the page's own tooltips (tooltip.ts)
 
@@ -26,6 +27,9 @@ installTooltip(document); // the page's own tooltips (tooltip.ts)
 const label = getCurrentWindow().label;
 scrollbarsWhileScrolling(); // a pinned sheet that scrolls: the panel's thin bar, shown while scrolling (owner, 2026-11-26)
 let detached = false;
+/** A monster's card opened in this window from its header's button (F7): what the panel needs to draw it again after a
+ * reload of its own. null for a sheet. */
+let card: CardOfWindow | null = null;
 
 // the same theme and text size as the panel
 const syncTheme = () => {
@@ -103,10 +107,10 @@ void getCurrentWindow().onResized(async () => {
 });
 
 /** The sheet is the player's own window from now on (dragged or resized away from the panel). */
-function detach(): void {
+function detach(tell = true): void {
   if (detached) return;
   detached = true;
-  void emit("peek:detach", { label });
+  if (tell) void emit("peek:detach", { label });
   // the player's own window now: a click on it gives it the focus (owner, 2026-11-20), so Escape closes it. On
   // macOS the panel conversion also has to be told, or it keeps refusing the keyboard (platform::detached_side).
   void getCurrentWindow().setFocusable(true);
@@ -207,8 +211,81 @@ void listen<{ html: string; to: string }>("peek:update", ({ payload }) => {
   updateEffects(document.getElementById("peek")!, payload.html);
 });
 
+/* ---------- a monster's card in a window of its own (F7, owner 2026-12-16) ---------- */
+
+// The panel draws it and sends it again whenever what it shows changes (the Songes mode, the display settings, the
+// language, the data in English): it is never frozen. Its level is its own: the chips and the Songes field ask the
+// panel, which draws the card at that level. Its spells, chips and « Succès » show their sheets as in the panel, beside
+// this window; a click pins them.
+
+void listen<{ html: string; card: CardOfWindow; fit?: number; to: string }>("card:render", ({ payload }) => {
+  if (payload.to !== label) return;
+  card = payload.card;
+  const box = document.getElementById("peek")!;
+  box.classList.add("pinned");
+  const fit = payload.fit ? pagePx(payload.fit, Number(document.documentElement.style.getPropertyValue("--zoom")) || 1) : 0;
+  box.style.width = fit ? `${fit}px` : "";
+  drawCard(document.getElementById("peek")!, payload.html);
+  const el = box.firstElementChild as HTMLElement;
+  el.classList.toggle("sb-overlay", overlayScrollbar(el));
+  // measured at once, as a sheet is (peek:render): this window is still hidden
+  const height = Math.ceil(sheetHeight(el) * drawnScale(document));
+  detach(false); // the player's own window from the start: resizable, closed by its ✕ or Escape
+  void emit("card:size", { label, height });
+});
+void listen<{ html: string; card: CardOfWindow; to: string }>("card:update", ({ payload }) => {
+  if (payload.to !== label || !card) return;
+  card = payload.card; // its level too, for a reload of the panel
+  drawCard(document.getElementById("peek")!, payload.html);
+});
+
+// its level: a grade's chip or the Songes field, drawn again by the panel at that level
+const levelAsked = (e: Event, commit: boolean) => {
+  if (!card) return;
+  const input = e.target as HTMLInputElement;
+  const grade = input.type === "radio" && !!input.closest(".lvlchips");
+  if (!grade && !input.closest(".songelvl")) return;
+  void emit("card:level", { label, grade, value: input.value, commit });
+};
+document.addEventListener("input", (e) => levelAsked(e, false));
+document.addEventListener("change", (e) => levelAsked(e, true));
+
+/** What a pointer or a click is on in the card: a spell, a mechanic's or the « Songes » chip, « Succès ». */
+function sheetTarget(target: Element): { el: HTMLElement; ask: CardSheetAsk } | null {
+  const el = target.closest<HTMLElement>(".mech, .sp, .achv");
+  if (!el || !card) return null;
+  const d = el.dataset;
+  const ask: CardSheetAsk = d.songes ? { songes: Number(d.songes) } : d.mechanic ? { mechanic: d.mechanic } : d.spell ? { spell: Number(d.spell) } : el.classList.contains("achv") ? { achievements: true } : null;
+  return ask ? { el, ask } : null;
+}
+let hovered: HTMLElement | null = null;
+let hoverTimer: number | undefined;
+const HOVER_DELAY = 250; // as in the panel (main.ts PEEK_DELAY)
+document.addEventListener("pointerover", (e) => {
+  if (!card) return;
+  const found = sheetTarget(e.target as Element);
+  if ((found?.el ?? null) === hovered) return;
+  window.clearTimeout(hoverTimer);
+  if (hovered) void emit("card:peek", { label, leave: true });
+  hovered = found?.el ?? null;
+  if (!found) return;
+  hoverTimer = window.setTimeout(() => void emit("card:peek", { label, ...found.ask, top: found.el.getBoundingClientRect().top }), HOVER_DELAY);
+});
+document.addEventListener("pointerleave", () => {
+  window.clearTimeout(hoverTimer);
+  if (hovered) void emit("card:peek", { label, leave: true });
+  hovered = null;
+});
+document.addEventListener("click", (e) => {
+  const found = card && sheetTarget(e.target as Element);
+  if (!found) return;
+  e.preventDefault();
+  window.clearTimeout(hoverTimer);
+  void emit("card:peek", { label, ...found.ask, top: found.el.getBoundingClientRect().top, pin: true });
+});
+
 // the panel (re)started: it learns which side windows the player has dragged away
-void listen("peek:hello", () => void emit("peek:state", { label, detached }));
+void listen("peek:hello", () => void emit("peek:state", { label, detached, ...(card ? { card } : {}) }));
 
 // a side window made after a detach: the panel waits for this before sending it a sheet
 void emit("peek:ready", { label });

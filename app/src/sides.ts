@@ -2,7 +2,23 @@
 export interface SideState {
   label: string;
   detached: boolean;
+  /** A monster's card opened in that window (F7): the panel draws it again after a reload. */
+  card?: CardOfWindow;
 }
+
+/** A monster's card in a window of its own (F7): which monster, from which place (its summary there, and the
+ * monsters beside it, cardIn), and the level the player gave it in that window. */
+export interface CardOfWindow {
+  id: number;
+  dungeon: number | null;
+  /** The zone's French name, for a zone's summary (a guild expedition); null in a dungeon. */
+  zone: string | null;
+  here: number[];
+  level?: import("./levels").CardLevel;
+}
+
+/** What a card's window asks a sheet for: one of its spells, chips or its « Succès ». */
+export type CardSheetAsk = { spell: number } | { mechanic: string } | { songes: number } | { achievements: true } | null;
 
 /** After the panel was reloaded (Ctrl+R): the side window the next sheets go to, and the detached ones (left to the
  * player, closed by their ✕). « peek » unless it was detached (it may not have answered yet: it is still the one);

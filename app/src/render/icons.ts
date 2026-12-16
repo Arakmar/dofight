@@ -2,6 +2,8 @@
  * of any theme (currentColor) and need no file. One stroke for all of them: 2 units, round, in a 24-unit box; the
  * size is set in styles.css (.ic). The static HTML asks for one with `data-icon="<name>"` (see applyIcons). */
 const PATHS = {
+  // « ⧉ »: a monster's card into a window of its own (F7): a box with an arrow going out of its corner
+  popout: "M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5",
   // « › »: a folding row or picker; CSS turns it down when open
   chevron: "m9 18 6-6-6-6",
   // « ← »: back to the previous view

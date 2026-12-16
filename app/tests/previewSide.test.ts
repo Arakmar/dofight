@@ -1,5 +1,5 @@
-import { expect, it } from "vitest";
-import { narrowed, previewRect, sideTop, widened } from "../src/previewSide";
+import { describe, expect, it } from "vitest";
+import { awayFromPanel, cardPlace, narrowed, previewRect, sideTop, widened } from "../src/previewSide";
 
 const screen = { x: 0, y: 0, width: 1920, height: 1080 };
 
@@ -65,4 +65,36 @@ it("keeps a preview between the panel's top and bottom, level with the row when 
   expect(sideTop(850, 300, panel, screen)).toBe(600); // its bottom on the panel's bottom
   expect(sideTop(60, 200, panel, screen)).toBe(100); // its top on the panel's top
   expect(sideTop(500, 950, panel, screen)).toBe(90); // taller than the panel: from its top, kept on screen
+});
+
+describe("awayFromPanel (F7: a sheet beside a card's own window)", () => {
+  const screen = { x: 0, y: 0, width: 1400, height: 900 };
+  const card = { x: 700, y: 500, width: 340, height: 300 };
+  it("goes on the side away from the panel when it fits", () => {
+    expect(awayFromPanel(card, 10, screen, 8)).toBe(1048);
+  });
+  it("goes on the other side when it does not fit there, rather than over the card", () => {
+    expect(awayFromPanel({ ...card, x: 1000 }, 10, screen, 8)).toBe(652);
+  });
+  it("is kept on screen when neither side fits", () => {
+    expect(awayFromPanel({ ...card, width: 900, x: 400 }, 10, screen, 8)).toBe(500);
+  });
+});
+
+describe("cardPlace (F7: a monster's card in its own window)", () => {
+  const screen = { x: 0, y: 0, width: 1900, height: 1000 };
+  const panel = { x: 1550, y: 40, width: 340, height: 900 };
+  const near = { x: 1202, y: 40, width: 340, height: 900 }; // where the sheets go, left of the panel
+  it("goes one step further out than the sheets", () => {
+    expect(cardPlace(panel, near, screen, 8, 300, 200, [], 24)).toEqual({ x: 854, y: 200 });
+  });
+  it("goes past a card already open there", () => {
+    const open = { x: 854, y: 150, width: 340, height: 400 };
+    expect(cardPlace(panel, near, screen, 8, 300, 200, [open], 24)).toEqual({ x: 506, y: 200 });
+  });
+  it("cascades below the cards when no place is free", () => {
+    const full = [854, 506, 158].map((x) => ({ x, y: 150, width: 340, height: 400 }));
+    expect(cardPlace(panel, near, screen, 8, 300, 200, full, 24)).toEqual({ x: 854, y: 200 });
+    expect(cardPlace(panel, near, screen, 8, 300, 100, full, 24)).toEqual({ x: 854, y: 174 });
+  });
 });

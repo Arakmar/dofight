@@ -22,12 +22,12 @@ import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind }
 import type { OcrLine } from "./screen/ocr";
 import { currentMonitor, cursorPosition, getCurrentWindow, LogicalPosition, LogicalSize, primaryMonitor, Window } from "@tauri-apps/api/window";
 import { pointerInPage, rectInUnits, toUnits, unitPosition, unitSize, unitsPerPx } from "./screenUnits";
-import { GAP, narrowed, previewRect, sideHeight, sideTop, widened } from "./previewSide";
+import { awayFromPanel, cardPlace, GAP, narrowed, previewRect, sideHeight, sideTop, widened, type Rect } from "./previewSide";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import logo from "./assets/icon-app.png";
 import { enableDragAnywhere } from "./drag";
 import { selectionTouches, takeSelection } from "./selection";
-import { attachedSides, sidesAfterReload, type SideState } from "./sides";
+import { attachedSides, sidesAfterReload, type CardOfWindow, type CardSheetAsk, type SideState } from "./sides";
 import { showToast } from "./render/toast";
 import { fetchFromApp, loadSnapshot, loadSpells } from "./load";
 import { isDungeonPlace, renderTrip, showCopied, tripTo, type Trip } from "./travel";
@@ -37,7 +37,7 @@ import { englishOf, englishReading, englishView, fetchEnglish, frenchRoom, zoneN
 import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
-import { patchStats, renderPeek, renderSpells, renderStats } from "./render/monster";
+import { patchStats, renderMonster, renderPeek, renderSpells, renderStats } from "./render/monster";
 import { cardCombat, clampSonge, readLevel, SONGE_MAX, SONGE_MIN, type CardCombat, type CardLevel } from "./levels";
 import { retarget, shownMonster } from "./sheetLevel";
 import { renderRoom } from "./render/panel";
@@ -660,6 +660,7 @@ function showRoom(): void {
   // in Songe mode, « Réinitialiser » clears the hovered group in its place
   reset.hidden = !(settings.songe && room !== null && room === songeRoom);
   if (!reset.hidden) document.querySelector("#room .roomhead .dj")?.append(reset);
+  refreshCards(); // the cards in their own windows follow what the list shows (F7)
 }
 
 /* ---------- « Filtrer les résultats »: the list keeps the monsters whose card holds the text ---------- */
@@ -1054,6 +1055,18 @@ async function placePreview(render = true): Promise<void> {
 // where the preview goes: beside which window (the panel, or the settings' example window), level with which row
 let peekAnchor: { base: Window; top: number } | null = null;
 
+// monsters' cards in windows of their own (F7, see « a monster's card in a window of its own » below)
+interface CardWin extends CardOfWindow {
+  /** The card as last sent: the same drawing is not sent again. */
+  html: string;
+  /** The row's top in the panel when it was opened, for its first place. */
+  top: number;
+  placed: boolean;
+}
+const cardWins = new Map<string, CardWin>();
+/** A sheet pinned from a card's window: which window, which of its spells or chips (`spell`: the spell's key). */
+let cardPin: { label: string; key: string; spell?: number } | null = null;
+
 // a mechanic's chip or a spell whose sheet a click pinned beside the panel: it stays (hovering elsewhere does not
 // replace it) until a second click on it, a click elsewhere, Escape or a scroll
 let pinned: HTMLElement | null = null;
@@ -1095,8 +1108,11 @@ function toSide(payload: { token: number; html: string; pinned?: boolean; width?
 }
 void listen<{ label: string }>("peek:ready", ({ payload }) => {
   readySides.add(payload.label);
+  readyWaiters.get(payload.label)?.();
   if (payload.label === sideLabel) sideIsReady();
 });
+/** Who waits for a side window's page to say it is ready (a monster's card window, F7). */
+const readyWaiters = new Map<string, () => void>();
 function sideIsReady(): void {
   if (sideReady) return;
   sideReady = true;
@@ -1114,8 +1130,10 @@ let exampleShown = false;
 /** Closes the side window. `force`: the player did something (a click in the panel, Escape, the settings…); without
  * it (the list drawn again, a scroll) an open « Comment y aller » stays. */
 function hidePeek(force = false): void {
-  if (accessOpen && !force) return;
+  // a sheet pinned from a card's own window stays while the panel is drawn again or scrolled (F7)
+  if ((accessOpen || cardPin) && !force) return;
   accessOpen = false;
+  cardPin = null;
   exampleShown = false;
   if (pinned) setPinned(null);
   window.clearTimeout(peekTimer);
@@ -1202,20 +1220,19 @@ void listen<{ token: number; height: number; width?: number; minWidth?: number; 
   if (anchor.base !== win) {
     // beside the example window, on the side away from the panel (kept on screen)
     const panelX = toUnits((await win.innerPosition()).x, await win.scaleFactor());
-    const x = panelX < base.x ? base.x + base.width + gap : base.x - base.width - gap;
-    side = { ...side, x: Math.min(Math.max(x, screen.x), screen.x + screen.width - base.width) };
+    side = { ...side, x: awayFromPanel(base, panelX, screen, gap) };
   }
   // a sheet with its own width, as it measured itself, text size included: « Succès » narrower than the panel, a
   // spell's sheet (its drawing) wider
   if (payload.width) {
     const w = Math.ceil(payload.width * px);
-    side = w > side.width ? widened(side, base.x, w, screen, anchor.base === win ? base : undefined, gap) : narrowed(side, base.x, w);
+    side = w > side.width ? widened(side, base.x, w, screen, base, gap) : narrowed(side, base.x, w);
   }
   // a pinned sheet's bar shows its whole title beside the grip and the ✕: wider if it needs, never narrower
   // (owner, 2026-11-27)
   if (payload.minWidth) {
     const w = Math.ceil(payload.minWidth * px);
-    if (w > side.width) side = widened(side, base.x, w, screen, anchor.base === win ? base : undefined, gap);
+    if (w > side.width) side = widened(side, base.x, w, screen, base, gap);
   }
   const height = sideHeight(payload.height, px, screen.height);
   const top = base.y + Math.round(anchor.top * drawnScale(document) * px); // the row's top, in screen units
@@ -1323,7 +1340,7 @@ function sheetAt(sp: HTMLElement): { combat: CardCombat | null; computed: boolea
 
 /** What the pointer is over: a mechanic's chip, a spell, a folded monster, or nothing of the three. */
 function hoverOver(target: HTMLElement | null): void {
-  if (pinned) return; // a pinned sheet stays while the pointer moves around
+  if (pinned || cardPin) return; // a pinned sheet stays while the pointer moves around
   const mech = target?.closest<HTMLElement>(".mech") ?? null;
   if (mech) {
     if (mech === peekRow) return;
@@ -1363,7 +1380,7 @@ function hoverOver(target: HTMLElement | null): void {
 
 $("room").addEventListener("pointerover", (e) => hoverOver(e.target as HTMLElement));
 $("room").addEventListener("pointerleave", () => {
-  if (!pinned) hidePeek(); // a pinned sheet can be reached with the pointer (its « Guide » link)
+  if (!pinned && !cardPin) hidePeek(); // a pinned sheet can be reached with the pointer (its « Guide » link)
 });
 $("room").addEventListener("pointerdown", (e) => {
   if ((e.target as HTMLElement).closest(".mech, .sp, .access, .achv")) return; // the click below pins or unpins
@@ -1429,6 +1446,8 @@ $("room").addEventListener("input", (e) => levelInput(e, false));
 $("room").addEventListener("change", (e) => levelInput(e, true));
 
 $("room").addEventListener("click", (e) => {
+  const out = (e.target as HTMLElement).closest<HTMLElement>("#room .mdetach");
+  if (out) return void openCardWindow(out.closest<HTMLElement>(".mob")!);
   const access = (e.target as HTMLElement).closest<HTMLElement>("#room .access");
   if (access) {
     if (accessOpen) hidePeek(true);
@@ -1450,7 +1469,7 @@ $("room").addEventListener("click", (e) => {
   else showSpellAside(sp!, 0, true);
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && (pinned || accessOpen)) hidePeek(true);
+  if (e.key === "Escape" && (pinned || accessOpen || cardPin)) hidePeek(true);
 });
 // a command copied from a pinned sheet (« Comment y aller »): the side window cannot take the focus, and once the
 // player has clicked into the game the panel has lost it too, so the copy goes through the clipboard plugin (no focus
@@ -1476,7 +1495,10 @@ document.addEventListener("mouseup", (e) => {
 // the close button of a pinned sheet (owner, 2026-11-20)
 void listen<{ label: string }>("peek:close", ({ payload }) => {
   if (payload.label === sideLabel) return hidePeek(true);
-  if (!detachedSheets.delete(payload.label)) return;
+  const wasCard = cardWins.delete(payload.label);
+  // its sheet goes with it (pinned from it, or shown beside it)
+  if (wasCard && (cardPin?.label === payload.label || (exampleShown && peekAnchor?.base.label === payload.label))) hidePeek(true);
+  if (!detachedSheets.delete(payload.label) && !wasCard) return;
   void Window.getByLabel(payload.label).then((w) => w?.close());
 });
 // a pinned sheet dragged away: that window is the player's now (left alone until its ✕); the next sheet goes to a new
@@ -1485,6 +1507,7 @@ void listen<{ label: string }>("peek:detach", ({ payload }) => {
   if (payload.label !== sideLabel || !peekShown) return;
   detachedSheets.add(payload.label);
   accessOpen = false;
+  cardPin = null;
   if (pinned) setPinned(null);
   window.clearTimeout(peekTimer);
   peekRow = null;
@@ -1523,6 +1546,9 @@ void listen<SideState>("peek:state", ({ payload }) => void sideStates.push(paylo
     if (peekExists && !sideStates.some((x) => x.detached)) return;
     const { side, detached } = sidesAfterReload(sideStates, peekExists);
     detached.forEach((label) => detachedSheets.add(label));
+    // a monster's card in its own window (F7): drawn again from here on
+    for (const st of sideStates) if (st.card) cardWins.set(st.label, { ...st.card, html: "", top: 0, placed: true });
+    refreshCards();
     diag("sheet", `after a reload: sheets to ${side ?? "a new window"}, detached ${detached.join(", ")}`);
     if (side === null) makeSide("peek");
     else if (side !== sideLabel) {
@@ -1531,6 +1557,193 @@ void listen<SideState>("peek:state", ({ payload }) => void sideStates.push(paylo
     }
   }, 300);
 });
+/* ---------- a monster's card in a window of its own (F7, owner 2026-12-16) ---------- */
+
+// The button in a card's header opens the whole card, unfolded, in a new side window (« peek-N », as many as the player
+// likes). The panel draws it and sends it again whenever the list is drawn (the Songes mode, the display settings, the
+// language, the data in English), so it is never frozen; its level is its own (the window's chips and Songes field).
+// Its spells and chips show their sheets beside it, as the settings' example window does, and a click pins them.
+
+const cardOf = (c: CardWin): CardOfWindow => ({ id: c.id, dungeon: c.dungeon, zone: c.zone, here: c.here, level: c.level });
+
+/** The monster as its card shows it: in an open sub-area a La Source monster is its Aventure self (shownMonster). */
+function cardMonster(c: CardOfWindow): Monster | undefined {
+  const found = (view ?? snap)?.monsters.get(c.id);
+  return found && shownMonster(found, c.dungeon !== null);
+}
+
+/** The whole card, unfolded, at the window's own level; "" until the spells are there. */
+function cardWindowHtml(c: CardOfWindow): string {
+  if (!snap || !haveSpells) return "";
+  const v = view ?? snap;
+  const m = cardMonster(c);
+  if (!m) return "";
+  const place = c.dungeon !== null ? v.summaries.get(c.dungeon) : c.zone ? v.zoneSummaries?.get(c.zone) : undefined;
+  const here = c.here.map((id) => v.monsters.get(id)).filter((x): x is Monster => !!x);
+  const card = renderMonster(m, v.spells, cardIn(v, place, here, c.id), settings, iconResolver(v), true, v.vocabulary, undefined, undefined, undefined, v.mechanics, v.bossAchievements?.get(c.id), c.level, wasDreaming, true, v.songes?.get(c.id));
+  // `peek`: no chevron (nothing to fold); « + N autres sorts » stays a choice, the player can click there
+  return card.replace(/^<div class="mob\b/, '<div class="mob peek card-own');
+}
+
+/** Each card window drawn again, sent when it changed. */
+function refreshCards(): void {
+  for (const [label, c] of cardWins) {
+    const html = cardWindowHtml(c);
+    if (!html || html === c.html) continue;
+    c.html = html;
+    void emit("card:update", { to: label, html, card: cardOf(c) });
+  }
+}
+
+/** The window a page made: its label once its page said it is ready (five seconds at most). */
+function sideReadyFor(label: string): Promise<void> {
+  if (readySides.has(label)) return Promise.resolve();
+  return new Promise((done) => {
+    const finish = () => {
+      readyWaiters.delete(label);
+      done();
+    };
+    readyWaiters.set(label, finish);
+    window.setTimeout(finish, 5000);
+  });
+}
+
+async function openCardWindow(mob: HTMLElement): Promise<void> {
+  if (!snap || !room) return;
+  hidePeek(true);
+  if (!haveSpells) await whenSpells().catch(() => {});
+  const id = Number(mob.dataset.monster);
+  const c: CardOfWindow = { id, dungeon: room.dungeon?.id ?? null, zone: room.dungeon ? null : room.title, here: room.monsters.map((m) => m.id), level: levels.get(id) };
+  const html = cardWindowHtml(c);
+  if (!html) return;
+  const top = mob.getBoundingClientRect().top;
+  let label: string;
+  try {
+    label = await invoke<string>("side_window");
+  } catch (e) {
+    diag("sheet", `card window not made: ${e}`);
+    return;
+  }
+  await sideReadyFor(label);
+  cardWins.set(label, { ...c, html, top, placed: false });
+  const fit = await Promise.all([win.innerSize(), win.scaleFactor()]).then(([size, scale]) => size.width / scale).catch(() => undefined);
+  diag("sheet", `monster ${id} in its own window ${label}`);
+  void emit("card:render", { to: label, html, card: c, fit });
+}
+
+// the card measured itself: beside the panel, one step further out than the sheets (a sheet shown beside the panel
+// does not cover it), level with its row; past the cards already open when there is room on screen, else a little
+// lower than the last one
+const CARD_CASCADE = 24; // px
+void listen<{ label: string; height: number }>("card:size", async ({ payload }) => {
+  const c = cardWins.get(payload.label);
+  if (!c || c.placed) return;
+  c.placed = true;
+  const side = await Window.getByLabel(payload.label);
+  const monitor = await currentMonitor();
+  if (!side || !monitor) return;
+  const scale = await win.scaleFactor();
+  const at = await win.innerPosition();
+  const inner = await win.innerSize();
+  const base = rectInUnits({ x: at.x, y: at.y, width: inner.width, height: inner.height }, scale);
+  const px = unitsPerPx(scale);
+  const area = monitor.workArea ?? { position: monitor.position, size: monitor.size };
+  const screen = rectInUnits({ x: area.position.x, y: area.position.y, width: area.size.width, height: area.size.height }, monitor.scaleFactor);
+  const gap = Math.round(GAP * px);
+  const height = sideHeight(payload.height, px, screen.height);
+  const others: Rect[] = [];
+  for (const [label, o] of cardWins) {
+    const w = o !== c && o.placed ? await Window.getByLabel(label) : null;
+    if (!w) continue;
+    const [pos, size, k] = await Promise.all([w.innerPosition(), w.innerSize(), w.scaleFactor()]).catch(() => [null, null, 1] as const);
+    if (pos && size) others.push(rectInUnits({ x: pos.x, y: pos.y, width: size.width, height: size.height }, k));
+  }
+  const near = previewRect(base, screen, gap);
+  const top = base.y + Math.round(c.top * drawnScale(document) * px);
+  const { x, y } = cardPlace(base, near, screen, gap, height, sideTop(top, height, base, screen), others, Math.round(CARD_CASCADE * px));
+  await side.setSize(unitSize(near.width, height));
+  await side.setPosition(unitPosition(x, y));
+  await invoke("side_show", { label: payload.label, resizable: true });
+});
+
+// its level, from its own chips or Songes field: the card drawn again at that level, and a spell's sheet pinned from it
+// follows (as in the panel, levelInput)
+void listen<{ label: string; grade: boolean; value: string; commit: boolean }>("card:level", ({ payload }) => {
+  const c = cardWins.get(payload.label);
+  const m = c && cardMonster(c);
+  if (!c || !m || !snap) return;
+  if (payload.grade) {
+    const index = Number(payload.value);
+    if (!m.grades?.[index]) return;
+    c.level = { kind: "grade", index };
+  } else {
+    const typed = Number(payload.value);
+    if (!payload.commit && !(typed >= SONGE_MIN && typed <= SONGE_MAX)) return;
+    c.level = { kind: "songe", level: clampSonge(payload.value) };
+  }
+  const html = cardWindowHtml(c);
+  if (!html) return;
+  c.html = html;
+  void emit("card:update", { to: payload.label, html, card: cardOf(c) });
+  if (cardPin?.label !== payload.label || cardPin.spell === undefined) return;
+  const v = view ?? snap;
+  const holder = document.createElement("template");
+  holder.innerHTML = html;
+  const target = retarget(holder.content, cardPin.spell, v.spells);
+  const now = target && v.spells.get(Number(target.dataset.spell));
+  if (!now) return hidePeek(true);
+  const sheet = renderSpellSheet(now, iconResolver(snap), { combat: cardCombat(m, c.level), computed: settings.computedDamage });
+  if (now.id === cardPin.spell) return void emit("peek:update", { to: sideLabel, html: sheet });
+  cardPin = { ...cardPin, key: `s${now.id}`, spell: now.id };
+  void toSide({ token: ++peekToken, html: sheet, pinned: true, width: SPELL_WIDTH });
+});
+
+// a spell, a chip or « Succès » in a card's window: hovered, its sheet beside that window; clicked, pinned there (a
+// second click on it closes it)
+void listen<({ label: string; top: number; pin?: boolean } & NonNullable<CardSheetAsk>) | { label: string; leave: true }>("card:peek", async ({ payload }) => {
+  if ("leave" in payload) {
+    if (!pinned && !cardPin && exampleShown && peekAnchor?.base.label === payload.label) hidePeek();
+    return;
+  }
+  const c = cardWins.get(payload.label);
+  const base = await Window.getByLabel(payload.label);
+  if (!c || !base || !snap) return;
+  const pin = !!payload.pin;
+  const key = "spell" in payload ? `s${payload.spell}` : "songes" in payload ? `g${payload.songes}` : "mechanic" in payload ? `m${payload.mechanic}` : "a";
+  if (pin && cardPin?.label === payload.label && cardPin.key === key) return hidePeek(true);
+  if (!pin && (pinned || cardPin || !settings.hoverPeek)) return;
+  hidePeek(pin);
+  if ("spell" in payload && !haveSpells) {
+    const token = (peekWaiting = peekToken);
+    await whenSpells().catch(() => {});
+    if (token !== peekToken || !snap) return;
+  }
+  const v = view ?? snap;
+  let html = "";
+  let width: number | undefined;
+  if ("spell" in payload) {
+    const spell = v.spells.get(payload.spell);
+    const m = cardMonster(c);
+    if (spell) html = renderSpellSheet(spell, iconResolver(snap), m ? { combat: cardCombat(m, c.level), computed: settings.computedDamage } : undefined);
+    width = SPELL_WIDTH;
+  } else if ("songes" in payload) {
+    const songes = v.songes?.get(payload.songes);
+    if (songes) html = renderSongesSheet(songes);
+  } else if ("mechanic" in payload) {
+    const sheet = v.mechanics?.get(payload.mechanic);
+    if (sheet) html = renderMechanicSheet(sheet, { link: pin });
+  } else {
+    const list = v.bossAchievements?.get(c.id) ?? [];
+    if (list.length) html = renderAchievementsSheet(list);
+    width = ACHIEVEMENTS_WIDTH;
+  }
+  if (!html) return;
+  peekAnchor = { base, top: payload.top };
+  exampleShown = true; // beside another window: the pointer leaving the panel does not close it
+  if (pin) cardPin = { label: payload.label, key, ...("spell" in payload ? { spell: payload.spell } : {}) };
+  void toSide({ token: ++peekToken, html, pinned: pin, width });
+});
+
 // the « Guide » link of a pinned sheet, clicked in the preview window (which can only talk to the panel)
 void listen<string>("peek:open", ({ payload }) => {
   if (/^https:\/\//.test(payload)) void openUrl(payload);
@@ -2347,6 +2560,7 @@ document.addEventListener("click", async (e) => {
   }
   // « Succès » next to an anomaly boss's name: its sheet (the room's click handler), not a fold of the card
   if (target.closest("#room .achv")) return;
+  if (target.closest("#room .mdetach")) return; // a card into its own window (the room's click handler), not a fold
   const head = target.closest<HTMLElement>("#room .mh");
   // a press and drag over the name selected it (copied on release): that is not a click to fold the card
   if (head && selectionTouches(head)) return;
@@ -2402,7 +2616,7 @@ $("backzone").addEventListener("click", () => {
 });
 document.addEventListener("keydown", (e) => {
   const head = (e.target as HTMLElement).closest?.("#room .mh");
-  if (head && (e.key === "Enter" || e.key === " ")) {
+  if (head && !(e.target as HTMLElement).closest(".mdetach") && (e.key === "Enter" || e.key === " ")) {
     e.preventDefault();
     (head as HTMLElement).click();
   }
