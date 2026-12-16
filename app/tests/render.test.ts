@@ -187,6 +187,10 @@ describe("renderMonster", () => {
     expect(cue.textContent).toContain("+1");
     expect(cue.getAttribute("aria-label")).toBe("One-shot · au CaC, Gros dégâts, Invulnérable, Soigne");
     expect(cue.getAttribute("title")).toBe(cue.getAttribute("aria-label"));
+    // right before the chevron, which `.mdanger+.chev` holds beside them: the button to open the card in its own
+    // window came between them, and the icons drifted to the middle of the line (owner, 2026-12-16)
+    expect(cue.nextElementSibling?.classList.contains("chev")).toBe(true);
+    expect(folded.querySelector(".mh .mdetach")).not.toBeNull();
     // the hover preview shows the badges: no native tooltip over it then (the labels stay for screen readers)
     const peeking = dom(renderMonster(m, s.spells, { tags: danger }, { ...ALL, hoverPeek: true }, everyIcon, false, vocab)).querySelector(".mdanger")!;
     expect(peeking.hasAttribute("title")).toBe(false);
