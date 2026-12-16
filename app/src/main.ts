@@ -21,7 +21,8 @@ import { inDream } from "./screen/dream";
 import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind } from "./screen/status";
 import type { OcrLine } from "./screen/ocr";
 import { currentMonitor, cursorPosition, getCurrentWindow, LogicalPosition, LogicalSize, primaryMonitor, Window } from "@tauri-apps/api/window";
-import { pointerInPage, rectInUnits, toUnits, unitPosition, unitSize, unitsPerPx } from "./screenUnits";
+import { watchPointer } from "./pointerWatch";
+import { rectInUnits, toUnits, unitPosition, unitSize, unitsPerPx } from "./screenUnits";
 import { awayFromPanel, cardPlace, GAP, narrowed, previewRect, sideHeight, sideTop, widened, type Rect } from "./previewSide";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import logo from "./assets/icon-app.png";
@@ -863,29 +864,18 @@ window.addEventListener("blur", () => {
 // Dofight had been clicked, and a preview already up never went away. Asking for the pointer works whatever has the
 // focus, so the panel looks for itself and feeds the same `hoverOver` the real events do (owner, 2026-11-20).
 // A page in a browser tab (host.windows false) gets its own pointer events: nothing to ask for.
-const POINTER_WATCH = 120; // ms between two looks
-if (host.windows) window.setInterval(() => {
-  if (pinned || (!settings.hoverPeek && !peekShown)) return;
-  void Promise.all([cursorPosition(), primaryMonitor(), win.innerPosition(), win.innerSize(), win.scaleFactor()])
-    .then(([pointer, main, origin, size, scale]) => {
-      // the pointer is measured at the main display's scale, the panel at its own screen's (screenUnits.ts)
-      const at = pointerInPage(pointer, main?.scaleFactor ?? scale, origin, size, scale);
-      if (!at) {
-        // a preview from the settings' example window is that window's: the pointer is on it, not on the panel, and
-        // it says itself when the pointer leaves (owner, 2026-11-25: it closed the instant it showed)
-        if (peekShown && !pinned && !exampleShown) hidePeek();
-        return;
-      }
-      const { x, y } = at;
-      const under = document.elementFromPoint(x, y);
-      // only ever used to show something: were the two coordinate systems ever to disagree, the real pointer events
-      // keep working as they always did instead of this hiding what they just opened (owner, 2026-11-20)
-      if (under instanceof HTMLElement && $("room").contains(under)) hoverOver(under);
-    })
-    .catch(() => {
-      /* the window is going away */
-    });
-}, POINTER_WATCH);
+if (host.windows) watchPointer(win, { cursorPosition, primaryMonitor }, () => !pinned && (settings.hoverPeek || peekShown), (at) => {
+  if (!at) {
+    // a preview from the settings' example window is that window's: the pointer is on it, not on the panel, and
+    // it says itself when the pointer leaves (owner, 2026-11-25: it closed the instant it showed)
+    if (peekShown && !pinned && !exampleShown) hidePeek();
+    return;
+  }
+  const under = document.elementFromPoint(at.x, at.y);
+  // only ever used to show something: were the two coordinate systems ever to disagree, the real pointer events
+  // keep working as they always did instead of this hiding what they just opened (owner, 2026-11-20)
+  if (under instanceof HTMLElement && $("room").contains(under)) hoverOver(under);
+});
 
 // dev builds only: « DEV » beside the title and in the window title, so a dev window is never taken for the
 // installed Dofight (both can run at once). The backend is asked what it is: under Vite's dev server

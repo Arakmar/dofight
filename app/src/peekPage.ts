@@ -11,7 +11,7 @@ import { KEY, loadSettings } from "./settings";
 import { host } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
-import { pointerInPage } from "./screenUnits";
+import { watchPointer } from "./pointerWatch";
 import { resizedByPlayer, type CardOfWindow, type CardSheetAsk } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
@@ -276,23 +276,15 @@ function hoverAt(target: Element | null): void {
 }
 document.addEventListener("pointerover", (e) => hoverAt(e.target as Element));
 document.addEventListener("pointerleave", () => hoverAt(null));
-// Where the pointer is, asked rather than waited for, as the panel does (main.ts POINTER_WATCH): macOS only sends what
+// Where the pointer is, asked rather than waited for, as the panel does (pointerWatch.ts): macOS only sends what
 // the pointer does to the key window, so while the player is in Dofus a card window was told nothing and its spells
-// showed no sheet on hover (owner's Mac, 2026-12-16). Asked only while its card is shown and the hover preview is on.
-const POINTER_WATCH = 120; // ms between two looks, as the panel's
-if (host.windows) window.setInterval(() => {
-  if (!card || !loadSettings(localStorage).hoverPeek || document.hasFocus()) return;
-  const win = getCurrentWindow();
-  void Promise.all([cursorPosition(), primaryMonitor(), win.innerPosition(), win.innerSize(), win.scaleFactor()])
-    .then(([pointer, main, origin, size, scale]) => {
-      // the pointer is measured at the main display's scale, the window at its own screen's (screenUnits.ts)
-      const at = pointerInPage(pointer, main?.scaleFactor ?? scale, origin, size, scale);
-      hoverAt(at ? document.elementFromPoint(at.x, at.y) : null);
-    })
-    .catch(() => {
-      /* the window is going away */
-    });
-}, POINTER_WATCH);
+// showed no sheet on hover (owner's Mac, 2026-12-16). Asked only while its card is shown, the window does not have
+// the focus (then the real events come) and the hover preview is on; one call a look (pointerWatch.ts).
+if (host.windows) {
+  watchPointer(getCurrentWindow(), { cursorPosition, primaryMonitor }, () => !!card && !document.hasFocus() && loadSettings(localStorage).hoverPeek, (at) =>
+    hoverAt(at ? document.elementFromPoint(at.x, at.y) : null),
+  );
+}
 document.addEventListener("click", (e) => {
   const found = card && sheetTarget(e.target as Element);
   if (!found) return;
