@@ -4,7 +4,7 @@ import { emit, listen } from "@tauri-apps/api/event";
 import { cursorPosition, getCurrentWindow, primaryMonitor } from "@tauri-apps/api/window";
 import { setLang, t } from "./i18n";
 import { takeSelection } from "./selection";
-import { barHead, foldedHeight, measureBarWidth, overlayScrollbar, sheetBar, sheetHeight, startsSheetDrag } from "./render/sheetBar";
+import { barHead, followScrollbar, foldedHeight, measureBarWidth, sheetBar, sheetHeight, startsSheetDrag } from "./render/sheetBar";
 import { showToast } from "./render/toast";
 import { sheetCopied, sheetCopy } from "./render/accessSheet";
 import { KEY, loadSettings } from "./settings";
@@ -27,6 +27,7 @@ installTooltip(document); // the page's own tooltips (tooltip.ts)
 
 const label = getCurrentWindow().label;
 scrollbarsWhileScrolling(); // a pinned sheet that scrolls: the panel's thin bar, shown while scrolling (owner, 2026-11-26)
+const padForScrollbar = followScrollbar(); // the sheet's right padding, as its scrollbar takes room or not (sheetBar.ts)
 let detached = false;
 /** A monster's card opened in this window from its header's button (F7): what the panel needs to draw it again after a
  * reload of its own. null for a sheet. */
@@ -186,7 +187,7 @@ void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit
   (box.firstElementChild ?? box).insertAdjacentHTML("afterbegin", sheetBar(!!payload.pinned, head));
   box.classList.toggle("pinned", !!payload.pinned);
   // the gutter the right padding counts on: none with the Mac's overlay scrollbars, so the sheet pads itself
-  if (box.firstElementChild instanceof HTMLElement) box.firstElementChild.classList.toggle("sb-overlay", overlayScrollbar(box.firstElementChild));
+  if (box.firstElementChild instanceof HTMLElement) padForScrollbar(box.firstElementChild);
   // measured here and not in a requestAnimationFrame: this window is still hidden, and a hidden window runs no
   // frames on macOS, so the panel never got the height and never showed the sheet. getBoundingClientRect forces
   // the layout on its own, and the badge icons have a fixed size, so nothing is left to wait for.
@@ -228,7 +229,7 @@ void listen<{ html: string; card: CardOfWindow; fit?: number; to: string }>("car
   box.style.width = fit ? `${fit}px` : "";
   drawCard(document.getElementById("peek")!, payload.html);
   const el = box.firstElementChild as HTMLElement;
-  el.classList.toggle("sb-overlay", overlayScrollbar(el));
+  padForScrollbar(el);
   // measured at once, as a sheet is (peek:render): this window is still hidden
   const height = Math.ceil(sheetHeight(el) * drawnScale(document));
   detach(false); // the player's own window from the start: resizable, closed by its ✕ or Escape
@@ -238,6 +239,7 @@ void listen<{ html: string; card: CardOfWindow; to: string }>("card:update", ({ 
   if (payload.to !== label || !card) return;
   card = payload.card; // its level too, for a reload of the panel
   drawCard(document.getElementById("peek")!, payload.html);
+  padForScrollbar(document.getElementById("peek")!.firstElementChild as HTMLElement); // a new element (drawCard)
 });
 
 // its level: a grade's chip or the Songes field, drawn again by the panel at that level

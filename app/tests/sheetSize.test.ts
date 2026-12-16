@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { overlayScrollbar, sheetHeight } from "../src/render/sheetBar";
+import { followScrollbar, overlayScrollbar, sheetHeight } from "../src/render/sheetBar";
 import { sideHeight } from "../src/previewSide";
 import { drawnScale } from "../src/theme";
 
@@ -90,6 +90,30 @@ it("pads a sheet itself when its scrollbar takes no room, as the Mac's overlay s
   expect(css).toMatch(/#peek\.pinned>\.sb-overlay,#peek\.detached>\.sb-overlay\{padding-right:10px\}/);
   // after the 2 px rule, so it wins at the same specificity
   expect(css.indexOf("#peek.pinned>.sb-overlay")).toBeGreaterThan(css.indexOf("#peek.pinned>:not(.toast),#peek.detached>:not(.toast){scrollbar-gutter:stable;padding-right:2px}"));
+});
+
+it("pads a sheet again once its window grew and the Mac's scrollbar went (owner's Mac, 2026-12-16)", () => {
+  let fire = () => {};
+  const RO = class {
+    constructor(private cb: (entries: { target: Element }[]) => void) {}
+    observe(target: Element) { fire = () => this.cb([{ target }]); }
+    disconnect() { fire = () => {}; }
+  };
+  const win = { ResizeObserver: RO } as unknown as Window;
+  const el = document.createElement("div");
+  el.style.border = "1px solid";
+  let client = 410; // drawn while the window was still too short: WebKit's real 8 px bar
+  Object.defineProperty(el, "offsetWidth", { value: 420 });
+  Object.defineProperty(el, "clientWidth", { get: () => client });
+  const pad = followScrollbar(win);
+  pad(el);
+  expect(el.classList.contains("sb-overlay")).toBe(false);
+  client = 418; // the window sized to the sheet: no bar, and no gutter kept for it
+  fire();
+  expect(el.classList.contains("sb-overlay")).toBe(true);
+  client = 410; // shorter again, it scrolls: 2 px and the bar
+  fire();
+  expect(el.classList.contains("sb-overlay")).toBe(false);
 });
 
 it("keeps a sheet's ✕ out of its scrollbar where the scrollbar takes room, the Mac's overlay one unchanged (owner, 2026-11-26)", () => {

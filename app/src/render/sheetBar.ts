@@ -81,3 +81,20 @@ export function overlayScrollbar(el: HTMLElement): boolean {
   const s = getComputedStyle(el);
   return el.offsetWidth - el.clientWidth - parseFloat(s.borderLeftWidth || "0") - parseFloat(s.borderRightWidth || "0") < 1;
 }
+
+/** Keeps `sb-overlay` true to what the scrollbar takes now, whenever the sheet's size changes. Decided once, it was
+ * decided while the window was still too short for the sheet: the Mac's WebKit then shows a real 8 px bar (styles.css
+ * styles it) and reserves nothing once it is gone, `scrollbar-gutter:stable` or not, so most sheets kept 2 px on
+ * their right for 10 on their left (owner's Mac, 2026-12-16: WebKit 0 px of gutter not scrolling, 8 scrolling).
+ * Both ways the text has the same width (10 px of padding, or 2 and the 8 px bar), so the class never flips back.
+ * Returns what to call on the sheet's element, again whenever it is replaced. */
+export function followScrollbar(win: Window = window): (el: HTMLElement) => void {
+  const set = (el: HTMLElement) => el.classList.toggle("sb-overlay", overlayScrollbar(el));
+  const RO = (win as Window & { ResizeObserver: typeof ResizeObserver }).ResizeObserver;
+  const watch = new RO((entries) => entries.forEach((e) => set(e.target as HTMLElement)));
+  return (el) => {
+    watch.disconnect();
+    set(el);
+    watch.observe(el);
+  };
+}
