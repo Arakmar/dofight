@@ -7,7 +7,7 @@ import { SHOW_DEDUCTIONS } from "../report";
 import { achievementsButton } from "../travel";
 import { CATEGORY_ICON, categoryName, esc, escText, img, prose, type IconUrl } from "./html";
 import { icon as navIcon } from "./icons";
-import { rangeCaption, rangeMarks, spellOrder } from "../reach";
+import { dispellableBoost, gateText, rangeCaption, rangeMarks, spellGate, spellOrder, type Gate } from "../reach";
 
 // danger, then mechanics, then tips (owner, 2026-11-24)
 const TAG_ORDER: TagKind[] = ["danger", "mechanic"];
@@ -28,6 +28,18 @@ const range = (a: number, b: number) => (a === b ? `${a}` : `${a} – ${b}`).rep
 const SPELL_ROWS = 6;
 /** Badges on a spell's row: past it, the last place says « +N ». */
 const SPELL_BADGES = 3;
+
+/** The gate's mark after a spell's name (F2, owner 2026-12-15): the game's Invulnérable icon, struck through when the
+ * spell is cast only without the state; its own tooltip, hover preview on or off. Plain when any gate asks for the
+ * state (Asservissement d'Erazal: in melee, not at range). */
+function gateMark(gates: Gate[], icon: IconUrl): string {
+  if (!gates.length) return "";
+  const not = gates.every((g) => !g.has) ? " not" : "";
+  return `<span class="gate${not}" title="${esc(gateText(gates))}">${img(icon, "states/stateInvulnerable.webp") || "⛨"}</span>`;
+}
+
+/** The glyphs after a row's range: its range marks, then the hourglass of a dispellable bonus. */
+const markCount = (s: Spell) => rangeMarks(s).length + (dispellableBoost(s) ? 1 : 0);
 
 export function renderMonster(
   m: Monster,
@@ -204,14 +216,22 @@ export function renderSpells(m: Monster, at: CardLevel | undefined, spells: Map<
     // reaching first): its icon, its name, its badges (the damage elements first, SPELL_BADGES at most), its range in
     // a column of its own (owner, 2026-11-26). The ones that cannot touch you nor move anyone (a buff, a summon) come
     // last, greyed; past SPELL_ROWS, the rest folds under « + N autres sorts ». Each is still a `.sp` with its `data-spell`: hovering shows its sheet, a click pins it
-    const label = (s: Spell) => [s.name, rangeCaption(s), ...rangeMarks(s).map((k) => k.label)].join(" · ");
+    // the gate and the hourglass in words too, lower case, after the range's shape (owner, 2026-12-15)
+    const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+    const label = (s: Spell) => {
+      const gates = spellGate(s);
+      return [s.name, rangeCaption(s), ...rangeMarks(s).map((k) => k.label), ...(gates.length ? [lower(gateText(gates))] : []),
+        ...(dispellableBoost(s) ? [t("spell.dispellableBoostLabel")] : [])].join(" · ");
+    };
     // with the hover preview on, its sheet shows beside the panel: a native tooltip would cover it
     const title = (s: Spell) => (show.hoverPeek ? "" : ` title="${esc(label(s))}"`);
     const face = (s: Spell) => img(icon, `spells/${s.spellId ?? s.id}.webp`) || `<span class="abbr">${esc(s.name.slice(0, 4))}</span>`;
     const badges = (s: Spell) => {
       if (!show.spellBadges) return `<span class="cats"></span>`;
       const cats = [...s.categories].sort((a, b) => Number(!a.startsWith("dmg")) - Number(!b.startsWith("dmg")));
-      const fits = cats.length > SPELL_BADGES ? SPELL_BADGES - 1 : SPELL_BADGES;
+      // a gated row gives one badge's place to its mark (owner, 2026-12-15)
+      const most = spellGate(s).length ? SPELL_BADGES - 1 : SPELL_BADGES;
+      const fits = cats.length > most ? most - 1 : most;
       const shown = cats.slice(0, fits).map((c) => img(icon, `spell/effect/${CATEGORY_ICON[c]}.webp`, `class="c-${c.split("_")[0]}" title="${esc(categoryName(c))}"`));
       const rest = cats.slice(fits);
       const more = rest.length ? `<span class="more" title="${esc(rest.map(categoryName).join(", "))}">+${rest.length}</span>` : "";
@@ -221,23 +241,29 @@ export function renderSpells(m: Monster, at: CardLevel | undefined, spells: Map<
     const hits = [...listed, ...calm]; // the ones that cannot touch you last (owner, 2026-11-26: no line apart)
     const row = (s: Spell) => {
       // its range and how it is shaped (in a line, a diagonal, without line of sight), read at a glance
-      const shape = rangeMarks(s).map((k) => `<span class="mk" title="${esc(k.label)}">${navIcon(k.icon)}</span>`).join("");
+      const shape = rangeMarks(s).map((k) => `<span class="mk" title="${esc(k.label)}">${navIcon(k.icon)}</span>`).join("") +
+        // a bonus the players can dispel: the game's hourglass, last, never dropped (owner, 2026-12-15)
+        (dispellableBoost(s) ? `<span class="mk disp" title="${esc(t("spell.dispellableBoost"))}">${img(icon, "spell/dispell/1.webp") || "⧗"}</span>` : "");
       // the range and its marks in two columns of their own, so every range lines up (owner, 2026-11-26)
       const rng = `<span class="rng">${esc(rangeCaption(s))}</span><span class="mks">${shape}</span>`;
       // one that cannot touch you (a buff, a summon) is greyed, but kept: a summon or a state can be the fight
       const off = calm.includes(s) ? " off" : "";
-      return `<button class="sp${off}" aria-pressed="false"${title(s)} aria-label="${esc(label(s))}" data-spell="${s.id}">${face(s)}<span class="spn">${esc(s.name)}</span>${badges(s)}${rng}</button>`;
+      return `<button class="sp${off}" aria-pressed="false"${title(s)} aria-label="${esc(label(s))}" data-spell="${s.id}">${face(s)}<span class="spn"><span class="spt">${esc(s.name)}</span>${gateMark(spellGate(s), icon)}</span>${badges(s)}${rng}</button>`;
     };
     // what it does from the start of the fight, first (owner, 2026-11-27: the Ravalame's Fanatisme, hit by an enemy
     // it takes 1 turn off Frappe Cardinale): « Passif » in the range's column, its sheet on hover like the others
     const passiveRow = passive
-      ? `<button class="sp passive" aria-pressed="false"${show.hoverPeek ? "" : ` title="${esc(`${t("spells.passive")} · ${passive.name}`)}"`} aria-label="${esc(`${t("spells.passive")} · ${passive.name}`)}" data-spell="${passive.id}">${face(passive)}<span class="spn">${esc(passive.name)}</span>${badges(passive)}<span class="rng">${esc(t("spells.passive"))}</span><span class="mks"></span></button>`
+      ? `<button class="sp passive" aria-pressed="false"${show.hoverPeek ? "" : ` title="${esc(`${t("spells.passive")} · ${passive.name}`)}"`} aria-label="${esc(`${t("spells.passive")} · ${passive.name}`)}" data-spell="${passive.id}">${face(passive)}<span class="spn"><span class="spt">${esc(passive.name)}</span></span>${badges(passive)}<span class="rng">${esc(t("spells.passive"))}</span><span class="mks"></span></button>`
       : "";
     const rest = hits.slice(SPELL_ROWS);
     const folded = rest.length
       ? `<details class="spmore" data-monster="${m.id}"><summary>${esc(t(rest.length > 1 ? "spells.more" : "spells.moreOne", { count: rest.length }))}</summary><div class="spells">${rest.map(row).join("")}</div></details>`
       : "";
-    return `<div class="spellbox" data-monster="${m.id}"><div class="spells">${passiveRow}${hits.slice(0, SPELL_ROWS).map(row).join("")}</div>${folded}</div>`;
+    // the marks' column widens for the whole card when a row has three glyphs or four (a range mark or two and the
+    // hourglass), so its ranges stay lined up (Fable's §7.C, owner 2026-12-15)
+    const glyphs = Math.max(0, ...hits.map(markCount));
+    const wide = glyphs > 2 ? ` data-mks="${Math.min(glyphs, 4)}"` : "";
+    return `<div class="spellbox" data-monster="${m.id}"${wide}><div class="spells">${passiveRow}${hits.slice(0, SPELL_ROWS).map(row).join("")}</div>${folded}</div>`;
   }
   return "";
 }

@@ -78,3 +78,62 @@ export function rangeMarks(sp: Spell): { icon: IconName; label: string }[] {
   if (!sp.lineOfSight) marks.push({ icon: "noSight", label: t("reach.noSight") });
   return marks;
 }
+
+/** A state the monster must have, or must not have, to cast a spell: the Invulnérable family (F2 step 1, owner
+ * 2026-12-15), the monster's own mode and the fact that decides whether the spell exists this turn. `state` is the
+ * client's own name in the language of the snapshot; `condition` the casting condition it was read from. */
+export interface Gate {
+  state: string;
+  has: boolean;
+  condition: string;
+}
+
+// the casting conditions as the snapshot writes them, French and English (data/snapshot spells.json `conditions`):
+// Invulnérable, Invulnérable en Mêlée, Invulnérable à Distance, and never Vulnérable, a state of its own
+const GATES: [RegExp, boolean][] = [
+  [/^Posséder l'état (Invulnérable(?: en Mêlée| à Distance)?)$/, true],
+  [/^Ne pas posséder l'état (Invulnérable(?: en Mêlée| à Distance)?)$/, false],
+  [/^Have the state (Invulnerable(?: in Close Combat| at Range)?)$/, true],
+  [/^Do not have the state (Invulnerable(?: in Close Combat| at Range)?)$/, false],
+];
+
+/** The spell's gates, in the order of its conditions; [] when it has none. */
+export function spellGate(sp: Spell): Gate[] {
+  const out: Gate[] = [];
+  for (const condition of sp.conditions) {
+    for (const [re, has] of GATES) {
+      const m = re.exec(condition.trim());
+      if (m) {
+        out.push({ state: m[1], has, condition });
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/** The gates in words: « Seulement en état Invulnérable », « Seulement en état X, sans l'état Y ». */
+export function gateText(gates: Gate[]): string {
+  return gates
+    .map((g, k) => t(k === 0 ? (g.has ? "gate.has" : "gate.hasNot") : g.has ? "gate.andHas" : "gate.andHasNot", { state: g.state }))
+    .join("");
+}
+
+/** The casting conditions left once the gate has said its own (the sheet's « Condition de lancer »). */
+export function castConditions(sp: Spell): string[] {
+  const said = new Set(spellGate(sp).map((g) => g.condition));
+  return sp.conditions.filter((c) => !said.has(c));
+}
+
+/** The monster's side: itself, its allies, their summons. */
+const OWN_SIDE = new Set<SpellEffect["target"]>(["self", "allies", "ally_summons", "summons", "self_and_summons"]);
+/** A loss on itself (« -2 PM », the price of a spell), but not a cut in the damage it takes, which is a bonus. */
+const loss = (text: string) => /^\s*-/.test(text) && !/dommages reçus|damage received/i.test(text);
+
+/** A spell that gives the monster's side a bonus the players can dispel (owner, 2026-12-15): an effect, the ones it
+ * casts included, marked dispellable by the game, aimed at the monster's side, and not a loss. */
+export function dispellableBoost(sp: Spell): boolean {
+  const any = (list: SpellEffect[]): boolean =>
+    list.some((e) => (e.dispellable && OWN_SIDE.has(e.target) && !loss(e.text)) || any(e.then ?? []));
+  return any(sp.effects);
+}

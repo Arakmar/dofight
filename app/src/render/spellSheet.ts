@@ -1,7 +1,7 @@
 import { t, type Key } from "../i18n";
 import { lineText } from "../damage";
 import type { CardCombat } from "../levels";
-import { mainZone, rangeMarks, rangeSpan } from "../reach";
+import { castConditions, gateText, mainZone, rangeMarks, rangeSpan, spellGate } from "../reach";
 import { icon as navIcon } from "./icons";
 import type { Spell, SpellEffect } from "../types";
 import { esc, img, type IconUrl } from "./html";
@@ -75,13 +75,20 @@ export function renderSpellSheet(
   if (sp.perTarget) limits.push(t("spell.perTarget", { count: sp.perTarget }));
   if (sp.cooldown) limits.push(t(sp.cooldown > 1 ? "spell.cooldownMany" : "spell.cooldownOne", { count: sp.cooldown }));
   if (sp.initialCooldown) limits.push(t("spell.initialCooldown", { turn: sp.initialCooldown + 1 }));
-  const conditions = sp.conditions.length
-    ? `<div class="pcond"><span class="k">${t(sp.conditions.length > 1 ? "spell.conditions" : "spell.condition")}</span>${sp.conditions.map((c) => `<span>${esc(c)}</span>`).join("")}</div>`
+  // the gate (Invulnérable or not) at the top, under the name: it decides whether the spell exists this turn (F2,
+  // owner 2026-12-15); the conditions at the bottom keep only the rest, and go when nothing is left
+  const gates = spellGate(sp);
+  const gate = gates.length
+    ? `<span class="shape warn pgate${gates.every((g) => !g.has) ? " not" : ""}"><span class="gate${gates.every((g) => !g.has) ? " not" : ""}">${img(icon, "states/stateInvulnerable.webp")}</span>${esc(gateText(gates))}</span>`
+    : "";
+  const rest = castConditions(sp);
+  const conditions = rest.length
+    ? `<div class="pcond"><span class="k">${t(rest.length > 1 ? "spell.conditions" : "spell.condition")}</span>${rest.map((c) => `<span>${esc(c)}</span>`).join("")}</div>`
     : "";
   // the spell drawn: where it can be cast from, and what it hits (render/spellGrid.ts)
   const legend = [["me", "grid.caster"], ["rg", "grid.range"], ["ar", "grid.area"], ["tg", "grid.target"]]
     // the target's swatch in its own colour: the caster's, lighter, when the spell is cast on itself
     .map(([cls, key]) => `<span><i class="sw ${cls}${cls === "tg" && around ? " self" : ""}"></i>${esc(t(key as Key))}</span>`).join("");
   const grid = `<div class="pgrid">${spellGrid(sp, "big")}</div><div class="plegend">${legend}</div>`;
-  return `<div class="pop"><b class="pname">${esc(sp.name)}</b>${head}<div class="pshape">${pills}</div>${grid}<div class="pstats">${stats}</div>${effects ? `<div class="effs${thumbs ? " zoned" : ""}">${effects}</div>` : ""}${limits.length ? `<div class="plim">${limits.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}${conditions}</div>`;
+  return `<div class="pop"><b class="pname">${esc(sp.name)}</b>${gate}${head}<div class="pshape">${pills}</div>${grid}<div class="pstats">${stats}</div>${effects ? `<div class="effs${thumbs ? " zoned" : ""}">${effects}</div>` : ""}${limits.length ? `<div class="plim">${limits.map((l) => `<span>${esc(l)}</span>`).join("")}</div>` : ""}${conditions}</div>`;
 }
