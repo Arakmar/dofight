@@ -126,7 +126,7 @@ it("goes step by step: the setup in the game's corner, then the panel's tour, «
   // its summary and its chips, the « Songes » one with them (owner, 2026-12-16)
   click("tour-next");
   expect(last().sel).toBe('.mob.boss[data-open="true"] .detail, .mob.boss[data-open="true"] .mechs');
-  expect(plain(last().text)).toBe(plain("Son résumé dit l'essentiel de ce qu'il fait. En dessous, ses pastilles : une mécanique qui lui est propre et, si les Songes le changent, la pastille « Songes ». Survole-en une pour un aperçu, clique pour l'épingler."));
+  expect(plain(last().text)).toBe(plain("Son résumé dit l'essentiel de ce qu'il fait. En dessous, ses pastilles : sa mécanique et « Songes », ce que les Songes changent pour lui. Survole pour un aperçu, clique pour épingler."));
   const boss = document.createElement("div");
   boss.innerHTML = last().html;
   expect(boss.querySelector('.mob.boss[data-open="true"] .mechs .mech.songes')).not.toBeNull();
