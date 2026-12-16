@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { setLang } from "../src/i18n";
 import { castConditions, dispellableBoost, gateText, phaseChip, spellGate } from "../src/reach";
-import { renderSpells } from "../src/render/monster";
+import { chipWidth, renderSpells } from "../src/render/monster";
 import { renderSpellSheet } from "../src/render/spellSheet";
 import type { Display, Spell, SpellEffect } from "../src/types";
 import { monster, plain, spell } from "./fixtures";
@@ -74,6 +74,8 @@ describe("spellGate: the Invulnérable family read off the conditions", () => {
   });
 });
 
+// §9 / §10 / §11 (owner, 2026-12-15): the gate has a column of its own before the name, on every row of a card that
+// has a gated spell (empty on the others: cast in both), so the gates line up and the names start together.
 describe("the gate on the spell's row", () => {
   const has = gated(1, ["Posséder l'état Invulnérable"]);
   const hasNot = gated(2, ["Ne pas posséder l'état Invulnérable"]);
@@ -81,44 +83,65 @@ describe("the gate on the spell's row", () => {
   const spells = new Map([has, hasNot, free].map((s) => [s.id, s]));
   const mob = monster({ id: 9, name: "Glourséleste", spellIds: [1, 2, 3] });
   const row = (el: Element, id: number) => el.querySelector(`.sp[data-spell="${id}"]`)!;
+  const cells = (el: Element) => [...el.children].map((c) => c.className || c.tagName.toLowerCase());
 
-  it("marks a gated spell after its name, plain or struck through, and not an ungated one", () => {
+  it("puts the gate in a cell of its own before the name, plain or struck through, empty on an ungated spell", () => {
     const el = dom(renderSpells(mob, undefined, spells, ALL, everyIcon));
-    const plainMark = row(el, 1).querySelector(".spn .gate")!;
+    expect(el.querySelector(".spellbox")!.hasAttribute("data-gate")).toBe(true);
+    expect(cells(row(el, 1))).toEqual(["img", "gates", "spn", "cats", "rng"]);
+    const plainMark = row(el, 1).querySelector(".gates > .gate")!;
     expect(plainMark.classList.contains("not")).toBe(false);
     expect(plainMark.querySelector("img")!.getAttribute("src")).toBe("icons/states/stateInvulnerable.webp");
-    expect(row(el, 2).querySelector(".spn .gate")!.classList.contains("not")).toBe(true);
-    expect(row(el, 3).querySelector(".gate")).toBeNull();
-    // the name in its own span, so it ellipsises and the mark stays
-    expect(row(el, 1).querySelector(".spn .spt")!.textContent).toBe("Sort 1");
+    expect(row(el, 2).querySelector(".gates > .gate")!.classList.contains("not")).toBe(true);
+    // the ungated spell keeps the cell, empty, so its name starts with the others
+    expect(cells(row(el, 3))).toEqual(["img", "gates", "spn", "cats", "rng"]);
+    expect(row(el, 3).querySelector(".gates")!.children.length).toBe(0);
+    expect(row(el, 3).querySelector(".gates")!.hasAttribute("title")).toBe(false);
+    // the name alone in its cell
+    expect(row(el, 1).querySelector(".spn")!.innerHTML).toBe('<span class="spt">Sort 1</span>');
   });
 
-  it("gives the mark its own tooltip, hover preview on or off, and appends it to the row's label in lower case", () => {
+  it("has no gate column on a card without a gated spell, the passive row included", () => {
+    const el = dom(renderSpells(monster({ id: 9, name: "M", spellIds: [3] }), undefined, new Map([[3, free]]), ALL, everyIcon));
+    expect(el.querySelector(".spellbox")!.hasAttribute("data-gate")).toBe(false);
+    expect(el.querySelector(".spellbox")!.getAttribute("style")).toBeNull();
+    expect(el.querySelector(".gates")).toBeNull();
+    const withPassive = monster({ id: 9, name: "M", spellIds: [1], startSpellId: 3 });
+    const el2 = dom(renderSpells(withPassive, undefined, new Map([[1, has], [3, free]]), ALL, everyIcon));
+    expect(cells(el2.querySelector(".sp.passive")!)).toEqual(["img", "gates", "spn", "cats", "rng"]);
+  });
+
+  it("gives the whole cell one tooltip, hover preview on or off, and puts the gate after the name in the row's label", () => {
     for (const hoverPeek of [false, true]) {
       const el = dom(renderSpells(mob, undefined, spells, { ...ALL, hoverPeek }, everyIcon));
-      expect(row(el, 1).querySelector(".gate")!.getAttribute("title")).toBe("Seulement en état Invulnérable");
-      expect(plain(row(el, 2).querySelector(".gate")!.getAttribute("title"))).toBe("Seulement sans l'état Invulnérable");
-      expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · 1–6 · seulement en état Invulnérable");
+      expect(row(el, 1).querySelector(".gates")!.getAttribute("title")).toBe("Seulement en état Invulnérable");
+      expect(plain(row(el, 2).querySelector(".gates")!.getAttribute("title"))).toBe("Seulement sans l'état Invulnérable");
+      expect(row(el, 1).querySelectorAll(".gates [title]").length).toBe(0);
+      expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · seulement en état Invulnérable · 1–6");
     }
     setLang("en");
     const en = gated(1, ["Do not have the state Invulnerable"]);
     const el = dom(renderSpells(mob, undefined, new Map([[1, en]]), ALL, everyIcon));
-    expect(row(el, 1).querySelector(".gate")!.getAttribute("title")).toBe("Only without the Invulnerable state");
-    expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · 1–6 · only without the Invulnerable state");
+    expect(row(el, 1).querySelector(".gates")!.getAttribute("title")).toBe("Only without the Invulnerable state");
+    expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · only without the Invulnerable state · 1–6");
   });
 
-  it("shows two effect badges at most on a gated row, then « +N », three on the others", () => {
+  it("shows three effect badges on a gated row as on any other, then two and « +N »", () => {
     const categories = ["dmg_f", "boost", "hinder", "move"];
     const a = gated(1, ["Posséder l'état Invulnérable"], { categories });
     const b = gated(3, [], { categories: ["dmg_f", "boost", "hinder"] });
     const el = dom(renderSpells(mob, undefined, new Map([[1, a], [3, b]]), ALL, everyIcon));
-    expect(row(el, 1).querySelectorAll(".cats img").length).toBe(1);
-    expect(row(el, 1).querySelector(".cats .more")!.textContent).toBe("+3");
-    expect(row(el, 3).querySelectorAll(".cats img").length).toBe(3);
-    const two = gated(1, ["Posséder l'état Invulnérable"], { categories: ["dmg_f", "boost"] });
-    const el2 = dom(renderSpells(mob, undefined, new Map([[1, two]]), ALL, everyIcon));
-    expect(row(el2, 1).querySelectorAll(".cats img").length).toBe(2);
+    expect(row(el, 1).querySelectorAll(".cats img").length).toBe(2);
+    expect(row(el, 1).querySelector(".cats .more")!.textContent).toBe("+2");
+    const three = gated(1, ["Posséder l'état Invulnérable"], { categories: ["dmg_f", "boost", "hinder"] });
+    const el2 = dom(renderSpells(mob, undefined, new Map([[1, three]]), ALL, everyIcon));
+    expect(row(el2, 1).querySelectorAll(".cats img").length).toBe(3);
     expect(row(el2, 1).querySelector(".cats .more")).toBeNull();
+  });
+
+  it("sizes the gate column to the card's widest gate: 14 px for the icon", () => {
+    const el = dom(renderSpells(mob, undefined, spells, ALL, everyIcon));
+    expect(el.querySelector(".spellbox")!.getAttribute("style")).toBe("--gate-w:14px");
   });
 });
 
@@ -184,11 +207,12 @@ describe("the hourglass on the spell's row", () => {
   const mob = monster({ id: 9, name: "M", spellIds: [1, 2, 3] });
   const row = (el: Element, id: number) => el.querySelector(`.sp[data-spell="${id}"]`)!;
 
-  it("comes last in the range marks, after three marks too (never dropped), with its tooltip and label", () => {
+  it("comes last after the range marks, at the end of the row (never dropped), with its tooltip and label", () => {
     const el = dom(renderSpells(mob, undefined, spells, ALL, everyIcon));
     const marks = [...row(el, 1).querySelectorAll(".mks > *")];
     expect(marks.length).toBe(4);
     const glass = marks[3];
+    expect(row(el, 1).lastElementChild!.classList.contains("mks")).toBe(true);
     expect(glass.classList.contains("disp")).toBe(true);
     expect(glass.getAttribute("title")).toBe("Désenvoûtable");
     expect(glass.querySelector("img")!.getAttribute("src")).toBe("icons/spell/dispell/1.webp");
@@ -204,23 +228,27 @@ describe("the hourglass on the spell's row", () => {
     expect(row(el, 2).getAttribute("aria-label")).toBe("Près · 0 · dispellable");
   });
 
-  it("tells the card how many marks its widest row has, the folded rows included, so the column widens for all", () => {
+  it("tells the card how many marks its widest row has, the folded rows included, so the column fits them all", () => {
     const box = (ids: number[], list: Spell[]) =>
       dom(renderSpells(monster({ id: 9, name: "M", spellIds: ids }), undefined, new Map(list.map((s) => [s.id, s])), ALL, everyIcon)).querySelector(".spellbox")!;
     expect(box([1, 2, 3], [far, near, none]).getAttribute("data-mks")).toBe("4");
-    expect(box([2, 3], [near, none]).hasAttribute("data-mks")).toBe(false); // two or fewer: the default column
+    expect(box([2, 3], [near, none]).getAttribute("data-mks")).toBe("1"); // the hourglass alone
     const two = spell({ id: 5, name: "Deux", rangeMin: 2, rangeMax: 8, inLine: true, effects: [hit, boost] });
-    expect(box([5], [two]).hasAttribute("data-mks")).toBe(false);
+    expect(box([5], [two]).getAttribute("data-mks")).toBe("2");
+    // no row with a mark: no column, and no cell on its rows
+    const bare = box([3], [none]);
+    expect(bare.hasAttribute("data-mks")).toBe(false);
+    expect(bare.querySelector(".mks")).toBeNull();
     const three = spell({ id: 6, name: "Trois", rangeMin: 2, rangeMax: 8, inLine: true, lineOfSight: false, effects: [hit, boost] });
     // the seventh row, folded under « + N autres sorts », still counts
     const fillers = [11, 12, 13, 14, 15, 16].map((id) => spell({ id, name: `F${id}`, rangeMin: 1, rangeMax: 9, effects: [hit] }));
     expect(box([...fillers.map((f) => f.id), 6], [...fillers, three]).getAttribute("data-mks")).toBe("3");
   });
 
-  it("puts the gate before the hourglass in the label", () => {
+  it("puts the gate after the name in the label, the hourglass last", () => {
     const both = spell({ ...far, id: 4, conditions: ["Posséder l'état Invulnérable"] });
     const el2 = dom(renderSpells(monster({ id: 9, name: "M", spellIds: [4] }), undefined, new Map([[4, both]]), ALL, everyIcon));
-    expect(row(el2, 4).getAttribute("aria-label")).toBe("Loin · 2–8 · En ligne · En diagonale · Sans ligne de vue · seulement en état Invulnérable · désenvoûtable");
+    expect(row(el2, 4).getAttribute("aria-label")).toBe("Loin · seulement en état Invulnérable · 2–8 · En ligne · En diagonale · Sans ligne de vue · désenvoûtable");
   });
 });
 
@@ -229,28 +257,46 @@ describe("the hourglass on the spell's row", () => {
 describe("a narrow panel keeps the gate, the range, its marks and the hourglass", () => {
   const css = readFileSync("src/styles.css", "utf8");
 
-  it("keeps the gate whole beside a name that ellipsises", () => {
-    expect(css).toMatch(/\.spn\{[^}]*display:flex/);
-    expect(css).toMatch(/\.spt\{[^}]*overflow:hidden;text-overflow:ellipsis/);
+  it("draws every small icon of a row at 14 px: the gate, the effect badges, the range marks, the hourglass", () => {
+    expect(css).toContain(".gate img{width:14px;height:14px}");
+    expect(css).toContain(".spells .cats img{width:14px;height:14px}");
+    expect(css).toMatch(/\.mks \.ic\{width:14px;height:14px/);
+    expect(css).toMatch(/\.mks \.disp img\{width:14px;height:14px/);
+    expect(css).toContain(".spells .sp>img,.spells .sp>.abbr{width:24px;height:24px"); // the face stays 24 px
+  });
+
+  it("leaves the struck icon as it is under its bar: no opacity, no filter", () => {
+    expect(css).not.toMatch(/\.gate\.not[^{]*\{[^}]*(opacity|filter)/);
+    expect(css).toMatch(/\.gate\.not::after\{[^}]*transform:rotate\(45deg\)/);
+  });
+
+  it("lays the row out by the card's columns: the gate's before the name, the marks' last, each only when used", () => {
+    expect(css).toMatch(/\.spells \.sp\{display:grid;grid-template-columns:24px var\(--gate-col,\) minmax\(var\(--name-min,0px\),1fr\) auto 3\.3em var\(--mks-w,\);/);
+    expect(css).toContain('.spellbox[data-mks="1"]{--mks-w:14px}');
+    expect(css).toContain('.spellbox[data-mks="2"]{--mks-w:29px}');
+    expect(css).toContain('.spellbox[data-mks="3"]{--mks-w:44px}');
+    expect(css).toContain('.spellbox[data-mks="4"]{--mks-w:59px}');
+    // the gate's cell may not grow past its column; the name ellipsises
+    expect(css).toMatch(/\.gates\{[^}]*min-width:0/);
     expect(css).toMatch(/\.gate\{[^}]*flex:none/);
+    expect(css).toMatch(/\.spt\{[^}]*overflow:hidden;text-overflow:ellipsis/);
   });
 
-  it("widens the marks' column for the whole card, never for one row, so its ranges still line up", () => {
-    expect(css).toMatch(/\.spells \.sp\{display:grid;grid-template-columns:24px minmax\(0,1fr\) auto 3\.3em var\(--mks-w,2\.1em\);/);
-    expect(css).toContain('.spellbox[data-mks="3"]{--mks-w:3.1em}');
-    expect(css).toContain('.spellbox[data-mks="4"]{--mks-w:4.2em}');
-  });
-
-  it("hides only the effect badges under the measured width, the columns re-laid so the range keeps its place", () => {
+  it("hides only the effect badges under the card's own width, the columns re-laid so the range keeps its place", () => {
     expect(css).toMatch(/\.spells\{[^}]*container-type:inline-size/);
-    const rule = css.match(/@container \(max-width:(\d+)px\)\{(\.spells \.sp\{[^}]*\}[^@]*?\.spells \.cats\{display:none\})\}/);
-    expect(rule, "the container rule").not.toBeNull();
-    expect(rule![2]).toContain("grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w,2.1em)");
-    expect(rule![2]).not.toMatch(/\.(gate|mks|mk|rng|disp|spn|spt)\b[^{]*\{[^}]*display:none/);
-    expect(css).not.toMatch(/\.(gate|mks|mk|disp)\b[^{]*\{[^}]*display:none/);
-    // a card with a wider marks' column lets its badges go 13 px sooner, so its names keep the same room
-    expect(css).toContain('@container (max-width:228px){.spellbox[data-mks="3"] .spells .sp{grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w)}.spellbox[data-mks="3"] .spells .cats{display:none}}');
-    expect(css).toContain('@container (max-width:241px){.spellbox[data-mks="4"] .spells .sp{grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w)}.spellbox[data-mks="4"] .spells .cats{display:none}}');
+    const box = (list: Spell[], start?: number) =>
+      dom(renderSpells(monster({ id: 9, name: "M", spellIds: list.map((s) => s.id), startSpellId: start }), undefined, new Map(list.map((s) => [s.id, s])), ALL, everyIcon)).querySelector(".spellbox")!;
+    const plainOne = spell({ id: 1, name: "A", rangeMin: 1, rangeMax: 5, effects: [hit] });
+    const inLine = spell({ id: 2, name: "B", rangeMin: 1, rangeMax: 5, inLine: true, effects: [hit] });
+    const inv = gated(3, ["Posséder l'état Invulnérable"]);
+    // 140 px of fixed parts and 36 of name; the gate's column and the marks' add theirs and a gap each
+    expect(box([plainOne]).getAttribute("data-cut")).toBe("180");
+    expect(box([plainOne, inLine]).getAttribute("data-cut")).toBe("200"); // + 14 + 7
+    expect(box([inv, inLine]).getAttribute("data-cut")).toBe("220"); // + 21 + 21
+    for (let cut = 180; cut <= 310; cut += 10) {
+      expect(css, `${cut}`).toContain(`@container (max-width:${cut}px){.spellbox[data-cut="${cut}"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="${cut}"] .spells .cats{display:none}}`);
+    }
+    expect(css).not.toMatch(/\.(gates|gate|mks|mk|rng|disp|spn|spt|ph)\b[^{]*\{[^}]*display:none/);
   });
 });
 
@@ -300,30 +346,31 @@ describe("the phase gates from the snapshot's `gate`", () => {
   const mob = monster({ id: 9, name: "Belladone", spellIds: [1, 2, 3] });
   const row = (el: Element, id: number) => el.querySelector(`.sp[data-spell="${id}"]`)!;
 
-  it("puts the chip in the gate's slot after the name, with its own tooltip and the words in the row's label", () => {
+  it("puts the chip in the gate's cell before the name, the cell's tooltip and the row's label in words", () => {
     const a = phased(1, [{ phases: ["1", "3"] }], [], { categories: ["dmg_f", "boost", "hinder", "move"] });
     const b = phased(2, [{ state: "Invulnérable", has: true }]);
     const c = phased(3, undefined);
     for (const hoverPeek of [false, true]) {
       const el = dom(renderSpells(mob, undefined, new Map([a, b, c].map((s) => [s.id, s])), { ...ALL, hoverPeek }, everyIcon));
-      const chip = row(el, 1).querySelector(".spn .gate.ph")!;
+      const chip = row(el, 1).querySelector(".gates > .gate.ph")!;
       expect(chip.textContent).toBe("P1·3");
-      expect(chip.getAttribute("title")).toBe("Seulement en phases 1 et 3");
+      expect(chip.hasAttribute("title")).toBe(false);
+      expect(row(el, 1).querySelector(".gates")!.getAttribute("title")).toBe("Seulement en phases 1 et 3");
       expect(chip.querySelector("img")).toBeNull();
       expect(chip.classList.contains("not")).toBe(false);
-      expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · 1–6 · seulement en phases 1 et 3");
-      // a gated row: two effect badges at most, as for the Invulnérable mark
-      expect(row(el, 1).querySelectorAll(".cats img").length).toBe(1);
-      expect(row(el, 1).querySelector(".cats .more")!.textContent).toBe("+3");
+      expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · seulement en phases 1 et 3 · 1–6");
+      // a gated row keeps three places: two badges, then « +2 »
+      expect(row(el, 1).querySelectorAll(".cats img").length).toBe(2);
+      expect(row(el, 1).querySelector(".cats .more")!.textContent).toBe("+2");
       // the Invulnérable mark from the field, as from the strings
-      expect(row(el, 2).querySelector(".spn .gate img")!.getAttribute("src")).toBe("icons/states/stateInvulnerable.webp");
+      expect(row(el, 2).querySelector(".gates > .gate img")!.getAttribute("src")).toBe("icons/states/stateInvulnerable.webp");
       expect(row(el, 2).querySelector(".gate.ph")).toBeNull();
-      expect(row(el, 3).querySelector(".gate")).toBeNull();
+      expect(row(el, 3).querySelector(".gates")!.children.length).toBe(0);
     }
     setLang("en");
     const el = dom(renderSpells(mob, undefined, new Map([[1, phased(1, [{ phases: ["Pearl"], named: true }])]]), ALL, everyIcon));
     expect(row(el, 1).querySelector(".gate.ph.named")!.textContent).toBe("Pearl");
-    expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · 1–6 · only in the Pearl phase");
+    expect(row(el, 1).getAttribute("aria-label")).toBe("Sort 1 · only in the Pearl phase · 1–6");
   });
 
   it("says it at the top of the sheet, the chip with the words, and keeps the other conditions at the bottom", () => {
@@ -337,14 +384,46 @@ describe("the phase gates from the snapshot's `gate`", () => {
     expect(dom(renderSpellSheet(phased(2, [{ phases: ["1"] }]), everyIcon)).querySelector(".pcond")).toBeNull();
   });
 
-  it("keeps the chip whole on a narrow panel: it never shrinks, wraps or goes", () => {
+  it("sizes the gate column to the card's widest gate, the icon and the chip 3 px apart, 56 px at most", () => {
+    const box = (list: Spell[]) =>
+      dom(renderSpells(monster({ id: 9, name: "M", spellIds: list.map((s) => s.id) }), undefined, new Map(list.map((s) => [s.id, s])), ALL, everyIcon)).querySelector(".spellbox")!;
+    const width = (el: Element) => Number(/^--gate-w:(\d+)px/.exec(el.getAttribute("style") ?? "")![1]);
+    const p1 = phased(1, [{ phases: ["1"] }]);
+    const p13 = phased(2, [{ phases: ["1", "3"] }]);
+    const inv = phased(3, [{ state: "Invulnérable", has: true }]);
+    const both = phased(4, [{ state: "Invulnérable", has: true }, { phases: ["2"] }]);
+    const shell = phased(5, [{ phases: ["Coquillage"], named: true }]);
+    expect(width(box([p1]))).toBe(chipWidth("P1"));
+    expect(width(box([p1, p13]))).toBe(chipWidth("P1·3"));
+    expect(width(box([p1, inv]))).toBe(Math.max(14, chipWidth("P1")));
+    expect(width(box([both, p13]))).toBe(14 + 3 + chipWidth("P2"));
+    expect(width(box([shell, p1]))).toBe(56);
+    // only a chip by name may give way, down to 32 px, after the names keep their first letters
+    expect(box([shell, p1]).getAttribute("style")).toBe("--gate-w:56px;--gate-min:32px");
+    expect(box([shell, p1]).hasAttribute("data-gate-cut")).toBe(true);
+    expect(box([both, p13]).hasAttribute("data-gate-cut")).toBe(false);
     const css = readFileSync("src/styles.css", "utf8");
-    expect(css).toMatch(/\.gate\.ph\{[^}]*width:auto/);
-    expect(css).toMatch(/\.gate\.ph\{[^}]*white-space:nowrap/);
-    expect(css).not.toMatch(/\.ph\b[^{]*\{[^}]*display:none/);
-    // a number chip never shrinks (.gate's flex:none); a name may ellipsise, after the spell's name keeps its first letters
+    expect(css).toContain(".spellbox[data-gate]{--gate-col:var(--gate-w)}");
+    expect(css).toContain(".spellbox[data-gate-cut]{--gate-col:minmax(var(--gate-min),var(--gate-w));--name-min:1.4em}");
+    // icon first, then the chip, in one cell, one tooltip for the whole
+    const cell = box([both]).querySelector(".gates")!;
+    expect([...cell.children].map((c) => c.className)).toEqual(["gate", "gate ph"]);
+    expect(plain(cell.getAttribute("title"))).toBe("Seulement en état Invulnérable, en phase 2");
+    // a chip is at least 18 px, wider with its text
+    expect(chipWidth("P1")).toBeGreaterThanOrEqual(18);
+    expect(chipWidth("P2–3")).toBeGreaterThan(chipWidth("P1"));
+    expect(chipWidth("Coquillage")).toBeGreaterThan(56);
+  });
+
+  it("draws the chip as an inverted neutral pill, never faded, a long name cut inside it", () => {
+    const css = readFileSync("src/styles.css", "utf8");
+    const rule = css.match(/\.gate\.ph\{([^}]*)\}/)![1];
+    for (const decl of ["height:14px", "min-width:18px", "padding:0 4px", "border-radius:4px", "background:color-mix(in srgb,var(--fg) 86%,var(--bg))",
+      "color:rgb(var(--win))", "font-size:10.5px", "font-weight:800", "line-height:14px", "font-variant-numeric:tabular-nums", "white-space:nowrap"]) {
+      expect(rule, decl).toContain(decl);
+    }
     expect(css).toMatch(/\.gate\.ph\.named\{[^}]*text-overflow:ellipsis/);
-    expect(css).toMatch(/\.spn:has\(\.gate\.ph\.named\) \.spt\{[^}]*min-width:/);
-    expect(css).not.toMatch(/\.gate\.ph\{[^}]*flex:/);
+    expect(css).not.toMatch(/\.(sp\.off|off)[^{]*\.(gates|gate|ph)\b[^{]*\{[^}]*opacity/);
+    expect(css).not.toMatch(/\.ph\b[^{]*\{[^}]*display:none/);
   });
 });

@@ -82,7 +82,7 @@ export function renderSpellSheet(
   // the same mark as the row's (the Invulnérable icon, a phase chip), then the words; struck when it says « without »
   const not = gates.every((g) => !isPhase(g) && !g.has) ? " not" : "";
   const gate = gates.length
-    ? `<span class="shape warn pgate${not}">${gateMark(gates, icon).replace(/ title="[^"]*"/g, "")}${esc(gateText(gates))}</span>`
+    ? `<span class="shape warn pgate${not}">${gateMark(gates, icon)}${esc(gateText(gates))}</span>`
     : "";
   const rest = castConditions(sp);
   const conditions = rest.length

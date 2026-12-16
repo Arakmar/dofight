@@ -29,18 +29,55 @@ const SPELL_ROWS = 6;
 /** Badges on a spell's row: past it, the last place says « +N ». */
 const SPELL_BADGES = 3;
 
-/** The gate's mark after a spell's name (F2, owner 2026-12-15): the game's Invulnérable icon, struck through when the
- * spell is cast only without the state; its own tooltip, hover preview on or off. Plain when any gate asks for the
- * state (Asservissement d'Erazal: in melee, not at range). A boss's phases (step 2): a text chip in the same slot,
- * « P1 », « P2–3 », « P1·3 », the Exécrabe's by name. Exported for the spell's sheet, which shows the same. */
+/** The gate's pieces (F2, owner 2026-12-15): the game's Invulnérable icon, struck through when the spell is cast only
+ * without the state, plain when any gate asks for the state (Asservissement d'Erazal: in melee, not at range); a
+ * boss's phases (step 2) as a text chip, « P1 », « P2–3 », « P1·3 », the Exécrabe's by name. The icon first, then the
+ * chip. No tooltip of their own: the cell holding them has one, the whole sentence (Fable's §11). Exported for the
+ * spell's sheet, which shows the same. */
 export function gateMark(gates: Gate[], icon: IconUrl): string {
   if (!gates.length) return "";
-  const title = esc(gateText(gates));
   const states = gates.filter((g) => !isPhase(g));
   const not = states.length && states.every((g) => !isPhase(g) && !g.has) ? " not" : "";
-  const mark = states.length ? `<span class="gate${not}" title="${title}">${img(icon, "states/stateInvulnerable.webp") || "⛨"}</span>` : "";
-  return mark + gates.filter(isPhase).map((g) => `<span class="gate ph${g.named ? " named" : ""}" title="${title}">${esc(phaseChip(g))}</span>`).join("");
+  const mark = states.length ? `<span class="gate${not}">${img(icon, "states/stateInvulnerable.webp") || "⛨"}</span>` : "";
+  return mark + gates.filter(isPhase).map((g) => `<span class="gate ph${g.named ? " named" : ""}">${esc(phaseChip(g))}</span>`).join("");
 }
+
+/** One size for every small icon of a row: the gate's, the effect badges, the range marks, the hourglass (§9). */
+const ROW_ICON = 14;
+/** The space between the gate's icon and its chip, and between the range marks. */
+const GATE_GAP = 3;
+const MARK_GAP = 1;
+/** The gate column's most: a longer chip (« Coquillage ») ellipsises inside it, whole in the cell's tooltip (§10.4). */
+const GATE_MAX = 56;
+
+/** A chip's width in px, from its text (styles.css .gate.ph: 10.5 px, weight 800, 4 px each side, 18 px at least).
+ * The page cannot be measured when the row is written, so the advances are Segoe UI's at that size, measured in the
+ * panel's page, rounded up: a little wide rather than a chip cut that would fit. */
+export function chipWidth(text: string): number {
+  const advance = (c: string): number =>
+    /\d/.test(c) ? 6.4 : c === "·" ? 3.2 : c === "–" ? 6.4 : /[iljtfr]/.test(c) ? 4.2 : /[mw]/.test(c) ? 9.6
+      : /[A-Z]/.test(c) ? (/[MW]/.test(c) ? 10.4 : 7.4) : 6.6;
+  return Math.max(18, Math.ceil([...text].reduce((w, c) => w + advance(c), 0) + 8));
+}
+
+/** The least a chip by name keeps when the row runs out of room (« Co… »), its words in the cell's tooltip. */
+const NAMED_MIN = 32;
+
+/** The gate cell's width for one spell: the icon, the chips, 3 px apart, at most GATE_MAX; `least`, what it keeps when
+ * the row runs out of room, a chip by name cut to NAMED_MIN (an icon or a number chip is never cut). 0 when ungated. */
+function gateWidth(gates: Gate[]): { most: number; least: number } {
+  const icon = gates.some((g) => !isPhase(g)) ? [ROW_ICON] : [];
+  const chips = gates.filter(isPhase);
+  const sum = (pieces: number[]) => (pieces.length ? pieces.reduce((a, b) => a + b, 0) + GATE_GAP * (pieces.length - 1) : 0);
+  const most = Math.min(GATE_MAX, sum([...icon, ...chips.map((g) => chipWidth(phaseChip(g)))]));
+  return { most, least: Math.min(most, sum([...icon, ...chips.map((g) => (g.named ? NAMED_MIN : chipWidth(phaseChip(g))))])) };
+}
+
+/** What a row needs besides its name, the gate and the marks (styles.css .spells .sp): its padding (2 + 6), the face
+ * (24), three effect badges (3 × 14 + 2 × 2), the range (3.3em, 41) and the gaps between them (3 × 7). */
+const ROW_FIXED = 140;
+/** The least a name keeps before the effect badges go altogether (measured in the panel's page, see the commit). */
+const NAME_MIN = 36;
 
 /** The glyphs after a row's range: its range marks, then the hourglass of a dispellable bonus. */
 const markCount = (s: Spell) => rangeMarks(s).length + (dispellableBoost(s) ? 1 : 0);
@@ -220,11 +257,12 @@ export function renderSpells(m: Monster, at: CardLevel | undefined, spells: Map<
     // reaching first): its icon, its name, its badges (the damage elements first, SPELL_BADGES at most), its range in
     // a column of its own (owner, 2026-11-26). The ones that cannot touch you nor move anyone (a buff, a summon) come
     // last, greyed; past SPELL_ROWS, the rest folds under « + N autres sorts ». Each is still a `.sp` with its `data-spell`: hovering shows its sheet, a click pins it
-    // the gate and the hourglass in words too, lower case, after the range's shape (owner, 2026-12-15)
+    // the gate and the hourglass in words too, lower case, in the row's order after the name: the gate, the range,
+    // its shape, the hourglass (owner, 2026-12-15; Fable's §9)
     const lower = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
     const label = (s: Spell) => {
       const gates = spellGate(s);
-      return [s.name, rangeCaption(s), ...rangeMarks(s).map((k) => k.label), ...(gates.length ? [lower(gateText(gates))] : []),
+      return [s.name, ...(gates.length ? [lower(gateText(gates))] : []), rangeCaption(s), ...rangeMarks(s).map((k) => k.label),
         ...(dispellableBoost(s) ? [t("spell.dispellableBoostLabel")] : [])].join(" · ");
     };
     // with the hover preview on, its sheet shows beside the panel: a native tooltip would cover it
@@ -233,9 +271,8 @@ export function renderSpells(m: Monster, at: CardLevel | undefined, spells: Map<
     const badges = (s: Spell) => {
       if (!show.spellBadges) return `<span class="cats"></span>`;
       const cats = [...s.categories].sort((a, b) => Number(!a.startsWith("dmg")) - Number(!b.startsWith("dmg")));
-      // a gated row gives one badge's place to its mark (owner, 2026-12-15)
-      const most = spellGate(s).length ? SPELL_BADGES - 1 : SPELL_BADGES;
-      const fits = cats.length > most ? most - 1 : most;
+      // a gated row keeps its three: the gate has its own column (Fable's §9)
+      const fits = cats.length > SPELL_BADGES ? SPELL_BADGES - 1 : SPELL_BADGES;
       const shown = cats.slice(0, fits).map((c) => img(icon, `spell/effect/${CATEGORY_ICON[c]}.webp`, `class="c-${c.split("_")[0]}" title="${esc(categoryName(c))}"`));
       const rest = cats.slice(fits);
       const more = rest.length ? `<span class="more" title="${esc(rest.map(categoryName).join(", "))}">+${rest.length}</span>` : "";
@@ -243,31 +280,49 @@ export function renderSpells(m: Monster, at: CardLevel | undefined, spells: Map<
     };
     const { listed, calm } = spellOrder(own, m.mp);
     const hits = [...listed, ...calm]; // the ones that cannot touch you last (owner, 2026-11-26: no line apart)
+    const all = passive ? [passive, ...hits] : hits;
+    // the card's columns (Fable's §9, owner 2026-12-15), shared by all its rows, the folded ones included, so its gates,
+    // names and ranges line up: the gate's before the name, as wide as its widest gate, only on a card with a gated
+    // spell (an empty cell then says « cast in both »); the range marks' and the hourglass's after the range, as wide as
+    // its widest row, none when no row has one
+    const widths = all.map((s) => gateWidth(spellGate(s)));
+    const gateW = Math.max(0, ...widths.map((w) => w.most));
+    // a chip by name may give way, down to NAMED_MIN, once the names keep their first letters (the Exécrabe at
+    // 240 px and 110 %: its 56 px column left its spells no name)
+    const gateMin = Math.max(0, ...widths.map((w) => w.least));
+    const glyphs = Math.min(4, Math.max(0, ...hits.map(markCount))); // the passive row shows none
+    const gateCell = (s: Spell) => {
+      if (!gateW) return "";
+      const gates = spellGate(s);
+      return gates.length ? `<span class="gates" title="${esc(gateText(gates))}">${gateMark(gates, icon)}</span>` : `<span class="gates"></span>`;
+    };
     const row = (s: Spell) => {
       // its range and how it is shaped (in a line, a diagonal, without line of sight), read at a glance
       const shape = rangeMarks(s).map((k) => `<span class="mk" title="${esc(k.label)}">${navIcon(k.icon)}</span>`).join("") +
         // a bonus the players can dispel: the game's hourglass, last, never dropped (owner, 2026-12-15)
         (dispellableBoost(s) ? `<span class="mk disp" title="${esc(t("spell.dispellableBoost"))}">${img(icon, "spell/dispell/1.webp") || "⧗"}</span>` : "");
       // the range and its marks in two columns of their own, so every range lines up (owner, 2026-11-26)
-      const rng = `<span class="rng">${esc(rangeCaption(s))}</span><span class="mks">${shape}</span>`;
+      const rng = `<span class="rng">${esc(rangeCaption(s))}</span>${glyphs ? `<span class="mks">${shape}</span>` : ""}`;
       // one that cannot touch you (a buff, a summon) is greyed, but kept: a summon or a state can be the fight
       const off = calm.includes(s) ? " off" : "";
-      return `<button class="sp${off}" aria-pressed="false"${title(s)} aria-label="${esc(label(s))}" data-spell="${s.id}">${face(s)}<span class="spn"><span class="spt">${esc(s.name)}</span>${gateMark(spellGate(s), icon)}</span>${badges(s)}${rng}</button>`;
+      return `<button class="sp${off}" aria-pressed="false"${title(s)} aria-label="${esc(label(s))}" data-spell="${s.id}">${face(s)}${gateCell(s)}<span class="spn"><span class="spt">${esc(s.name)}</span></span>${badges(s)}${rng}</button>`;
     };
     // what it does from the start of the fight, first (owner, 2026-11-27: the Ravalame's Fanatisme, hit by an enemy
     // it takes 1 turn off Frappe Cardinale): « Passif » in the range's column, its sheet on hover like the others
     const passiveRow = passive
-      ? `<button class="sp passive" aria-pressed="false"${show.hoverPeek ? "" : ` title="${esc(`${t("spells.passive")} · ${passive.name}`)}"`} aria-label="${esc(`${t("spells.passive")} · ${passive.name}`)}" data-spell="${passive.id}">${face(passive)}<span class="spn"><span class="spt">${esc(passive.name)}</span></span>${badges(passive)}<span class="rng">${esc(t("spells.passive"))}</span><span class="mks"></span></button>`
+      ? `<button class="sp passive" aria-pressed="false"${show.hoverPeek ? "" : ` title="${esc(`${t("spells.passive")} · ${passive.name}`)}"`} aria-label="${esc(`${t("spells.passive")} · ${passive.name}`)}" data-spell="${passive.id}">${face(passive)}${gateCell(passive)}<span class="spn"><span class="spt">${esc(passive.name)}</span></span>${badges(passive)}<span class="rng">${esc(t("spells.passive"))}</span>${glyphs ? `<span class="mks"></span>` : ""}</button>`
       : "";
     const rest = hits.slice(SPELL_ROWS);
     const folded = rest.length
       ? `<details class="spmore" data-monster="${m.id}"><summary>${esc(t(rest.length > 1 ? "spells.more" : "spells.moreOne", { count: rest.length }))}</summary><div class="spells">${rest.map(row).join("")}</div></details>`
       : "";
-    // the marks' column widens for the whole card when a row has three glyphs or four (a range mark or two and the
-    // hourglass), so its ranges stay lined up (Fable's §7.C, owner 2026-12-15)
-    const glyphs = Math.max(0, ...hits.map(markCount));
-    const wide = glyphs > 2 ? ` data-mks="${Math.min(glyphs, 4)}"` : "";
-    return `<div class="spellbox" data-monster="${m.id}"${wide}><div class="spells">${passiveRow}${hits.slice(0, SPELL_ROWS).map(row).join("")}</div>${folded}</div>`;
+    // under the card's own width the effect badges go altogether, so the name keeps NAME_MIN (styles.css, one
+    // container rule per step of 10 px)
+    const markW = glyphs ? glyphs * ROW_ICON + (glyphs - 1) * MARK_GAP : 0;
+    const cut = Math.ceil((ROW_FIXED + NAME_MIN + (gateW ? gateW + 7 : 0) + (markW ? markW + 7 : 0)) / 10) * 10;
+    const gateStyle = gateMin < gateW ? `--gate-w:${gateW}px;--gate-min:${gateMin}px` : `--gate-w:${gateW}px`;
+    const cols = (gateW ? ` data-gate${gateMin < gateW ? " data-gate-cut" : ""} style="${gateStyle}"` : "") + (glyphs ? ` data-mks="${glyphs}"` : "") + ` data-cut="${cut}"`;
+    return `<div class="spellbox" data-monster="${m.id}"${cols}><div class="spells">${passiveRow}${hits.slice(0, SPELL_ROWS).map(row).join("")}</div>${folded}</div>`;
   }
   return "";
 }

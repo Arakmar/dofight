@@ -219,7 +219,7 @@ sup{font-size:.7em;line-height:0} /* « 1er », « 2e »: the suffix raised with
 .cats img{width:15px;height:15px;border-radius:50%}
 /* a spell's range (« 1–8 », « 1 », « 0 », « ∞ ») and how it is shaped: in a line, in a diagonal, no line of sight */
 .rng{display:flex;align-items:center;gap:1px;color:var(--fg);font-size:11px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mk{display:inline-flex}.mks .ic{width:12px;height:12px;vertical-align:0}
+.mk{display:inline-flex}.mks .ic{width:14px;height:14px;vertical-align:0}
 .shape .ic{width:14px;height:14px;vertical-align:0}
 .sp.off>img,.sp.off .abbr{opacity:.5}.sp.off .rng{color:var(--muted);font-weight:600} /* cannot touch you: a buff, a summon */
 .prange{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -697,34 +697,42 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 /* a monster's spells as a list (render/monster.ts, owner 2026-11-26): icon, name, badges, then the range in a column
    of its own so every range lines up */
 .spells{display:grid;gap:3px;container-type:inline-size} /* its width decides whether the effect badges fit (below) */
-.spells .sp{display:grid;grid-template-columns:24px minmax(0,1fr) auto 3.3em var(--mks-w,2.1em);align-items:center;gap:7px;min-width:0;padding:2px 6px 2px 2px;border-radius:6px;text-align:left;color:var(--fg);font-size:12.5px;font-weight:600}
+/* the row by meaning (Fable's §9, owner 2026-12-15): face, gate, name, effects, range, then the range marks and the
+   hourglass. The gate's column and the marks' are the card's (render/monster.ts sets --gate-w and data-mks on
+   .spellbox), present only when a row of the card has one, so its gates, names and ranges line up */
+.spells .sp{display:grid;grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) auto 3.3em var(--mks-w,);align-items:center;gap:7px;min-width:0;padding:2px 6px 2px 2px;border-radius:6px;text-align:left;color:var(--fg);font-size:12.5px;font-weight:600}
 .spells .sp>img,.spells .sp>.abbr{width:24px;height:24px;border-radius:4px}
 .spells .sp>.abbr{display:grid;place-items:center;font-size:9px;background:var(--line)}
-.spn{display:flex;align-items:center;gap:4px;min-width:0}
+.spn{display:flex;align-items:center;min-width:0}
 .spt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* F2 (owner, 2026-12-15): cast only while Invulnérable, the game's icon after the name; only without it, the icon
-   dimmed under a bar. Never squeezed: the name ellipsises first */
+/* F2 (owner, 2026-12-15): the gate before the name, in its own cell: the game's Invulnérable icon (only while
+   Invulnérable), the same icon under a bar (only without it), a boss's phase chip; the icon first, then the chip, 3 px
+   apart, left-aligned; one tooltip for the cell. Never squeezed, never faded: the name ellipsises first */
+.gates{display:flex;align-items:center;gap:3px;min-width:0}
+.spellbox[data-gate]{--gate-col:var(--gate-w)}
+/* a chip by name may give way (render/monster.ts --gate-min), once every name keeps its first letters */
+.spellbox[data-gate-cut]{--gate-col:minmax(var(--gate-min),var(--gate-w));--name-min:1.4em}
 .gate{flex:none;position:relative;display:inline-flex;width:14px;height:14px}
 .gate img{width:14px;height:14px}
-.gate.not img{opacity:.6}
+/* only without the state: the icon as it is, one bar over it, edged so it shows on any theme and on the icon */
 .gate.not::after{content:"";position:absolute;left:6px;top:-2px;width:2px;height:18px;border-radius:1px;background:var(--fg);box-shadow:0 0 0 1px var(--bg);transform:rotate(45deg)}
-/* F2 step 2: a boss's phases, a text chip in the same slot (« P1 », « P2–3 », « P1·3 », « Coquillage »): as wide as
-   its text, never shrunk or wrapped; the name ellipsises first */
-.gate.ph{width:auto;height:14px;align-items:center;padding:0 3px;border-radius:3px;background:var(--line);color:var(--fg);font-size:10px;font-weight:700;line-height:14px;white-space:nowrap}
-/* a phase by name (the Exécrabe's « Coquillage », 56 px) is the one chip that can outgrow the row: on a 240 px panel
-   at 110 % it left its spell no name at all. There the name gives way first, down to its first letter, then the
-   chip ellipsises, its full words in its tooltip (its five « Bisque » rows differ by the chip alone); a number chip
-   never does */
-.spn:has(.gate.ph.named) .spt{flex:0 1000 auto;min-width:1.4em}
-.gate.ph.named{display:block;flex:0 1 auto;min-width:2.6em;overflow:hidden;text-overflow:ellipsis}
-/* a dispellable bonus: the game's hourglass, last after the range marks. The marks' column widens for the whole card
-   when a row has three glyphs or four (render/monster.ts data-mks), 13 px a glyph, so the ranges stay lined up */
-.mks .disp img{width:12px;height:12px;display:block}
-.spellbox[data-mks="3"]{--mks-w:3.1em}
-.spellbox[data-mks="4"]{--mks-w:4.2em}
-.spells .cats{display:flex;align-items:center;gap:2px;height:auto}.spells .cats img{width:15px;height:15px}
+/* a boss's phases (« P1 », « P2–3 », « P1·3 », « Coquillage »): an inverted neutral pill, light with the theme's
+   darkest for its text (Fable's §11: text 10.2:1 at worst, the pill 3:1 or more on the row at rest, hovered, pinned,
+   in every theme); never faded on a greyed row */
+.gate.ph{width:auto;height:14px;min-width:18px;box-sizing:border-box;padding:0 4px;border-radius:4px;justify-content:center;align-items:center;background:color-mix(in srgb,var(--fg) 86%,var(--bg));color:rgb(var(--win));font-size:10.5px;font-weight:800;line-height:14px;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* a phase by name longer than the column's 56 px is cut inside its chip, its words whole in the cell's tooltip (§10.4) */
+.gate.ph.named{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* one size for every small icon of a row, 14 px: the gate, the effect badges, the range marks, the hourglass */
+.spells .cats{display:flex;align-items:center;gap:2px;height:auto}.spells .cats img{width:14px;height:14px}
 .cats .more{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:1px}
 .spells .rng{justify-self:end;font-size:12.5px}.mks{display:flex;align-items:center;gap:1px;color:var(--warn-fg)}.mks .mk{margin-left:0}
+/* a dispellable bonus: the game's hourglass, last after the range marks, never dropped (owner, 2026-12-15). The
+   marks' column is as wide as the card's widest row, 14 px a glyph */
+.mks .disp img{width:14px;height:14px;display:block}
+.spellbox[data-mks="1"]{--mks-w:14px}
+.spellbox[data-mks="2"]{--mks-w:29px}
+.spellbox[data-mks="3"]{--mks-w:44px}
+.spellbox[data-mks="4"]{--mks-w:59px}
 .spmore>summary{cursor:pointer;list-style:none;color:var(--muted);font-size:12px;padding:1px 4px;border-radius:5px}
 .spmore>summary::-webkit-details-marker{display:none}
 .spmore>summary::after{content:"›";display:inline-block;margin-left:5px;transition:transform .15s ease}.spmore[open]>summary::after{transform:rotate(90deg)} /* open or folded, at a glance */
@@ -732,11 +740,22 @@ mark.hit{background:var(--gold-soft);color:inherit;border-radius:3px;box-shadow:
 .spmore[open]>summary{margin-bottom:3px}
 .spells .sp.off>.spn,.spells .sp.off>.rng{color:var(--muted)} /* cannot touch you: greyed, last */
 /* a narrow list: the effect badges go (the sheet has them), their column with them so the range keeps its place; the
-   gate, the range, its marks and the hourglass never go (owner, 2026-12-15). Measured in the panel's page: with three
-   badges the name keeps about 36 px at these widths; a card whose marks' column is wider lets them go 13 px sooner */
-@container (max-width:215px){.spells .sp{grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w,2.1em)}.spells .cats{display:none}}
-@container (max-width:228px){.spellbox[data-mks="3"] .spells .sp{grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w)}.spellbox[data-mks="3"] .spells .cats{display:none}}
-@container (max-width:241px){.spellbox[data-mks="4"] .spells .sp{grid-template-columns:24px minmax(0,1fr) 3.3em var(--mks-w)}.spellbox[data-mks="4"] .spells .cats{display:none}}
+   gate, the range, its marks and the hourglass never go (owner, 2026-12-15). Each card says from which list width
+   (data-cut, render/monster.ts: what its columns take, and 36 px of name), measured in the panel's page */
+@container (max-width:180px){.spellbox[data-cut="180"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="180"] .spells .cats{display:none}}
+@container (max-width:190px){.spellbox[data-cut="190"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="190"] .spells .cats{display:none}}
+@container (max-width:200px){.spellbox[data-cut="200"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="200"] .spells .cats{display:none}}
+@container (max-width:210px){.spellbox[data-cut="210"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="210"] .spells .cats{display:none}}
+@container (max-width:220px){.spellbox[data-cut="220"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="220"] .spells .cats{display:none}}
+@container (max-width:230px){.spellbox[data-cut="230"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="230"] .spells .cats{display:none}}
+@container (max-width:240px){.spellbox[data-cut="240"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="240"] .spells .cats{display:none}}
+@container (max-width:250px){.spellbox[data-cut="250"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="250"] .spells .cats{display:none}}
+@container (max-width:260px){.spellbox[data-cut="260"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="260"] .spells .cats{display:none}}
+@container (max-width:270px){.spellbox[data-cut="270"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="270"] .spells .cats{display:none}}
+@container (max-width:280px){.spellbox[data-cut="280"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="280"] .spells .cats{display:none}}
+@container (max-width:290px){.spellbox[data-cut="290"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="290"] .spells .cats{display:none}}
+@container (max-width:300px){.spellbox[data-cut="300"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="300"] .spells .cats{display:none}}
+@container (max-width:310px){.spellbox[data-cut="310"] .spells .sp{grid-template-columns:24px var(--gate-col,) minmax(var(--name-min,0px),1fr) 3.3em var(--mks-w,)}.spellbox[data-cut="310"] .spells .cats{display:none}}
 
 /* a boss's phases, beside its HP: the game's yellow « seuil » heart; its thresholds on hover */
 .stats .phase{color:var(--yellow)}
