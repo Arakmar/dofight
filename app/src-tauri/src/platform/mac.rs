@@ -978,11 +978,12 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         .icon_as_template(true)
         .tooltip("Dofight")
         .on_tray_icon_event(|tray, event| {
+            // the page shows or hides the panel, as for the shortcut: hiding it there also hides the sheet or hover
+            // card beside it. Hidden from here, a monster's card stayed on the desktop after Dofus was closed (a
+            // player's Mac, 2026-12-16).
             if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
-                if let Some(panel) = tray.app_handle().get_webview_window("panel") {
-                    let mode = if panel_shown(&panel) { "min" } else { "open" };
-                    let _ = show_panel(&panel, mode);
-                }
+                use tauri::Emitter;
+                let _ = tray.app_handle().emit("panel:toggle", ());
             }
         })
         .build(app)?;
