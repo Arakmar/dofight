@@ -310,7 +310,17 @@
    "detail": "Bond Appétissant : il se téléporte et attire de 3 cases vers lui tes personnages en croix de 4 cases. Ne pas cwoquew : pendant 2 tours, chaque coup qu'il reçoit au corps à corps inflige des dommages Feu à l'attaquant au tour suivant."
   },
   "3469": {
-   "tags": []
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    },
+    {
+     "id": "removes",
+     "param": "Tacle"
+    }
+   ],
+   "detail": "Au corps à corps, Coup à la Wizou retire 20 Tacle au personnage visé pendant 2 tours ; se cumule sans limite."
   },
   "3578": {
    "tags": [
@@ -441,7 +451,13 @@
    "detail": "Avec l'état Motivation Sylvestre, donné par une Abrakne, il peut lancer Sève Paralysante : 4 tours de dommages Neutre à la fin du tour de sa cible, selon les PA utilisés. En coup critique, Abraknassion désenvoûte sa cible."
   },
   "4107": {
-   "tags": []
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA"
+    }
+   ],
+   "detail": "Au corps à corps, Coup de Piléus retire 1 PA à qui il frappe ; se cumule sans limite. Chaque lancer donne aussi à l'Aminite 2 Dommages pendant 5 tours, cumulables."
   },
   "4198": {
    "tags": [
@@ -740,7 +756,10 @@
      "param": "bouclier"
     }
    ],
-   "detail": "Idées noires, selon la luminosité de l'étage (Luminomachines) : rien à l'intensité 4 ; à 0, 200 % de Vitalité, 1000 Puissance et 2 PM. Armucus donne un bouclier à un autre monstre, à 2 monstres différents par tour au plus ; désenvoûtable."
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. Armucus donne un bouclier à un autre monstre, à 2 monstres différents par tour au plus ; désenvoûtable.",
+   "mechanics": [
+    "gen-z-01-8326"
+   ]
   },
   "982": {
    "tags": [
@@ -1275,14 +1294,14 @@
      "param": "PM"
     }
    ],
-   "detail": "Au début du combat, Idées noires lui donne un bonus pour tout le combat selon la luminosité de l'étage. Férosignal retire 1 PM non esquivable à tous tes personnages et donne 1 PM au monstre le plus proche de chacun d'eux.",
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. Férosignal retire 1 PM non esquivable à tous tes personnages et donne 1 PM au monstre le plus proche de chacun d'eux.",
    "mechanics": [
     "gen-z-02-8328"
    ]
   },
   "8365": {
    "tags": [],
-   "detail": "Au début du combat, Idées noires lui donne un bonus pour tout le combat selon la luminosité de l'étage.",
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage.",
    "mechanics": [
     "gen-z-02-8365"
    ]
@@ -1306,15 +1325,9 @@
      "param": "PO"
     }
    ],
-   "detail": "À 80, 60, 40 et 20 % PV, il change au hasard de phase (Oursin, Coquillage, Perle ou Poulpe), et Bisque d'élément et de zone. En Oursin, ne pas le frapper : il renvoie 20 % des dommages finaux à qui le frappe. Encornage repousse de 7 cases.",
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. À 80, 60, 40 et 20 % PV, il change au hasard de phase. En Oursin, il renvoie 20 % des dommages finaux à qui le frappe. Encornage repousse de 7 cases.",
    "mechanics": [
     "gen-z-02-8332"
-   ],
-   "deductions": [
-    {
-     "text": "ne pas le frapper : il renvoie 20 % des dommages finaux à qui le frappe",
-     "status": "à vérifier"
-    }
    ]
   },
   "7889": {
@@ -2583,7 +2596,7 @@
      "param": "attire vers sa cible"
     }
    ],
-   "detail": "Récidif : tous ceux en croix de 4 cases autour de sa cible, tes personnages comme les monstres, sont attirés de 4 cases vers elle.",
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. Récidif : tous ceux en croix de 4 cases autour de sa cible, tes personnages comme les monstres, sont attirés de 4 cases vers elle.",
    "mechanics": [
     "gen-z-03-8324"
    ]
@@ -2599,7 +2612,7 @@
      "param": "avance de 5 cases"
     }
    ],
-   "detail": "Branchiche frappe en Feu en ligne droite depuis lui et laisse sur la ligne, 2 tours, un glyphe qui frappe en Feu qui y entre ou le traverse. Absolutte le fait avancer de 5 cases.",
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. Branchiche frappe en Feu en ligne droite depuis lui et y laisse, 2 tours, un glyphe qui frappe en Feu qui y entre ou le traverse. Absolutte le fait avancer de 5 cases.",
    "mechanics": [
     "gen-z-03-8325"
    ]
@@ -2609,9 +2622,13 @@
     {
      "id": "summons",
      "param": "Murare"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "bouclier aux Murares"
     }
    ],
-   "detail": "Au début de son tour, elle gagne 100 Puissance par Murare présent. Chaque fois que la cible du Corroside d'un Murare subit des dommages, elle subit aussi des dommages Feu qui soignent la Mureine. Cuirage donne un bouclier aux Murares.",
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. Elle gagne 100 Puissance par Murare à chaque tour. La cible du Corroside d'une Murare subit à chaque dommage des dommages Feu qui soignent la Mureine.",
    "mechanics": [
     "gen-z-03-8333"
    ]
@@ -3145,7 +3162,10 @@
      "param": "repousse de 3, en ligne"
     }
    ],
-   "detail": "Idées noires : un palier selon la lumière de l'étage, de rien (intensité 4) à 200 % de Vitalité, 1000 Puissance et 2 PM. Enfourchage repousse de 3 cases tous ceux de la ligne, monstres compris."
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. Enfourchage repousse de 3 cases tous ceux de la ligne, monstres compris.",
+   "mechanics": [
+    "gen-z-04-8327"
+   ]
   },
   "2452": {
    "tags": [
@@ -4095,6 +4115,606 @@
   "8267": {
    "tags": [],
    "detail": "Il commence éteint (état Light OFF). Quand il s'allume, il soigne de 20 % de leurs PV max les monstres à 3 cases ou moins ; s'il s'éteint, il retire 20 % de leurs PV actuels aux personnages à 3 cases ou moins. Il meurt avec Willorque."
+  },
+  "52": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "PA"
+    }
+   ],
+   "detail": "Petite Toile retire 2 PA à tes personnages en croix de 1 case autour de la case visée ; se cumule sans limite."
+  },
+  "3328": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "soi et ses alliés"
+    }
+   ],
+   "detail": "Lapino de vie soigne lui ou un autre monstre de 5 % de ses PV max, jusqu'à 2 fois par tour sur la même cible."
+  },
+  "5226": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Fuite"
+    }
+   ],
+   "detail": "Au corps à corps, Mandibules Toxiques frappe en vol de vie et retire 5 Fuite au personnage visé pendant 1 tour ; se cumule sans limite."
+  },
+  "2638": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "en coup critique, au CaC"
+    }
+   ],
+   "detail": "Elle ne se déplace pas. Au contact, Décapitation frappe jusqu'à 3 fois par tour, une fois par cible, et tue sa cible sur un coup critique. Flip Flop touche tout le monde dans un carré de 1 case autour d'elle, monstres compris."
+  },
+  "4783": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "Agilité"
+    }
+   ],
+   "detail": "Béco du Tofu vole 75 Agilité au personnage visé pendant 3 tours ; cumulable 2 fois."
+  },
+  "4786": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "sur soi ou un autre monstre"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    }
+   ],
+   "detail": "Réplique fait renvoyer des dommages 2 tours à lui ou un autre monstre ; désenvoûtable. Moquerie retire 2 PA ; se cumule sans limite."
+  },
+  "4787": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 5 cases"
+    }
+   ]
+  },
+  "4002": {
+   "tags": []
+  },
+  "653": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "ses alliés"
+    }
+   ],
+   "detail": "Champsoin soigne les autres monstres dans un cercle de 2 cases autour de la case visée, jusqu'à 3 fois par tour. Champ Hagne frappe au corps à corps en vol de vie."
+  },
+  "4549": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Puissance, PM, soin"
+    }
+   ],
+   "detail": "Bizz donne à un autre monstre 30 Puissance, 1 PM et un soin au début de chacun de ses tours, pendant 2 tours ; désenvoûtable."
+  },
+  "7174": {
+   "tags": [
+    {
+     "id": "no_ap_mp_removal",
+     "param": "+2 PM si retrait de PA"
+    },
+    {
+     "id": "state",
+     "param": "Indéplaçable (Nid douillet)"
+    },
+    {
+     "id": "removes",
+     "param": "PA"
+    }
+   ],
+   "detail": "Poussée contre une autre Krokille, l'état Invulnérable de Draguisla Bonita est désactivé 2 tours et les Krokilles touchées meurent. Après avoir utilisé ses PM, elle immunise aux armes 1 tour les Krokilles et Draguisla Bonita à 4 cases."
+  },
+  "208": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "2 PA au CaC"
+    }
+   ],
+   "detail": "Enfeuillage retire 2 PA pour 1 tour à sa cible, un personnage ou un autre monstre ; il peut le lancer 2 fois par tour."
+  },
+  "124": {
+   "tags": []
+  },
+  "379": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "soi ou un autre monstre"
+    },
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ],
+   "detail": "Renvoi Fantômatique donne 40 Dommages Renvoyés pour 1 tour à lui-même ou à un autre monstre ; c'est désenvoûtable."
+  },
+  "2794": {
+   "tags": [
+    {
+     "id": "reflect",
+     "param": "50 dommages"
+    },
+    {
+     "id": "steals",
+     "param": "Agilité autour de soi"
+    }
+   ],
+   "detail": "Tic Tac la passe en Compte à rebours - 2, puis - 1 au tour suivant ; au tour d'après, Badaboum inflige 250 % de ses PV actuels en Feu à 3 cases autour, puis elle meurt. La frapper avant : Badaboum en sera plus faible.",
+   "deductions": [
+    {
+     "text": "La frapper avant : Badaboum en sera plus faible.",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "4569": {
+   "tags": [
+    {
+     "id": "invisible",
+     "param": "2 tours"
+    },
+    {
+     "id": "removes",
+     "param": "Résistances"
+    }
+   ],
+   "detail": "Venin : pendant 3 tours, sa cible subit des dommages Air au début de chacun de ses propres tours. Surprise! retire 4 % de résistances pendant 2 tours, cumulable 10 fois."
+  },
+  "4396": {
+   "tags": [
+    {
+     "id": "glyphs",
+     "param": "dommages, croix de 1 case"
+    }
+   ],
+   "detail": "Statique, 2 PV. Il pose une aura qui inflige des dommages Neutre en croix de 1 case, puis meurt au début de son tour 2, 3 ou 4, au hasard."
+  },
+  "4554": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 4 cases"
+    }
+   ],
+   "detail": "Il a 4100 à 4500 PV. En fin de tour, il échange sa place avec le Gliglitch qui l'a invoqué, puis ce Gliglitch meurt."
+  },
+  "4781": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "son invocateur"
+    }
+   ],
+   "detail": "Quand Découpage Rapide frappe, Idemas est soigné de 100 % des dommages infligés."
+  },
+  "3313": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 1 case"
+    }
+   ]
+  },
+  "3314": {
+   "tags": []
+  },
+  "250": {
+   "tags": [],
+   "detail": "Elle a 40 PM : elle frappe en Eau au corps à corps, puis meurt."
+  },
+  "4778": {
+   "tags": [
+    {
+     "id": "redirects",
+     "param": "monstres à 2 cases, 4 tours"
+    }
+   ],
+   "detail": "Pendant 4 tours, les dommages subis par les autres monstres à 2 cases ou moins de lui à son arrivée lui sont redirigés (désenvoûtable). Il meurt au début de son 5e tour."
+  },
+  "4875": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Affaibli"
+    }
+   ],
+   "detail": "Hypnose Brûlante : au tour suivant, sa cible subit des dommages Feu égaux à 14 % de ses PV actuels. Morsure Affaiblissante met sa cible dans l'état Affaibli (1 tour)."
+  },
+  "4813": {
+   "tags": [],
+   "detail": "Hypnose Brûlante, dès son 2e tour : sa cible subit des dommages Feu au tour suivant."
+  },
+  "3271": {
+   "tags": []
+  },
+  "5232": {
+   "tags": [],
+   "detail": "Statique, elle meurt au début de son 4e tour."
+  },
+  "8334": {
+   "tags": [
+    {
+     "id": "inflicts",
+     "param": "Corroside"
+    },
+    {
+     "id": "moves",
+     "param": "échange de place"
+    }
+   ],
+   "detail": "Idées noires lui donne un bonus selon la luminosité de l'étage. La cible de son Corroside subit à chaque dommage des dommages Feu qui soignent la Mureine. Sa mort retire les effets de Corroside jusqu'à 2 cases. Elle meurt avec la Mureine.",
+   "mechanics": [
+    "gen-z-03-8334"
+   ]
+  },
+  "3475": {
+   "tags": [],
+   "detail": "Statique : elle ne bouge ni n'agit. Elle arrive avec le glyphe de soin du Wabbit Gm."
+  },
+  "4780": {
+   "tags": [],
+   "detail": "Au début de ses tours 2, 3 et 4, elle gagne à chaque fois +100 % de dommages finaux et +50 % de Vitalité pour tout le combat. Résignation frappe au contact un personnage ou un autre monstre, puis elle meurt."
+  },
+  "115": {
+   "tags": [],
+   "detail": "À sa mort, elle redevient un arbre."
+  },
+  "4069": {
+   "tags": [
+    {
+     "id": "moves_you",
+     "param": "peut pousser dans un glyphe"
+    }
+   ],
+   "detail": "Poussée inflige des dommages Neutre au contact et repousse de 2 cases. Ne pas rester dos à un glyphe de Furye : sa poussée peut t'y envoyer, et ces glyphes tuent qui s'y trouve.",
+   "deductions": [
+    {
+     "text": "Ne pas rester dos à un glyphe de Furye : sa poussée peut t'y envoyer, et ces glyphes tuent qui s'y trouve.",
+     "status": "à vérifier"
+    },
+    {
+     "text": "peut pousser dans un glyphe",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "4070": {
+   "tags": []
+  },
+  "4071": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "au CaC"
+    }
+   ],
+   "detail": "Percée tue un personnage au contact, une fois par tour."
+  },
+  "4072": {
+   "tags": [
+    {
+     "id": "state",
+     "param": "Immunité"
+    }
+   ],
+   "detail": "À la fin de son tour, elle inflige des dommages Neutre à elle-même et à tes personnages à 2 cases ou moins."
+  },
+  "4079": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si le dernier Globe meurt"
+    }
+   ],
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+  },
+  "4083": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si le dernier Globe meurt"
+    }
+   ],
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+  },
+  "4084": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si le dernier Globe meurt"
+    }
+   ],
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+  },
+  "4085": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si le dernier Globe meurt"
+    }
+   ],
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+  },
+  "4086": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si le dernier Globe meurt"
+    }
+   ],
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+  },
+  "5395": {
+   "tags": [
+    {
+     "id": "steals",
+     "param": "PM"
+    }
+   ],
+   "detail": "3 tours après son arrivée, une autre Âme de Guerrier Crocodaille apparaît à 1 à 3 cases de Crocoburio, et chaque nouvelle Âme fait de même. Croconflit vole 1 PM.",
+   "deductions": [
+    {
+     "text": "et chaque nouvelle Âme fait de même",
+     "status": "à vérifier"
+    }
+   ]
+  },
+  "5472": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Feu en croix de 1"
+    },
+    {
+     "id": "removes",
+     "param": "2 PO à 6 cases ou plus"
+    },
+    {
+     "id": "erodes",
+     "param": "20 %"
+    }
+   ],
+   "detail": "Résiste à 100 % sauf en Feu. Au début de son tour, -40 % de résistance Feu, en cumul, à tout ce qui l'entoure en croix de 1 case, Gronchon et tes personnages compris. Mort, Gronchon peut le réinvoquer."
+  },
+  "5473": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Eau en croix de 1"
+    },
+    {
+     "id": "removes",
+     "param": "2 PM à 6 cases ou moins"
+    }
+   ],
+   "detail": "Résiste à 100 % sauf en Eau. Au début de son tour, -40 % de résistance Eau, en cumul, à tout ce qui l'entoure en croix de 1 case, Gronchon et tes personnages compris. Mort, Gronchon peut le réinvoquer."
+  },
+  "5474": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Air en croix de 1"
+    },
+    {
+     "id": "removes",
+     "param": "2 PA à 6 cases ou plus"
+    },
+    {
+     "id": "moves",
+     "param": "pousse"
+    }
+   ],
+   "detail": "Résiste à 100 % sauf en Air. Au début de son tour, -40 % de résistance Air, en cumul, à tout ce qui l'entoure en croix de 1 case, Gronchon et tes personnages compris. Mort, Gronchon peut le réinvoquer."
+  },
+  "5475": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Résistance Terre en croix de 1"
+    },
+    {
+     "id": "removes",
+     "param": "dommages à 6 cases ou moins"
+    }
+   ],
+   "detail": "Résiste à 100 % sauf en Terre. Au début de son tour, -40 % de résistance Terre, en cumul, à tout ce qui l'entoure en croix de 1 case, Gronchon et tes personnages compris. Mort, Gronchon peut le réinvoquer."
+  },
+  "2803": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "4 PA aux invocations, cumulable"
+    }
+   ],
+   "detail": "Bénédiction Eolienne donne 4 PA pour 1 tour à une invocation de son camp ; les lancers se cumulent. Protection d'Air réduit de 7 les dommages Air subis par un autre monstre, 2 tours (désenvoûtable)."
+  },
+  "2805": {
+   "tags": [
+    {
+     "id": "redirects",
+     "param": "2 tours, désenvoûtable"
+    }
+   ],
+   "detail": "Bénédiction Hydrolienne : pendant 2 tours, il prend les dommages du monstre visé (désenvoûtable) et gagne de la Vitalité 3 tours. Protection d'Eau réduit de 7 les dommages Eau subis par un autre monstre, 2 tours (désenvoûtable)."
+  },
+  "2807": {
+   "tags": [
+    {
+     "id": "heals",
+     "param": "un autre monstre"
+    }
+   ],
+   "detail": "Bénédiction Pyrolienne soigne en Feu un autre monstre. Protection de Feu réduit de 7 les dommages Feu subis par un autre monstre, 2 tours (désenvoûtable)."
+  },
+  "2809": {
+   "tags": [
+    {
+     "id": "buffs_allies",
+     "param": "Dommages, cumulable"
+    }
+   ],
+   "detail": "Bénédiction Géolienne donne des Dommages pendant 2 tours à un autre monstre (désenvoûtable) ; les lancers se cumulent. Protection de Terre réduit de 7 les dommages Terre subis par un autre monstre, 2 tours (désenvoûtable)."
+  },
+  "2804": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "3 PM pendant 2 tours"
+    }
+   ],
+   "detail": "Fureur Eolienne retire 3 PM à sa cible au début de chacun des tours de celle-ci, pendant 2 tours (4 PM en coup critique) ; les lancers se cumulent."
+  },
+  "2806": {
+   "tags": [
+    {
+     "id": "removes",
+     "param": "Agi, Chance, Int, Force, Sagesse"
+    }
+   ],
+   "detail": "Fureur Hydrolienne retire de l'Agilité, de la Chance, de l'Intelligence, de la Force et de la Sagesse à sa cible pendant 2 tours ; les lancers se cumulent."
+  },
+  "2808": {
+   "tags": [],
+   "detail": "Fureur Pyrolienne frappe en Feu tes personnages sur une ligne sans limite."
+  },
+  "2810": {
+   "tags": [],
+   "detail": "Fureur Géolienne frappe en Terre tes personnages en cercle de 2 cases autour de la case visée."
+  },
+  "3106": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "à sa mort, croix de 1 case"
+    },
+    {
+     "id": "reflect",
+     "param": "100 dommages par coup"
+    },
+    {
+     "id": "dispels_you",
+     "param": "frappé en Neutre, croix de 1"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait de PA : +300 Vitalité"
+    },
+    {
+     "id": "heals",
+     "param": "soi-même"
+    },
+    {
+     "id": "summons",
+     "param": "Petit Cadeau animé"
+    }
+   ],
+   "detail": "À sa mort, il tue tes personnages en croix de 1 case autour de lui ; il meurt aussi avec le Minotoboule de Nowel. Il gagne 20 % de résistance 2 tours dans chaque élément qui le frappe et se soigne de 100 PV quand il tacle."
+  },
+  "3133": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "à sa mort, croix de 1 case"
+    },
+    {
+     "id": "reflect",
+     "param": "100 dommages par coup"
+    },
+    {
+     "id": "dispels_you",
+     "param": "frappé en Neutre, croix de 1"
+    },
+    {
+     "id": "no_ap_mp_removal",
+     "param": "retrait de PA : +300 Vitalité"
+    },
+    {
+     "id": "removes",
+     "param": "Puissance"
+    }
+   ],
+   "detail": "Il gagne 20 % de résistance pendant 2 tours dans chaque élément qui le frappe et se soigne de 100 PV quand il tacle. Beco du Cadeau retire 100 Puissance à sa cible."
+  },
+  "4557": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 3, attire de 2"
+    },
+    {
+     "id": "removes",
+     "param": "PM"
+    }
+   ],
+   "detail": "Pousse-moi repousse sa cible de 3 cases, un personnage ou un monstre, et lui retire 1 PM ; à chaque lancer de Pousse-moi, il gagne 20 Dommages Poussée 3 tours, cumulable 10 fois. Chaux Devant lui donne un bouclier de 10 % de ses PV max."
+  },
+  "4558": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "repousse de 2, attire de 1"
+    },
+    {
+     "id": "removes",
+     "param": "PA, PM et PO en ligne"
+    }
+   ],
+   "detail": "Baril Tournoiement repousse de 2 cases tout le monde en carré de 1 case autour de lui, monstres compris. Micro-onde attire de 1 case les personnages à exactement 3 cases de lui."
+  },
+  "5031": {
+   "tags": [
+    {
+     "id": "kill_condition",
+     "param": "un coup ; rend Hyrkul vulnérable"
+    }
+   ],
+   "detail": "Statique et indéplaçable ; immunisé contre les dommages, mais un coup sur lui le tue. L'état Invulnérable d'Hyrkul est alors retiré au début du tour suivant ; les Pylônes commencent leurs Frappes d'Externam."
+  },
+  "5000": {
+   "tags": [
+    {
+     "id": "moves",
+     "param": "attire de 3 qui le frappe"
+    }
+   ],
+   "detail": "Statique, indéplaçable et invulnérable. Frappé, une fois par tour, il attire de 3 cases (forcé) qui le frappe et sa Frappe d'Externam en cours est retirée. Frappe d'Externam : 1000 dommages fixes à tous, 4 cases en ligne dans sa direction."
+  },
+  "5508": {
+   "tags": [],
+   "detail": "Statique, sans sort : Grougalorasalar l'invoque au début du combat sur une case fixe."
+  },
+  "5510": {
+   "tags": [],
+   "detail": "Statique, sans sort : Grougalorasalar l'invoque au début du combat sur une case fixe."
+  },
+  "5512": {
+   "tags": [],
+   "detail": "Statique, sans sort : Grougalorasalar l'invoque au début du combat sur une case fixe."
+  },
+  "5514": {
+   "tags": [],
+   "detail": "Statique, sans sort : Grougalorasalar l'invoque au début du combat sur une case fixe."
   }
  }
 }

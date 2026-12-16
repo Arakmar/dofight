@@ -74,6 +74,8 @@ the rest describes the monster.
 - No limit on tags per monster: give the ones that matter, most important first; danger before mechanic before tip.
 - Parameters in French, at most 32 characters, no final full stop, no exact numbers unless they are the mechanic
   (« à 50 % PV » is fine).
+- A badge whose full form is over 32 characters may shorten « en coup critique » to « (crit.) », on the last item
+  only, the one that happens on a critical: « Pacifiste, Insoignable (crit.) »; « (critical) » in English.
 - `detail`: only for what no tag can say (a seasonal unlock, a sequence of steps). At most 240 characters.
 - `strategy`: one or two sentences, at most 220 characters: the dungeon's and its monsters' mechanics, what to
   avoid (never the boss: see the 2026-11-08 ruling below).

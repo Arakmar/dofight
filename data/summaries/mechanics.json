@@ -3184,11 +3184,11 @@
   "title": "Phases de Crustank",
   "gist": "À chaque seuil de PV, il prend une phase au hasard qui change ses effets et sa Bisque.",
   "points": [
-   "Idées noires, selon la luminosité : intensité 4 rien ; 3 : 20 % Vitalité, 100 Puissance ; 2 : 50 %, 250 ; 1 : 100 %, 500, 1 PM ; 0 : 200 %, 1000, 2 PM.",
+   "Idées noires, selon la luminosité : intensité 4 aucun bonus ; 3 : 20 % Vitalité, 100 Puissance ; 2 : 50 %, 250 ; 1 : 100 %, 500, 1 PM ; 0 : 200 %, 1000, 2 PM.",
    "Hors phase, Bisque frappe un seul personnage en Neutre.",
    "Sous 80, 60, 40 et 20 % : il prend une seule des quatre phases, au hasard, jamais deux fois la même ; l'ordre change à chaque raid.",
    "Chaque nouvelle phase lui retire les effets de la précédente.",
-   "Phase Oursin : Bisque frappe en Air, en étoile de 4 cases ; ne pas le frapper : il renvoie 20 % des dommages finaux à qui le frappe.",
+   "Phase Oursin : Bisque frappe en Air, en étoile de 4 cases ; il renvoie 20 % des dommages finaux à qui le frappe.",
    "Phase Coquillage : il gagne 5000 Bouclier, cumulable ; Bisque frappe en Terre, en cercle de 3 cases.",
    "Phase Perle : tes personnages en vue perdent toute leur PO 2 tours (au seuil de 80 %, partout ; aux suivants, collés à lui) ; Bisque en Feu, carré de 3 cases.",
    "Phase Poulpe : il attire tes personnages alignés avec lui, en ligne ou en diagonale ; Bisque frappe en Eau, en cône de 4 cases."
@@ -4660,9 +4660,8 @@
  },
  "gen-z-02-8328": {
   "title": "Idées noires",
-  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage.",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
   "points": [
-   "La luminosité de l'étage se règle avec les Luminomachines.",
    "Intensité 4 : aucun bonus.",
    "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
    "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
@@ -4673,9 +4672,8 @@
  },
  "gen-z-02-8365": {
   "title": "Idées noires",
-  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage.",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
   "points": [
-   "La luminosité de l'étage se règle avec les Luminomachines.",
    "Intensité 4 : aucun bonus.",
    "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
    "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
@@ -4720,6 +4718,42 @@
  "gen-z-03-8333": {
   "title": "Idées noires",
   "gist": "Au début du combat, elle gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
+  "points": [
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
+  ],
+  "status": "draft"
+ },
+ "gen-z-01-8326": {
+  "title": "Idées noires",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
+  "points": [
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
+  ],
+  "status": "draft"
+ },
+ "gen-z-03-8334": {
+  "title": "Idées noires",
+  "gist": "À son invocation, elle gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
+  "points": [
+   "Intensité 4 : aucun bonus.",
+   "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
+   "Intensité 2 : 50 % de Vitalité et 250 Puissance.",
+   "Intensité 1 : 100 % de Vitalité, 500 Puissance et 1 PM.",
+   "Intensité 0 : 200 % de Vitalité, 1000 Puissance et 2 PM."
+  ],
+  "status": "draft"
+ },
+ "gen-z-04-8327": {
+  "title": "Idées noires",
+  "gist": "Au début du combat, il gagne pour tout le combat un seul palier de bonus, selon la luminosité de l'étage réglée avec les Luminomachines.",
   "points": [
    "Intensité 4 : aucun bonus.",
    "Intensité 3 : 20 % de Vitalité et 100 Puissance.",
