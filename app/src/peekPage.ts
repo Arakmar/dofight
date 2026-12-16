@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { updateEffects } from "./sheetLevel";
 import { emit, listen } from "@tauri-apps/api/event";
-import { getCurrentWindow } from "@tauri-apps/api/window";
+import { cursorPosition, getCurrentWindow, primaryMonitor } from "@tauri-apps/api/window";
 import { setLang, t } from "./i18n";
 import { takeSelection } from "./selection";
 import { barHead, foldedHeight, measureBarWidth, overlayScrollbar, sheetBar, sheetHeight, startsSheetDrag } from "./render/sheetBar";
@@ -11,6 +11,7 @@ import { KEY, loadSettings } from "./settings";
 import { host } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
+import { pointerInPage } from "./screenUnits";
 import { resizedByPlayer, type CardOfWindow, type CardSheetAsk } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
@@ -261,21 +262,37 @@ function sheetTarget(target: Element): { el: HTMLElement; ask: CardSheetAsk } | 
 let hovered: HTMLElement | null = null;
 let hoverTimer: number | undefined;
 const HOVER_DELAY = 250; // as in the panel (main.ts PEEK_DELAY)
-document.addEventListener("pointerover", (e) => {
+/** The pointer is over `target` in the card (null: it left the window): the sheet of what is under it, after the
+ * delay; nothing new while it stays on the same spell or chip. */
+function hoverAt(target: Element | null): void {
   if (!card) return;
-  const found = sheetTarget(e.target as Element);
+  const found = target ? sheetTarget(target) : null;
   if ((found?.el ?? null) === hovered) return;
   window.clearTimeout(hoverTimer);
   if (hovered) void emit("card:peek", { label, leave: true });
   hovered = found?.el ?? null;
   if (!found) return;
   hoverTimer = window.setTimeout(() => void emit("card:peek", { label, ...found.ask, top: found.el.getBoundingClientRect().top }), HOVER_DELAY);
-});
-document.addEventListener("pointerleave", () => {
-  window.clearTimeout(hoverTimer);
-  if (hovered) void emit("card:peek", { label, leave: true });
-  hovered = null;
-});
+}
+document.addEventListener("pointerover", (e) => hoverAt(e.target as Element));
+document.addEventListener("pointerleave", () => hoverAt(null));
+// Where the pointer is, asked rather than waited for, as the panel does (main.ts POINTER_WATCH): macOS only sends what
+// the pointer does to the key window, so while the player is in Dofus a card window was told nothing and its spells
+// showed no sheet on hover (owner's Mac, 2026-12-16). Asked only while its card is shown and the hover preview is on.
+const POINTER_WATCH = 120; // ms between two looks, as the panel's
+if (host.windows) window.setInterval(() => {
+  if (!card || !loadSettings(localStorage).hoverPeek || document.hasFocus()) return;
+  const win = getCurrentWindow();
+  void Promise.all([cursorPosition(), primaryMonitor(), win.innerPosition(), win.innerSize(), win.scaleFactor()])
+    .then(([pointer, main, origin, size, scale]) => {
+      // the pointer is measured at the main display's scale, the window at its own screen's (screenUnits.ts)
+      const at = pointerInPage(pointer, main?.scaleFactor ?? scale, origin, size, scale);
+      hoverAt(at ? document.elementFromPoint(at.x, at.y) : null);
+    })
+    .catch(() => {
+      /* the window is going away */
+    });
+}, POINTER_WATCH);
 document.addEventListener("click", (e) => {
   const found = card && sheetTarget(e.target as Element);
   if (!found) return;

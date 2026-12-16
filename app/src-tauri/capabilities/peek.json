@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "peek",
-  "description": "The side windows (hover preview, pinned or detached sheets) only talk to the panel, a detached sheet can be dragged, and a pinned one knows its size (pulling its edges detaches it), and a detached one folds to its bar",
+  "description": "The side windows (hover preview, pinned or detached sheets) only talk to the panel, a detached sheet can be dragged, and a pinned one knows its size (pulling its edges detaches it), and a detached one folds to its bar, and a monster's card in its own window asks where the pointer is (macOS tells an unfocused window nothing)",
   "windows": [
     "peek",
     "peek-*"
@@ -11,6 +11,9 @@
     "core:window:allow-start-dragging",
     "core:window:allow-set-focusable",
     "core:window:allow-inner-size",
-    "core:window:allow-scale-factor"
+    "core:window:allow-scale-factor",
+    "core:window:allow-inner-position",
+    "core:window:allow-cursor-position",
+    "core:window:allow-primary-monitor"
   ]
 }
