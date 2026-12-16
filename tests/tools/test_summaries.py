@@ -169,6 +169,20 @@ def test_build_monsters_gives_the_native_reflect_its_value(tmp_path):
     assert monsters["30"]["tags"][1] == {"id": "reflect"}  # the source entry is not changed in place
 
 
+def test_build_index_gives_a_bare_reflect_the_stat_value(tmp_path):
+    """Inside his dungeon the Gros Med (reflect 50) still read « Renvoie » alone: the room summary is drawn from
+    index.json, which kept the bare badge; under the threshold (Tofutoflamme, 14) it stays as written."""
+    from tools.summaries import build_index
+    folder = tmp_path / "dungeons"
+    folder.mkdir()
+    monsters = {"2938": {"tags": [{"id": "reflect"}]}, "3300": {"tags": [{"id": "reflect"}]}}
+    (folder / "57.json").write_text(json.dumps({"dungeonId": 57, "monsters": monsters}), encoding="utf-8")
+    build_index(folder, tmp_path / "index.json", {2938: 50, 3300: 14})
+    data = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))["57"]["monsters"]
+    assert data["2938"]["tags"] == [{"id": "reflect", "param": "50 dommages", "source": "stat"}]
+    assert data["3300"]["tags"] == [{"id": "reflect"}]
+
+
 def test_build_monsters_takes_written_entries_over_spells_but_after_dungeons(tmp_path):
     from tools.summaries import build_monsters
     folder = tmp_path / "dungeons"

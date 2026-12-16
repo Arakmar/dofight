@@ -210,11 +210,28 @@ def gendered_english(summary: dict, english: dict) -> list:
     return [f"« {p} » → « {english[p]} »" for p in params if p in english and GENDERED.search(english[p])]
 
 
-def build_index(folder: Path, out: Path) -> int:
-    """Merges dungeons/*.json into one file keyed by dungeon id; returns how many dungeons."""
+def with_reflect(tags: list, reflect: int) -> list | None:
+    """The tags with the native reflect's value (a stat of the monster, not a spell: Gros Med 50), when it hurts: a
+    « reflect » badge written with no value takes the stat's, and a monster with none gets one. None: nothing to do."""
+    if reflect < REFLECT_BADGE:
+        return None
+    stat = {"id": "reflect", "param": f"{reflect} dommages", "source": "stat"}
+    bare = [i for i, t in enumerate(tags) if t["id"] == "reflect" and not (t.get("param") or "").strip()]
+    if not bare and any(t["id"] == "reflect" for t in tags):
+        return None
+    return [stat if i in bare else t for i, t in enumerate(tags)] + ([] if bare else [stat])
+
+
+def build_index(folder: Path, out: Path, reflects: dict | None = None) -> int:
+    """Merges dungeons/*.json into one file keyed by dungeon id; returns how many dungeons. `reflects` (monster id →
+    its reflect stat) fills a bare « reflect » badge, as on the monster's own card (build_monsters)."""
     index = {}
     for file in sorted(Path(folder).glob("*.json")):
         data = load_json(file)
+        for mid, entry in (data.get("monsters") or {}).items():
+            tags = with_reflect(entry.get("tags") or [], (reflects or {}).get(int(mid), 0))
+            if tags is not None and any(t["id"] == "reflect" for t in entry.get("tags") or []):
+                entry["tags"] = tags  # only a bare one is filled here: the room card adds no badge of its own
         index[str(data["dungeonId"])] = data
     Path(out).write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(index)
@@ -263,16 +280,12 @@ def build_monsters(folder: Path, snapshot: dict, out: Path) -> int:
         # the damage it sends back (a stat of the monster, not a spell: Gros Med 50), when it hurts. No cap on the
         # badges: the card shows them all. A « reflect » badge written with no value takes the stat's (the Chevalier
         # de Glace's wanted poster said « Renvoie » alone).
-        reflect = m.get("reflect", 0)
-        tags = result[key].get("tags") or []
-        stat = {"id": "reflect", "param": f"{reflect} dommages", "source": "stat"}
-        if reflect >= REFLECT_BADGE:
-            bare = [i for i, t in enumerate(tags) if t["id"] == "reflect" and not (t.get("param") or "").strip()]
-            if bare or not any(t["id"] == "reflect" for t in tags):
-                entry = dict(result[key])
-                entry["tags"] = [stat if i in bare else t for i, t in enumerate(tags)] + ([] if bare else [stat])
-                entry.pop("harmless", None)
-                result[key] = entry
+        tags = with_reflect(result[key].get("tags") or [], m.get("reflect", 0))
+        if tags is not None:
+            entry = dict(result[key])
+            entry["tags"] = tags
+            entry.pop("harmless", None)
+            result[key] = entry
     Path(out).write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(result)
 
@@ -322,9 +335,11 @@ def main(argv=None) -> int:
         print("\n".join(errors) if errors else f"{len(files)} files valid")
         return 1 if errors else 0
     if command == "index":
-        print(f"{build_index(SUMMARIES / 'dungeons', SUMMARIES / 'index.json')} dungeons indexed")
+        snapshot = load_snapshot()
+        reflects = {m["id"]: m.get("reflect", 0) for m in snapshot["monsters"]}
+        print(f"{build_index(SUMMARIES / 'dungeons', SUMMARIES / 'index.json', reflects)} dungeons indexed")
         print(f"{build_zones(SUMMARIES / 'zones', SUMMARIES / 'zones.json')} zones indexed")
-        n = build_monsters(SUMMARIES / "dungeons", load_snapshot(), SUMMARIES / "monsters.json")
+        n = build_monsters(SUMMARIES / "dungeons", snapshot, SUMMARIES / "monsters.json")
         print(f"{n} monsters (dungeon summaries, wanted.json, monsters-written.json, else derived from spells)")
         return 0
     if command in ("check", "accept", "changes"):
