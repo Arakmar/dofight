@@ -1,9 +1,10 @@
-// The Discord announcement of a release (used by the release workflow), for a channel both languages share: one
-// post with the French notes, then the English ones, and a link to the release page.
-// Usage: node tools/announce.mjs <tag> <notes.md> <out.json>
+// The Discord announcement of a release (used by the release workflow): the French notes, the English ones, or both
+// in one post for a channel both languages share, with a link to the release page. Each language has its own
+// channel since 2026-12-16 (#annonces for the fr role, #news for the en role).
+// Usage: node tools/announce.mjs <tag> <notes.md> <out.json> [fr|en]
 import { readFileSync, writeFileSync } from "node:fs";
 
-const [tag, notesFile, out] = process.argv.slice(2);
+const [tag, notesFile, out, lang] = process.argv.slice(2);
 const text = readFileSync(notesFile, "utf8").replace(/\r/g, "");
 const url = `https://github.com/${process.env.RELEASE_REPO || "dofight/dofight"}/releases/tag/${tag}`;
 
@@ -24,8 +25,8 @@ function section(title) {
 const fr = section("Français");
 const en = section("English");
 const embeds = [];
-if (fr) embeds.push({ title: `🇫🇷 Dofight ${tag} est sorti`, url, description: `${fr}\n\n[Notes complètes et téléchargement](${url})`, color: 0xe7b43c });
-if (en) embeds.push({ title: `🇬🇧 Dofight ${tag} is out`, url, description: `${en}\n\n[Full notes and download](${url})`, color: 0xe7b43c });
+if (fr && lang !== "en") embeds.push({ title: `🇫🇷 Dofight ${tag} est sorti`, url, description: `${fr}\n\n[Notes complètes et téléchargement](${url})`, color: 0xe7b43c });
+if (en && lang !== "fr") embeds.push({ title: `🇬🇧 Dofight ${tag} is out`, url, description: `${en}\n\n[Full notes and download](${url})`, color: 0xe7b43c });
 // notes without language sections: the whole text once
 if (!embeds.length) embeds.push({ title: `Dofight ${tag}`, url, description: text.trim().slice(0, 3800), color: 0xe7b43c });
 

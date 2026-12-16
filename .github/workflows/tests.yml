@@ -43,7 +43,7 @@ jobs:
           pnpm exec tsc --noEmit -p .
           pnpm vitest run
       - name: Suggestion relay (Cloudflare Worker) and the release tools
-        run: node --test relay/worker.test.mjs tools/merge_latest.test.mjs tools/web_check.test.mjs
+        run: node --test relay/worker.test.mjs tools/merge_latest.test.mjs tools/web_check.test.mjs tools/announce.test.mjs
       # the screen tests read French captures with Windows' own OCR, whose French pack runners lack
       - name: French OCR for Windows
         shell: pwsh

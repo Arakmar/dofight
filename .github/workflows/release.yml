@@ -229,18 +229,27 @@ jobs:
           fi
           echo "https://github.com/$RELEASE_REPO/releases/tag/$TAG"
 
-      # a new release (not a re-run) is announced on the Discord: the notes in French and English, and a link
+      # a new release (not a re-run) is announced on the Discord, with a link: the French notes in #annonces (the fr
+      # role's channel) and the English ones in #news (the en role's), since 2026-12-16; without the French webhook,
+      # both in one post in #news, as before
       - name: Announce on Discord
         if: steps.publish.outputs.created == 'true'
         continue-on-error: true # the release is already out: a Discord hiccup must not mark it failed
         env:
-          WEBHOOK: ${{ secrets.DOFIGHT_ANNOUNCE_WEBHOOK }} # the #annonces webhook; empty = no announcement
+          WEBHOOK: ${{ secrets.DOFIGHT_ANNOUNCE_WEBHOOK }} # the #news webhook (English); empty = no announcement
+          WEBHOOK_FR: ${{ secrets.DOFIGHT_ANNOUNCE_WEBHOOK_FR }} # the #annonces webhook (French)
         run: |
           set -euo pipefail
           [ -n "$WEBHOOK" ] || { echo "No DOFIGHT_ANNOUNCE_WEBHOOK: not announced"; exit 0; }
           notes="docs/release-notes/$TAG.md"
           [ -f "$notes" ] || { echo "No release notes: not announced"; exit 0; }
-          node tools/announce.mjs "$TAG" "$notes" announce.json
+          if [ -n "$WEBHOOK_FR" ]; then
+            node tools/announce.mjs "$TAG" "$notes" announce-fr.json fr
+            curl -fsS -H "Content-Type: application/json" -d @announce-fr.json "$WEBHOOK_FR"
+            node tools/announce.mjs "$TAG" "$notes" announce.json en
+          else
+            node tools/announce.mjs "$TAG" "$notes" announce.json
+          fi
           curl -fsS -H "Content-Type: application/json" -d @announce.json "$WEBHOOK"
           echo "Announced on Discord"
 
