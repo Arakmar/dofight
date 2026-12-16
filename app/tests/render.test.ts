@@ -83,11 +83,11 @@ describe("effect target and area", () => {
   it("names summons as summons, never as itself (S4: the Béco Maléfique's vol Air read « Lui-même »)", () => {
     const steal = spell({
       id: 992, name: "Vol", rangeMin: 1, rangeMax: 5,
-      effects: (["enemy_summons", "ally_summons", "summons"] as const).map((target) =>
+      effects: (["enemy_summons", "ally_summons", "summons", "self_and_summons"] as const).map((target) =>
         ({ text: "Vol Air", icon: 13, dispellable: false, target, zone: null })),
     });
     const rows = [...dom(renderSpellSheet(steal, everyIcon)).querySelectorAll(".eff .who")];
-    expect(rows.map((r) => r.textContent)).toEqual(["Invocations des joueurs", "Invocations de son camp", "Invocations"]);
+    expect(rows.map((r) => r.textContent)).toEqual(["Invocations des joueurs", "Invocations de son camp", "Invocations", "Lui et ses invocations"]);
     expect(rows[0].className).toContain("enemy_summons");
   });
 

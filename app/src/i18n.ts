@@ -386,6 +386,7 @@ const fr = {
   "who.enemy_summons": "Invocations des joueurs",
   "who.ally_summons": "Invocations de son camp",
   "who.summons": "Invocations",
+  "who.self_and_summons": "Lui et ses invocations",
   // spell areas
   "zone.cercle": "Cercle",
   "zone.cercle-inversé": "Cercle inversé",
@@ -799,6 +800,7 @@ const en: Record<Key, string> = {
   "who.enemy_summons": "Players' summons",
   "who.ally_summons": "Its side's summons",
   "who.summons": "Summons",
+  "who.self_and_summons": "Itself and its summons",
   "zone.cercle": "Circle",
   "zone.cercle-inversé": "Inverted circle",
   "zone.croix": "Cross",
