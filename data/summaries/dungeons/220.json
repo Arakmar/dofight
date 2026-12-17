@@ -56,7 +56,7 @@
      "param": "Échos et runes Miroir brisé"
     }
    ],
-   "detail": "Son état change à chacun de ses tours (Flux, puis Jusant, Reflet, Remous) et dit comment il déplace tous tes personnages. En mode Aventure : plus de cycle, seul Ressac les attire ; le frapper au CaC ne répercute plus de dommages.",
+   "detail": "Son état change à chacun de ses tours (Flux, puis Jusant, Reflet, Remous) et dit comment elle déplace tous tes personnages. En mode Aventure : plus de cycle, seul Ressac les attire ; la frapper au CaC ne répercute plus de dommages.",
    "mechanics": [
     "gen-220-8378"
    ],

@@ -336,7 +336,7 @@
      "param": "sauf en état Courageux"
     }
    ],
-   "detail": "Ses deux sorts à 1800 dommages Feu se relaient selon Cyclairvoyance. Dès son tour 2, Pression Montante touche n'importe qui sur la carte, sans ligne de vue.",
+   "detail": "Ses deux sorts à 1800 dommages Feu se relaient selon Cyclairvoyance. Dès son tour 2, Pression Montante touche n'importe qui sur la carte, sans ligne de vue. Ton sort Courage t'en protège : il te met en état Courageux.",
    "mechanics": [
     "gen-z-01-3578"
    ],

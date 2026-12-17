@@ -1486,7 +1486,7 @@
    "Courte Portée : il peut lancer Épée Kibrûl, à 1 ou 2 PO.",
    "Vitesse : 3 PM pour le tour ; Flammes Diagonales et Épée Kibrûl ne peuvent pas être lancés.",
    "Flammes Diagonales et Épée Kibrûl : 1800 dommages Feu en vol de vie et -50 % Résistance Feu pour tout le combat ; se cumule sans limite.",
-   "Un personnage en état Courageux ne subit ni ces dommages ni cette perte de résistance."
+   "Ton sort Courage te met en état Courageux : tu ne subis alors ni ces dommages ni cette perte de résistance."
   ],
   "status": "draft"
  },
@@ -4313,15 +4313,15 @@
   "title": "Flux et reflux de Tiama",
   "gist": "Au début de chacun de ses tours, Tiama déclenche ses runes et déplace tous tes personnages selon son état, qui change à chaque tour.",
   "points": [
-   "Il commence le combat dans l'état Flux.",
-   "Flux : il attire tous tes personnages de 2 cases, puis passe dans l'état Jusant.",
-   "Jusant : il repousse tous tes personnages de 2 cases, puis passe dans l'état Reflet.",
-   "Reflet : il téléporte tous tes personnages à leur position de début de tour, puis passe dans l'état Remous.",
-   "Remous : ton personnage le plus proche et ton personnage le plus éloigné échangent leurs places, puis il revient dans l'état Flux.",
-   "Tiama pose des Échos (2 tours) et des runes Miroir brisé - Écho là où il inflige des dégâts.",
+   "Elle commence le combat dans l'état Flux.",
+   "Flux : elle attire tous tes personnages de 2 cases, puis passe dans l'état Jusant.",
+   "Jusant : elle repousse tous tes personnages de 2 cases, puis passe dans l'état Reflet.",
+   "Reflet : elle téléporte tous tes personnages à leur position de début de tour, puis passe dans l'état Remous.",
+   "Remous : ton personnage le plus proche et ton personnage le plus éloigné échangent leurs places, puis elle revient dans l'état Flux.",
+   "Tiama pose des Échos (2 tours) et des runes Miroir brisé - Écho là où elle inflige des dégâts.",
    "Au début du tour de Tiama, les runes se déclenchent : le personnage au centre d'une rune subit des dommages Eau à 10 % de ses PV actuels.",
    "Clairvoyance : à la fin du prochain tour de sa cible, un Écho et une rune Miroir brisé - Écho sont posés sur sa case.",
-   "Ressac : une fois par tour, il frappe et attire de 3 cases tous tes personnages en ligne de vue, où qu'ils soient.",
+   "Ressac : une fois par tour, elle frappe et attire de 3 cases tous tes personnages en ligne de vue, où qu'ils soient.",
    "En mode Aventure : ni Flux, ni Jusant, ni Reflet, ni Remous ; Tiama ne déplace plus tes personnages au début de son tour."
   ],
   "status": "draft"
