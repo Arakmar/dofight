@@ -185,8 +185,8 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .stats .songelvl input::placeholder{color:var(--warn-fg);font-weight:400}
 .stats .songelvl input:focus{outline:2px solid var(--blue);outline-offset:1px}
 .stats .songelvl input:disabled{opacity:.6}
-/* the stats sheet's chevron (F18): right after the initiative, in one item that does not wrap; muted, gold while
-   its sheet is open, never turned */
+/* the stats sheet's button (F18), a document icon (owner, 2026-12-17): right after the initiative, in one item that
+   does not wrap; muted, gold while its sheet is open, never turned */
 .stats .initmore{gap:2px;white-space:nowrap;flex-wrap:nowrap}
 .allstats{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;padding:0;margin:-3px 0;border:0;border-radius:6px;background:transparent;color:var(--muted)}
 .allstats .ic{width:14px;height:14px}

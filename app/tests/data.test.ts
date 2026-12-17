@@ -18,7 +18,7 @@ describe("data the panel relies on", () => {
     const icons = new Set(data("icons/index.json") as string[]);
     const src = readFileSync(resolve(__dirname, "../src/render/monster.ts"), "utf-8");
     const named = [...src.matchAll(/"((?:hud|badges|characteristics)\/[\w-]+\.webp)"/g)].map((m) => m[1]);
-    expect(named).toContain("hud/initiative.webp");
+    expect(named).toContain("characteristics/tx_initiative.webp");
     expect(named.filter((path) => !icons.has(path))).toEqual([]);
   });
 });

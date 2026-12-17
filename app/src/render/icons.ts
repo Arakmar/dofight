@@ -21,6 +21,9 @@ const PATHS = {
   info: "M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24ZM12 5.143a1.714 1.714 0 1 1 0 3.428 1.714 1.714 0 0 1 0-3.428ZM11.286 10.286h1.428a1 1 0 0 1 1 1v6.571a1 1 0 0 1-1 1h-1.428a1 1 0 0 1-1-1v-6.571a1 1 0 0 1 1-1Z",
   // « ↗ »: opens outside the panel (the browser)
   external: "M7 7h10v10M7 17 17 7",
+  // a page with its corner folded and three lines of text: a monster's stats sheet (F18, owner 2026-12-17: « une
+  // icône de document » in place of the chevron)
+  sheet: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8",
   // two sheets: copies a command (to paste in the game chat)
   copy: "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2",
   // a gear: the settings

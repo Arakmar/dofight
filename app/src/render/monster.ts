@@ -13,7 +13,15 @@ import { dispellableBoost, gateText, isPhase, phaseChip, rangeCaption, rangeMark
 const TAG_ORDER: TagKind[] = ["danger", "mechanic"];
 const TAG_SHOWN: Record<TagKind, keyof Display> = { danger: "tagsDanger", mechanic: "tagsMechanic" };
 const TAG_KIND_LABEL: Record<TagKind, Key> = { danger: "opt.tagsDanger", mechanic: "opt.tagsMechanic" };
-const ELEMENTS: [Element, string][] = [["n", "neutral"], ["e", "earth"], ["f", "fire"], ["w", "water"], ["a", "air"]];
+/** The elements in the card's order, each with the game's icon of its % resistance: the one the stats sheet shows
+ * (characteristics.json), so the card and the sheet draw the same (owner, 2026-12-17: « les mêmes icônes partout »). */
+const ELEMENTS: [Element, string][] = [
+  ["n", "characteristics/tx_neutralRes.webp"],
+  ["e", "characteristics/tx_strengthRes.webp"],
+  ["f", "characteristics/tx_intelligenceRes.webp"],
+  ["w", "characteristics/tx_chanceRes.webp"],
+  ["a", "characteristics/tx_agilityRes.webp"],
+];
 
 /** A small label after the name for monsters that are not the zone's own (« Avis de recherche », « Spécial »…), the
  * same as in the search results. */
@@ -240,20 +248,21 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
   if (show.details) {
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
     const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
-    const initSpan = `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "hud/initiative.webp") || `${t("monster.initiative")} `}${init}</span>`;
-    // F18 (owner, 2026-12-17): a chevron right after the initiative opens the stats sheet beside the card, as a spell
-    // row does (hover shows it, a click pins it); with it in one item that does not wrap, so it never starts a line
-    // alone. Not in the hover preview, which the pointer never reaches. No tooltip with the hover preview on: the
-    // sheet shows beside the panel, a native tooltip would cover it
+    const initSpan = `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "characteristics/tx_initiative.webp") || `${t("monster.initiative")} `}${init}</span>`;
+    // F18 (owner, 2026-12-17): a document icon right after the initiative opens the stats sheet beside the card, as a
+    // spell row does (hover shows it, a click pins it); with it in one item that does not wrap, so it never starts a
+    // line alone. Not in the hover preview, which the pointer never reaches. Its tooltip always, the hover preview on
+    // or not (owner, 2026-12-17: the bubble did not show; it says what the small icon opens)
     const say = esc(t("monster.allStats"));
     const allStats = controls
-      ? `<button type="button" class="allstats" data-stats="${m.id}" aria-expanded="false" aria-label="${say}"${show.hoverPeek ? "" : ` title="${say}"`}>${navIcon("chevron")}</button>`
+      ? `<button type="button" class="allstats" data-stats="${m.id}" aria-expanded="false" aria-label="${say}" title="${say}">${navIcon("sheet")}</button>`
       : "";
     parts.push(
       `<div class="lvl stats">${levelRow(m, at, songe, controls)}` +
-        `<span>${img(icon, "hud/health.webp") || `${t("monster.hp")} `}${hp}</span>${phaseSpan}` +
-        `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${now?.ap ?? m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${now?.mp ?? m.mp}</span>` +
-        // its initiative, after the MP, the game's icon (owner, 2026-12-12); its name for screen readers, no tooltip
+        `<span>${img(icon, "characteristics/tx_lifePoints.webp") || `${t("monster.hp")} `}${hp}</span>${phaseSpan}` +
+        `<span>${img(icon, "characteristics/tx_actionPoints.webp") || `${t("monster.ap")} `}${now?.ap ?? m.ap}</span><span>${img(icon, "characteristics/tx_movementPoints.webp") || `${t("monster.mp")} `}${now?.mp ?? m.mp}</span>` +
+        // its initiative, after the MP (owner, 2026-12-12); its name for screen readers, no tooltip. HP, AP, MP and
+        // initiative take the game's characteristic icons, the stats sheet's own (owner, 2026-12-17)
         (allStats ? `<span class="initmore">${initSpan}${allStats}</span>` : initSpan) + `</div>`,
     );
   }
@@ -261,10 +270,10 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
     const res = now?.res ?? m.res;
     parts.push(
       // no tooltip: the element's icon says it (owner, 2026-12-08); its name stays for screen readers
-      `<div class="resrow">${ELEMENTS.map(([k, file]) => {
+      `<div class="resrow">${ELEMENTS.map(([k, path]) => {
         const v = res[k] ?? 0;
         const label = t(`element.${k}` as Key);
-        const ic = img(icon, `characteristics/resper_${file}.webp`) || `${label} `;
+        const ic = img(icon, path) || `${label} `;
         return `<span class="r${v < 0 ? " neg" : v === 0 ? " zero" : ""}" aria-label="${esc(t("monster.resistance", { element: label }))} ${v} %">${ic}${v} %</span>`;
       }).join("")}</div>`,
     );
@@ -365,7 +374,7 @@ export function patchStats(node: HTMLElement, html: string): void {
   if (!fresh) return;
   // a part holding a control is gone through, its other parts replaced; a control keeps itself and takes the new
   // rendering's value, checked and disabled state; a part's classes follow (the Songes field lit or not). The stats
-  // sheet's chevron keeps itself too, its words updated and its aria-expanded kept: a sheet pinned from it is closed
+  // sheet's button keeps itself too, its words updated and its aria-expanded kept: a sheet pinned from it is closed
   // by a second click on that very node
   const kept = "input, .allstats";
   const sync = (old: HTMLElement, next: HTMLElement): void => {

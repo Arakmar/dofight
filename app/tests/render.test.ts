@@ -237,7 +237,7 @@ describe("renderMonster", () => {
     const spans = [...card.querySelectorAll(".stats > span")];
     expect(spans[spans.length - 1].classList.contains("initmore")).toBe(true);
     const init = spans[spans.length - 1].firstElementChild!;
-    expect(init.querySelector("img")?.getAttribute("src")).toBe("icons/hud/initiative.webp");
+    expect(init.querySelector("img")?.getAttribute("src")).toBe("icons/characteristics/tx_initiative.webp");
     expect(init.getAttribute("aria-label")).toBe("Initiative 600 – 840");
     expect(init.textContent!.replace(/ /g, " ")).toBe("600 – 840");
     // without icons, the word says it
@@ -1197,7 +1197,24 @@ describe("the stats sheet (F18, owner 2026-12-17)", () => {
   });
 });
 
-describe("the stats sheet's chevron after the initiative (F18)", () => {
+describe("the card's stats line and the stats sheet draw the same icons (owner, 2026-12-17)", () => {
+  it("HP, AP, MP, initiative and the % resistances take the game's icons from characteristics.json", () => {
+    type Row = { id: number; icon: string };
+    const table = JSON.parse(readFileSync("../data/snapshot/characteristics.json", "utf8")) as { hp: Row; groups: { rows: Row[] }[] };
+    const byId = new Map([table.hp, ...table.groups.flatMap((g) => g.rows)].map((r) => [r.id, `icons/${r.icon}`]));
+    const m = monster({ id: 47, name: "Abraknyde" });
+    const el = dom(renderStats(m, undefined, false, everyIcon, ALL));
+    const stats = [...el.querySelectorAll(".stats img")].map((i) => i.getAttribute("src"));
+    // HP 0, AP 1, MP 23, initiative 44
+    expect(stats).toEqual([0, 1, 23, 44].map((id) => byId.get(id)));
+    const res = [...el.querySelectorAll(".resrow img")].map((i) => i.getAttribute("src"));
+    // neutral, earth, fire, water, air (%): 37, 33, 34, 35, 36
+    expect(res).toEqual([37, 33, 34, 35, 36].map((id) => byId.get(id)));
+    expect([...stats, ...res].every((src) => src!.startsWith("icons/characteristics/tx_"))).toBe(true);
+  });
+});
+
+describe("the stats sheet's button after the initiative (F18)", () => {
   const g = (level: number, hp: number) => ({ level, hp, init: hp, ap: 7, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } });
   const m = monster({ id: 47, name: "Abraknyde", grades: [g(38, 440), g(44, 560), g(50, 690)] });
   const s = makeSnapshot();
@@ -1212,16 +1229,29 @@ describe("the stats sheet's chevron after the initiative (F18)", () => {
     expect(btn.dataset.stats).toBe("47");
     expect(btn.getAttribute("aria-expanded")).toBe("false");
     expect(btn.getAttribute("aria-label")).toBe("Voir toutes les caractéristiques");
-    expect(btn.querySelector("svg")).not.toBeNull();
     expect(el.querySelector(".stats")!.lastElementChild?.classList.contains("initmore")).toBe(true);
   });
 
-  it("has a tooltip only without the hover preview, as the spell rows", () => {
-    const quiet = dom(renderStats(m, undefined, false, everyIcon, { ...ALL, hoverPeek: false }));
-    expect(quiet.querySelector(".allstats")?.getAttribute("title")).toBe("Voir toutes les caractéristiques");
-    const peek = dom(renderStats(m, undefined, false, everyIcon, { ...ALL, hoverPeek: true }));
-    expect(peek.querySelector(".allstats")?.hasAttribute("title")).toBe(false);
-    expect(peek.querySelector(".allstats")?.getAttribute("aria-label")).toBe("Voir toutes les caractéristiques");
+  it("draws a document icon, not a chevron (owner, 2026-12-17)", () => {
+    const btn = dom(renderStats(m, undefined, false, everyIcon, ALL)).querySelector(".allstats")!;
+    expect(btn.querySelector("svg.ic.ic-sheet")).not.toBeNull();
+    expect(btn.querySelector(".ic-chevron")).toBeNull();
+  });
+
+  it("has its tooltip whether the hover preview is on or off (owner, 2026-12-17: the bubble did not show)", () => {
+    for (const hoverPeek of [false, true]) {
+      const btn = dom(renderStats(m, undefined, false, everyIcon, { ...ALL, hoverPeek })).querySelector(".allstats")!;
+      expect(btn.getAttribute("title")).toBe("Voir toutes les caractéristiques");
+      expect(btn.getAttribute("aria-label")).toBe("Voir toutes les caractéristiques");
+    }
+  });
+
+  it("keeps its tooltip when the level redraws the stats with the hover preview on", () => {
+    const peek = { ...ALL, hoverPeek: true };
+    const host = dom(renderStats(m, undefined, false, everyIcon, peek));
+    const node = host.querySelector<HTMLElement>(".lvlstats")!;
+    patchStats(node, renderStats(m, { kind: "grade", index: 2 }, false, everyIcon, peek));
+    expect(host.querySelector(".allstats")?.getAttribute("title")).toBe("Voir toutes les caractéristiques");
   });
 
   it("says it in English", () => {
