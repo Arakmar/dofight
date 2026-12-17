@@ -296,6 +296,8 @@ describe("the Songes characteristics above the reference level: the game's (owne
     ["the Chika Rat", 6743, [3176, 108, 98, 51, 80]],
     ["the Serpyn", 7216, [3008, 104, 62, 65, 47]],
     ["the Noctulule", 3566, [2543, 70, 49, 51, 92]],
+    // the in-fight panel, not the bestiary (owner, 2026-12-17): HP 5 990, PA 9, PM 7 as well
+    ["the Forgeron Sombre", 119, [1972, 105, 105, 89, 160]],
   ] as const)("%s: Initiative exact, Fuite, Tacle and Esquive PA/PM within 1, marked « ≈ »", (_, id, [init, ...derived]) => {
     const m = of(id);
     expect(m.scale!.level).toBeLessThan(200);
