@@ -377,7 +377,7 @@
    "Sinon il disparaît après un tour : tout le monde revient à sa case de départ, et les monstres gagnent 10 % de PV et de dommages finaux.",
    "Un seul Cauchemar à la fois. Une fois parti, il ne revient pas pendant un tour complet.",
    "Dofus du Cauchemar : invoquer ses deux Fantômes de Soldat le même tour fait aussi apparaître le Cauchemar.",
-   "Le guide conseille de le laisser disparaître : le retour aux cases de départ t'aide souvent."
+   "Le laisser disparaître aide souvent : tout le monde revient à sa case de départ."
   ],
   "guide": "https://www.dofuspourlesnoobs.com/bataille-de-l-aurore-pourpre.html",
   "status": "draft"
@@ -1126,7 +1126,7 @@
   "gist": "Tous les 4 tours, il s'enracine, frappe autour de lui, pose son glyphe et attire tes personnages dedans.",
   "points": [
    "Lasccar vient au tour qui suit le début du combat, puis revient tous les 4 tours.",
-   "Pendant 2 tours, il a l'état Enraciné, ne peut plus se déplacer et subit 120 % des dommages.",
+   "Pendant 2 tours, il perd tous ses PM, a l'état Enraciné (il ne peut être ni déplacé ni taclé, et ne tacle pas) et subit 120 % des dommages.",
    "Il frappe en Feu (vol de vie) tes personnages en carré de 1 case autour de lui : -6 PM et l'état Pesanteur.",
    "Il pose le glyphe Lasccar (2 tours, carré de 1 case) : qui commence son tour dessus subit les mêmes effets.",
    "Pendant Lasccar, il ne lance qu'Aspiration Gourmande : il attire de 8 cases tes personnages en étoile de 15 cases autour de lui et dévoile les invisibles.",
@@ -1147,7 +1147,7 @@
    "Dans les états Corruption 1 à 3 : soins reçus x85, x70, x55 % ; dommages subis x125, x150, x175 % ; érosion 10, 20, 30 %.",
    "Péhatyte, Péhotyte, Péhaimyte, Taclyte : dommages fixes au début du tour du porteur ; -40 Esquive PA, -20 % dommages distance, -30 Esquive PM, -20 Fuite.",
    "Brutalyte : dommages subis x120 %, +20 % dommages finaux ; chaque sort de dommages ou coup d'arme du porteur touche tes personnages en cercle de 3 cases.",
-   "Tétanyte : dommages fixes à chaque déplacement. Gangrainyte : fixes en fin de tour, -200 Soins. Parasityte : fixes au porteur seul en début de tour.",
+   "Tétanyte : dommages fixes si déplacé ou téléporté. Gangrainyte : fixes en fin de tour, -200 Soins. Parasityte : fixes au porteur seul en début de tour.",
    "Au 4e cumul de l'état Corruption d'un personnage : maladies retirées, état GERMINAL (soins reçus x40 %, dommages subis x200 %, érosion 40 %), Germinial invoqué.",
    "Chaque soin retire un cumul de l'état GERMINAL (3 au départ) ; au dernier, tous ses effets sont retirés."
   ],
@@ -1306,11 +1306,11 @@
  },
  "gen-79-3651": {
   "title": "Phorreur de Gloire",
-  "gist": "Son passif tue tous les 4 tours les personnages et invocations proches de lui, marque les personnages déplacés et protège ceux qui restent groupés.",
+  "gist": "Son passif tue tous les 4 tours les personnages et invocations proches de lui, marque les personnages poussés ou attirés et protège ceux qui restent groupés.",
   "points": [
    "Au début de son tour 5, puis tous les 4 tours (9, 13…), Abîme tue tous les personnages et invocations à 3 cases ou moins de lui.",
    "Être à plus de 3 cases de lui au début de ces tours : sinon le personnage meurt.",
-   "Un personnage poussé ou attiré porte une aura Glyphiphi (3 tours). Chaque déplacement en ajoute une.",
+   "Un personnage poussé ou attiré porte une aura Glyphiphi (3 tours). Chaque poussée ou attirance en ajoute une.",
    "Dans cette aura, qui subit des dommages en subit 30 % de plus pendant 2 tours, monstres compris, sauf le Phossile.",
    "Roc Phorreur repousse de 2 cases et Épicentre attire de 2 cases : un personnage qu'ils déplacent porte donc cette aura.",
    "À la fin du tour d'un personnage, les monstres à 9 cases ou plus de ce personnage gagnent 250 Bouclier et 1 PM (1 tour, désenvoûtables).",
@@ -3033,7 +3033,7 @@
   "gist": "Avant son tour 31, Furye a l'état Immunité : Frappe de Cyanog, Ralentissement de Goémus et les dommages d'Affaiblir et d'Explosion de Norie ne la touchent pas.",
   "points": [
    "Au début du combat, une Invocation Ventrue arrive sur une de 5 cases fixes, et des glyphes sur 6 cases fixes tuent qui s'y trouve.",
-   "En solo, ton personnage invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; ils meurent avec lui.",
+   "Ton personnage invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; ils meurent avec lui.",
    "Quand un Globe meurt, si un autre Globe vit, ton personnage survit ; si c'était le dernier, ton personnage et ses invocations meurent.",
    "Puis, jusqu'à son tour 28, d'autres arrivent : Invocations Ventrues dans 2 à 12 tours, Dévorantes dans 4 à 22, Piquantes dans 10 à 28, Osseuses dans 20 à 28.",
    "Exécution des Esprits tue un personnage au contact, 2 fois par tour.",

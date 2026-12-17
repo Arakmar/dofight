@@ -265,7 +265,7 @@
      "param": "explosion des Esprits de boulet"
     }
    ],
-   "detail": "Il ne se déplace jamais (états Enraciné et Lourd) et n'inflige aucun dommage. De n'importe où, sans ligne de vue, il retire des PA et des PM à sa cible au début du tour suivant de celle-ci."
+   "detail": "Il n'a pas de PM, ne peut être ni déplacé ni porté (états Enraciné et Lourd) et n'inflige aucun dommage. De n'importe où, sans ligne de vue, il retire des PA et des PM à sa cible au début du tour suivant de celle-ci."
   },
   "3370": {
    "tags": [
@@ -3223,7 +3223,7 @@
      "param": "Invocations du rituel"
     }
    ],
-   "detail": "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui s'y trouve. Combat tactique en solo : ton personnage invoque cinq Globes au début ; si le dernier meurt, il meurt.",
+   "detail": "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui s'y trouve. Ton personnage invoque cinq Globes au début ; s'ils meurent tous, ton personnage meurt.",
    "mechanics": [
     "gen-z-05-4074"
    ]

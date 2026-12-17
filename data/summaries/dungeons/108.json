@@ -115,7 +115,7 @@
     },
     {
      "id": "buffs_allies",
-     "param": "PM et PO si déplacés"
+     "param": "PM, PO si poussé, attiré, porté"
     }
    ],
    "detail": "Aquaponey, 2 tours : lui et les monstres à 2 cases ou moins de lui gagnent 1 PM et 1 PO s'ils sont poussés, attirés ou portés, 2 PM sur un retrait de PO, 2 PO sur une tentative de retrait de PM."
