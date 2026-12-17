@@ -82,3 +82,35 @@ describe("computed damage (owner, 2026-12-12)", () => {
     expect(loadSettings(store('{"computedDamage":false}')).computedDamage).toBe(false);
   });
 });
+
+describe("every setting survives a save and a restart (owner, 2026-12-16)", () => {
+  // a setting changed by the player must come back the same after Dofight restarts or updates: no key may fall back
+  // to its default on reading (a new key whose default has another type than its values would, silently)
+  const changed = (key: string, def: unknown): unknown => {
+    if (key === "lang") return "en";
+    if (key === "theme") return "graphite";
+    if (key === "referenceWindow") return "Dofus - test";
+    if (key === "readingBefore") return ["autoFight", "hideWhenAway"];
+    if (key === "reading") return false; // readingBefore is kept only while reading is off
+    if (key === "opacity") return 0.35;
+    if (key === "textSize") return 110;
+    if (typeof def === "boolean") return !def;
+    if (typeof def === "string") return def === "" ? "Ctrl+KeyK" : "Ctrl+Alt+KeyK";
+    if (typeof def === "number") return def + 1;
+    throw new Error(`no changed value for « ${key} » (${typeof def}): add one here`);
+  };
+
+  it("every key, set away from its default, reads back unchanged", () => {
+    const data: Record<string, string> = {};
+    const mem = { getItem: (k: string) => data[k] ?? null, setItem: (k: string, v: string) => (data[k] = v) };
+    const mine = Object.fromEntries(Object.entries(DEFAULTS).map(([k, v]) => [k, changed(k, v)]));
+    saveSettings(mem, mine as never);
+    const back = loadSettings(mem);
+    for (const key of Object.keys(DEFAULTS)) expect([key, back[key as keyof typeof back]]).toEqual([key, mine[key]]);
+  });
+
+  it("a settings key the app does not know yet is dropped, every known one is kept", () => {
+    const saved = JSON.stringify({ ...DEFAULTS, showEvent: true, fromAFutureVersion: 1 });
+    expect(loadSettings(store(saved)).showEvent).toBe(true);
+  });
+});
