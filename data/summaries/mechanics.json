@@ -1480,7 +1480,7 @@
  },
  "gen-z-01-3578": {
   "title": "Cyclairvoyance",
-  "gist": "Tous les 3 tours, il passe par les états Diagonale, Courte Portée et Vitesse, dans un ordre tiré au hasard.",
+  "gist": "Tous les 3 tours, il passe par les états Diagonale, Courte Portée et Vitesse, dans un ordre que tu ne peux pas prévoir.",
   "points": [
    "Diagonale : il peut lancer Flammes Diagonales, en diagonale de 2 PO ou plus.",
    "Courte Portée : il peut lancer Épée Kibrûl, à 1 ou 2 PO.",
@@ -3033,8 +3033,8 @@
   "gist": "Avant son tour 31, Furye a l'état Immunité : Frappe de Cyanog, Ralentissement de Goémus et les dommages d'Affaiblir et d'Explosion de Norie ne la touchent pas.",
   "points": [
    "Au début du combat, une Invocation Ventrue arrive sur une de 5 cases fixes, et des glyphes sur 6 cases fixes tuent qui s'y trouve.",
-   "Chaque joueur invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; un Globe meurt avec son joueur.",
-   "Quand un Globe meurt, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent.",
+   "En solo, ton personnage invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; ils meurent avec lui.",
+   "Quand un Globe meurt, si un autre Globe vit, ton personnage survit ; si c'était le dernier, ton personnage et ses invocations meurent.",
    "Puis, jusqu'à son tour 28, d'autres arrivent : Invocations Ventrues dans 2 à 12 tours, Dévorantes dans 4 à 22, Piquantes dans 10 à 28, Osseuses dans 20 à 28.",
    "Exécution des Esprits tue un personnage au contact, 2 fois par tour.",
    "Dans 30 tours, elle se téléporte sur une de 5 cases fixes et donne +100 Puissance à tous les monstres ; à son tour 31, l'état Immunité lui est retiré.",

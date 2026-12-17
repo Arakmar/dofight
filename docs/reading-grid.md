@@ -267,6 +267,8 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - A `state` badge names a state only when a player can know what it does: a state players know (Lourd, Pesanteur),
     or one whose rule is on the sheet or in the card's own detail or mechanic sheet. A bare name with no rule
     (« Immunité » on a monster its own passive damages) is not shown.
+  - « Déplacé » is always a forced movement: pushed, pulled, carried, teleported, swapped. Walking is never « déplacé »:
+    a « si déplacé » trigger does not fire when the player walks.
   - Losing a state is said from the state: « l'état Invulnérable est retiré », not « il retire l'état
     Invulnérable » (read as the monster acting).
   - Something done on the monster's first turn is « au début du combat » (Draegnerys's first Dragoeufs).

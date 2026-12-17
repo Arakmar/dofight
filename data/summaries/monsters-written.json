@@ -336,7 +336,7 @@
      "param": "sauf en état Courageux"
     }
    ],
-   "detail": "Ses deux sorts à 1800 dommages Feu se relaient selon Cyclairvoyance. Dès son tour 2, Pression Montante touche n'importe qui sur la carte, sans ligne de vue. Ton sort Courage t'en protège : il te met en état Courageux.",
+   "detail": "Ses deux sorts à 1800 dommages Feu se relaient dans un ordre imprévisible (Cyclairvoyance). Dès son tour 2, Pression Montante touche n'importe qui sur la carte, sans ligne de vue. Ton sort Courage t'en protège : il te met en état Courageux.",
    "mechanics": [
     "gen-z-01-3578"
    ],
@@ -2093,7 +2093,7 @@
      "param": "repousse de 4 cases"
     }
    ],
-   "detail": "Controoll : à la fin du tour de sa cible, elle revient à sa case de début de tour ; elle prend l'état Inébranlable, et déplacée elle perd 3 PA, 3 PM et subit des dommages Air. Frappé en Air ou Eau, il se soigne (Absorption, 2 tours)."
+   "detail": "Controoll : sa cible devient Inébranlable et revient à sa case de départ à la fin de son tour ; déplacée de force (pas en marchant), elle perd 3 PA, 3 PM et subit des dommages Air. Frappé en Air ou Eau, il se soigne (Absorption, 2 tours)."
   },
   "2637": {
    "tags": [
@@ -2756,7 +2756,7 @@
      "param": "30 % autour de soi"
     }
    ],
-   "detail": "Au début du combat, puis à la fin de chacun de ses tours, il gagne un bouclier de 50 % de ses PV max (1 tour), se téléporte deux fois au hasard et crée des illusions. Pettrooll révèle tes personnages invisibles autour de lui."
+   "detail": "Au début du combat et à la fin de ses tours : bouclier de 50 % de ses PV max (1 tour), deux téléportations au hasard et des illusions (des leurres qui ne frappent ni ne bloquent). Pettrooll révèle tes personnages invisibles autour de lui."
   },
   "4575": {
    "tags": [
@@ -3223,7 +3223,7 @@
      "param": "Invocations du rituel"
     }
    ],
-   "detail": "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui s'y trouve. Chaque joueur invoque cinq Globes au début : si le dernier meurt, toute l'équipe meurt.",
+   "detail": "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui s'y trouve. Combat tactique en solo : ton personnage invoque cinq Globes au début ; si le dernier meurt, il meurt.",
    "mechanics": [
     "gen-z-05-4074"
    ]
@@ -4451,7 +4451,7 @@
      "param": "si le dernier Globe meurt"
     }
    ],
-   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, ton personnage survit ; si c'était le dernier, ton personnage et ses invocations meurent. Il meurt avec ton personnage, qui l'a invoqué."
   },
   "4083": {
    "tags": [
@@ -4460,7 +4460,7 @@
      "param": "si le dernier Globe meurt"
     }
    ],
-   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, ton personnage survit ; si c'était le dernier, ton personnage et ses invocations meurent. Il meurt avec ton personnage, qui l'a invoqué."
   },
   "4084": {
    "tags": [
@@ -4469,7 +4469,7 @@
      "param": "si le dernier Globe meurt"
     }
    ],
-   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, ton personnage survit ; si c'était le dernier, ton personnage et ses invocations meurent. Il meurt avec ton personnage, qui l'a invoqué."
   },
   "4085": {
    "tags": [
@@ -4478,7 +4478,7 @@
      "param": "si le dernier Globe meurt"
     }
    ],
-   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, ton personnage survit ; si c'était le dernier, ton personnage et ses invocations meurent. Il meurt avec ton personnage, qui l'a invoqué."
   },
   "4086": {
    "tags": [
@@ -4487,7 +4487,7 @@
      "param": "si le dernier Globe meurt"
     }
    ],
-   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, tes personnages survivent ; si c'était le dernier, tous tes personnages et leurs invocations meurent. Il meurt avec le joueur qui l'a invoqué."
+   "detail": "Statique, dans le camp des joueurs. À sa mort, si un autre Globe vit, ton personnage survit ; si c'était le dernier, ton personnage et ses invocations meurent. Il meurt avec ton personnage, qui l'a invoqué."
   },
   "5395": {
    "tags": [
