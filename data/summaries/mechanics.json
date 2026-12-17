@@ -1373,14 +1373,12 @@
   "title": "Seuils du Tanukouï San",
   "gist": "Il change de phase à des seuils de PV, seulement s'il perd encore 5 % de ses PV avant son tour suivant ; sinon il se soigne.",
   "points": [
-   "Phase I au début du combat : il peut lancer Casse-noisettes.",
-   "Sous 75 % de ses PV : phase I.5 pour 1 tour, il prend l'état Tanukouï à l'air.",
-   "Sous 70 % avant son tour suivant : phase II. Sinon, au début de son tour, il se soigne de 30 % de ses PV max et revient en phase I.",
-   "Phase II : il peut lancer Boulodrome.",
-   "Sous 45 % de ses PV : phase II.5. Sous 40 % avant son tour suivant : phase III. Sinon, il se soigne de 30 % de ses PV max et revient en phase II.",
-   "Phase III : il peut lancer Tibagin.",
-   "Sous 15 % de ses PV : phase III.5. Sous 10 % avant son tour suivant : il meurt. Sinon, il se soigne de 30 % de ses PV max et revient en phase III.",
-   "Garder de quoi lui retirer 5 % de ses PV après chaque seuil, avant son tour : sinon il se soigne de 30 % de ses PV max."
+   "Après chaque seuil, phase « .5 » : 5 % de PV perdus en plus avant son tour, phase suivante ; sinon, à son tour, soin de 30 % de ses PV max et retour à sa phase.",
+   "Phase I (début du combat) : Casse-noisettes ; sous 75 % de ses PV, phase I.5 pour 1 tour, état Tanukouï à l'air",
+   "Phase II (sous 70 % avant son tour) : Boulodrome ; sous 45 % de ses PV, phase II.5",
+   "Phase III (sous 40 % avant son tour) : Tibagin ; sous 15 % de ses PV, phase III.5",
+   "Après la phase III.5, sous 10 % avant son tour suivant : il meurt",
+   "Garder de quoi lui retirer 5 % de ses PV après chaque seuil, avant son tour."
   ],
   "status": "draft"
  },
@@ -1753,13 +1751,12 @@
   "title": "Puissance de la Foudre",
   "gist": "Un cycle de 4 tours qui finit en Bretteur Céleste, où Coup de Foudre tue.",
   "points": [
-   "Tour 1 du cycle : il gagne 500 Puissance pendant 3 tours.",
-   "Tour 2 : il gagne 1000 Puissance et 10 % de Critique pendant 2 tours.",
-   "Sans l'état Bretteur Céleste, Coup de Foudre met l'état Foudroyé à sa cible, pour tout le combat.",
-   "Avec ou sans l'état Bretteur Céleste, Lame-tempête met Insoignable 1 tour à tes personnages à 3 cases ou moins de lui.",
-   "Tour 3 : il prend l'état Bretteur Céleste 1 tour. Coup de Foudre tue alors au CaC une cible en état Foudroyé.",
-   "En Bretteur Céleste, Frappe purificatrice le téléporte en ligne et met à 0 PM tes personnages en croix de 2 cases.",
-   "Tour 4 : l'état Foudroyé est retiré à tes personnages, puis le cycle recommence."
+   "Sans l'état Bretteur Céleste, Coup de Foudre met l'état Foudroyé à sa cible, pour tout le combat",
+   "Avec ou sans l'état Bretteur Céleste, Lame-tempête met Insoignable 1 tour à tes personnages à 3 cases ou moins de lui",
+   "Tour 1 du cycle : +500 Puissance pendant 3 tours",
+   "Tour 2 : +1000 Puissance et +10 % Critique pendant 2 tours",
+   "Tour 3, Bretteur Céleste 1 tour : Coup de Foudre tue au CaC un Foudroyé ; Frappe purificatrice le téléporte en ligne, 0 PM à tes personnages en croix de 2 cases",
+   "Tour 4 : l'état Foudroyé est retiré à tes personnages, puis le cycle recommence"
   ],
   "status": "draft"
  },
@@ -2529,10 +2526,10 @@
    "Quand il passe un seuil de PV, il ne peut plus être frappé jusqu'au début de son tour suivant.",
    "Au début de son tour, il repousse de 20 cases un de tes personnages en ligne et en ligne de vue avec lui.",
    "Au début de son tour, l'état Ganorage gagne un cumul (1 à 9), puis devient Ganorage Ultime.",
-   "Dommages finaux du tour selon le cumul : Ganorage 1 à 4 : +5, +10, +20, +30 % ; Ganorage 7 : +70 % ; Ultime : +150 %.",
+   "Dommages finaux du tour : Ganorage 1 +5 %, Ganorage 2 +10 %, Ganorage 3 +20 %, Ganorage 4 +30 %, Ganorage 7 +70 %, Ganorage Ultime +150 %.",
    "Naissance : Matatak frappe selon ses PV manquants et attire ; Sanglinglin lui donne un bouclier et 100 Puissance ; Sabotage vole 1 PM tout le combat.",
-   "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
    "Chasse : Taure Ture frappe à nouveau sa cible chaque fois qu'elle est déplacée.",
+   "Chasse : Sanglissade vole de la Vitalité tout le combat à 3 cases ou moins de lui ; Lardage lui donne 1 PO et des dommages de poussée tout le combat.",
    "Repos : Rugibier le soigne et lui donne 10 % Critique ; Groincision retire 50 Dommages Critiques à ceux touchés et les lui donne."
   ],
   "status": "draft"

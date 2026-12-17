@@ -56,7 +56,7 @@
    ],
    "deductions": [
     {
-     "text": "Garder de quoi lui retirer 5 % de ses PV après chaque seuil, avant son tour : sinon il se soigne de 30 % de ses PV max.",
+     "text": "Garder de quoi lui retirer 5 % de ses PV après chaque seuil, avant son tour.",
      "status": "validé"
     },
     {
