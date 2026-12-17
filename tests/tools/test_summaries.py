@@ -353,3 +353,22 @@ def test_no_zone_card_derived_from_spells_hides_a_written_one():
               for mid, entry in json.loads(f.read_text(encoding="utf-8"))["monsters"].items()
               if derived(entry) and mid in written and not derived(written[mid])]
     assert hidden == []
+
+
+@pytest.mark.parametrize("text", ["donne l'état Etat 0 stack", "état Etat Y en fin de tour", "SO Gr Kill le tue",
+                                  "s'il a le marqueur interne A"])
+def test_a_developers_name_is_refused(text):
+    # Grougalorasalar's card said « l'état Etat 0 stack » and « SO Gr Kill » (owner, 2026-12-16)
+    errors = validate(summary(monsters={"147": {"tags": [{"id": "big_damage", "param": "x"}], "detail": text},
+                                        "101": {"tags": []}}), VOCAB, SNAPSHOT)
+    assert any("developers'" in e for e in errors), text
+    from tools.summaries import validate_mechanics
+    sheet = {"m": {"title": "T", "gist": "g", "points": [text], "status": "draft"}}
+    assert any("developers'" in e for e in validate_mechanics(sheet))
+
+
+@pytest.mark.parametrize("text", ["État Invulnérable retiré", "il se cumule", "SO le dit"])
+def test_ordinary_words_are_not_developers_names(text):
+    errors = validate(summary(monsters={"147": {"tags": [{"id": "big_damage", "param": "x"}], "detail": text},
+                                        "101": {"tags": []}}), VOCAB, SNAPSHOT)
+    assert not any("developers'" in e for e in errors), text

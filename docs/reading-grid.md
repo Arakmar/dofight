@@ -260,6 +260,13 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
   - Short sentences: the owner found the Founoroshi's « far too wordy ». One fact per sentence, no restating.
   - Say what a state means when its name does not: « s'il n'y a pas de Coquille en vie », not « sans l'état Coquille
     en vie »; a state given by another monster is « donné par », not « venu de ».
+  - A name the developers gave themselves is never written, neither a state (« Etat 0 stack », « Etat Y », any
+    « stack ») nor a spell (« SO Gr Kill »): a marker does nothing by itself, it links a cause to a consequence, so
+    say who does what, when, and what follows (« si un Crocoburio est au corps à corps du Dofus Ébène, le
+    Grougalorasalar meurt »). When the sheet does not show the cause, the claim stays off the card.
+  - A `state` badge names a state only when a player can know what it does: a state players know (Lourd, Pesanteur),
+    or one whose rule is on the sheet or in the card's own detail or mechanic sheet. A bare name with no rule
+    (« Immunité » on a monster its own passive damages) is not shown.
   - Losing a state is said from the state: « l'état Invulnérable est retiré », not « il retire l'état
     Invulnérable » (read as the monster acting).
   - Something done on the monster's first turn is « au début du combat » (Draegnerys's first Dragoeufs).

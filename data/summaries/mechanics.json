@@ -1495,9 +1495,9 @@
   "gist": "Draguisla Bonita est invulnérable ; pousser une Krokille fragile contre une autre désactive son état Invulnérable 2 tours.",
   "points": [
    "Au début du combat, elle prend l'état Invulnérable pour tout le combat.",
-   "Elle pond une Krokille fragile par tour : Première ponte, Seconde ponte, puis Ponte estivale.",
-   "Une Krokille prend l'état Indéplaçable à son invocation, et le reprend avec Nid douillet.",
-   "Après avoir utilisé ses PM, une Krokille immunise aux dommages d'armes, 1 tour, les Krokilles et Draguisla Bonita à 4 cases d'elle.",
+   "Première ponte puis Seconde ponte, 1 PA chacune, partent au même tour : deux Krokilles fragiles dès son premier tour ; ensuite Ponte estivale, une par tour.",
+   "Une Krokille prend l'état Indéplaçable (1 tour) à son invocation et le reprend avec Nid douillet (6 PA) : à 5 PA ou moins, elle devient déplaçable.",
+   "Après avoir utilisé ses PM, une Krokille immunise aux dommages d'armes, 1 tour, les Krokilles et Draguisla Bonita jusqu'à 4 cases d'elle (pas elle-même).",
    "Krokille poussée contre une autre : les deux meurent, l'état Invulnérable de Draguisla Bonita est désactivé 2 tours, elle gagne 4 PM et 30 % Dommages finaux.",
    "Une Krokille gagne 2 PM chaque fois qu'on tente de lui retirer des PA."
   ],
@@ -2639,7 +2639,7 @@
   "gist": "Hyrkul reste invulnérable jusqu'à ce que son Phylactère soit frappé ; les Pylônes frappent alors en ligne.",
   "points": [
    "Au début du combat, il invoque un Phylactère d'Hyrkul et 16 Pylônes sur des cases fixes : statiques, indéplaçables et invulnérables.",
-   "Un coup sur le Phylactère le tue ; l'état Invulnérable d'Hyrkul est retiré au début du tour suivant d'Hyrkul.",
+   "Un coup sur le Phylactère depuis une case collée à lui en croix le tue, pas celui d'une invocation ; Hyrkul perd l'état Invulnérable à son tour suivant.",
    "Chaque Pylône porte un état de direction (Haut, Droite, Bas ou Gauche) qui dépend de sa case.",
    "Une fois le Phylactère frappé, au début du tour suivant d'Hyrkul, chaque Pylône prend un compte à rebours (états Trois, Deux, Un), puis lance Frappe d'Externam.",
    "Frappe d'Externam : 1000 dommages fixes et -10 % de résistances pour tout le combat (cumulable) à tous sur 4 cases en ligne, monstres compris.",
@@ -2655,13 +2655,16 @@
   "points": [
    "Au début du combat, chaque personnage invoque un Crocoburio dans son camp ; tes personnages et Grougalorasalar sont téléportés sur des cases fixes.",
    "Il invoque aussi 4 Totems, 4 Curseurs, le Dofus Ébène et des Piliers sur des cases fixes, en dispositions tirées au hasard.",
-   "Dès son tour 2, un glyphe est posé sous chaque personnage pour 1 tour : finir son tour dessus donne l'état Etat Y.",
-   "Les Piliers donnent aussi l'état Etat Y aux personnages autour d'eux : croix de 1 case, diagonales de 1, croix de 2 à 3, diagonales de 2 à 3, en boucle.",
-   "À son tour, selon qu'il a l'état Etat Y ou non en fin de tour, des téléportations déplacent Grougalorasalar ou tes personnages sur la frise.",
+   "Combat tactique : tes personnages ne perdent pas de PV et n'ont pas de PM ; ils se déplacent seulement avec Indécision, Reflet, Rejet et Attrait.",
+   "Dès son tour 2, un glyphe est posé sous chaque personnage pour 1 tour : finir son tour dessus fait avancer Grougalorasalar.",
+   "Les glyphes noirs et blancs au centre de la carte montrent la forme autour de ton personnage ; un glyphe noir sur un Pilier fait aussi avancer Grougalorasalar.",
+   "La forme change à chaque tour : croix de 1 case, diagonales de 1, croix de 2 à 3, diagonales de 2 à 3, en boucle.",
+   "Un glyphe blanc sur un Pilier recharge le sort de ce Pilier.",
+   "À chacun de ses tours, Grougalorasalar avance d'une case sur sa frise (8 cases) s'il le doit ; sinon, le Crocoburio avance d'une case sur la sienne (14 cases).",
    "À chacun de ses tours, il tue les Piliers et en invoque de nouveaux, tirés au hasard.",
-   "Les Curseurs fixent la relance d'Indécision, Reflet, Rejet et Attrait : 63 si le Dofus Ébène prend l'état Etat 0 stack, 0 s'il prend Etat 1-2-3-4 stack.",
-   "Un Crocoburio au CaC du Dofus Ébène lui donne l'état Etat 1-2-3-4 stack : Grougalorasalar meurt.",
-   "Grougalorasalar au CaC du Dofus Ébène lui donne l'état Etat 0 stack : toute l'équipe meurt."
+   "Chaque Curseur règle la relance d'un de tes sorts selon la case fixe où il se trouve : 63 tours sur certaines (sort bloqué), 0 sur d'autres.",
+   "Un Crocoburio au CaC du Dofus Ébène fait mourir Grougalorasalar : tu gagnes.",
+   "Grougalorasalar au CaC du Dofus Ébène tue toute l'équipe : tu perds."
   ],
   "status": "draft"
  },

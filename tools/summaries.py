@@ -29,6 +29,10 @@ PARAM_FREE = ("none", "optional")
 # away, as does « la » as an object (« la garder », « qui la frappe »); a feminine noun after « si » (« si poussée »,
 # « elles » is left alone: a badge says it of other monsters (« tant qu'elles vivent »)
 # « si portée réduite ») is not one, and a capitalised word is a name (« si Chocolathée »)
+# a name the developers gave themselves is never shown (docs/reading-grid.md, owner 2026-12-16): « Etat 0 stack »,
+# « Etat Y », a spell « SO Gr Kill », or the sheets' « marqueur interne » copied; the players' French writes « État »
+# with its accent
+DEV_NAME = re.compile(r"\bEtat\b|\bstack\b|\bSO\s+[A-Z][a-z]*\s+[A-Z]|\bmarqueur interne\b")
 AGREES = re.compile(r"\b[Ee]lle\b|\b(?:[Ss]i|pas|ni)\s+(?!(?:poussées?|portées?|mêlées?|durées?|entrées?|fumées?|armées?|journées?)\b)[a-zàâçéèêëîïôûù]+ées?\b|\b(?:qui|on)\s+la\b|\bla\s+[a-zàâçéèêëîïôûù]+(?:er|ir)\b")
 
 
@@ -112,6 +116,12 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
                 errors.append(f"{where}: monster {mid}: deduction status must be « validé » or « à vérifier »")
             if (d.get("text") or "").strip().rstrip(".").lower() not in written.lower():
                 errors.append(f"{where}: monster {mid}: deduction « {d.get('text')} » is not written in the card")
+    texts = [("strategy", summary.get("strategy") or "")]
+    for mid, entry in (summary.get("monsters") or {}).items():
+        texts += [(f"monster {mid}", entry.get("detail") or "")]
+        texts += [(f"monster {mid}", t.get("param") or "") for t in entry.get("tags") or []]
+    errors += [f"{where}: {who}: « {text} » names a developers' state or spell: say what it does" for who, text in texts
+               if DEV_NAME.search(text)]
     for mid, entry in (summary.get("monsters") or {}).items():
         if len(entry.get("detail") or "") > limits["detailMaxChars"]:
             errors.append(f"{where}: monster {mid}: detail longer than {limits['detailMaxChars']} characters")
@@ -136,6 +146,8 @@ def validate_mechanics(mechanics: dict) -> list:
         if not (sheet.get("title") or "").strip():
             errors.append(f"{where}: no title")
         gist = sheet.get("gist") or ""
+        errors += [f"{where}: « {x} » names a developers' state or spell: say what it does"
+                   for x in [sheet.get("title") or "", gist, *(sheet.get("points") or [])] if DEV_NAME.search(x)]
         if not gist.strip() or len(gist) > MECHANIC_TEXT_MAX:
             errors.append(f"{where}: gist missing or longer than {MECHANIC_TEXT_MAX} characters")
         points = sheet.get("points") or []

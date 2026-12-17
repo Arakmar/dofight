@@ -675,7 +675,7 @@
      "param": "Eau selon les PA utilisés"
     }
    ],
-   "detail": "Elle pond une Krokille fragile par tour. Quand une Krokille est poussée contre une autre, l'état Invulnérable de Draguisla Bonita est désactivé 2 tours ; elle gagne alors 4 PM et 30 % de Dommages finaux.",
+   "detail": "Elle pond deux Krokilles fragiles dès son premier tour, puis une par tour. Quand une Krokille est poussée contre une autre, l'état Invulnérable de Draguisla Bonita est désactivé 2 tours ; elle gagne alors 4 PM et 30 % de Dommages finaux.",
    "mechanics": [
     "gen-z-01-7175"
    ]
@@ -3434,7 +3434,7 @@
     },
     {
      "id": "moves",
-     "param": "téléporte tes personnages"
+     "param": "téléporte l'équipe au début"
     },
     {
      "id": "summons",
@@ -3442,12 +3442,22 @@
     },
     {
      "id": "glyphs",
-     "param": "état Etat Y en fin de tour"
+     "param": "fin de tour dessus : il avance"
     }
    ],
-   "detail": "Au CaC du Dofus Ébène, SO Gr Kill donne à celui-ci l'état Etat 0 stack, qui tue toute l'équipe. Si un Crocoburio lui donne l'état Etat 1-2-3-4 stack, c'est Grougalorasalar qui meurt.",
+   "detail": "Finir son tour sur le glyphe sous soi, ou couvrir un Pilier de sa forme noire, fait avancer Grougalorasalar ; sinon, le Crocoburio avance. Crocoburio au CaC du Dofus : Grougalorasalar meurt ; Grougalorasalar à son CaC : l'équipe meurt.",
    "mechanics": [
     "gen-z-06-5388"
+   ],
+   "deductions": [
+    {
+     "text": "fin de tour dessus : il avance",
+     "status": "validé"
+    },
+    {
+     "text": "Finir son tour sur le glyphe sous soi, ou couvrir un Pilier de sa forme noire, fait avancer Grougalorasalar ; sinon, le Crocoburio avance.",
+     "status": "validé"
+    }
    ]
   },
   "8252": {
@@ -4218,7 +4228,13 @@
      "param": "PA"
     }
    ],
-   "detail": "Poussée contre une autre Krokille, l'état Invulnérable de Draguisla Bonita est désactivé 2 tours et les Krokilles touchées meurent. Après avoir utilisé ses PM, elle immunise aux armes 1 tour les Krokilles et Draguisla Bonita à 4 cases."
+   "detail": "Nid douillet (6 PA) relance son état Indéplaçable (1 tour) : à 5 PA ou moins, elle devient déplaçable. Poussée contre une autre Krokille, l'état Invulnérable de Draguisla Bonita est désactivé 2 tours et les Krokilles touchées meurent.",
+   "deductions": [
+    {
+     "text": "à 5 PA ou moins, elle devient déplaçable",
+     "status": "validé"
+    }
+   ]
   },
   "208": {
    "tags": [
@@ -4686,10 +4702,10 @@
    "tags": [
     {
      "id": "kill_condition",
-     "param": "un coup ; rend Hyrkul vulnérable"
+     "param": "au CaC ; rend Hyrkul vulnérable"
     }
    ],
-   "detail": "Statique et indéplaçable ; immunisé contre les dommages, mais un coup sur lui le tue. L'état Invulnérable d'Hyrkul est alors retiré au début du tour suivant ; les Pylônes commencent leurs Frappes d'Externam."
+   "detail": "Statique, indéplaçable, immunisé contre les dommages. Un coup porté depuis une case collée à lui en croix le tue ; à distance ou en diagonale, rien. L'état Invulnérable d'Hyrkul est alors retiré au début du tour suivant."
   },
   "5000": {
    "tags": [
@@ -4715,6 +4731,57 @@
   "5514": {
    "tags": [],
    "detail": "Statique, sans sort : Grougalorasalar l'invoque au début du combat sur une case fixe."
+  },
+  "5509": {
+   "tags": [],
+   "detail": "Statique. Selon la case fixe où il se trouve, la relance d'Indécision de tes personnages passe à 63 tours (sort bloqué) ou revient à 0."
+  },
+  "5511": {
+   "tags": [],
+   "detail": "Statique. Selon la case fixe où il se trouve, la relance de Reflet de tes personnages passe à 63 tours (sort bloqué) ou revient à 0."
+  },
+  "5513": {
+   "tags": [],
+   "detail": "Statique. Selon la case fixe où il se trouve, la relance de Rejet de tes personnages passe à 63 tours (sort bloqué) ou revient à 0."
+  },
+  "5515": {
+   "tags": [],
+   "detail": "Statique. Selon la case fixe où il se trouve, la relance d'Attrait de tes personnages passe à 63 tours (sort bloqué) ou revient à 0."
+  },
+  "5519": {
+   "tags": [],
+   "detail": "Il est dans ton camp : chaque personnage en invoque un. Sans PM, il est téléporté d'une case à chaque tour où Grougalorasalar n'avance pas. Au CaC du Dofus Ébène, il fait mourir Grougalorasalar.",
+   "deductions": [
+    {
+     "text": "Sans PM, il est téléporté d'une case à chaque tour où Grougalorasalar n'avance pas.",
+     "status": "validé"
+    }
+   ]
+  },
+  "5637": {
+   "tags": [
+    {
+     "id": "one_shot",
+     "param": "si Grougalorasalar à son CaC"
+    }
+   ],
+   "detail": "Statique. Un Crocoburio à son CaC fait mourir Grougalorasalar ; Grougalorasalar à son CaC tue toute l'équipe."
+  },
+  "5504": {
+   "tags": [],
+   "detail": "Statique. Grougalorasalar les tue et en invoque de nouveaux à chacun de ses tours. Un glyphe noir de la forme autour d'un personnage sur un Pilier fait avancer Grougalorasalar ; un glyphe blanc recharge le sort du Pilier."
+  },
+  "5505": {
+   "tags": [],
+   "detail": "Statique. Grougalorasalar les tue et en invoque de nouveaux à chacun de ses tours. Un glyphe noir de la forme autour d'un personnage sur un Pilier fait avancer Grougalorasalar ; un glyphe blanc recharge le sort du Pilier."
+  },
+  "5506": {
+   "tags": [],
+   "detail": "Statique. Grougalorasalar les tue et en invoque de nouveaux à chacun de ses tours. Un glyphe noir de la forme autour d'un personnage sur un Pilier fait avancer Grougalorasalar ; un glyphe blanc recharge le sort du Pilier."
+  },
+  "5507": {
+   "tags": [],
+   "detail": "Statique. Grougalorasalar les tue et en invoque de nouveaux à chacun de ses tours. Un glyphe noir de la forme autour d'un personnage sur un Pilier fait avancer Grougalorasalar ; un glyphe blanc recharge le sort du Pilier."
   }
  }
 }
