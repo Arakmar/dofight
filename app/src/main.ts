@@ -16,7 +16,7 @@ import { initialState, step, type Action, type DirectorState } from "./screen/di
 import { readFight, type BarState } from "./screen/fight";
 import { parseHeader } from "./screen/header";
 import { locate, roomsOfDungeon } from "./screen/locate";
-import { looksLikeName, nameIndex, readGroups, songeLevels } from "./screen/songe";
+import { atRoomLevel, looksLikeName, nameIndex, readGroups, songeLevels } from "./screen/songe";
 import { inDream } from "./screen/dream";
 import { initialStatus, statusText, statusWarns, steadyStatus, type StatusKind } from "./screen/status";
 import type { OcrLine } from "./screen/ocr";
@@ -386,14 +386,21 @@ function songeTick(lines: OcrLine[]): void {
     if (!counts.has(monster.id)) monsters.push(snap.monsters.get(monster.id) ?? monster); // the French entry, shown in the interface language
     counts.set(monster.id, (counts.get(monster.id) ?? 0) + count);
   }
+  // in a Songe, each monster at the room's level or at its reference when that is higher: the room's level comes
+  // from the group's (songe.ts roomLevel), whatever the lines say. Outside one, or when it cannot be found, the
+  // levels read on the lines.
+  const reference = (m: Monster) => (snap!.monsters.get(m.id) ?? m).scale?.level ?? null;
+  const rooms = wasDreaming ? groups.map((g) => atRoomLevel(g, reference)) : [];
+  const unsure = rooms.filter((r) => r && !r.sure).map((r) => `level ${r!.group.level} → room ${r!.level}`);
   // the level belongs to the signature: two groups of the same monsters at different levels are not the same reading
-  const read = songeLevels(groups);
+  const read = songeLevels(groups.map((g, i) => rooms[i]?.group ?? g));
   const signature = `${groups.map((g) => g.level ?? "?").join("+")} ${monsters.map((m) => `${m.id}x${counts.get(m.id)}@${read.get(m.id) ?? "?"}`).join(",")}`;
   if (signature === songeSignature && room === songeRoom) return;
   songeSignature = signature;
   const title = groups.length > 1 ? t("songe.titleMany") : groups[0].level !== null ? t("songe.title", { level: groups[0].level }) : t("songe.titleNoLevel");
   songeRoom = { dungeon: null, title, monsters, counts };
   diag("songe", `${groups.map((g) => `level ${g.level ?? "?"}`).join(" + ")}: ${monsters.map((m) => `${m.name}×${counts.get(m.id)}`).join(", ")}`);
+  if (unsure.length) diag("songe", `room level not exact: ${unsure.join(", ")}`);
   room = songeRoom;
   flipped.clear();
   // each card at the level read for its monster: in a Songe, any level (the scaling); outside one (Songe mode on in

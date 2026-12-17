@@ -13,6 +13,8 @@ export interface HoveredGroup {
   /** In tooltip order; a monster met twice in the group has count 2, and a level per line (null: not read for
    * sure). */
   monsters: { monster: Monster; count: number; levels: (number | null)[] }[];
+  /** Lines under the header that read as a name but matched no monster: part of the group's level is theirs. */
+  unrecognised?: number;
 }
 
 // px: the tooltip lines sit under the header. A group holds at most eight monsters, so eleven lines under the
@@ -74,6 +76,44 @@ export function songeLevels(groups: HoveredGroup[]): Map<number, number | null> 
     out.set(monster.id, best < 0 ? seen : Math.max(best, seen ?? -1));
   }
   return out;
+}
+
+/** A Songe room's level from a group's: in a Songe every monster stands at the room's level, or at its reference
+ * level when that is higher, and the group's level is the sum of theirs. The game's bestiary in a room of level 200
+ * shows a group of level 1036 as the Chafer Rōnin (reference 40) and the Tofu Royal (120) at 200, the Terristocrate,
+ * Poulpée and Frimar (212) at 212: 200 + 3 × 212 + 200 (owner, 2026-12-17). `references` holds one per monster of
+ * the group, a monster met twice counted twice; null for a monster with no reference level, taken to be at the
+ * room's. The level is the highest whose sum does not pass the group's; `sure` when the sum is the group's exactly
+ * and every reference is known. A group's level under the sum of the references fits no room: each monster at its
+ * reference (the level is the lowest of them), not sure. */
+export function roomLevel(total: number, references: (number | null)[]): { level: number; sure: boolean } {
+  const refs = references.map((r) => r ?? 0);
+  const sum = (level: number) => refs.reduce((n, r) => n + Math.max(level, r), 0);
+  const lowest = Math.min(...refs);
+  if (!refs.length || sum(lowest) > total) return { level: refs.length ? lowest : total, sure: false };
+  // the sum only grows with the level: the highest level whose sum is the group's or less
+  let lo = lowest;
+  let hi = Math.max(lowest, total);
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (sum(mid) <= total) lo = mid;
+    else hi = mid - 1;
+  }
+  return { level: lo, sure: sum(lo) === total && references.every((r) => r !== null) };
+}
+
+/** A group read in a Songe, each monster at the room's level (roomLevel) or at its reference when that is higher,
+ * whatever its tooltip line said; `sure` as roomLevel's. Null when the room's level cannot be found: the group's
+ * level not read, or a line of it whose monster was not recognised (it holds part of the group's level). */
+export function atRoomLevel(group: HoveredGroup, reference: (monster: Monster) => number | null): { group: HoveredGroup; level: number; sure: boolean } | null {
+  if (group.level === null || (group.unrecognised ?? 0) > 0) return null;
+  const refs = group.monsters.flatMap((x) => Array<number | null>(x.count).fill(reference(x.monster)));
+  const room = roomLevel(group.level, refs);
+  const monsters = group.monsters.map((x) => {
+    const r = reference(x.monster) ?? 0;
+    return { ...x, levels: x.levels.map(() => Math.max(room.level, r)) };
+  });
+  return { group: { ...group, monsters }, ...room };
 }
 
 /** The monster name of a tooltip line, without its level: « Volkorne pourpre sauvage (68} » → « Volkorne pourpre sauvage ». */
@@ -268,6 +308,6 @@ export function readGroups(lines: OcrLine[], index: Index | Index[], onMissed?: 
           seen.levels.push(level);
         } else monsters.push({ monster, count: 1, levels: [level] });
       }
-      return settleLevels({ level: g.level, monsters }, g.unrecognised);
+      return settleLevels({ level: g.level, monsters, ...(g.unrecognised ? { unrecognised: g.unrecognised } : {}) }, g.unrecognised);
     });
 }

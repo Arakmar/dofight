@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { groupLevel, lineLevel, lineName, looksLikeName, matchName, nameIndex, readGroups, settleLevels, songeLevels, type HoveredGroup } from "../src/screen/songe";
+import { atRoomLevel, groupLevel, lineLevel, lineName, looksLikeName, matchName, nameIndex, readGroups, roomLevel, settleLevels, songeLevels, type HoveredGroup } from "../src/screen/songe";
 import type { Monster } from "../src/types";
 import fixture from "./fixtures/tooltip-lines.json";
 
@@ -176,5 +176,63 @@ describe("songe: a name not recognised (review, 2026-12-12)", () => {
   it("tells a monster's line from the experience lines", () => {
     expect(["Qwrtzplkj vrbn (70)", "Volkorne ébène sauvagi", "266 701 HP", "103 466", "155 538 XP"].map(looksLikeName))
       .toEqual([true, true, false, false, false]);
+  });
+});
+
+describe("songe: the room's level from the group's", () => {
+  // the owner's Songe of level 200 (2026-12-17): the bestiary shows the Chafer Rōnin (reference 40) and the Tofu Royal
+  // (120) at 200, the Terristocrate, Poulpée and Frimar (212) at their reference grade, and the group reads 1036
+  const byId = (id: number) => monsters.find((m) => m.id === id)!;
+  const refs = new Map([[3238, 40], [3747, 212], [4440, 212], [3390, 212], [382, 120]]);
+  const reference = (m: Monster) => refs.get(m.id) ?? null;
+  const one = (id: number, count = 1): HoveredGroup["monsters"][number] => ({ monster: byId(id), count, levels: Array(count).fill(null) });
+  const levelsOf = (g: HoveredGroup) => g.monsters.flatMap((x) => x.levels);
+
+  it("finds the room's level of the owner's group: each monster at it or at its higher reference", () => {
+    expect(roomLevel(1036, [40, 212, 212, 212, 120])).toEqual({ level: 200, sure: true });
+    // the Tofu Royal first, as on the tooltip; its line said nothing sure
+    const group: HoveredGroup = { level: 1036, monsters: [one(382), one(3238), one(3390), one(3747), one(4440)] };
+    const room = atRoomLevel(group, reference)!;
+    expect(room.level).toBe(200);
+    expect(room.sure).toBe(true);
+    expect(levelsOf(room.group)).toEqual([200, 200, 212, 212, 212]);
+    expect(songeLevels([room.group]).get(382)).toBe(200);
+  });
+
+  it("overrides the levels the lines read: the group's level decides", () => {
+    // the lines read as the references (40, 212, 120): they do not add up, the room's level does
+    const group: HoveredGroup = { level: 1036, monsters: [{ monster: byId(382), count: 1, levels: [120] }, { monster: byId(3238), count: 1, levels: [40] }, one(3390), one(3747), one(4440)] };
+    expect(levelsOf(atRoomLevel(group, reference)!.group)).toEqual([200, 200, 212, 212, 212]);
+  });
+
+  it("shares the group's level out evenly when every reference is below it", () => {
+    expect(roomLevel(400, [40, 120])).toEqual({ level: 200, sure: true });
+    const group: HoveredGroup = { level: 600, monsters: [one(3238, 2), one(382)] };
+    const room = atRoomLevel(group, reference)!;
+    expect(room).toMatchObject({ level: 200, sure: true });
+    expect(levelsOf(room.group)).toEqual([200, 200, 200]);
+    // no level fits exactly: the highest under it, not sure
+    expect(roomLevel(401, [40, 120])).toEqual({ level: 200, sure: false });
+  });
+
+  it("handles one monster, and a group's level under the references' sum", () => {
+    expect(roomLevel(300, [212])).toEqual({ level: 300, sure: true });
+    expect(roomLevel(212, [212])).toEqual({ level: 212, sure: true });
+    // 500 fits no room for three monsters of reference 212 at the least: each at its reference
+    const group: HoveredGroup = { level: 500, monsters: [one(3390), one(3747), one(4440)] };
+    const room = atRoomLevel(group, reference)!;
+    expect(room.sure).toBe(false);
+    expect(levelsOf(room.group)).toEqual([212, 212, 212]);
+  });
+
+  it("takes a monster with no reference to be at the room's level, and says it is not sure", () => {
+    expect(roomLevel(612, [212, null])).toEqual({ level: 306, sure: false });
+    const group: HoveredGroup = { level: 612, monsters: [one(3390), one(31)] };
+    expect(levelsOf(atRoomLevel(group, reference)!.group)).toEqual([306, 306]);
+  });
+
+  it("finds nothing without the group's level or with a monster not recognised", () => {
+    expect(atRoomLevel({ level: null, monsters: [one(382)] }, reference)).toBeNull();
+    expect(atRoomLevel({ level: 400, monsters: [one(382)], unrecognised: 1 }, reference)).toBeNull();
   });
 });
