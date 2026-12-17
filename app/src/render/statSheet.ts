@@ -12,7 +12,8 @@ const shown = (v: number | [number, number]): string =>
   (Array.isArray(v) ? `${v[0]} – ${v[1]}` : `${v}`).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 /** A monster's stats sheet (F18, owner 2026-12-17): beside the card like a spell's sheet, every characteristic the
- * data holds for the grade shown, zeros included and dimmed, raw (no derived formula), in the game's groups and
+ * data holds for the grade shown, zeros included and dimmed, as the data holds them but for Tacle, Fuite, Retrait and Esquive PA/PM, derived as the game
+ * shows them (levels.ts DERIVED_IDS, owner 2026-12-17), in the game's groups and
  * order, with the game's labels and icons (data/snapshot/characteristics.json). The level line is the card's own
  * (levelRow): the grade chips, or in a Songe the level field; at a Songes level the values the scaling does not reach
  * are the reference grade's, marked « * » with a note. Without `controls` (the hover preview) the level is written. */

@@ -40,7 +40,7 @@ const grade = (row: Packed): Grade => {
   return { level, hp, init, ap, mp, res: res(r), ...(c ? { combat: c } : {}), ...(more ? { more } : {}) };
 };
 
-function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
+export function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
   if (!p) return;
   if (p.g) m.grades = p.g.map((g, i) => (p.p?.[i] ? { ...grade(g), spellIds: p.p[i] } : grade(g)));
   if (p.a && m.adventure) m.adventure.grades = p.a.map(grade);

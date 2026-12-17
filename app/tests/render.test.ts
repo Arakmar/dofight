@@ -7,6 +7,7 @@ import { renderTrip } from "../src/travel";
 import { renderSpellSheet } from "../src/render/spellSheet";
 import { renderStatSheet, STATS_WIDTH } from "../src/render/statSheet";
 import { setLang } from "../src/i18n";
+import { unpackGrades } from "../src/load";
 import { prose, sentences } from "../src/render/html";
 import { renderMechanicSheet } from "../src/render/mechanic";
 import type { Characteristics, Display, RoomSummary } from "../src/types";
@@ -1178,6 +1179,14 @@ describe("the stats sheet (F18, owner 2026-12-17)", () => {
     expect(value(el, 0)).not.toContain("*");
     expect(plain(el.querySelector(".srefnote")?.textContent)).toBe("* valeur du grade de référence (niv. 30) : le niveau des Songes ne la change pas");
     expect(sheet({ kind: "grade", index: 0 }, true, true, everyIcon, m).querySelector(".srefnote")).toBeNull();
+  });
+
+  it("shows the game's Esquive PA: the bonus plus a tenth of Sagesse (owner, 2026-12-17: the Tofu Royal's 42)", () => {
+    const tofu = monster({ id: 382, name: "Tofu Royal" });
+    unpackGrades(tofu, JSON.parse(readFileSync("../data/snapshot/grades.json", "utf8"))["382"]);
+    const el = sheet({ kind: "grade", index: 0 }, false, true, everyIcon, tofu);
+    expect(value(el, 27)).toBe("42"); // -18 + 600 / 10
+    expect(value(el, 79)).toBe("70"); // 0 + 700 / 10
   });
 
   it("shows « min – max » when no level is sure", () => {

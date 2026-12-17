@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { unpackGrades } from "../src/load";
 import { cardCombat, cardStats, clampSonge, distinctGrades, defaultGrade, gradeOfLevel, MORE_IDS, readLevel, sheetStats, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
-import type { Grade, Scale } from "../src/types";
+import type { Grade, Monster, Scale } from "../src/types";
 
 // the Bouftou (101): reference grade level 30, 280 HP, 5 AP, 4 MP, no initiative bonus
 const bouftou: Scale = {
@@ -182,8 +184,10 @@ describe("the stats sheet's values (F18)", () => {
     expect([10, 15, 13, 14, 25, 16, 49, 86].map(s.value)).toEqual([180, 150, 0, 300, 20, 3, 10, 7]);
     expect([92, 88, 89, 90, 91].map(s.value)).toEqual([1, 2, 5, 4, 3]);
     expect([37, 33, 34, 35, 36].map(s.value)).toEqual([15, 16, 17, 18, 19]);
-    expect([27, 28, 83, 79, 78, 12, 26].map(s.value)).toEqual([51, 1000, 36, 70, 100, 640, 1]);
-    expect([18, 19, 82, 50, 58, 87].map(s.value)).toEqual([0, 0, 0, 0, 0, 0]);
+    // the game's derived values: the bonus plus a tenth of Agilité (300) or Sagesse (640)
+    expect([27, 28, 83, 79, 78, 12, 26].map(s.value)).toEqual([115, 1064, 100, 100, 130, 640, 1]);
+    expect([18, 19, 50, 58, 87].map(s.value)).toEqual([0, 0, 0, 0, 0]);
+    expect(s.value(82)).toBe(64); // Retrait PA: no bonus, a tenth of Sagesse
     expect(s.reference.size).toBe(0);
     expect(sheetStats(m, { kind: "grade", index: 1 })!.value(27)).toBe(0);
   });
@@ -196,7 +200,7 @@ describe("the stats sheet's values (F18)", () => {
     const s = sheetStats({ ...m, scale: { ...bouftou, combat } }, { kind: "songe", level: null })!;
     expect(s.level).toBeNull();
     expect(s.value(0)).toEqual([41000, 42000]);
-    expect(s.value(27)).toEqual([0, 51]);
+    expect(s.value(27)).toEqual([0, 115]); // the derived values: 51 + 640 / 10, and 0 with no Sagesse
     expect(s.value(1)).toBe(25); // the same in every grade: one number
   });
 
@@ -208,7 +212,8 @@ describe("the stats sheet's values (F18)", () => {
     const c = cardCombat(songe, { kind: "songe", level: 60 })!.combat;
     expect([0, 1, 23, 44].map(s.value)).toEqual([card.hp, card.ap, card.mp, card.init]);
     expect([10, 25, 16, 89].map(s.value)).toEqual([c.str, c.power, c.fixed, c.flat.f]);
-    expect([79, 55, 27].map(s.value)).toEqual([70, -5, 0]);
+    // Tacle: the reference grade's bonus plus a tenth of the scaled Agilité (269)
+    expect([79, 55, 27].map(s.value)).toEqual([70 + 26, -5, 0]);
     // the ids the Songes do not scale: the reference grade's, the sheet marks them
     expect([...s.reference].sort((a, b) => a - b)).toEqual([...MORE_IDS].sort((a, b) => a - b));
     expect(MORE_IDS).toHaveLength(22);
@@ -219,5 +224,45 @@ describe("the stats sheet's values (F18)", () => {
     expect(sheetStats({}, undefined)).toBeNull();
     expect(sheetStats({ grades: [] }, { kind: "songe", level: null })).toBeNull();
     expect(sheetStats({ grades: m.grades }, { kind: "songe", level: 60 })).toBeNull();
+  });
+});
+
+describe("the stats sheet's Tacle, Fuite, Esquive and Retrait PA/PM: the game's values (owner, 2026-12-17)", () => {
+  // data/snapshot/grades.json, as the app reads it; the expected values are the game's bestiary's
+  const packed = JSON.parse(readFileSync("../data/snapshot/grades.json", "utf8"));
+  const of = (id: number): Monster => {
+    const m = { id } as Monster;
+    unpackGrades(m, packed[String(id)]);
+    return m;
+  };
+  // [Tacle 79, Fuite 78, Retrait PA 82, Retrait PM 83, Esquive PA 27, Esquive PM 28, Initiative 44]
+  const derived = [79, 78, 82, 83, 27, 28, 44];
+
+  it.each([
+    ["the Tofu Royal, grade 1", 382, 0, [70, 70, 60, 60, 42, 60, 1200]],
+    ["the Terristocrate, grade 5", 3747, 4, [5, 165, 85, 85, 60, 85, 3400]],
+    ["the Poulpée, grade 5", 4440, 4, [60, 100, 80, 80, 56, 80, 3200]],
+    ["the Frimar, grade 5", 3390, 4, [100, 50, 70, 70, 49, 70, 2800]],
+  ] as const)("are the game's for %s", (_, id, index, expected) => {
+    const s = sheetStats(of(id), { kind: "grade", index })!;
+    expect(derived.map(s.value)).toEqual(expected);
+  });
+
+  it("are the reference grade's, unmarked, at or below its level in the Songes, and marked above it", () => {
+    const m = of(3747);
+    const at = sheetStats(m, { kind: "songe", level: 200 })!;
+    expect([79, 78, 27, 28].map(at.value)).toEqual([5, 165, 60, 85]);
+    expect([79, 78, 82, 83, 27, 28].some((id) => at.reference.has(id))).toBe(false);
+    expect(at.reference.has(84)).toBe(true); // the others the Songes never scale stay marked
+    const above = sheetStats(m, { kind: "songe", level: 213 })!;
+    // the scaled Agilité (round(0.929735 × 213^1.26 + 7) = 805), Sagesse the reference grade's (850)
+    expect([79, 78, 27, 28].map(above.value)).toEqual([-80 + 80, 80 + 80, -25 + 85, 85]);
+    expect([79, 78, 82, 83, 27, 28].every((id) => above.reference.has(id))).toBe(true);
+  });
+
+  it("give min – max over the grades' own derived values when no level is sure", () => {
+    const s = sheetStats(of(3747), { kind: "songe", level: null })!;
+    expect(s.value(78)).toEqual([145, 165]); // 80 + 650 / 10 … 80 + 850 / 10
+    expect(s.value(27)).toEqual([46, 60]); // -19 + 65 … -25 + 85
   });
 });

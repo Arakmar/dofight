@@ -151,14 +151,25 @@ const COMBAT_IDS: Record<number, (c: Combat) => number> = {
   90: (c) => c.flat.w, 91: (c) => c.flat.a,
 };
 
+/** The characteristics the game shows derived, not as the data holds them (owner, 2026-12-17: « peut-être qu'il faut
+ * les calculer »): the grade's bonus plus a tenth of Agilité (Tacle, Fuite) or of Sagesse (Retrait and Esquive PA/PM),
+ * floored. Checked on the game's bestiary: the Tofu Royal's grade 1 (Agilité 700, Sagesse 600, Esquive PA bonus -18)
+ * shows Tacle 70, Esquive PA 42; the Terristocrate's, Poulpée's and Frimar's grade 5 agree too. */
+export const DERIVED_IDS: Record<number, "agi" | "wis"> = { 79: "agi", 78: "agi", 82: "wis", 83: "wis", 27: "wis", 28: "wis" };
+const WISDOM = 12;
+
 function valueOf(id: number, g: Grade, combat: Combat | undefined, more: Record<number, number> | undefined): number {
   if (id in GRADE_IDS) return GRADE_IDS[id](g);
   if (id in COMBAT_IDS) return combat ? COMBAT_IDS[id](combat) : 0;
-  return more?.[id] ?? 0;
+  const bonus = more?.[id] ?? 0;
+  const from = DERIVED_IDS[id];
+  if (!from) return bonus;
+  const base = from === "agi" ? combat?.agi ?? 0 : more?.[WISDOM] ?? 0;
+  return Math.floor(bonus + base / 10);
 }
 
 /** What the stats sheet shows at the card's level: `value(id)`, a characteristic by the game's id (0 for one the
- * grade lacks), one number, or [min, max] over the grades when no level is sure (the card's ranges); `reference`,
+ * grade lacks; DERIVED_IDS as the game computes them), one number, or [min, max] over the grades when no level is sure (the card's ranges); `reference`,
  * the ids whose value is the reference grade's (at a Songes level: the scaling does not reach them); `level`, null
  * when none is sure. Built on cardStats and cardCombat, so the sheet and the card always agree. Null when there is
  * nothing to show (no grade; a Songes level without a scaling). */
@@ -174,7 +185,11 @@ export function sheetStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel |
     const songe = at?.kind === "songe";
     const combat = cardCombat(m, at)?.combat ?? stats.combat;
     const more = songe ? m.scale?.more : stats.more;
-    return { level: stats.level, value: (id) => valueOf(id, stats, combat, more), reference: new Set(songe ? MORE_IDS : []) };
+    // at or below the reference level the reference grade is shown as it is, so the derived values are the game's;
+    // above it the app scales Agilité and the game also scales the bonus, which the app does not: marked
+    const above = songe && m.scale !== undefined && stats.level > m.scale.level;
+    const reference = songe ? MORE_IDS.filter((id) => above || !(id in DERIVED_IDS)) : [];
+    return { level: stats.level, value: (id) => valueOf(id, stats, combat, more), reference: new Set(reference) };
   }
   const grades = m.grades ?? [];
   if (!grades.length || at?.kind !== "songe" || at.level !== null) return null;
