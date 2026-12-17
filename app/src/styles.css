@@ -185,6 +185,14 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .stats .songelvl input::placeholder{color:var(--warn-fg);font-weight:400}
 .stats .songelvl input:focus{outline:2px solid var(--blue);outline-offset:1px}
 .stats .songelvl input:disabled{opacity:.6}
+/* the stats sheet's chevron (F18): right after the initiative, in one item that does not wrap; muted, gold while
+   its sheet is open, never turned */
+.stats .initmore{gap:2px;white-space:nowrap;flex-wrap:nowrap}
+.allstats{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;padding:0;margin:-3px 0;border:0;border-radius:6px;background:transparent;color:var(--muted)}
+.allstats .ic{width:14px;height:14px}
+.allstats:hover{color:var(--fg)}
+.allstats[aria-expanded="true"]{color:var(--gold)}
+.allstats:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 /* a monster's stats sheet (F18, owner 2026-12-17): every characteristic of the grade shown, in the game's groups, two
    columns, one when the sheet is narrower than 260 px; a zero dimmed, kept */
 .statsheet .sgroups{container-type:inline-size;display:grid;gap:6px;min-width:0}

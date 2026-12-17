@@ -233,8 +233,10 @@ describe("renderMonster", () => {
   it("shows the initiative in the stats line, after the MP (owner, 2026-12-12)", () => {
     const abraknyde = monster({ id: 47, name: "Abraknyde", initMin: 600, initMax: 840 });
     const card = dom(renderMonster(abraknyde, s.spells, { tags: [] }, ALL, everyIcon, true, VOCAB));
+    // last, held with the stats sheet's chevron in one item (F18)
     const spans = [...card.querySelectorAll(".stats > span")];
-    const init = spans[spans.length - 1];
+    expect(spans[spans.length - 1].classList.contains("initmore")).toBe(true);
+    const init = spans[spans.length - 1].firstElementChild!;
     expect(init.querySelector("img")?.getAttribute("src")).toBe("icons/hud/initiative.webp");
     expect(init.getAttribute("aria-label")).toBe("Initiative 600 – 840");
     expect(init.textContent!.replace(/ /g, " ")).toBe("600 – 840");
@@ -1192,5 +1194,65 @@ describe("the stats sheet (F18, owner 2026-12-17)", () => {
     expect(bare.querySelector(".srow img")).toBeNull();
     expect(norm(row(bare, 27).querySelector(".sn"))).toBe("Esquive PA");
     expect(value(bare, 27)).toBe("51");
+  });
+});
+
+describe("the stats sheet's chevron after the initiative (F18)", () => {
+  const g = (level: number, hp: number) => ({ level, hp, init: hp, ap: 7, mp: 3, res: { n: 0, e: 0, f: 0, w: 0, a: 0 } });
+  const m = monster({ id: 47, name: "Abraknyde", grades: [g(38, 440), g(44, 560), g(50, 690)] });
+  const s = makeSnapshot();
+
+  it("puts a button right after the initiative, in the same item that does not wrap", () => {
+    const el = dom(renderStats(m, undefined, false, everyIcon, ALL));
+    const btn = el.querySelector<HTMLButtonElement>(".stats .initmore > button.allstats")!;
+    expect(btn).not.toBeNull();
+    expect(btn.previousElementSibling?.getAttribute("aria-label")).toContain("Initiative");
+    expect(btn.nextElementSibling).toBeNull();
+    expect(btn.getAttribute("type")).toBe("button");
+    expect(btn.dataset.stats).toBe("47");
+    expect(btn.getAttribute("aria-expanded")).toBe("false");
+    expect(btn.getAttribute("aria-label")).toBe("Voir toutes les caractéristiques");
+    expect(btn.querySelector("svg")).not.toBeNull();
+    expect(el.querySelector(".stats")!.lastElementChild?.classList.contains("initmore")).toBe(true);
+  });
+
+  it("has a tooltip only without the hover preview, as the spell rows", () => {
+    const quiet = dom(renderStats(m, undefined, false, everyIcon, { ...ALL, hoverPeek: false }));
+    expect(quiet.querySelector(".allstats")?.getAttribute("title")).toBe("Voir toutes les caractéristiques");
+    const peek = dom(renderStats(m, undefined, false, everyIcon, { ...ALL, hoverPeek: true }));
+    expect(peek.querySelector(".allstats")?.hasAttribute("title")).toBe(false);
+    expect(peek.querySelector(".allstats")?.getAttribute("aria-label")).toBe("Voir toutes les caractéristiques");
+  });
+
+  it("says it in English", () => {
+    setLang("en");
+    try {
+      expect(dom(renderStats(m, undefined, false, everyIcon, ALL)).querySelector(".allstats")?.getAttribute("aria-label")).toBe("See all characteristics");
+    } finally {
+      setLang("fr");
+    }
+  });
+
+  it("is not in the hover preview, nor with the details off", () => {
+    expect(dom(renderPeek(m, s.spells, { tags: [] }, ALL, everyIcon, VOCAB)).querySelector(".allstats")).toBeNull();
+    expect(dom(renderStats(m, undefined, false, everyIcon, ALL, undefined, false)).querySelector(".allstats")).toBeNull();
+    expect(dom(renderStats(m, undefined, false, everyIcon, { ...ALL, details: false })).querySelector(".allstats")).toBeNull();
+    expect(dom(renderMonster(m, s.spells, { tags: [] }, ALL, everyIcon)).querySelector(".allstats")).not.toBeNull();
+  });
+
+  it("keeps the very button, still expanded, when the level redraws the stats, and the chip keeps the focus", () => {
+    const host = dom(renderStats(m, undefined, false, everyIcon, ALL));
+    document.body.append(host);
+    const node = host.querySelector<HTMLElement>(".lvlstats")!;
+    const btn = node.querySelector<HTMLButtonElement>(".allstats")!;
+    btn.setAttribute("aria-expanded", "true");
+    const chip = node.querySelectorAll<HTMLInputElement>(".lvlchips input")[1];
+    chip.focus();
+    patchStats(node, renderStats(m, { kind: "grade", index: 1 }, false, everyIcon, ALL));
+    expect(host.querySelector(".allstats")).toBe(btn);
+    expect(btn.getAttribute("aria-expanded")).toBe("true");
+    expect(host.querySelector(".stats")!.textContent).toContain("560");
+    expect(document.activeElement).toBe(chip);
+    host.remove();
   });
 });

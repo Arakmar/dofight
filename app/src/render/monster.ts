@@ -240,12 +240,21 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
   if (show.details) {
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
     const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
+    const initSpan = `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "hud/initiative.webp") || `${t("monster.initiative")} `}${init}</span>`;
+    // F18 (owner, 2026-12-17): a chevron right after the initiative opens the stats sheet beside the card, as a spell
+    // row does (hover shows it, a click pins it); with it in one item that does not wrap, so it never starts a line
+    // alone. Not in the hover preview, which the pointer never reaches. No tooltip with the hover preview on: the
+    // sheet shows beside the panel, a native tooltip would cover it
+    const say = esc(t("monster.allStats"));
+    const allStats = controls
+      ? `<button type="button" class="allstats" data-stats="${m.id}" aria-expanded="false" aria-label="${say}"${show.hoverPeek ? "" : ` title="${say}"`}>${navIcon("chevron")}</button>`
+      : "";
     parts.push(
       `<div class="lvl stats">${levelRow(m, at, songe, controls)}` +
         `<span>${img(icon, "hud/health.webp") || `${t("monster.hp")} `}${hp}</span>${phaseSpan}` +
         `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${now?.ap ?? m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${now?.mp ?? m.mp}</span>` +
         // its initiative, after the MP, the game's icon (owner, 2026-12-12); its name for screen readers, no tooltip
-        `<span aria-label="${esc(t("monster.initiative"))} ${init}">${img(icon, "hud/initiative.webp") || `${t("monster.initiative")} `}${init}</span></div>`,
+        (allStats ? `<span class="initmore">${initSpan}${allStats}</span>` : initSpan) + `</div>`,
     );
   }
   if (show.resistances) {
@@ -355,7 +364,10 @@ export function patchStats(node: HTMLElement, html: string): void {
   const fresh = holder.firstElementChild as HTMLElement | null;
   if (!fresh) return;
   // a part holding a control is gone through, its other parts replaced; a control keeps itself and takes the new
-  // rendering's value, checked and disabled state; a part's classes follow (the Songes field lit or not)
+  // rendering's value, checked and disabled state; a part's classes follow (the Songes field lit or not). The stats
+  // sheet's chevron keeps itself too, its words updated and its aria-expanded kept: a sheet pinned from it is closed
+  // by a second click on that very node
+  const kept = "input, .allstats";
   const sync = (old: HTMLElement, next: HTMLElement): void => {
     const a = [...old.children] as HTMLElement[];
     const b = [...next.children] as HTMLElement[];
@@ -369,7 +381,15 @@ export function patchStats(node: HTMLElement, html: string): void {
         child.disabled = twin.disabled;
         return;
       }
-      if (!child.querySelector("input")) return child.replaceWith(twin);
+      if (child.classList.contains("allstats") && twin.classList.contains("allstats")) {
+        for (const name of ["data-stats", "aria-label", "title"]) {
+          const value = twin.getAttribute(name);
+          if (value === null) child.removeAttribute(name);
+          else if (child.getAttribute(name) !== value) child.setAttribute(name, value);
+        }
+        return;
+      }
+      if (!child.querySelector(kept)) return child.replaceWith(twin);
       sync(child, twin);
     });
   };

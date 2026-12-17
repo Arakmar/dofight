@@ -34,6 +34,19 @@ describe("drawCard (F7: a monster's card in its own window)", () => {
     expect(box.querySelector("details")!.open).toBe(true);
   });
 
+  it("keeps the stats sheet's chevron, still expanded, when the card comes back at another level (F18)", () => {
+    const box = document.createElement("div");
+    const more = (init: string) => `<span class="initmore"><span aria-label="Initiative ${init}">${init}</span><button type="button" class="allstats" data-stats="1" aria-expanded="false" aria-label="Voir toutes les caractéristiques"></button></span>`;
+    const stats = (value: string, init: string) => lvl(value).replace("</div>", `${more(init)}</div>`);
+    drawCard(box, card(stats("", "300")));
+    const btn = box.querySelector<HTMLButtonElement>(".allstats")!;
+    btn.setAttribute("aria-expanded", "true");
+    drawCard(box, card(stats("60", "420")));
+    expect(box.querySelector(".allstats")).toBe(btn);
+    expect(btn.getAttribute("aria-expanded")).toBe("true");
+    expect(box.querySelector(".initmore")!.textContent).toContain("420");
+  });
+
   it("follows a display setting that takes a part of its stats away (the resistances)", () => {
     const box = document.createElement("div");
     drawCard(box, card(lvl("") + res));

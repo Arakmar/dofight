@@ -115,3 +115,12 @@ it("lays the stats sheet's rows in two columns, one under 260 px", () => {
   expect(css).toContain("@container (max-width:259px){.statsheet .srows{grid-template-columns:minmax(0,1fr)}}");
   expect(css).toMatch(/\.statsheet \.srow\.zero\{[^}]*opacity/);
 });
+
+it("keeps the stats sheet's chevron beside the initiative, 22 px, gold while open, never turned (F18)", () => {
+  expect(css).toMatch(/\.stats \.initmore\{[^}]*white-space:nowrap/);
+  expect(css).toMatch(/\.allstats\{[^}]*width:22px;height:22px/);
+  expect(css).toMatch(/\.allstats\{[^}]*color:var\(--muted\)/);
+  expect(css).toContain('.allstats[aria-expanded="true"]{color:var(--gold)}');
+  expect(css).toMatch(/\.allstats:focus-visible\{outline:2px solid var\(--blue\)/);
+  expect(css).not.toMatch(/\.allstats[^{]*\{[^}]*rotate/);
+});
