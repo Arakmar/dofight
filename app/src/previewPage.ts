@@ -114,9 +114,10 @@ const leave = () => {
   shown = false;
 };
 preview.addEventListener("pointerover", (e) => {
-  // a mechanic's chip or a boss's « Songes » chip, a spell of an open monster (their sheets), or a folded monster
+  // a mechanic's chip or a boss's « Songes » chip, a spell of an open monster or its stats sheet's chevron (their
+  // sheets), or a folded monster
   const target = e.target as HTMLElement;
-  const row = target.closest<HTMLElement>(".mech") ?? target.closest<HTMLElement>(".sp") ?? target.closest<HTMLElement>('.mob[data-open="false"]');
+  const row = target.closest<HTMLElement>(".mech") ?? target.closest<HTMLElement>(".sp") ?? target.closest<HTMLElement>(".allstats") ?? target.closest<HTMLElement>('.mob[data-open="false"]');
   if (row === hovered) return;
   leave();
   if (!row) return;
@@ -124,7 +125,7 @@ preview.addEventListener("pointerover", (e) => {
   timer = window.setTimeout(() => {
     shown = true;
     const top = row.getBoundingClientRect().top;
-    void emit("preview:peek", row.dataset.songes ? { songes: Number(row.dataset.songes), top } : row.dataset.mechanic ? { mechanic: row.dataset.mechanic, top } : row.dataset.spell ? { spell: Number(row.dataset.spell), top } : { id: Number(row.dataset.monster), top });
+    void emit("preview:peek", row.dataset.songes ? { songes: Number(row.dataset.songes), top } : row.dataset.mechanic ? { mechanic: row.dataset.mechanic, top } : row.dataset.spell ? { spell: Number(row.dataset.spell), top } : row.dataset.stats ? { stats: Number(row.dataset.stats), top } : { id: Number(row.dataset.monster), top });
   }, 250);
 });
 preview.addEventListener("pointerleave", leave);

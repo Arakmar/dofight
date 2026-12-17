@@ -34,3 +34,17 @@ it("a boss's « Songes » chip in the example asks for its sheet by monster id, 
   await vi.waitFor(() => expect(emitted).toContain("preview:peek"), { timeout: 1000 });
   expect(payloads[emitted.indexOf("preview:peek")]).toMatchObject({ songes: 6654 });
 });
+
+it("the stats sheet's chevron in the example asks for that monster's stats sheet on hover (F18)", async () => {
+  await import("../src/previewPage");
+  const preview = document.getElementById("preview")!;
+  preview.innerHTML = `<div class="mob" data-monster="8037" data-open="true"><span class="initmore"><span>300</span><button type="button" class="allstats" data-stats="8037"></button></span></div>`;
+  emitted.length = 0;
+  payloads.length = 0;
+  preview.querySelector(".allstats")!.dispatchEvent(new Event("pointerover", { bubbles: true }));
+  // the sheet before it goes first (null), as the pointer leaves it; then this one's
+  const asked = () => payloads.filter((p, k) => emitted[k] === "preview:peek" && p !== null);
+  await vi.waitFor(() => expect(asked()).toHaveLength(1), { timeout: 1000 });
+  expect(asked()[0]).toMatchObject({ stats: 8037 });
+  expect(asked()[0]).not.toHaveProperty("id");
+});

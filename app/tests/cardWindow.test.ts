@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { drawCard } from "../src/render/cardWindow";
+import { cardSheetTarget, drawCard } from "../src/render/cardWindow";
 import { setLang } from "../src/i18n";
 
 const card = (stats: string, rest = "") => `<div class="mob peek card-own" data-monster="1"><div class="mh">Bwork</div><div class="lvlstats" data-monster="1">${stats}</div>${rest}</div>`;
@@ -65,5 +65,29 @@ describe("drawCard (F7: a monster's card in its own window)", () => {
     expect(box.querySelector(".peek-close")?.getAttribute("title")).toContain("Close");
     expect(box.querySelector(".peek-fold")?.getAttribute("aria-label")).toBe("Collapse the sheet to its bar");
     setLang("fr");
+  });
+});
+
+describe("what a card's window asks a sheet for (F7, F18)", () => {
+  const box = (html: string) => {
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    return div;
+  };
+
+  it("asks for the stats sheet from the chevron after the initiative, the button or its icon", () => {
+    const el = box('<span class="initmore"><span>300</span><button class="allstats" data-stats="7222"><svg class="ic"><use></use></svg></button></span>');
+    const found = cardSheetTarget(el.querySelector("use")!);
+    expect(found?.ask).toEqual({ stats: true });
+    expect(found?.el).toBe(el.querySelector(".allstats"));
+  });
+
+  it("still asks for a spell, a chip, the « Songes » chip and « Succès », and nothing elsewhere", () => {
+    const el = box('<button class="sp" data-spell="12"></button><button class="mech" data-mechanic="m1"></button><button class="mech songes" data-songes="6654"></button><button class="achv"></button><span class="initmore">300</span>');
+    expect(cardSheetTarget(el.querySelector(".sp")!)?.ask).toEqual({ spell: 12 });
+    expect(cardSheetTarget(el.querySelector("[data-mechanic]")!)?.ask).toEqual({ mechanic: "m1" });
+    expect(cardSheetTarget(el.querySelector(".songes")!)?.ask).toEqual({ songes: 6654 });
+    expect(cardSheetTarget(el.querySelector(".achv")!)?.ask).toEqual({ achievements: true });
+    expect(cardSheetTarget(el.querySelector(".initmore")!)).toBeNull();
   });
 });

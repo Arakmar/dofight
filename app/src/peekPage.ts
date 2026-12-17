@@ -12,10 +12,10 @@ import { host } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
 import { onMac, watchPointer } from "./pointerWatch";
-import { resizedByPlayer, type CardOfWindow, type CardSheetAsk, type StatsOfWindow } from "./sides";
+import { resizedByPlayer, type CardOfWindow, type StatsOfWindow } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
-import { drawCard } from "./render/cardWindow";
+import { cardSheetTarget, drawCard } from "./render/cardWindow";
 
 installTooltip(document); // the page's own tooltips (tooltip.ts)
 
@@ -277,14 +277,9 @@ const levelAsked = (e: Event, commit: boolean) => {
 document.addEventListener("input", (e) => levelAsked(e, false));
 document.addEventListener("change", (e) => levelAsked(e, true));
 
-/** What a pointer or a click is on in the card: a spell, a mechanic's or the « Songes » chip, « Succès ». */
-function sheetTarget(target: Element): { el: HTMLElement; ask: CardSheetAsk } | null {
-  const el = target.closest<HTMLElement>(".mech, .sp, .achv");
-  if (!el || !card) return null;
-  const d = el.dataset;
-  const ask: CardSheetAsk = d.songes ? { songes: Number(d.songes) } : d.mechanic ? { mechanic: d.mechanic } : d.spell ? { spell: Number(d.spell) } : el.classList.contains("achv") ? { achievements: true } : null;
-  return ask ? { el, ask } : null;
-}
+/** What a pointer or a click is on in the card: a spell, a chip, « Succès » or the stats sheet's chevron
+ * (cardSheetTarget); nothing while no card is shown. */
+const sheetTarget = (target: Element) => (card ? cardSheetTarget(target) : null);
 let hovered: HTMLElement | null = null;
 let hoverTimer: number | undefined;
 const HOVER_DELAY = 250; // as in the panel (main.ts PEEK_DELAY)

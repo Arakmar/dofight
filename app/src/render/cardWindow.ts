@@ -2,6 +2,7 @@ import { patchStats } from "./monster";
 import { sheetBar } from "./sheetBar";
 import { esc } from "./html";
 import { t } from "../i18n";
+import type { CardSheetAsk } from "../sides";
 
 // A monster's card in a window of its own (F7, owner 2026-12-16): the panel sends it drawn again whenever what it shows
 // changes; the window lays it out in place.
@@ -61,4 +62,14 @@ export function drawCard(box: HTMLElement, html: string): void {
   const scroll = old.scrollTop;
   old.replaceWith(fresh);
   fresh.scrollTop = scroll;
+}
+
+/** What a pointer or a click is on in a card's window: a spell, a mechanic's or the « Songes » chip, « Succès », or the
+ * stats sheet's chevron (F18), and the sheet to ask the panel for; null elsewhere. */
+export function cardSheetTarget(target: Element): { el: HTMLElement; ask: NonNullable<CardSheetAsk> } | null {
+  const el = target.closest<HTMLElement>(".mech, .sp, .achv, .allstats");
+  if (!el) return null;
+  const d = el.dataset;
+  const ask: CardSheetAsk = d.songes ? { songes: Number(d.songes) } : d.mechanic ? { mechanic: d.mechanic } : d.spell ? { spell: Number(d.spell) } : el.classList.contains("achv") ? { achievements: true } : el.classList.contains("allstats") ? { stats: true } : null;
+  return ask ? { el, ask } : null;
 }

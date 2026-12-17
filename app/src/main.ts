@@ -40,7 +40,7 @@ import { esc } from "./render/html";
 import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
 import { patchStats, renderMonster, renderPeek, renderSpells, renderStats } from "./render/monster";
-import { cardCombat, clampSonge, readLevel, SONGE_MAX, SONGE_MIN, type CardCombat, type CardLevel } from "./levels";
+import { cardCombat, readLevel, type CardCombat, type CardLevel } from "./levels";
 import { askedLevel, retarget, shownMonster } from "./sheetLevel";
 import { renderStatSheet, STATS_WIDTH } from "./render/statSheet";
 import { renderRoom } from "./render/panel";
@@ -1068,6 +1068,8 @@ interface CardWin extends CardOfWindow {
 const cardWins = new Map<string, CardWin>();
 /** A sheet pinned from a card's window: which window, which of its spells or chips (`spell`: the spell's key). */
 let cardPin: { label: string; key: string; spell?: number; ask: NonNullable<CardSheetAsk>; html: string } | null = null;
+/** A card's window's stats sheet, as its window tells the panel after a reload. */
+const cardStatsOf = (c: CardOfWindow): StatsOfWindow => ({ id: c.id, inDungeon: c.dungeon !== null, level: c.level });
 
 // a mechanic's chip or a spell whose sheet a click pinned beside the panel: it stays (hovering elsewhere does not
 // replace it) until a second click on it, a click elsewhere, Escape or a scroll
@@ -1177,7 +1179,7 @@ function renderPeekOf(id: number, roomSummary: RoomSummary | undefined, here: re
 
 // the settings' example window: a folded row hovered there (or null when the pointer leaves) shows the same preview,
 // on the far side of that window
-void listen<{ id?: number; spell?: number; mechanic?: string; songes?: number; top: number } | null>("preview:peek", async ({ payload }) => {
+void listen<{ id?: number; spell?: number; mechanic?: string; songes?: number; stats?: number; top: number } | null>("preview:peek", async ({ payload }) => {
   if (cardPin) return; // a sheet pinned from a card's window stays, as one pinned from the panel (Fable, 2026-12-16)
   hidePeek();
   if (!payload || !snap || !settings.hoverPeek) return;
@@ -1194,7 +1196,12 @@ void listen<{ id?: number; spell?: number; mechanic?: string; songes?: number; t
   const sheet = payload.mechanic !== undefined ? (view ?? snap).mechanics?.get(payload.mechanic) : undefined;
   const spell = payload.spell !== undefined ? (view ?? snap).spells.get(payload.spell) : undefined;
   const songes = payload.songes !== undefined ? (view ?? snap).songes?.get(payload.songes) : undefined;
-  if (payload.songes !== undefined) { if (songes) void toSide({ token: ++peekToken, html: renderSongesSheet(songes) }); }
+  // a monster's stats sheet (F18): its chevron hovered, at the default level, the level written (nothing to click)
+  const statsOf = payload.stats !== undefined ? (view ?? snap).monsters.get(payload.stats) : undefined;
+  if (payload.stats !== undefined) {
+    const html = statsOf ? statsSheetHtml(shownMonster(statsOf, true), undefined, false) : "";
+    if (html) void toSide({ token: ++peekToken, html, width: STATS_WIDTH });
+  } else if (payload.songes !== undefined) { if (songes) void toSide({ token: ++peekToken, html: renderSongesSheet(songes) }); }
   else if (sheet) void toSide({ token: ++peekToken, html: renderMechanicSheet(sheet) });
   else if (spell) void toSide({ token: ++peekToken, html: renderSpellSheet(spell, iconResolver(snap)), width: SPELL_WIDTH });
   else if (payload.id !== undefined) renderPeekOf(payload.id, d ? (view ?? snap).summaries.get(d.id) : undefined);
@@ -1568,7 +1575,7 @@ void listen<{ label: string }>("peek:detach", ({ payload }) => {
   detachedSheets.add(payload.label);
   // a stats sheet keeps its level, its own from now on (owner, 2026-12-17), and stays live
   const fromCard = cardPin && "stats" in cardPin.ask ? cardWins.get(cardPin.label) : undefined;
-  const stats = pinnedFrom && "stats" in pinnedFrom ? panelStats(pinnedFrom.monster) : fromCard ? { id: fromCard.id, inDungeon: fromCard.dungeon !== null, level: fromCard.level } : null;
+  const stats = pinnedFrom && "stats" in pinnedFrom ? panelStats(pinnedFrom.monster) : fromCard ? cardStatsOf(fromCard) : null;
   if (stats) statSheets.set(payload.label, { ...stats, html: "" });
   accessOpen = false;
   cardPin = null;
@@ -1675,7 +1682,7 @@ function refreshCards(): void {
   const sheet = cardSheet(c, cardPin.ask, true);
   if (!sheet || sheet.html === cardPin.html) return;
   cardPin.html = sheet.html;
-  void toSide({ token: ++peekToken, html: sheet.html, pinned: true, width: sheet.width });
+  void toSide({ token: ++peekToken, html: sheet.html, pinned: true, width: sheet.width, ...("stats" in cardPin.ask ? { stats: cardStatsOf(c) } : {}) });
 }
 
 /** The monster a stats sheet shows, as the card it came from shows it. */
@@ -1688,8 +1695,9 @@ function statsMonster(s: StatsOfWindow): Monster | undefined {
 // it sets its own (owner, 2026-12-17)
 void listen<{ label: string; grade: boolean; value: string; commit: boolean }>("stats:level", ({ payload }) => {
   const from = pinned && pinnedFrom && "stats" in pinnedFrom ? pinnedFrom.monster : null;
-  const target = statsLevelTarget(payload.label, sideLabel, from, null, statSheets);
+  const target = statsLevelTarget(payload.label, sideLabel, from, cardPin && "stats" in cardPin.ask ? cardPin.label : null, statSheets);
   if (!target) return;
+  if ("card" in target) return void cardWindowLevel(target.card, payload.grade, payload.value, payload.commit);
   if ("panel" in target) {
     const m = panelMonster(target.panel);
     const level = m && askedLevel(m, payload.grade, payload.value, payload.commit);
@@ -1724,6 +1732,12 @@ function cardSheet(c: CardWin, ask: NonNullable<CardSheetAsk>, pin: boolean): { 
   if ("mechanic" in ask) {
     const sheet = v.mechanics?.get(ask.mechanic);
     return sheet ? { html: renderMechanicSheet(sheet, { link: pin }) } : null;
+  }
+  if ("stats" in ask) {
+    // at the window's own level (F18); pinned, its chips or Songes field set that window's level
+    const m = cardMonster(c);
+    const html = m ? statsSheetHtml(m, c.level, pin) : "";
+    return html ? { html, width: STATS_WIDTH } : null;
   }
   const list = v.bossAchievements?.get(c.id) ?? [];
   return list.length ? { html: renderAchievementsSheet(list), width: ACHIEVEMENTS_WIDTH } : null;
@@ -1832,24 +1846,32 @@ void listen<{ label: string; height: number }>("card:size", async ({ payload }) 
 
 // its level, from its own chips or Songes field: the card drawn again at that level, and a spell's sheet pinned from it
 // follows (as in the panel, levelInput)
-void listen<{ label: string; grade: boolean; value: string; commit: boolean }>("card:level", ({ payload }) => {
-  const c = cardWins.get(payload.label);
+void listen<{ label: string; grade: boolean; value: string; commit: boolean }>("card:level", ({ payload }) =>
+  cardWindowLevel(payload.label, payload.grade, payload.value, payload.commit),
+);
+
+/** A card's window's level set (its chips or Songes field, or the stats sheet pinned from it: askedLevel): the card
+ * drawn again at that level, and a sheet pinned from it follows (as in the panel, setCardLevel). */
+function cardWindowLevel(label: string, grade: boolean, value: string, commit: boolean): void {
+  const c = cardWins.get(label);
   const m = c && cardMonster(c);
   if (!c || !m || !snap) return;
-  if (payload.grade) {
-    const index = Number(payload.value);
-    if (!m.grades?.[index]) return;
-    c.level = { kind: "grade", index };
-  } else {
-    const typed = Number(payload.value);
-    if (!payload.commit && !(typed >= SONGE_MIN && typed <= SONGE_MAX)) return;
-    c.level = { kind: "songe", level: clampSonge(payload.value) };
-  }
+  const level = askedLevel(m, grade, value, commit);
+  if (!level) return;
+  c.level = level;
   const html = cardWindowHtml(c);
   if (!html) return;
   c.html = html;
-  void emit("card:update", { to: payload.label, html, card: cardOf(c) });
-  if (cardPin?.label !== payload.label || cardPin.spell === undefined) return;
+  void emit("card:update", { to: label, html, card: cardOf(c) });
+  if (cardPin?.label !== label) return;
+  // its stats sheet (F18): the values at the window's new level, in place
+  if ("stats" in cardPin.ask) {
+    const sheet = cardSheet(c, cardPin.ask, true);
+    if (!sheet) return hidePeek(true);
+    cardPin.html = sheet.html;
+    return void emit("stats:update", { to: sideLabel, html: sheet.html, stats: cardStatsOf(c) });
+  }
+  if (cardPin.spell === undefined) return;
   const v = view ?? snap;
   const holder = document.createElement("template");
   holder.innerHTML = html;
@@ -1863,7 +1885,7 @@ void listen<{ label: string; grade: boolean; value: string; commit: boolean }>("
   }
   cardPin = { ...cardPin, key: `s${now.id}`, spell: now.id, ask: { spell: now.id }, html: sheet };
   void toSide({ token: ++peekToken, html: sheet, pinned: true, width: SPELL_WIDTH });
-});
+}
 
 // a spell, a chip or « Succès » in a card's window: hovered, its sheet beside that window; clicked, pinned there (a
 // second click on it closes it)
@@ -1876,7 +1898,7 @@ void listen<({ label: string; top: number; pin?: boolean } & NonNullable<CardShe
   const base = await Window.getByLabel(payload.label);
   if (!c || !base || !snap) return;
   const pin = !!payload.pin;
-  const key = "spell" in payload ? `s${payload.spell}` : "songes" in payload ? `g${payload.songes}` : "mechanic" in payload ? `m${payload.mechanic}` : "a";
+  const key = "spell" in payload ? `s${payload.spell}` : "songes" in payload ? `g${payload.songes}` : "mechanic" in payload ? `m${payload.mechanic}` : "stats" in payload ? "t" : "a";
   if (pin && cardPin?.label === payload.label && cardPin.key === key) return hidePeek(true);
   if (!pin && (pinned || cardPin || !settings.hoverPeek)) return;
   hidePeek(pin);
@@ -1885,13 +1907,13 @@ void listen<({ label: string; top: number; pin?: boolean } & NonNullable<CardShe
     await whenSpells().catch(() => {});
     if (token !== peekToken || !snap) return;
   }
-  const ask: NonNullable<CardSheetAsk> = "spell" in payload ? { spell: payload.spell } : "songes" in payload ? { songes: payload.songes } : "mechanic" in payload ? { mechanic: payload.mechanic } : { achievements: true };
+  const ask: NonNullable<CardSheetAsk> = "spell" in payload ? { spell: payload.spell } : "songes" in payload ? { songes: payload.songes } : "mechanic" in payload ? { mechanic: payload.mechanic } : "stats" in payload ? { stats: true } : { achievements: true };
   const sheet = cardSheet(c, ask, pin);
   if (!sheet) return;
   peekAnchor = { base, top: payload.top };
   exampleShown = true; // beside another window: the pointer leaving the panel does not close it
   if (pin) cardPin = { label: payload.label, key, ask, html: sheet.html, ...("spell" in ask ? { spell: ask.spell } : {}) };
-  void toSide({ token: ++peekToken, html: sheet.html, pinned: pin, width: sheet.width });
+  void toSide({ token: ++peekToken, html: sheet.html, pinned: pin, width: sheet.width, ...(pin && "stats" in ask ? { stats: cardStatsOf(c) } : {}) });
 });
 
 // the « Guide » link of a pinned sheet, clicked in the preview window (which can only talk to the panel)
