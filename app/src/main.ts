@@ -29,7 +29,7 @@ import { openUrl } from "@tauri-apps/plugin-opener";
 import logo from "./assets/icon-app.png";
 import { enableDragAnywhere } from "./drag";
 import { selectionTouches, takeSelection } from "./selection";
-import { attachedSides, sidesAfterReload, type CardOfWindow, type CardSheetAsk, type SideState } from "./sides";
+import { attachedSides, detachedStats, sidesAfterReload, statsLevelTarget, type CardOfWindow, type CardSheetAsk, type SideState, type StatsOfWindow } from "./sides";
 import { showToast } from "./render/toast";
 import { fetchFromApp, loadSnapshot, loadSpells } from "./load";
 import { isDungeonPlace, renderTrip, showCopied, tripTo, type Trip } from "./travel";
@@ -1089,10 +1089,13 @@ function setPinned(el: HTMLElement | null): void {
 let sideLabel = "peek";
 let sideReady = true;
 const readySides = new SideReadiness(); // pages that said they are ready (before or after their label came back)
-let sideWaiting: { token: number; html: string; pinned?: boolean; width?: number } | null = null;
+let sideWaiting: { token: number; html: string; pinned?: boolean; width?: number; stats?: StatsOfWindow } | null = null;
 const detachedSheets = new Set<string>();
+/** The stats sheets dragged away (F18): live, at a level of their own, drawn again as the cards are (refreshCards);
+ * `html`: as last sent. */
+const statSheets = new Map<string, StatsOfWindow & { html: string }>();
 let sidePinned = false; // the sheet last sent is pinned: shown resizable, its edges detach it (owner, 2026-11-24)
-function toSide(payload: { token: number; html: string; pinned?: boolean; width?: number }): void {
+function toSide(payload: { token: number; html: string; pinned?: boolean; width?: number; stats?: StatsOfWindow }): void {
   sidePinned = !!payload.pinned;
   if (!sideReady) {
     sideWaiting = payload;
@@ -1348,9 +1351,12 @@ function showStatsAside(btn: HTMLElement, delay: number, pin = false): void {
     if (!html) return;
     peekAnchor = { base: win, top: btn.getBoundingClientRect().top };
     if (pin) pinnedFrom = { monster: id, stats: true };
-    void toSide({ token: ++peekToken, html, pinned: pin, width: STATS_WIDTH });
+    void toSide({ token: ++peekToken, html, pinned: pin, width: STATS_WIDTH, ...(pin ? { stats: panelStats(id) } : {}) });
   }, delay);
 }
+
+/** A panel card's stats sheet, as its window tells the panel after a reload. */
+const panelStats = (id: number): StatsOfWindow => ({ id, inDungeon: !!room?.dungeon, level: levels.get(id) });
 
 /** A monster as the panel's card shows it: in an open sub-area a La Source monster is its Aventure self. */
 function panelMonster(id: number): Monster | undefined {
@@ -1473,7 +1479,7 @@ function setCardLevel(id: number, level: CardLevel): void {
   // its stats sheet: the values at the new level, replaced in place (the sheet keeps its size and place)
   if ("stats" in pinnedFrom) {
     const html = statsSheetHtml(m, levels.get(id), true);
-    if (html) void emit("stats:update", { to: sideLabel, html });
+    if (html) void emit("stats:update", { to: sideLabel, html, stats: panelStats(id) });
     return;
   }
   // a spell sheet pinned from this card follows its level: its effects replaced in place (the window keeps its size
@@ -1560,6 +1566,10 @@ void listen<{ label: string }>("peek:close", ({ payload }) => {
 void listen<{ label: string }>("peek:detach", ({ payload }) => {
   if (payload.label !== sideLabel || !peekShown) return;
   detachedSheets.add(payload.label);
+  // a stats sheet keeps its level, its own from now on (owner, 2026-12-17), and stays live
+  const fromCard = cardPin && "stats" in cardPin.ask ? cardWins.get(cardPin.label) : undefined;
+  const stats = pinnedFrom && "stats" in pinnedFrom ? panelStats(pinnedFrom.monster) : fromCard ? { id: fromCard.id, inDungeon: fromCard.dungeon !== null, level: fromCard.level } : null;
+  if (stats) statSheets.set(payload.label, { ...stats, html: "" });
   accessOpen = false;
   cardPin = null;
   if (pinned) setPinned(null);
@@ -1602,6 +1612,8 @@ void listen<SideState>("peek:state", ({ payload }) => void sideStates.push(paylo
     detached.forEach((label) => detachedSheets.add(label));
     // a monster's card in its own window (F7): drawn again from here on
     for (const st of sideStates) if (st.card) cardWins.set(st.label, { ...st.card, html: "", top: 0, placed: true });
+    // a stats sheet dragged away (F18): kept live at its own level
+    for (const [label, stats] of detachedStats(sideStates)) statSheets.set(label, { ...stats, html: "" });
     refreshCards();
     diag("sheet", `after a reload: sheets to ${side ?? "a new window"}, detached ${detached.join(", ")}`);
     if (side === null) makeSide("peek");
@@ -1648,6 +1660,14 @@ function refreshCards(): void {
     // its language with it: the page's own storage event may come after this (its bar's words, cardWindow.ts)
     void emit("card:update", { to: label, html, card: cardOf(c), lang: settings.lang });
   }
+  // the stats sheets dragged away (F18) follow too, each at its own level
+  for (const [label, s] of statSheets) {
+    const m = statsMonster(s);
+    const html = m ? statsSheetHtml(m, s.level, true) : "";
+    if (!html || html === s.html) continue;
+    s.html = html;
+    void emit("stats:update", { to: label, html, stats: { id: s.id, inDungeon: s.inDungeon, level: s.level } });
+  }
   // a sheet pinned from a card's window follows as the card does (the language, the data in English: Fable,
   // 2026-12-16); it stays where it is
   const c = cardPin && cardWins.get(cardPin.label);
@@ -1657,6 +1677,36 @@ function refreshCards(): void {
   cardPin.html = sheet.html;
   void toSide({ token: ++peekToken, html: sheet.html, pinned: true, width: sheet.width });
 }
+
+/** The monster a stats sheet shows, as the card it came from shows it. */
+function statsMonster(s: StatsOfWindow): Monster | undefined {
+  const found = (view ?? snap)?.monsters.get(s.id);
+  return found && shownMonster(found, s.inDungeon);
+}
+
+// a stats sheet's chip or Songes field (F18): pinned beside the panel it sets its card's level, both ways; detached
+// it sets its own (owner, 2026-12-17)
+void listen<{ label: string; grade: boolean; value: string; commit: boolean }>("stats:level", ({ payload }) => {
+  const from = pinned && pinnedFrom && "stats" in pinnedFrom ? pinnedFrom.monster : null;
+  const target = statsLevelTarget(payload.label, sideLabel, from, null, statSheets);
+  if (!target) return;
+  if ("panel" in target) {
+    const m = panelMonster(target.panel);
+    const level = m && askedLevel(m, payload.grade, payload.value, payload.commit);
+    if (level) setCardLevel(target.panel, level);
+    return;
+  }
+  if (!("own" in target)) return;
+  const s = statSheets.get(target.own)!;
+  const m = statsMonster(s);
+  const level = m && askedLevel(m, payload.grade, payload.value, payload.commit);
+  if (!m || !level) return;
+  s.level = level;
+  const html = statsSheetHtml(m, level, true);
+  if (!html) return;
+  s.html = html;
+  void emit("stats:update", { to: target.own, html, stats: { id: s.id, inDungeon: s.inDungeon, level } });
+});
 
 /** The sheet of a spell, a chip or « Succès » of a card's window, as it reads now. */
 function cardSheet(c: CardWin, ask: NonNullable<CardSheetAsk>, pin: boolean): { html: string; width?: number } | null {
@@ -1724,6 +1774,7 @@ function forgetSide(label: string): void {
   const wasCard = cardWins.delete(label);
   if (wasCard && (cardPin?.label === label || (exampleShown && peekAnchor?.base.label === label))) hidePeek(true);
   detachedSheets.delete(label);
+  statSheets.delete(label);
   readySides.closed(label);
 }
 // gone some other way than its ✕ (Alt+F4 on a card's window): lib.rs says so

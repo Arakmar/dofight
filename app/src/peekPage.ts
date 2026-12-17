@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { updateEffects } from "./sheetLevel";
+import { updateEffects, updateStatSheet } from "./sheetLevel";
 import { emit, listen } from "@tauri-apps/api/event";
 import { cursorPosition, getCurrentWindow, primaryMonitor } from "@tauri-apps/api/window";
 import { setLang, t, type Lang } from "./i18n";
@@ -12,7 +12,7 @@ import { host } from "./host";
 import { pageLang } from "./site";
 import { applyTextSize, applyTheme, applyViewHeight, drawnScale, pagePx, stylePx } from "./theme";
 import { onMac, watchPointer } from "./pointerWatch";
-import { resizedByPlayer, type CardOfWindow, type CardSheetAsk } from "./sides";
+import { resizedByPlayer, type CardOfWindow, type CardSheetAsk, type StatsOfWindow } from "./sides";
 import { scrollbarsWhileScrolling } from "./scrollbars";
 import { installTooltip } from "./tooltip";
 import { drawCard } from "./render/cardWindow";
@@ -32,6 +32,8 @@ let detached = false;
 /** A monster's card opened in this window from its header's button (F7): what the panel needs to draw it again after a
  * reload of its own. null for a sheet. */
 let card: CardOfWindow | null = null;
+/** A monster's stats sheet shown here (F18): which, at which level, for the panel after a reload of its own. */
+let stats: StatsOfWindow | null = null;
 
 // the same theme and text size as the panel
 const syncTheme = () => {
@@ -169,9 +171,10 @@ void listen<{ command: string; ok: boolean; to: string }>("peek:copied", ({ payl
   if (payload.to === label) sheetCopied(document, payload.command, payload.ok);
 });
 
-void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit?: number; to: string }>("peek:render", ({ payload }) => {
+void listen<{ token: number; html: string; pinned?: boolean; width?: number; fit?: number; stats?: StatsOfWindow; to: string }>("peek:render", ({ payload }) => {
   if (payload.to !== label || detached) return;
   placedSize = null; // the panel sizes it again: not the player
+  stats = payload.stats ?? null;
   const box = document.getElementById("peek")!;
   // a pinned sheet (clicked, or « Comment y aller ») has its bar: moved and closed from there; a hover preview goes
   // with the pointer
@@ -213,6 +216,24 @@ void listen<{ html: string; to: string }>("peek:update", ({ payload }) => {
   updateEffects(document.getElementById("peek")!, payload.html);
 });
 
+// a stats sheet at another level (F18): pinned beside the panel or a card's window it follows that card, detached its
+// own chips and field; its values replaced in place, the chip clicked and the field being typed in kept
+void listen<{ html: string; stats?: StatsOfWindow; to: string }>("stats:update", ({ payload }) => {
+  if (payload.to !== label) return;
+  if (payload.stats) stats = payload.stats;
+  updateStatSheet(document.getElementById("peek")!, payload.html);
+});
+// an attached side window cannot take the keyboard: a press in the stats sheet's Songes field detaches the sheet
+// where it is, so the level can be typed (owner, 2026-12-17)
+document.addEventListener("pointerdown", (e) => {
+  if (detached || e.button !== 0 || !document.getElementById("peek")!.classList.contains("pinned")) return;
+  if ((e.target as Element).closest(".statsheet .songelvl")) detach();
+});
+document.addEventListener("click", (e) => {
+  const field = (e.target as Element).closest?.(".statsheet .songelvl")?.querySelector<HTMLInputElement>("input");
+  if (field && detached && document.activeElement !== field) field.focus();
+});
+
 /* ---------- a monster's card in a window of its own (F7, owner 2026-12-16) ---------- */
 
 // The panel draws it and sends it again whenever what it shows changes (the Songes mode, the display settings, the
@@ -245,10 +266,12 @@ void listen<{ html: string; card: CardOfWindow; lang?: Lang; to: string }>("card
 
 // its level: a grade's chip or the Songes field, drawn again by the panel at that level
 const levelAsked = (e: Event, commit: boolean) => {
-  if (!card) return;
   const input = e.target as HTMLInputElement;
   const grade = input.type === "radio" && !!input.closest(".lvlchips");
   if (!grade && !input.closest(".songelvl")) return;
+  // a stats sheet's (F18): the panel knows whose level it is (its card's, or its own once detached)
+  if (input.closest(".statsheet")) return void emit("stats:level", { label, grade, value: input.value, commit });
+  if (!card) return;
   void emit("card:level", { label, grade, value: input.value, commit });
 };
 document.addEventListener("input", (e) => levelAsked(e, false));
@@ -301,7 +324,7 @@ document.addEventListener("click", (e) => {
 });
 
 // the panel (re)started: it learns which side windows the player has dragged away
-void listen("peek:hello", () => void emit("peek:state", { label, detached, ...(card ? { card } : {}) }));
+void listen("peek:hello", () => void emit("peek:state", { label, detached, ...(card ? { card } : {}), ...(stats ? { stats } : {}) }));
 
 // a side window made after a detach: the panel waits for this before sending it a sheet
 void emit("peek:ready", { label });

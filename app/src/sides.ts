@@ -4,6 +4,17 @@ export interface SideState {
   detached: boolean;
   /** A monster's card opened in that window (F7): the panel draws it again after a reload. */
   card?: CardOfWindow;
+  /** A monster's stats sheet in that window (F18): detached, the panel keeps it live after a reload. */
+  stats?: StatsOfWindow;
+}
+
+/** A monster's stats sheet in a side window (F18): which monster, as which card shows it (`inDungeon`: false in an
+ * open sub-area, where a La Source monster is its Aventure self), at which level. Pinned beside the panel or a
+ * card's window its level is that card's; detached, its own (owner, 2026-12-17). */
+export interface StatsOfWindow {
+  id: number;
+  inDungeon: boolean;
+  level?: import("./levels").CardLevel;
 }
 
 /** A monster's card in a window of its own (F7): which monster, from which place (its summary there, and the
@@ -18,7 +29,28 @@ export interface CardOfWindow {
 }
 
 /** What a card's window asks a sheet for: one of its spells, chips or its « Succès ». */
-export type CardSheetAsk = { spell: number } | { mechanic: string } | { songes: number } | { achievements: true } | null;
+export type CardSheetAsk = { spell: number } | { mechanic: string } | { songes: number } | { achievements: true } | { stats: true } | null;
+
+/** The stats sheets a reload of the panel finds detached (their pages said so, « peek:state »): kept live from there. */
+export function detachedStats(states: SideState[]): [string, StatsOfWindow][] {
+  return states.filter((s) => s.detached && s.stats).map((s) => [s.label, s.stats!]);
+}
+
+/** Whose level a stats sheet's chip or Songes field sets (« stats:level » from window `from`): a detached sheet's own
+ * (`owned`, the panel's registry); beside the panel (`side`), the panel card it was pinned from (`pinnedMonster`) or
+ * the card's window it was pinned from (`cardLabel`); null otherwise. */
+export function statsLevelTarget(
+  from: string,
+  side: string,
+  pinnedMonster: number | null,
+  cardLabel: string | null,
+  owned: { has(label: string): boolean },
+): { panel: number } | { card: string } | { own: string } | null {
+  if (owned.has(from)) return { own: from };
+  if (from !== side) return null;
+  if (pinnedMonster !== null) return { panel: pinnedMonster };
+  return cardLabel !== null ? { card: cardLabel } : null;
+}
 
 /** After the panel was reloaded (Ctrl+R): the side window the next sheets go to, and the detached ones (left to the
  * player, closed by their ✕). « peek » unless it was detached (it may not have answered yet: it is still the one);
