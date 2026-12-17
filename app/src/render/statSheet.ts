@@ -35,14 +35,14 @@ export function renderStatSheet(
     const ref = stats.reference.has(r.id);
     const approx = stats.approx.has(r.id);
     const cls = `srow${v === 0 ? " zero" : ""}${ref ? " ref" : ""}${approx ? " approx" : ""}`;
-    return `<div class="${cls}" data-id="${r.id}">${r.icon ? img(icon, r.icon) : ""}<span class="sn">${esc(r.name[lang] || r.name.fr)}</span><span class="sv">${approx ? "≈\u00a0" : ""}${shown(v)}${ref ? "*" : ""}</span></div>`;
+    return `<div class="${cls}" data-id="${r.id}">${r.icon ? img(icon, r.icon) : ""}<span class="sn">${esc(r.name[lang] || r.name.fr)}</span><span class="sv">${approx ? "≈\u00a0" : ""}${shown(v)}</span></div>`;
   };
   const groups = table.groups
     .map((g) => `<section class="sgroup"><h4>${esc(g.name[lang] || g.name.fr)}</h4><div class="srows">${g.rows.map(row).join("")}</div></section>`)
     .join("");
   const has = (set: Set<number>) => table.groups.some((g) => g.rows.some((r) => set.has(r.id)));
   const notes = m.scale
-    ? [has(stats.reference) ? t("stats.refNote", { n: m.scale.level }) : "", has(stats.approx) ? t("stats.approxNote") : ""].filter(Boolean)
+    ? [has(stats.approx) ? t("stats.approxNote") : ""].filter(Boolean)
     : [];
   const note = notes.length ? `<p class="srefnote">${notes.map(esc).join("<br>")}</p>` : "";
   return `<div class="pop statsheet" data-monster="${m.id}"><b class="pname">${esc(m.name)}</b><div class="prange"><span class="k">${esc(t("stats.title"))}</span></div>` +

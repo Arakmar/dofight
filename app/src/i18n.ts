@@ -301,7 +301,6 @@ const fr = {
   "monster.allStats": "Voir toutes les caractéristiques",
   // the stats sheet (F18): every characteristic of a grade, its labels from the game data
   "stats.title": "Caractéristiques",
-  "stats.refNote": "* valeur du grade de référence (niv. {n}) : le niveau des Songes ne la change pas",
   "stats.approxNote": "≈ calculé comme le jeu, à 1 près : le jeu arrondit en deux temps",
   "monster.harmless": "Rien de dangereux à signaler",
   "monster.resistance": "Résistance {element}",
@@ -744,7 +743,6 @@ const en: Record<Key, string> = {
   "monster.levelGrade": "Lv. {level} · grade {grade}",
   "monster.allStats": "See all characteristics",
   "stats.title": "Characteristics",
-  "stats.refNote": "* the reference grade's value (Lv. {n}): the Dreams level does not change it",
   "stats.approxNote": "≈ computed as the game does, within 1: the game rounds in two steps",
   "monster.harmless": "Nothing dangerous to report",
   "monster.resistance": "{element} resistance",
