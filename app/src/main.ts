@@ -41,7 +41,8 @@ import { applyIcons, icon } from "./render/icons";
 import { highlight, matches, monsterText, spellsMatching } from "./findInList";
 import { patchStats, renderMonster, renderPeek, renderSpells, renderStats } from "./render/monster";
 import { cardCombat, clampSonge, readLevel, SONGE_MAX, SONGE_MIN, type CardCombat, type CardLevel } from "./levels";
-import { retarget, shownMonster } from "./sheetLevel";
+import { askedLevel, retarget, shownMonster } from "./sheetLevel";
+import { renderStatSheet, STATS_WIDTH } from "./render/statSheet";
 import { renderRoom } from "./render/panel";
 import { renderSpellSheet } from "./render/spellSheet";
 import { scrollbarsWhileScrolling } from "./scrollbars";
@@ -1072,13 +1073,13 @@ let cardPin: { label: string; key: string; spell?: number; ask: NonNullable<Card
 // replace it) until a second click on it, a click elsewhere, Escape or a scroll
 let pinned: HTMLElement | null = null;
 /** A spell sheet pinned from a monster's card: that card's monster and the spell's key, so the sheet follows the
- * card's level (owner, 2026-12-12). */
-let pinnedFrom: { monster: number; spell: number } | null = null;
+ * card's level (owner, 2026-12-12); or that card's stats sheet (F18), whose level is the card's, both ways. */
+let pinnedFrom: { monster: number; spell: number } | { monster: number; stats: true } | null = null;
 const pressedAttr = (el: HTMLElement) => (el.classList.contains("sp") ? "aria-pressed" : "aria-expanded");
 function setPinned(el: HTMLElement | null): void {
   if (pinned) pinned.setAttribute(pressedAttr(pinned), "false");
   pinned = el;
-  pinnedFrom = null; // set again by showSpellAside for a spell pinned from a card
+  pinnedFrom = null; // set again by showSpellAside / showStatsAside for a sheet pinned from a card
   el?.setAttribute(pressedAttr(el), "true");
 }
 
@@ -1332,6 +1333,39 @@ function showSpellAside(sp: HTMLElement, delay: number, pin = false): void {
   }, delay);
 }
 
+/** A monster's stats sheet (F18, owner 2026-12-17): its chevron after the initiative shows every characteristic of
+ * the grade shown beside the panel, as a spell's sheet, after `delay` ms; a click pins it, and pinned its level is the
+ * card's both ways (setCardLevel, « stats:level »). */
+function showStatsAside(btn: HTMLElement, delay: number, pin = false): void {
+  hidePeek(pin);
+  peekRow = btn;
+  if (pin) setPinned(btn);
+  peekTimer = window.setTimeout(() => {
+    const id = Number(btn.dataset.stats);
+    const m = panelMonster(id);
+    // the hover preview cannot be reached by the pointer: the level written, no chips nor field
+    const html = m ? statsSheetHtml(m, levels.get(id), pin) : "";
+    if (!html) return;
+    peekAnchor = { base: win, top: btn.getBoundingClientRect().top };
+    if (pin) pinnedFrom = { monster: id, stats: true };
+    void toSide({ token: ++peekToken, html, pinned: pin, width: STATS_WIDTH });
+  }, delay);
+}
+
+/** A monster as the panel's card shows it: in an open sub-area a La Source monster is its Aventure self. */
+function panelMonster(id: number): Monster | undefined {
+  const found = (view ?? snap)?.monsters.get(id);
+  return found && room ? shownMonster(found, !!room.dungeon) : undefined;
+}
+
+/** A monster's stats sheet at a level; "" without the characteristics table. `controls`: its chips or Songes field
+ * (a pinned sheet), else the level written. */
+function statsSheetHtml(m: Monster, at: CardLevel | undefined, controls: boolean): string {
+  const v = view ?? snap;
+  if (!v?.characteristics) return "";
+  return renderStatSheet(m, v.characteristics, at, wasDreaming, iconResolver(v), controls);
+}
+
 /** What a spell's numbers are computed with: the level of the monster card it sits in (damage.ts), the setting;
  * undefined outside a card (the settings' example, a spell on its own): the base numbers. */
 function sheetAt(sp: HTMLElement): { combat: CardCombat | null; computed: boolean } | undefined {
@@ -1365,6 +1399,14 @@ function hoverOver(target: HTMLElement | null): void {
     else hidePeek();
     return;
   }
+  // the stats sheet's chevron of an open card (F18): as a spell
+  const more = target?.closest<HTMLElement>(".allstats") ?? null;
+  if (more) {
+    if (more === peekRow) return;
+    if (settings.hoverPeek) showStatsAside(more, PEEK_DELAY);
+    else hidePeek();
+    return;
+  }
   // a spell of an open card: its sheet in the side preview (a click pins it there)
   const sp = target?.closest<HTMLElement>(".sp") ?? null;
   if (sp) {
@@ -1386,7 +1428,7 @@ $("room").addEventListener("pointerleave", () => {
   if (!pinned && !cardPin) hidePeek(); // a pinned sheet can be reached with the pointer (its « Guide » link)
 });
 $("room").addEventListener("pointerdown", (e) => {
-  if ((e.target as HTMLElement).closest(".mech, .sp, .access, .achv")) return; // the click below pins or unpins
+  if ((e.target as HTMLElement).closest(".mech, .sp, .allstats, .access, .achv")) return; // the click below pins or unpins
   hidePeek(true); // a click unfolds the row: the preview goes (a pinned sheet too)
 });
 // a click (or Enter) on a mechanic's chip or a spell pins its sheet beside the panel, even with the hover preview
@@ -1395,54 +1437,58 @@ $("room").addEventListener("pointerdown", (e) => {
  * is not (the chip keeps the focus, the field the typing, the list its scroll). */
 function levelInput(e: Event, commit: boolean): void {
   const input = e.target as HTMLInputElement;
-  const slider = input.type === "radio" && !!input.closest(".lvlchips"); // a grade picked
-  if (!slider && !input.closest(".songelvl")) return;
-  if (!snap || !room) return;
-  const v = view ?? snap;
+  const grade = input.type === "radio" && !!input.closest(".lvlchips"); // a grade picked
+  if (!grade && !input.closest(".songelvl")) return;
   const id = Number(input.dataset.monster);
-  const found = v.monsters.get(id);
-  if (!found) return;
-  // in an open sub-area a La Source monster is its Aventure self, as the panel draws it (panel.ts renderRoom)
-  const m = !room.dungeon && found.adventure ? { ...found, ...found.adventure } : found;
-  if (slider) {
-    const index = Number(input.value);
-    if (!m.grades?.[index]) return;
-    levels.set(id, { kind: "grade", index });
-  } else {
-    const typed = Number(input.value);
-    // typing « 6 » on the way to « 60 »: the stats follow a level within the Songes ones; the field is set right
-    // when it is left (change)
-    if (!commit && !(typed >= SONGE_MIN && typed <= SONGE_MAX)) return;
-    const level = clampSonge(input.value);
-    levels.set(id, { kind: "songe", level });
-  }
-  const node = input.closest<HTMLElement>(".lvlstats");
-  if (!node) return;
-  // the control itself stays: the drag goes on, the field keeps the typing
-  patchStats(node, renderStats(m, levels.get(id), wasDreaming, iconResolver(v), settings, cardIn(v, summaryOf(room), room.monsters, id)));
-  // the spells of the new grade, when they are other spell levels (the box is left alone otherwise: a « + N autres
-  // sorts » opened stays open)
-  const box = node.closest(".mob")?.querySelector<HTMLElement>(".spellbox");
-  const fresh = renderSpells(m, levels.get(id), v.spells, settings, iconResolver(v));
-  const ids = (html: string) => [...html.matchAll(/data-spell="(\d+)"/g)].map((x) => x[1]).join(",");
-  if (box && ids(box.outerHTML) !== ids(fresh)) box.outerHTML = fresh;
+  const m = panelMonster(id);
+  // typing « 6 » on the way to « 60 »: the stats follow a level within the Songes ones; the field is set right when
+  // it is left (change)
+  const level = m && askedLevel(m, grade, input.value, commit);
+  if (!level) return;
+  setCardLevel(id, level);
   const current = levels.get(id);
-  if (commit && !slider) input.value = current?.kind === "songe" && current.level !== null ? String(current.level) : "";
+  if (commit && !grade) input.value = current?.kind === "songe" && current.level !== null ? String(current.level) : "";
+}
+
+/** A panel card's level set (its chips, its Songes field, or the stats sheet pinned from it): its stats drawn again in
+ * place (the chip keeps the focus, the field the typing, the list its scroll), its spells when the grade changes them,
+ * and a sheet pinned from it follows. */
+function setCardLevel(id: number, level: CardLevel): void {
+  const m = panelMonster(id);
+  if (!snap || !room || !m) return;
+  const v = view ?? snap;
+  levels.set(id, level);
+  const node = $("room").querySelector<HTMLElement>(`.lvlstats[data-monster="${id}"]`);
+  if (node) {
+    // the control itself stays: the drag goes on, the field keeps the typing
+    patchStats(node, renderStats(m, levels.get(id), wasDreaming, iconResolver(v), settings, cardIn(v, summaryOf(room), room.monsters, id)));
+    // the spells of the new grade, when they are other spell levels (the box is left alone otherwise: a « + N autres
+    // sorts » opened stays open)
+    const box = node.closest(".mob")?.querySelector<HTMLElement>(".spellbox");
+    const fresh = renderSpells(m, levels.get(id), v.spells, settings, iconResolver(v));
+    const ids = (html: string) => [...html.matchAll(/data-spell="(\d+)"/g)].map((x) => x[1]).join(",");
+    if (box && ids(box.outerHTML) !== ids(fresh)) box.outerHTML = fresh;
+  }
+  if (pinnedFrom?.monster !== id || !pinned) return;
+  // its stats sheet: the values at the new level, replaced in place (the sheet keeps its size and place)
+  if ("stats" in pinnedFrom) {
+    const html = statsSheetHtml(m, levels.get(id), true);
+    if (html) void emit("stats:update", { to: sideLabel, html });
+    return;
+  }
   // a spell sheet pinned from this card follows its level: its effects replaced in place (the window keeps its size
   // and place); the same spell at its new level when the grade changed its spells, closed when it has none
-  if (pinnedFrom?.monster === id && pinned && snap) {
-    const target = pinned.isConnected ? pinned : retarget(node.closest(".mob") ?? document, pinnedFrom.spell, v.spells);
-    if (!target) return hidePeek(true);
-    const now = v.spells.get(Number(target.dataset.spell));
-    if (!now) return;
-    const html = renderSpellSheet(now, iconResolver(snap), sheetAt(target));
-    if (target === pinned) void emit("peek:update", { to: sideLabel, html });
-    else {
-      setPinned(target);
-      pinnedFrom = { monster: id, spell: Number(target.dataset.spell) };
-      peekAnchor = { base: win, top: target.getBoundingClientRect().top };
-      void toSide({ token: ++peekToken, html, pinned: true, width: SPELL_WIDTH });
-    }
+  const target = pinned.isConnected ? pinned : retarget(node?.closest(".mob") ?? document, pinnedFrom.spell, v.spells);
+  if (!target) return hidePeek(true);
+  const now = v.spells.get(Number(target.dataset.spell));
+  if (!now) return;
+  const html = renderSpellSheet(now, iconResolver(snap), sheetAt(target));
+  if (target === pinned) void emit("peek:update", { to: sideLabel, html });
+  else {
+    setPinned(target);
+    pinnedFrom = { monster: id, spell: Number(target.dataset.spell) };
+    peekAnchor = { base: win, top: target.getBoundingClientRect().top };
+    void toSide({ token: ++peekToken, html, pinned: true, width: SPELL_WIDTH });
   }
 }
 $("room").addEventListener("input", (e) => levelInput(e, false));
@@ -1461,6 +1507,12 @@ $("room").addEventListener("click", (e) => {
   if (achv) {
     if (pinned === achv) hidePeek(true);
     else showAchievements(achv, 0, true);
+    return;
+  }
+  const more = (e.target as HTMLElement).closest<HTMLElement>("#room .allstats");
+  if (more) {
+    if (pinned === more) hidePeek(true);
+    else showStatsAside(more, 0, true);
     return;
   }
   const mech = (e.target as HTMLElement).closest<HTMLElement>(".mech");
