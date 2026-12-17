@@ -100,28 +100,34 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "à distance, tout le combat"
+     "param": "à distance"
     },
     {
-     "id": "phase",
-     "param": "à 1 % PV"
-    },
-    {
-     "id": "moves",
-     "param": "attire de 4 cases"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Coup de Pression"
+     "id": "kill_condition",
+     "param": "tuer les autres monstres"
     },
     {
      "id": "heals",
-     "param": "ses alliés"
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "un bonus au hasard"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
     }
    ],
-   "detail": "Coup de Pression donne au hasard à un autre monstre : 40 % de résistances, ou 6 PA, 6 PM et l'état Intaclable, ou 100 % de dommages finaux, ou lui fait passer son tour. Chauffe qui peut attire sa cible de 4 cases.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-03-7895"
+   ],
+   "deductions": [
+    {
+     "text": "tuer les autres monstres",
+     "status": "à vérifier"
+    }
    ]
   }
  }

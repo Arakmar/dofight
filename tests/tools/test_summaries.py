@@ -355,6 +355,18 @@ def test_no_zone_card_derived_from_spells_hides_a_written_one():
     assert hidden == []
 
 
+def test_no_zone_card_hides_a_different_written_one():
+    """Any zone entry of a monster that has a written card is a copy of it (its guide link aside): the Chazinos' zone
+    files kept an older hand card that hid the new one (Fable's review, 2026-12-16)."""
+    root = Path(__file__).resolve().parents[2] / "data" / "summaries"
+    written = json.loads((root / "monsters-written.json").read_text(encoding="utf-8"))["monsters"]
+    strip = lambda e: {k: v for k, v in e.items() if k != "guide"}
+    hidden = [(f.name, mid) for f in sorted((root / "zones").glob("*.json"))
+              for mid, entry in json.loads(f.read_text(encoding="utf-8"))["monsters"].items()
+              if mid in written and strip(entry) != strip(written[mid])]
+    assert hidden == []
+
+
 @pytest.mark.parametrize("text", ["donne l'état Etat 0 stack", "état Etat Y en fin de tour", "SO Gr Kill le tue",
                                   "s'il a le marqueur interne A"])
 def test_a_developers_name_is_refused(text):

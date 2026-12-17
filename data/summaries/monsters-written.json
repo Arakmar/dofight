@@ -21,7 +21,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "repris à chacun de ses tours"
+     "param": "jusqu'à être le dernier en vie"
     },
     {
      "id": "one_shot",
@@ -32,14 +32,14 @@
      "param": "une figure, 1 combat sur 3"
     }
    ],
-   "detail": "Au début de son tour, il prend l'état Invulnérable pour 1 tour. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
+   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
    "guide": "https://www.dofuspourlesnoobs.com/ecaflipus.html"
   },
   "4363": {
    "tags": [
     {
      "id": "invulnerable",
-     "param": "repris à chacun de ses tours"
+     "param": "jusqu'à être le dernier en vie"
     },
     {
      "id": "one_shot",
@@ -50,25 +50,25 @@
      "param": "un chat, 1 combat sur 3"
     }
    ],
-   "detail": "Au début de son tour, il prend l'état Invulnérable pour 1 tour. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
+   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
    "guide": "https://www.dofuspourlesnoobs.com/ecaflipus.html"
   },
   "4364": {
    "tags": [
     {
+     "id": "invulnerable",
+     "param": "jusqu'à être le dernier en vie"
+    },
+    {
      "id": "one_shot",
      "param": "au CaC, dès son tour 2"
     },
     {
-     "id": "invulnerable",
-     "param": "remis à chacun de ses tours"
-    },
-    {
      "id": "summons",
-     "param": "Pupuce, Grath, Gériatique…"
+     "param": "un parasite, 1 combat sur 3"
     }
    ],
-   "detail": "Au début du combat, 1 fois sur 3, il invoque un Pupuce, un Grath, un Gériatique, un Morcac ou un Pikbul, qui ne joue pas au début et est invulnérable. Tes personnages gagnent 12 PA pour tout le combat.",
+   "detail": "Il est Invulnérable jusqu'à être le dernier monstre en vie. Dès son tour 2, Expulsion tue au contact un personnage ou un autre monstre. Au début du combat, 1 fois sur 3, il invoque une créature parmi cinq. Tes personnages ont +12 PA.",
    "guide": "https://www.dofuspourlesnoobs.com/ecaflipus.html"
   },
   "5228": {
@@ -259,6 +259,10 @@
     {
      "id": "removes",
      "param": "PA et PM, toute la carte"
+    },
+    {
+     "id": "kill_condition",
+     "param": "explosion des Esprits de boulet"
     }
    ],
    "detail": "Il ne se déplace jamais (états Enraciné et Lourd) et n'inflige aucun dommage. De n'importe où, sans ligne de vue, il retire des PA et des PM à sa cible au début du tour suivant de celle-ci."
@@ -267,7 +271,7 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "tout le combat"
+     "param": "sauf 1 tour après Craquelure"
     },
     {
      "id": "poison_mp",
@@ -290,7 +294,10 @@
      "param": "Pesanteur"
     }
    ],
-   "detail": "Celui qui frappe un de tes personnages est soigné de 50 % des dommages infligés, tout le combat. Brume Glaciale, Enchevêtrement Glacial et Érosion Glaciale épargnent un personnage en état Thermolacté."
+   "detail": "Le sort de quête Craquelure lui retire l'état Invulnérable 1 tour : le lancer au contact à chaque tour avec un personnage différent, et le frapper ce tour-là. Celui qui frappe un de tes personnages est soigné de 50 % des dommages.",
+   "mechanics": [
+    "gen-z-01-3370"
+   ]
   },
   "3465": {
    "tags": [
@@ -745,7 +752,7 @@
    "deductions": [
     {
      "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte à côté de toi au début de son tour.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -904,7 +911,10 @@
      "param": "soi et ses alliés"
     }
    ],
-   "detail": "À sa mort, elle tue tous tes personnages sans l'état Sérum ; aucun monstre de ce combat ne le donne. Au début de son propre tour, le personnage visé par Nombre de La Bête inflige 666 dommages à lui-même et aux personnages collés à lui."
+   "detail": "À sa mort, elle tue tous tes personnages sans l'état Sérum : lancer le Sortilège d'Albert Paisse juste avant de la tuer. Au début de son tour, le personnage visé par Nombre de La Bête subit 666 dommages, avec les personnages collés à lui.",
+   "mechanics": [
+    "gen-z-02-2911"
+   ]
   },
   "3144": {
    "tags": [
@@ -1353,14 +1363,14 @@
      "param": "attire"
     }
    ],
-   "detail": "Sous 1 % de ses PV, il est soigné de tous ses PV, devient invisible et recule. Au début de son tour, il meurt s'il ne reste aucun autre monstre. Coup de Pression donne un effet au hasard à un autre monstre : un bonus, ou Tour annulé.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-02-7889"
    ],
    "deductions": [
     {
      "text": "tuer les autres monstres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1387,14 +1397,14 @@
      "param": "attire"
     }
    ],
-   "detail": "Sous 1 % de ses PV, il est soigné de tous ses PV, devient invisible et recule. Au début de son tour, il meurt s'il ne reste aucun autre monstre. Coup de Pression donne un effet au hasard à un autre monstre : un bonus, ou Tour annulé.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-02-7890"
    ],
    "deductions": [
     {
      "text": "tuer les autres monstres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1421,14 +1431,14 @@
      "param": "attire"
     }
    ],
-   "detail": "Sous 1 % de ses PV, il est soigné de tous ses PV, devient invisible et recule. Au début de son tour, il meurt s'il ne reste aucun autre monstre. Coup de Pression donne un effet au hasard à un autre monstre : un bonus, ou Tour annulé.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-02-7891"
    ],
    "deductions": [
     {
      "text": "tuer les autres monstres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1455,14 +1465,14 @@
      "param": "attire"
     }
    ],
-   "detail": "Sous 1 % de ses PV, il est soigné de tous ses PV, devient invisible et recule. Au début de son tour, il meurt s'il ne reste aucun autre monstre. Coup de Pression donne un effet au hasard à un autre monstre : un bonus, ou Tour annulé.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-02-7892"
    ],
    "deductions": [
     {
      "text": "tuer les autres monstres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1489,14 +1499,14 @@
      "param": "attire"
     }
    ],
-   "detail": "Sous 1 % de ses PV, il est soigné de tous ses PV, devient invisible et recule. Au début de son tour, il meurt s'il ne reste aucun autre monstre. Coup de Pression donne un effet au hasard à un autre monstre : un bonus, ou Tour annulé.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-02-7893"
    ],
    "deductions": [
     {
      "text": "tuer les autres monstres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1523,14 +1533,14 @@
      "param": "attire"
     }
    ],
-   "detail": "Sous 1 % de ses PV, il est soigné de tous ses PV, devient invisible et recule. Au début de son tour, il meurt s'il ne reste aucun autre monstre. Coup de Pression donne un effet au hasard à un autre monstre : un bonus, ou Tour annulé.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-02-7894"
    ],
    "deductions": [
     {
      "text": "tuer les autres monstres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1549,14 +1559,14 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-02-8259"
    ],
    "deductions": [
     {
      "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1575,14 +1585,14 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-02-8260"
    ],
    "deductions": [
     {
      "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1601,14 +1611,14 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-02-8261"
    ],
    "deductions": [
     {
      "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1627,14 +1637,14 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-02-8262"
    ],
    "deductions": [
     {
      "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -1653,14 +1663,14 @@
      "param": "Férocité des Protecteurs"
     }
    ],
-   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages au début de son tour, le frappe et le met en Pesanteur ; il prend alors l'état Férocité des Protecteurs pour ce tour.",
+   "detail": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages. Un tour sur deux au plus, il le frappe, le met en Pesanteur et prend l'état Férocité des Protecteurs.",
    "mechanics": [
     "gen-z-02-8286"
    ],
    "deductions": [
     {
      "text": "Rester à moins de 5 cases de lui ou hors de sa ligne de vue : sinon il se téléporte sur le plus proche de tes personnages.",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
@@ -2325,28 +2335,34 @@
    "tags": [
     {
      "id": "invulnerable",
-     "param": "à distance, tout le combat"
+     "param": "à distance"
     },
     {
-     "id": "phase",
-     "param": "à 1 % PV"
-    },
-    {
-     "id": "moves",
-     "param": "attire de 4 cases"
-    },
-    {
-     "id": "buffs_allies",
-     "param": "Coup de Pression"
+     "id": "kill_condition",
+     "param": "tuer les autres monstres"
     },
     {
      "id": "heals",
-     "param": "ses alliés"
+     "param": "soi et ses alliés"
+    },
+    {
+     "id": "buffs_allies",
+     "param": "un bonus au hasard"
+    },
+    {
+     "id": "moves",
+     "param": "attire"
     }
    ],
-   "detail": "Coup de Pression donne au hasard à un autre monstre : 40 % de résistances, ou 6 PA, 6 PM et l'état Intaclable, ou 100 % de dommages finaux, ou lui fait passer son tour. Chauffe qui peut attire sa cible de 4 cases.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-03-7895"
+   ],
+   "deductions": [
+    {
+     "text": "tuer les autres monstres",
+     "status": "à vérifier"
+    }
    ]
   },
   "8255": {
@@ -2361,10 +2377,10 @@
     },
     {
      "id": "moves",
-     "param": "échange de place"
+     "param": "échange, forcé en Férocité"
     }
    ],
-   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Pistilance échange sa place avec sa cible ; sa portée augmente de 1 à chaque lancer, tout le combat.",
+   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8255"
    ]
@@ -2381,10 +2397,10 @@
     },
     {
      "id": "moves",
-     "param": "échange de place"
+     "param": "échange, forcé en Férocité"
     }
    ],
-   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Pistilance échange sa place avec sa cible ; sa portée augmente de 1 à chaque lancer, tout le combat.",
+   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8256"
    ]
@@ -2401,10 +2417,10 @@
     },
     {
      "id": "moves",
-     "param": "échange de place"
+     "param": "échange, forcé en Férocité"
     }
    ],
-   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Pistilance échange sa place avec sa cible ; sa portée augmente de 1 à chaque lancer, tout le combat.",
+   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8257"
    ]
@@ -2421,10 +2437,10 @@
     },
     {
      "id": "moves",
-     "param": "échange de place"
+     "param": "échange, forcé en Férocité"
     }
    ],
-   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Pistilance échange sa place avec sa cible ; sa portée augmente de 1 à chaque lancer, tout le combat.",
+   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8258"
    ]
@@ -2444,7 +2460,7 @@
      "param": "échange de place"
     }
    ],
-   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. Pistilance échange sa place avec sa cible ; sa portée augmente de 1 à chaque lancer, tout le combat.",
+   "detail": "Germination (2 tours) : il gagne 350 Puissance et 30 % de Vitalité, puis subit 30 % de dommages en plus pendant 1 tour. En Férocité des Protecteurs, l'échange de Pistilance est forcé : Indéplaçable et Pesanteur ne l'empêchent pas.",
    "mechanics": [
     "gen-z-03-8285"
    ]
@@ -2472,7 +2488,7 @@
      "param": "Tacle"
     }
    ],
-   "detail": "Boutonithe attire sa cible de 5 cases et l'érode. Troncage retire du Tacle à tes personnages touchés et lui en donne. Massiflore : 2 tours, un autre monstre gagne 3 % de résistances chaque fois qu'il subit des dommages (10 fois au plus).",
+   "detail": "Massiflore : 2 tours, lui et un monstre gagnent 10 % de Vitalité, et 3 % de résistances à chaque coup subi (10 fois au plus). Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8268"
    ]
@@ -2500,7 +2516,7 @@
      "param": "Tacle"
     }
    ],
-   "detail": "Boutonithe attire sa cible de 5 cases et l'érode. Troncage retire du Tacle à tes personnages touchés et lui en donne. Massiflore : 2 tours, un autre monstre gagne 3 % de résistances chaque fois qu'il subit des dommages (10 fois au plus).",
+   "detail": "Massiflore : 2 tours, lui et un monstre gagnent 10 % de Vitalité, et 3 % de résistances à chaque coup subi (10 fois au plus). Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8269"
    ]
@@ -2528,7 +2544,7 @@
      "param": "Tacle"
     }
    ],
-   "detail": "Boutonithe attire sa cible de 5 cases et l'érode. Troncage retire du Tacle à tes personnages touchés et lui en donne. Massiflore : 2 tours, un autre monstre gagne 3 % de résistances chaque fois qu'il subit des dommages (10 fois au plus).",
+   "detail": "Massiflore : 2 tours, lui et un monstre gagnent 10 % de Vitalité, et 3 % de résistances à chaque coup subi (10 fois au plus). Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8270"
    ]
@@ -2556,7 +2572,7 @@
      "param": "Tacle"
     }
    ],
-   "detail": "Boutonithe attire sa cible de 5 cases et l'érode. Troncage retire du Tacle à tes personnages touchés et lui en donne. Massiflore : 2 tours, un autre monstre gagne 3 % de résistances chaque fois qu'il subit des dommages (10 fois au plus).",
+   "detail": "Massiflore : 2 tours, lui et un monstre gagnent 10 % de Vitalité, et 3 % de résistances à chaque coup subi (10 fois au plus). Dans l'énigme du Clos des Protecteurs, attaquer le mauvais protecteur fait perdre le combat et coûte 1 PV au raid.",
    "mechanics": [
     "gen-z-03-8271"
    ]
@@ -2584,7 +2600,7 @@
      "param": "Tacle"
     }
    ],
-   "detail": "Boutonithe attire sa cible de 5 cases et l'érode. Troncage retire du Tacle à tes personnages touchés et lui en donne. Massiflore : 2 tours, un autre monstre gagne 3 % de résistances chaque fois qu'il subit des dommages (10 fois au plus).",
+   "detail": "Boutonithe attire sa cible de 5 cases et l'érode. Troncage vole du Tacle à tes personnages touchés. Massiflore : 2 tours, lui et un monstre gagnent 10 % de Vitalité, et 3 % de résistances à chaque coup subi (10 fois au plus).",
    "mechanics": [
     "gen-z-03-8287"
    ]

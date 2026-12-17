@@ -30,14 +30,14 @@
      "param": "attire"
     }
    ],
-   "detail": "Sous 1 % de ses PV, il est soigné de tous ses PV, devient invisible et recule. Au début de son tour, il meurt s'il ne reste aucun autre monstre. Coup de Pression donne un effet au hasard à un autre monstre : un bonus, ou Tour annulé.",
+   "detail": "Les autres monstres ne descendent pas sous 1 % de leurs PV tant qu'il n'est pas passé sous 1 % des siens (au CaC) ; il leur retire alors ce seuil, se soigne de tous ses PV et devient invisible. Il meurt s'il ne reste aucun autre monstre.",
    "mechanics": [
     "gen-z-02-7894"
    ],
    "deductions": [
     {
      "text": "tuer les autres monstres",
-     "status": "à vérifier"
+     "status": "validé"
     }
    ]
   },
