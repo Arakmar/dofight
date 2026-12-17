@@ -15,8 +15,9 @@ const shown = (v: number | [number, number]): string =>
  * data holds for the grade shown, zeros included and dimmed, as the data holds them but for Tacle, Fuite, Retrait and Esquive PA/PM, derived as the game
  * shows them (levels.ts DERIVED_IDS, owner 2026-12-17), in the game's groups and
  * order, with the game's labels and icons (data/snapshot/characteristics.json). The level line is the card's own
- * (levelRow): the grade chips, or in a Songe the level field; at a Songes level the values the scaling does not reach
- * are the reference grade's, marked « * » with a note. Without `controls` (the hover preview) the level is written. */
+ * (levelRow): the grade chips, or in a Songe the level field; at a Songes level the values the Songes are not
+ * known to scale are the reference grade's, marked « * », and above the reference level the values computed within 1
+ * of the game are marked « ≈ », each with its note. Without `controls` (the hover preview) the level is written. */
 export function renderStatSheet(
   m: Monster,
   table: Characteristics,
@@ -32,14 +33,18 @@ export function renderStatSheet(
   const row = (r: CharacteristicRow): string => {
     const v = stats.value(r.id);
     const ref = stats.reference.has(r.id);
-    const cls = `srow${v === 0 ? " zero" : ""}${ref ? " ref" : ""}`;
-    return `<div class="${cls}" data-id="${r.id}">${r.icon ? img(icon, r.icon) : ""}<span class="sn">${esc(r.name[lang] || r.name.fr)}</span><span class="sv">${shown(v)}${ref ? "*" : ""}</span></div>`;
+    const approx = stats.approx.has(r.id);
+    const cls = `srow${v === 0 ? " zero" : ""}${ref ? " ref" : ""}${approx ? " approx" : ""}`;
+    return `<div class="${cls}" data-id="${r.id}">${r.icon ? img(icon, r.icon) : ""}<span class="sn">${esc(r.name[lang] || r.name.fr)}</span><span class="sv">${approx ? "≈\u00a0" : ""}${shown(v)}${ref ? "*" : ""}</span></div>`;
   };
   const groups = table.groups
     .map((g) => `<section class="sgroup"><h4>${esc(g.name[lang] || g.name.fr)}</h4><div class="srows">${g.rows.map(row).join("")}</div></section>`)
     .join("");
-  const marked = table.groups.some((g) => g.rows.some((r) => stats.reference.has(r.id)));
-  const note = marked && m.scale ? `<p class="srefnote">${esc(t("stats.refNote", { n: m.scale.level }))}</p>` : "";
+  const has = (set: Set<number>) => table.groups.some((g) => g.rows.some((r) => set.has(r.id)));
+  const notes = m.scale
+    ? [has(stats.reference) ? t("stats.refNote", { n: m.scale.level }) : "", has(stats.approx) ? t("stats.approxNote") : ""].filter(Boolean)
+    : [];
+  const note = notes.length ? `<p class="srefnote">${notes.map(esc).join("<br>")}</p>` : "";
   return `<div class="pop statsheet" data-monster="${m.id}"><b class="pname">${esc(m.name)}</b><div class="prange"><span class="k">${esc(t("stats.title"))}</span></div>` +
     `<div class="lvl stats">${levelRow(m, at, songe, controls)}</div>` +
     `<div class="sgroups"><div class="srows hp">${row(table.hp)}</div>${groups}</div>${note}</div>`;

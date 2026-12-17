@@ -1169,15 +1169,27 @@ describe("the stats sheet (F18, owner 2026-12-17)", () => {
     expect(norm(el.querySelector(".stats"))).toContain("Niv. 20");
   });
 
-  it("in a Songe, has the level field, and marks the values the Songes do not scale with « * » and a note", () => {
-    const m = { ...bwork, scale };
+  it("in a Songe, has the level field, marks « * » the values the Songes are not known to scale, « ≈ » those within 1, with notes", () => {
+    const m = { ...bwork, scale: { ...scale, more: { 27: 5, 19: 2 } } };
     const el = sheet({ kind: "songe", level: 60 }, true, true, everyIcon, m);
     expect(el.querySelector<HTMLInputElement>(".songelvl input")?.value).toBe("60");
-    expect(row(el, 27).classList.contains("ref")).toBe(true);
-    expect(value(el, 27)).toBe("5*");
-    expect(row(el, 0).classList.contains("ref")).toBe(false);
-    expect(value(el, 0)).not.toContain("*");
-    expect(plain(el.querySelector(".srefnote")?.textContent)).toBe("* valeur du grade de référence (niv. 30) : le niveau des Songes ne la change pas");
+    expect(row(el, 19).classList.contains("ref")).toBe(true);
+    expect(value(el, 19)).toBe("2*");
+    // Esquive PA above the reference level: floor(7.7 + q × 5), q = 60^1.26 / (7 + 30^1.26) = 2.1845
+    expect(row(el, 27).classList.contains("approx")).toBe(true);
+    expect(row(el, 27).classList.contains("ref")).toBe(false);
+    expect(value(el, 27)).toBe("≈ 18");
+    expect(row(el, 0).classList.contains("ref") || row(el, 0).classList.contains("approx")).toBe(false);
+    expect(value(el, 0)).not.toMatch(/[*≈]/);
+    const notes = el.querySelector(".srefnote")!.innerHTML.split("<br>").map(plain);
+    expect(notes).toEqual([
+      "* valeur du grade de référence (niv. 30) : le niveau des Songes ne la change pas",
+      "≈ calculé comme le jeu, à 1 près : le jeu arrondit en deux temps",
+    ]);
+    // at or below the reference level, the reference grade as it is: nothing « ≈ »
+    const at = sheet({ kind: "songe", level: 50 }, true, true, everyIcon, { ...m, scale: { ...m.scale, level: 60 } });
+    expect(value(at, 27)).toBe("5");
+    expect(at.querySelector(".srefnote")!.innerHTML).not.toContain("≈");
     expect(sheet({ kind: "grade", index: 0 }, true, true, everyIcon, m).querySelector(".srefnote")).toBeNull();
   });
 

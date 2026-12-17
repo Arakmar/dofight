@@ -19,14 +19,33 @@ export function songeHp(raw: number): number {
   return Math.max(1, raw < 10 ? Math.floor(raw) : Math.floor(raw / 10) * 10);
 }
 
+/** The level the scaling of the characteristics is computed at: the level itself, but past 200 (past the reference
+ * level when it is higher) the same slower climb as the HP, 0.4 per level. Not checked on the game's screens: every
+ * sample is at level 200, where the two agree. */
+function statLevel(scale: Scale, level: number): number {
+  const base = Math.max(200, scale.level);
+  return level > base ? base + 0.4 * (level - base) : level;
+}
+
+/** The game's factor for a characteristic above the reference level (the client's luaformula 5, for Force,
+ * Intelligence, Chance, Agilité, Sagesse and Puissance): a characteristic is 7 + q × the reference grade's value,
+ * q = L^1.26 / (7 + ref^1.26). The game's bestiary in a Songe of level 200 (owner's screenshots, 2026-12-17) shows 17
+ * monsters, references 30 to 190: their Initiative, 7 + q × (its bonus + the four characteristics), is exact for all
+ * 17. The ratios of the game data (Scale.ratios) give the same shape but not the game's numbers: they stay only for a
+ * scaling without the reference grade's characteristics. */
+export function songeFactor(scale: Scale, level: number): number {
+  return statLevel(scale, level) ** 1.26 / (7 + scale.level ** 1.26);
+}
+
 /** A monster scaled to a Songes level. At or below its reference grade's level, that grade as it is: the game's
  * bestiary in a Songe of level 200 shows the Terristocrate, Poulpée and Frimar (reference 212) with their grade's
- * 6,600 HP, 850 Agilité and 3,400 Initiative, where the ratios gave 744 and 1,576 (owner, 2026-12-17). */
+ * 6,600 HP, 850 Agilité and 3,400 Initiative, where the ratios gave 744 and 1,576 (owner, 2026-12-17). Above it, HP
+ * floored to ten, PA and PM as they were (they match every screenshot), Initiative by songeFactor. */
 export function songeStats(scale: Scale, level: number): LevelStats {
   const stat = (ratio: number, at: number) => Math.round(ratio * at ** 1.26 + 7);
   const { str, int, cha, agi } = scale.ratios;
+  const c = scale.combat;
   if (level <= scale.level) {
-    const c = scale.combat;
     const init = scale.initBonus + (c ? c.str + c.int + c.cha + c.agi
       : stat(str, scale.level) + stat(int, scale.level) + stat(cha, scale.level) + stat(agi, scale.level));
     return { level, hp: scale.hp, ap: scale.ap, mp: scale.mp, res: scale.res, init, ...(c ? { combat: c } : {}) };
@@ -36,10 +55,10 @@ export function songeStats(scale: Scale, level: number): LevelStats {
   const effective = base + 0.4 * (level - base);
   const hp = songeHp(scale.hp * (effective / reference) ** 1.625);
   const bonus = reference < 200 ? Math.round((200 - reference) / 50) : 0;
-  return {
-    level, hp, ap: scale.ap + bonus, mp: scale.mp + bonus, res: scale.res,
-    init: scale.initBonus + stat(str, level) + stat(int, level) + stat(cha, level) + stat(agi, level),
-  };
+  const at = statLevel(scale, level);
+  const init = c ? Math.round(7 + songeFactor(scale, level) * (scale.initBonus + c.str + c.int + c.cha + c.agi))
+    : scale.initBonus + stat(str, at) + stat(int, at) + stat(cha, at) + stat(agi, at);
+  return { level, hp, ap: scale.ap + bonus, mp: scale.mp + bonus, res: scale.res, init };
 }
 
 /** The grade a card shows by default: the lowest level, the first of equals (the game's grade 1 when grades share a
@@ -97,9 +116,10 @@ export function cardStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | 
 }
 
 /** What a card's damage is computed with at its level (damage.ts): a grade's characteristics, multipliers 1; at a
- * Songes level, the reference grade's at or below its level, the game data's scaling above it: the characteristics
- * as songeStats, Puissance 2 per level past the reference, fixed damage 1 per 5 levels in every element, and two
- * multipliers (fixed damage, then the total). Null when no level is sure or the monster has no characteristics. */
+ * Songes level, the reference grade's at or below its level, the game's scaling above it: the four characteristics
+ * 7 + q × the reference grade's (songeFactor), Puissance 2 per level past the reference, fixed damage 1 per 5 levels
+ * in every element, and two multipliers (fixed damage, then the total). Null when no level is sure or the monster
+ * has no characteristics. */
 export interface CardCombat {
   combat: Combat;
   level: number;
@@ -120,11 +140,13 @@ export function cardCombat(m: Pick<Monster, "grades" | "scale">, at: CardLevel |
   if (level <= scale.level) return { combat: scale.combat, level, flatMult: 1, finalMult: 1 };
   const reference = scale.level;
   const delta = level - reference;
-  const stat = (ratio: number) => Math.round(ratio * level ** 1.26 + 7);
+  const q = songeFactor(scale, level);
+  const stat = (v: number) => Math.round(7 + q * v);
   const flat = Math.round(delta / 5);
+  const c = scale.combat;
   return {
     combat: {
-      ...scale.combat, str: stat(scale.ratios.str), int: stat(scale.ratios.int), cha: stat(scale.ratios.cha), agi: stat(scale.ratios.agi),
+      ...c, str: stat(c.str), int: stat(c.int), cha: stat(c.cha), agi: stat(c.agi),
       power: 2 * delta, fixed: 0, flat: { n: flat, e: flat, f: flat, w: flat, a: flat },
     },
     level,
@@ -134,8 +156,17 @@ export function cardCombat(m: Pick<Monster, "grades" | "scale">, at: CardLevel |
 }
 
 /** The ids of the characteristics only the stats sheet shows (`Grade.more`, private/tools/client_snapshot.py
- * MORE_STATS): the Songes scaling does not reach them, so at a Songes level they are the reference grade's. */
+ * MORE_STATS). */
 export const MORE_IDS = [19, 26, 11, 12, 18, 79, 78, 82, 27, 83, 28, 84, 50, 70, 69, 58, 54, 55, 56, 57, 87, 85];
+/** Those the Songes level is not known to change: no screenshot shows them above the reference level, so the sheet
+ * gives the reference grade's value, marked « * » (Portée, Invocations, Vitalité, Coups critiques, Renvoi, Pièges).
+ * The fixed resistances (54 to 58) are not scaled either, and that is checked (the Chafer Rōnin's 9/15/12/9/7 at
+ * level 200): not marked. */
+export const UNSCALED_IDS = [19, 26, 11, 18, 50, 70, 69];
+/** Those the game scales like a bonus characteristic, sign kept: ±(7 + q × |value|), 0 staying 0 (Dommages and
+ * Résistance Poussée, Résistance critiques). One sample: the Chafer Rōnin's Résistance Poussée -40 shows -292 at
+ * level 200. Marked « ≈ » with the derived ones. */
+const BONUS_IDS = [84, 85, 87];
 
 /** A grade's own characteristics by the game's id (data/snapshot/characteristics.json); combat ones apart. */
 const GRADE_IDS: Record<number, (g: Grade) => number> = {
@@ -155,6 +186,24 @@ const COMBAT_IDS: Record<number, (c: Combat) => number> = {
 export const DERIVED_IDS: Record<number, "agi" | "wis"> = { 79: "agi", 78: "agi", 82: "wis", 83: "wis", 27: "wis", 28: "wis" };
 const WISDOM = 12;
 
+/** A characteristic of the stats sheet above the reference level, by songeFactor's q, from the reference grade's
+ * values; undefined for one the scaling does not reach (the reference grade's value). Sagesse 7 + q × the reference
+ * grade's. The derived ones, the bonus and the characteristic each scaled (7 + q × the bonus, plus a tenth of
+ * 7 + q × Agilité or Sagesse), floored: within 1 of the game for all 17 monsters of the screenshots (28 of 65 exact;
+ * the game rounds each part first, and the order it does so in is not found). */
+function scaledMore(id: number, q: number, scale: Scale): number | undefined {
+  const more = scale.more ?? {};
+  const bonus = more[id] ?? 0;
+  if (id === WISDOM) return Math.round(7 + q * bonus);
+  const from = DERIVED_IDS[id];
+  if (from) {
+    const base = from === "agi" ? scale.combat?.agi ?? 0 : more[WISDOM] ?? 0;
+    return Math.floor(7.7 + q * (bonus + base / 10));
+  }
+  if (BONUS_IDS.includes(id)) return bonus === 0 ? 0 : Math.sign(bonus) * Math.round(7 + q * Math.abs(bonus));
+  return undefined;
+}
+
 function valueOf(id: number, g: Grade, combat: Combat | undefined, more: Record<number, number> | undefined): number {
   if (id in GRADE_IDS) return GRADE_IDS[id](g);
   if (id in COMBAT_IDS) return combat ? COMBAT_IDS[id](combat) : 0;
@@ -167,13 +216,15 @@ function valueOf(id: number, g: Grade, combat: Combat | undefined, more: Record<
 
 /** What the stats sheet shows at the card's level: `value(id)`, a characteristic by the game's id (0 for one the
  * grade lacks; DERIVED_IDS as the game computes them), one number, or [min, max] over the grades when no level is sure (the card's ranges); `reference`,
- * the ids whose value is the reference grade's (at a Songes level: the scaling does not reach them); `level`, null
+ * the ids whose value is the reference grade's (at a Songes level: UNSCALED_IDS, marked « * »); `approx`, the ids
+ * computed within 1 of the game (above the reference level: DERIVED_IDS and BONUS_IDS, marked « ≈ »); `level`, null
  * when none is sure. Built on cardStats and cardCombat, so the sheet and the card always agree. Null when there is
  * nothing to show (no grade; a Songes level without a scaling). */
 export interface SheetStats {
   level: number | null;
   value: (id: number) => number | [number, number];
   reference: Set<number>;
+  approx: Set<number>;
 }
 
 export function sheetStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): SheetStats | null {
@@ -183,10 +234,12 @@ export function sheetStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel |
     const combat = cardCombat(m, at)?.combat ?? stats.combat;
     const more = songe ? m.scale?.more : stats.more;
     // at or below the reference level the reference grade is shown as it is, so the derived values are the game's;
-    // above it the app scales Agilité and the game also scales the bonus, which the app does not: marked
-    const above = songe && m.scale !== undefined && stats.level > m.scale.level;
-    const reference = songe ? MORE_IDS.filter((id) => above || !(id in DERIVED_IDS)) : [];
-    return { level: stats.level, value: (id) => valueOf(id, stats, combat, more), reference: new Set(reference) };
+    // above it the game scales the other characteristics too (scaledMore)
+    const scale = songe ? m.scale : undefined;
+    const q = scale && stats.level > scale.level ? songeFactor(scale, stats.level) : null;
+    const value = (id: number) => (q !== null && scale ? scaledMore(id, q, scale) : undefined) ?? valueOf(id, stats, combat, more);
+    const approx = q !== null ? [...Object.keys(DERIVED_IDS).map(Number), ...BONUS_IDS] : [];
+    return { level: stats.level, value, reference: new Set(songe ? UNSCALED_IDS : []), approx: new Set(approx) };
   }
   const grades = m.grades ?? [];
   if (!grades.length || at?.kind !== "songe" || at.level !== null) return null;
@@ -198,6 +251,7 @@ export function sheetStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel |
       return lo === hi ? lo : [lo, hi];
     },
     reference: new Set(),
+    approx: new Set(),
   };
 }
 

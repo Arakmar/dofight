@@ -15,7 +15,9 @@ const abraknyde = { grades: [g(38, 440, 600, 4), g(41, 500, 660, 8), g(44, 560, 
 
 describe("the Songes scaling", () => {
   it.each([
-    [60, 3580, 8, 7, 1076], [200, 6100, 8, 7, 4808], [1000, 28860, 8, 7, 36344], [5000, 283220, 8, 7, 275968],
+    // without the reference grade's characteristics, the Initiative from the ratios; past 200, at the HP's slower
+    // level (200 + 0.4 per level: 520 for 1000, 2120 for 5000)
+    [60, 3580, 8, 7, 1076], [200, 6100, 8, 7, 4808], [1000, 28860, 8, 7, 15960], [5000, 283220, 8, 7, 93632],
   ])("a Songes Bouftou at level %i", (level, hp, ap, mp, init) => {
     expect(songeStats(bouftou, level)).toMatchObject({ level, hp, ap, mp, init, res: bouftou.res });
   });
@@ -41,8 +43,8 @@ describe("the Songes scaling", () => {
     expect([songeHp(9.9), songeHp(0.4), songeHp(10), songeHp(283225.1)]).toEqual([9, 1, 10, 283220]);
   });
   it("scales only above the reference level", () => {
-    // one level above: the ratios (4 × round(0.929735 × 213^1.26 + 7))
-    expect(cardStats({ scale: terristocrate }, { kind: "songe", level: 213 })!.init).toBe(3220);
+    // one level above: 7 + q × 3,400, q = 213^1.26 / (7 + 212^1.26) = 0.9942
+    expect(cardStats({ scale: terristocrate }, { kind: "songe", level: 213 })!.init).toBe(3387);
   });
 
 });
@@ -129,7 +131,8 @@ describe("the combat characteristics at the card's level", () => {
   it("is the Songes scaling at a Songes level", () => {
     const m = { scale: { ...bouftou, combat: { ...combat, heal: 10, crit: 7 } } };
     const c = cardCombat(m, { kind: "songe", level: 60 })!;
-    expect(c.combat).toMatchObject({ str: 269, int: 269, cha: 269, agi: 269, power: 60, fixed: 0, heal: 10, crit: 7, flat: { n: 6, e: 6, f: 6, w: 6, a: 6 } });
+    // 7 + q × the reference grade's (180, 150, 0, 300), q = 60^1.26 / (7 + 30^1.26) = 2.1845
+    expect(c.combat).toMatchObject({ str: 400, int: 335, cha: 7, agi: 662, power: 60, fixed: 0, heal: 10, crit: 7, flat: { n: 6, e: 6, f: 6, w: 6, a: 6 } });
     expect(c.level).toBe(60);
     expect(c.flatMult).toBeCloseTo(1.02);
     expect(c.finalMult).toBeCloseTo(1.43);
@@ -214,12 +217,15 @@ describe("the stats sheet's values (F18)", () => {
     const c = cardCombat(songe, { kind: "songe", level: 60 })!.combat;
     expect([0, 1, 23, 44].map(s.value)).toEqual([card.hp, card.ap, card.mp, card.init]);
     expect([10, 25, 16, 89].map(s.value)).toEqual([c.str, c.power, c.fixed, c.flat.f]);
-    // Tacle: the reference grade's bonus plus a tenth of the scaled Agilité (269)
-    expect([79, 55, 27].map(s.value)).toEqual([70 + 26, -5, 0]);
-    // the ids the Songes do not scale: the reference grade's, the sheet marks them
-    expect([...s.reference].sort((a, b) => a - b)).toEqual([...MORE_IDS].sort((a, b) => a - b));
+    // Tacle: floor(7.7 + q × (70 + 300 / 10)), q = 2.1845; the fixed resistance unscaled; Esquive PA with no bonus
+    // and no Sagesse 7.7 floored
+    expect([79, 55, 27].map(s.value)).toEqual([226, -5, 7]);
+    // the ids the Songes are not known to scale: the reference grade's, the sheet marks them « * »; the derived ones
+    // and the bonus ones « ≈ »
+    expect([...s.reference].sort((a, b) => a - b)).toEqual([11, 18, 19, 26, 50, 69, 70]);
+    expect([...s.approx].sort((a, b) => a - b)).toEqual([27, 28, 78, 79, 82, 83, 84, 85, 87]);
     expect(MORE_IDS).toHaveLength(22);
-    expect(s.reference.has(0) || s.reference.has(10)).toBe(false);
+    expect(s.reference.has(0) || s.reference.has(10) || s.reference.has(12)).toBe(false);
   });
 
   it("is nothing without a grade, or in the Songes without a scaling", () => {
@@ -229,14 +235,15 @@ describe("the stats sheet's values (F18)", () => {
   });
 });
 
+// data/snapshot/grades.json, as the app reads it; the expected values are the game's bestiary's
+const packed = JSON.parse(readFileSync("../data/snapshot/grades.json", "utf8"));
+const of = (id: number): Monster => {
+  const m = { id } as Monster;
+  unpackGrades(m, packed[String(id)]);
+  return m;
+};
+
 describe("the stats sheet's Tacle, Fuite, Esquive and Retrait PA/PM: the game's values (owner, 2026-12-17)", () => {
-  // data/snapshot/grades.json, as the app reads it; the expected values are the game's bestiary's
-  const packed = JSON.parse(readFileSync("../data/snapshot/grades.json", "utf8"));
-  const of = (id: number): Monster => {
-    const m = { id } as Monster;
-    unpackGrades(m, packed[String(id)]);
-    return m;
-  };
   // [Tacle 79, Fuite 78, Retrait PA 82, Retrait PM 83, Esquive PA 27, Esquive PM 28, Initiative 44]
   const derived = [79, 78, 82, 83, 27, 28, 44];
 
@@ -250,21 +257,69 @@ describe("the stats sheet's Tacle, Fuite, Esquive and Retrait PA/PM: the game's 
     expect(derived.map(s.value)).toEqual(expected);
   });
 
-  it("are the reference grade's, unmarked, at or below its level in the Songes, and marked above it", () => {
+  it("are the reference grade's, unmarked, at or below its level in the Songes, and « ≈ » above it", () => {
     const m = of(3747);
     const at = sheetStats(m, { kind: "songe", level: 200 })!;
     expect([79, 78, 27, 28].map(at.value)).toEqual([5, 165, 60, 85]);
-    expect([79, 78, 82, 83, 27, 28].some((id) => at.reference.has(id))).toBe(false);
-    expect(at.reference.has(84)).toBe(true); // the others the Songes never scale stay marked
+    expect([79, 78, 82, 83, 27, 28].some((id) => at.reference.has(id) || at.approx.has(id))).toBe(false);
+    expect(at.reference.has(19)).toBe(true); // those the Songes are not known to scale stay marked
     const above = sheetStats(m, { kind: "songe", level: 213 })!;
-    // the scaled Agilité (round(0.929735 × 213^1.26 + 7) = 805), Sagesse the reference grade's (850)
-    expect([79, 78, 27, 28].map(above.value)).toEqual([-80 + 80, 80 + 80, -25 + 85, 85]);
-    expect([79, 78, 82, 83, 27, 28].every((id) => above.reference.has(id))).toBe(true);
+    // floor(7.7 + q × (bonus + 850 / 10)), q = 0.9942: the bonus and the characteristic scaled
+    expect([79, 78, 27, 28].map(above.value)).toEqual([12, 171, 67, 92]);
+    expect([79, 78, 82, 83, 27, 28].every((id) => above.approx.has(id) && !above.reference.has(id))).toBe(true);
   });
 
   it("give min – max over the grades' own derived values when no level is sure", () => {
     const s = sheetStats(of(3747), { kind: "songe", level: null })!;
     expect(s.value(78)).toEqual([145, 165]); // 80 + 650 / 10 … 80 + 850 / 10
     expect(s.value(27)).toEqual([46, 60]); // -19 + 65 … -25 + 85
+  });
+});
+
+describe("the Songes characteristics above the reference level: the game's (owner's screenshots, a Songe of level 200, 2026-12-17)", () => {
+  // the game's bestiary: [Initiative, Fuite, Tacle, Esquive PA, Esquive PM] (null: not on the screenshot)
+  it.each([
+    ["the Chafer Rōnin", 3238, [4279, 78, 221, 92, 178]],
+    ["the Tofu Royal", 382, [2253, 139, 139, 86, 119]],
+    ["the Kartouche", 3731, [3397, 59, 93, 67, 93]],
+    ["the Tromblion", 3733, [3397, 127, 127, 67, 93]],
+    ["the Douzdoa", 5230, [4787, 77, 176, 77, 97]],
+    ["the Kwakus", 901, [3938, 133, 133, 100, null]],
+    ["the Éklatleth", 3857, [3451, 75, 113, 70, null]],
+    ["the Lucrane", 3737, [3218, 87, 132, 64, null]],
+    ["the Elsoummo", 3734, [3397, 25, 364, 67, 93]],
+    ["the Brutopak", 3568, [2543, 49, 113, 51, 92]],
+    ["the Gliglidoudur", 4551, [2375, 109, 109, 49, 82]],
+    ["the Gloutoblop", 1181, [8596, 617, 617, 82, 109]],
+    ["the Bizarbwork", 4543, [4120, 104, 104, 77, 80]],
+    ["the Bouftonmouth", 2853, [3451, 94, 94, 56, 74]],
+    ["the Chika Rat", 6743, [3176, 108, 98, 51, 80]],
+    ["the Serpyn", 7216, [3008, 104, 62, 65, 47]],
+    ["the Noctulule", 3566, [2543, 70, 49, 51, 92]],
+  ] as const)("%s: Initiative exact, Fuite, Tacle and Esquive PA/PM within 1, marked « ≈ »", (_, id, [init, ...derived]) => {
+    const m = of(id);
+    expect(m.scale!.level).toBeLessThan(200);
+    expect(cardStats(m, { kind: "songe", level: 200 })!.init).toBe(init);
+    const s = sheetStats(m, { kind: "songe", level: 200 })!;
+    expect(s.value(44)).toBe(init);
+    [78, 79, 27, 28].forEach((cid, i) => {
+      const game = derived[i];
+      if (game === null) return;
+      expect(Math.abs((s.value(cid) as number) - game), `characteristic ${cid}`).toBeLessThanOrEqual(1);
+      expect(s.approx.has(cid)).toBe(true);
+      expect(s.reference.has(cid)).toBe(false);
+    });
+  });
+
+  it("scales Sagesse and Résistance Poussée, keeps the fixed resistances, marks « * » only what has no evidence", () => {
+    // the Chafer Rōnin (reference 40): Résistance Poussée -40 shows -292, its fixed resistances stay 9/15/12/9/7
+    const s = sheetStats(of(3238), { kind: "songe", level: 200 })!;
+    expect(s.value(85)).toBe(-292);
+    expect([54, 55, 56, 57, 58].map(s.value)).toEqual([9, 15, 12, 9, 7]);
+    expect([54, 85, 12, 44, 14].some((id) => s.reference.has(id))).toBe(false);
+    expect([19, 26, 11].every((id) => s.reference.has(id))).toBe(true);
+    // the Tofu Royal (reference 120, Sagesse 600): 7 + q × 600
+    const q = 200 ** 1.26 / (7 + 120 ** 1.26);
+    expect(sheetStats(of(382), { kind: "songe", level: 200 })!.value(12)).toBe(Math.round(7 + q * 600));
   });
 });
