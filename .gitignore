@@ -5,6 +5,8 @@ app/dist-web/
 app/dist-site/
 app/test-results/
 app/playwright-report/
+# vitest 5 reports (json reporter without outputFile, context.annotate attachments)
+app/.vitest/
 app/src-tauri/target/
 __pycache__/
 .venv/
