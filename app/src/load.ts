@@ -1,18 +1,20 @@
 import type { Access } from "./access";
 import { areasOf, emptyPlacesOf, placesOf, type Travel } from "./travel";
-import type { Aberration, Achievement, Combat, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
+import type { Aberration, Achievement, Characteristics, Combat, Dungeon, Element, Grade, Mechanic, Monster, MonsterSummary, RoomSummary, Scale, Snapshot, Spell, Vocabulary } from "./types";
 import { dataUrl } from "./dataUrl";
 import { WEB } from "./host";
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
 /** data/snapshot/grades.json, by monster id (private/tools/client_snapshot.py split_grades): « g » its grades,
- * « a » its Aventure grades, each [level, hp, init, ap, mp, res n e f w a]; « s » its scaling, [level, hp,
- * initBonus, ap, mp, res n e f w a, ratios hp str int cha agi wis power]. */
+ * « a » its Aventure grades, each [level, hp, init, ap, mp, res n e f w a, combat…]; « s » its scaling, [level, hp,
+ * initBonus, ap, mp, res n e f w a, ratios hp str int cha agi wis power, combat…]. A grade or the scaling ends with
+ * one more array when any of its other characteristics is not 0: [id, value, id, value, …]. */
+type Packed = (number | number[])[];
 interface PackedGrades {
-  g?: number[][];
-  a?: number[][];
-  s?: number[];
+  g?: Packed[];
+  a?: Packed[];
+  s?: Packed;
   /** The spells of each grade, aligned with « g », when one differs from the monster's own. */
   p?: number[][];
   /** The reference grade's spells, when they differ from the monster's own (the Songes start from it). */
@@ -24,9 +26,18 @@ const res = (v: number[]) => Object.fromEntries(ELEMENT_ORDER.map((k, i) => [k, 
 /** [str, int, cha, agi, power, fixed, heal, crit, flat n e f w a], after the resistances (an older file has none). */
 const combat = (v: number[]): Combat | undefined =>
   v.length < 13 ? undefined : { str: v[0], int: v[1], cha: v[2], agi: v[3], power: v[4], fixed: v[5], heal: v[6], crit: v[7], flat: res(v.slice(8, 13)) };
-const grade = ([level, hp, init, ap, mp, ...r]: number[]): Grade => {
+/** A packed row's numbers, and its other characteristics from the trailing [id, value, …] array (none when absent). */
+function split(row: Packed): [number[], Record<number, number> | undefined] {
+  const last = row[row.length - 1];
+  if (!Array.isArray(last)) return [row as number[], undefined];
+  const more: Record<number, number> = {};
+  for (let i = 0; i + 1 < last.length; i += 2) more[last[i]] = last[i + 1];
+  return [row.slice(0, -1) as number[], more];
+}
+const grade = (row: Packed): Grade => {
+  const [[level, hp, init, ap, mp, ...r], more] = split(row);
   const c = combat(r.slice(5));
-  return { level, hp, init, ap, mp, res: res(r), ...(c ? { combat: c } : {}) };
+  return { level, hp, init, ap, mp, res: res(r), ...(c ? { combat: c } : {}), ...(more ? { more } : {}) };
 };
 
 function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
@@ -34,12 +45,12 @@ function unpackGrades(m: Monster, p: PackedGrades | undefined): void {
   if (p.g) m.grades = p.g.map((g, i) => (p.p?.[i] ? { ...grade(g), spellIds: p.p[i] } : grade(g)));
   if (p.a && m.adventure) m.adventure.grades = p.a.map(grade);
   if (p.s) {
-    const [level, hp, initBonus, ap, mp, ...rest] = p.s;
+    const [[level, hp, initBonus, ap, mp, ...rest], more] = split(p.s);
     const [hpR, str, int, cha, agi, wis, power] = rest.slice(5);
     const c = combat(rest.slice(12));
     m.scale = {
       level, hp, initBonus, ap, mp, res: res(rest.slice(0, 5)), ratios: { hp: hpR, str, int, cha, agi, wis, power },
-      ...(c ? { combat: c } : {}), ...(p.r ? { spellIds: p.r } : {}),
+      ...(c ? { combat: c } : {}), ...(p.r ? { spellIds: p.r } : {}), ...(more ? { more } : {}),
     } satisfies Scale;
   }
 }
@@ -65,7 +76,10 @@ export async function loadSnapshot(fetchJson: FetchJson, opts: { spells?: boolea
     optional("snapshot/boss-achievements.json") as Promise<Record<string, Achievement[]> | null>,
     optional("snapshot/songes.json") as Promise<Aberration[] | null>,
   ]);
-  const grades = (await optional("snapshot/grades.json")) as Record<string, PackedGrades> | null;
+  const [grades, characteristics] = await Promise.all([
+    optional("snapshot/grades.json") as Promise<Record<string, PackedGrades> | null>,
+    optional("snapshot/characteristics.json") as Promise<Characteristics | null>,
+  ]);
   if (grades) for (const m of monsters) unpackGrades(m, grades[m.id]);
   return {
     dungeons: new Map(dungeons.map((d) => [d.id, d])),
@@ -81,6 +95,7 @@ export async function loadSnapshot(fetchJson: FetchJson, opts: { spells?: boolea
     songes: new Map((songes ?? []).map((a) => [a.id, a])),
     monsterSummaries: new Map(Object.entries(perMonster ?? {}).map(([id, m]) => [Number(id), m])),
     ...(access ? { access } : {}),
+    ...(characteristics ? { characteristics } : {}),
     ...(travel ? { travel, places: placesOf(travel), areas: areasOf(travel), emptyAt: emptyPlacesOf(travel) } : {}),
   };
 }

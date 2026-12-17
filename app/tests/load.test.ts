@@ -106,6 +106,53 @@ it("unpacks the combat characteristics of each grade and of the scaling, and the
   expect(m.scale?.spellIds).toEqual([1000001]);
 });
 
+it("unpacks the other characteristics that end a grade or the scaling (flat [id, value] pairs)", async () => {
+  const combat = [180, 150, 0, 300, 20, 3, 10, 7, 0, 0, 5, 0, 0];
+  const packed: Record<string, unknown> = {
+    ...files,
+    "snapshot/monsters.json": [{ id: 7222, name: "Monstre", spellIds: [1] }, { id: 8374, name: "Murhaine", adventure: { levelMin: 10 } }],
+    "snapshot/grades.json": {
+      "7222": {
+        g: [[900, 41000, 13200, 25, 2, 15, 15, 15, 15, 15, ...combat, [12, 640, 26, 1, 27, 51, 28, 1000, 78, 100, 79, 70, 83, 36]],
+          [910, 42000, 13200, 25, 2, 15, 15, 15, 15, 15, ...combat]],
+        s: [900, 41000, 10000, 25, 2, 15, 15, 15, 15, 15, 1.2, 1.4, 1.4, 1.4, 1.4, 2.8, 0.01, ...combat, [55, -5, 79, 70]],
+      },
+      "8374": { g: [[200, 6000, 900, 6, 3, 0, 0, 0, 0, 0, ...combat]], a: [[10, 46, 109, 6, 2, -1, -5, -1, 14, 5, ...combat, [50, 8]]] },
+    },
+  };
+  const s = await loadSnapshot(async (p) => {
+    if (!(p in packed)) throw new Error("404");
+    return packed[p];
+  });
+  const m = s.monsters.get(7222)!;
+  expect(m.grades?.[0].more).toEqual({ 12: 640, 26: 1, 27: 51, 28: 1000, 78: 100, 79: 70, 83: 36 });
+  expect(m.grades?.[0].combat?.crit).toBe(7);
+  expect(m.grades?.[0].res).toEqual({ n: 15, e: 15, f: 15, w: 15, a: 15 });
+  expect(m.grades?.[1].more).toBeUndefined(); // all zero: no tail
+  expect(m.scale?.more).toEqual({ 55: -5, 79: 70 });
+  expect(m.scale?.combat?.flat.f).toBe(5);
+  expect(s.monsters.get(8374)?.adventure?.grades?.[0].more).toEqual({ 50: 8 });
+});
+
+it("loads the characteristics table when there, and does without it", async () => {
+  const table = {
+    hp: { id: 0, name: { fr: "Points de vie", en: "Health Points (HP)" }, icon: "characteristics/tx_lifePoints.webp" },
+    groups: [{ id: 3, name: { fr: "Caractéristiques secondaires", en: "Secondary characteristics" },
+      rows: [{ id: 79, name: { fr: "Tacle", en: "Lock" }, icon: "characteristics/tx_tackle.webp" }] }],
+  };
+  const all: Record<string, unknown> = { ...files, "snapshot/characteristics.json": table };
+  const s = await loadSnapshot(async (p) => {
+    if (!(p in all)) throw new Error("404");
+    return all[p];
+  });
+  expect(s.characteristics).toEqual(table);
+  const none = await loadSnapshot(async (p) => {
+    if (!(p in files)) throw new Error("404");
+    return files[p];
+  });
+  expect(none.characteristics).toBeUndefined();
+});
+
 it("leaves the spells out with `spells: false` (the web page's first list), then loads them on their own", async () => {
   const asked: string[] = [];
   const fetchJson = async (p: string) => {

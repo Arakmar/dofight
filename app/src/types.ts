@@ -44,6 +44,9 @@ export interface Grade {
   /** Its spells (keys in the spells, like `Monster.spellIds`), when they are not the monster's own list. */
   spellIds?: number[];
   combat?: Combat;
+  /** Its other characteristics (dodge, reduction, lock, escape, wisdom, fixed resistances…), by the client's
+   * characteristic id (`Characteristics`), the non-zero ones only: a missing id is 0. None when all are 0. */
+  more?: Record<number, number>;
 }
 
 /** The game data's scaling of a monster to any level (the Songes): its reference grade and a ratio per
@@ -59,6 +62,24 @@ export interface Scale {
   /** The reference grade's combat characteristics, and its spells when they are not the monster's own. */
   combat?: Combat;
   spellIds?: number[];
+  /** The reference grade's other characteristics, as `Grade.more`: the Songes do not scale them. */
+  more?: Record<number, number>;
+}
+
+/** A characteristic of the stats sheet, or one of its groups: the client's id, its names and its icon (the game's
+ * own, under data/icons). */
+export interface CharacteristicRow {
+  id: number;
+  name: { fr: string; en: string };
+  icon?: string;
+}
+
+/** The stats sheet's labels, icons and layout, from the game data (data/snapshot/characteristics.json,
+ * private/tools/client_snapshot.py characteristics_table): the HP row, and the game's groups in its order, each with
+ * the characteristics a grade has, in the game's order. */
+export interface Characteristics {
+  hp: CharacteristicRow;
+  groups: { id: number; name: { fr: string; en: string }; rows: CharacteristicRow[] }[];
 }
 
 export interface Monster {
@@ -277,6 +298,8 @@ export interface Snapshot {
   bossAchievements?: Map<number, Achievement[]>;
   /** What the Songes change for a boss, by monster id (data/snapshot/songes.json). */
   songes?: Map<number, Aberration>;
+  /** The stats sheet's characteristics (data/snapshot/characteristics.json). */
+  characteristics?: Characteristics;
   /** Mechanic sheets by id (data/summaries/mechanics.json). */
   mechanics?: Map<string, Mechanic>;
   /** Written summaries of zones (guild expeditions), keyed by the zone name. */
