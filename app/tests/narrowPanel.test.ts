@@ -107,3 +107,11 @@ it("gives the language buttons, the theme button and the text sizes one width an
   expect(css).toContain("#card-look>.theme-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));");
   expect(css).toContain("#card-look>.theme-row>*{min-width:0}");
 });
+
+// the stats sheet (F18): two columns of characteristics in its 320 px, one when the sheet is narrower than 260 px
+it("lays the stats sheet's rows in two columns, one under 260 px", () => {
+  expect(css).toMatch(/\.statsheet \.sgroups\{[^}]*container-type:inline-size/);
+  expect(css).toMatch(/\.statsheet \.srows\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  expect(css).toContain("@container (max-width:259px){.statsheet .srows{grid-template-columns:minmax(0,1fr)}}");
+  expect(css).toMatch(/\.statsheet \.srow\.zero\{[^}]*opacity/);
+});

@@ -5,9 +5,11 @@ import type { CardLevel } from "../src/levels";
 import { renderRoom } from "../src/render/panel";
 import { renderTrip } from "../src/travel";
 import { renderSpellSheet } from "../src/render/spellSheet";
+import { renderStatSheet, STATS_WIDTH } from "../src/render/statSheet";
+import { setLang } from "../src/i18n";
 import { prose, sentences } from "../src/render/html";
 import { renderMechanicSheet } from "../src/render/mechanic";
-import type { Display, RoomSummary } from "../src/types";
+import type { Characteristics, Display, RoomSummary } from "../src/types";
 import { badgeText, makeSnapshot, monster, plain, res, spell, VOCAB } from "./fixtures";
 
 const ALL: Display = {
@@ -1091,5 +1093,104 @@ describe("the critical icon falls back to words without icons", () => {
     const texts = [...sheet.querySelectorAll(".eff")].map((r) => (r.textContent ?? "").replace(/[\u00a0\u202f]/g, " "));
     expect(texts[0]).toContain("10 dommages Feu · critique 12");
     expect(texts[1]).toContain("Affaibli (1 tour) (critique)");
+  });
+});
+
+describe("the stats sheet (F18, owner 2026-12-17)", () => {
+  const table = JSON.parse(readFileSync("../data/snapshot/characteristics.json", "utf8")) as Characteristics;
+  const norm = (el: Element | null) => (el?.textContent ?? "").replace(/[\u00a0\u202f]/g, " ").trim();
+  const flat = { n: 0, e: 0, f: 0, w: 0, a: 0 };
+  const g = (level: number, hp: number, more: Record<number, number>) => ({
+    level, hp, init: hp, ap: 7, mp: 3, res: { n: 10, e: 0, f: 0, w: 0, a: 0 },
+    combat: { str: level * 2, int: 0, cha: 0, agi: 0, power: 0, fixed: 0, heal: 0, crit: 0, flat }, more,
+  });
+  const scale = {
+    level: 30, hp: 280, initBonus: 0, ap: 5, mp: 4, res: { n: 5, e: 0, f: 0, w: 0, a: 0 },
+    ratios: { hp: 1.1, str: 1.50679, int: 1.50679, cha: 1.50679, agi: 1.50679, wis: 1.130093, power: 0.012557 },
+    more: { 27: 5 },
+  };
+  const bwork = monster({ id: 7222, name: "Bwork", grades: [g(10, 100, { 27: 51, 79: 70 }), g(20, 200, { 27: 60, 79: 80 })] });
+  const sheet = (at?: CardLevel, songe = false, controls = true, icon = everyIcon, m = bwork) => dom(renderStatSheet(m, table, at, songe, icon, controls));
+  const ids = (el: Element) => [...el.querySelectorAll(".srow")].map((r) => Number(r.getAttribute("data-id")));
+  const value = (el: Element, id: number) => norm(el.querySelector(`.srow[data-id="${id}"] .sv`));
+  const row = (el: Element, id: number) => el.querySelector(`.srow[data-id="${id}"]`)!;
+
+  it("lists the HP, then every characteristic of the game's table, in its groups and its order", () => {
+    const el = sheet();
+    expect(ids(el)).toEqual([0, ...table.groups.flatMap((gr) => gr.rows.map((r) => r.id))]);
+    expect([...el.querySelectorAll(".sgroup > h4")].map(norm)).toEqual(table.groups.map((gr) => gr.name.fr));
+    expect(el.querySelector(".pop.statsheet")?.getAttribute("data-monster")).toBe("7222");
+    expect(norm(el.querySelector(".pname"))).toBe("Bwork");
+    expect(norm(el.querySelector(".prange"))).toBe("Caractéristiques");
+    expect(STATS_WIDTH).toBe(320);
+  });
+
+  it("keeps the zeros, dimmed, and the others plain", () => {
+    const el = sheet();
+    expect(row(el, 50).classList.contains("zero")).toBe(true);
+    expect(value(el, 50)).toBe("0");
+    expect(row(el, 27).classList.contains("zero")).toBe(false);
+    expect(row(el, 0).classList.contains("zero")).toBe(false);
+  });
+
+  it("shows the grade's raw values, following the grade chosen", () => {
+    const first = sheet();
+    expect(value(first, 0)).toBe("100");
+    expect(value(first, 27)).toBe("51");
+    expect(value(first, 10)).toBe("20");
+    const second = sheet({ kind: "grade", index: 1 });
+    expect(value(second, 0)).toBe("200");
+    expect(value(second, 27)).toBe("60");
+    expect(value(second, 79)).toBe("80");
+    expect(value(second, 10)).toBe("40");
+    expect(value(second, 37)).toBe("10");
+    expect(second.querySelector<HTMLInputElement>(".lvlchips input:checked")?.value).toBe("1");
+  });
+
+  it("says its labels in English with the English client's names", () => {
+    setLang("en");
+    try {
+      const el = sheet();
+      expect(norm(row(el, 79).querySelector(".sn"))).toBe("Lock");
+      expect(norm(el.querySelector(".prange"))).toBe("Characteristics");
+      expect(norm(el.querySelector(".sgroup > h4"))).toBe("Primary characteristics");
+    } finally {
+      setLang("fr");
+    }
+    expect(norm(row(sheet(), 79).querySelector(".sn"))).toBe("Tacle");
+  });
+
+  it("writes the level instead of its controls in the hover preview", () => {
+    const el = sheet({ kind: "grade", index: 1 }, false, false);
+    expect(el.querySelector("input")).toBeNull();
+    expect(norm(el.querySelector(".stats"))).toContain("Niv. 20");
+  });
+
+  it("in a Songe, has the level field, and marks the values the Songes do not scale with « * » and a note", () => {
+    const m = { ...bwork, scale };
+    const el = sheet({ kind: "songe", level: 60 }, true, true, everyIcon, m);
+    expect(el.querySelector<HTMLInputElement>(".songelvl input")?.value).toBe("60");
+    expect(row(el, 27).classList.contains("ref")).toBe(true);
+    expect(value(el, 27)).toBe("5*");
+    expect(row(el, 0).classList.contains("ref")).toBe(false);
+    expect(value(el, 0)).not.toContain("*");
+    expect(plain(el.querySelector(".srefnote")?.textContent)).toBe("* valeur du grade de référence (niv. 30) : le niveau des Songes ne la change pas");
+    expect(sheet({ kind: "grade", index: 0 }, true, true, everyIcon, m).querySelector(".srefnote")).toBeNull();
+  });
+
+  it("shows « min – max » when no level is sure", () => {
+    const el = sheet({ kind: "songe", level: null }, true, true, everyIcon, { ...bwork, scale });
+    expect(value(el, 27)).toBe("51 – 60");
+    expect(value(el, 0)).toBe("100 – 200");
+    expect(el.querySelector(".srefnote")).toBeNull();
+  });
+
+  it("draws the game's icon, and the label alone when it is missing", () => {
+    const el = sheet();
+    expect(row(el, 27).querySelector("img")?.getAttribute("src")).toBe("icons/characteristics/tx_dodgeAP.webp");
+    const bare = sheet(undefined, false, true, noIcon);
+    expect(bare.querySelector(".srow img")).toBeNull();
+    expect(norm(row(bare, 27).querySelector(".sn"))).toBe("Esquive PA");
+    expect(value(bare, 27)).toBe("51");
   });
 });

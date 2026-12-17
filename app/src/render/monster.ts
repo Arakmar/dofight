@@ -182,6 +182,47 @@ export function renderPeek(m: Monster, spells: Map<number, Spell>, summary: Mons
   return card.replace(/^<div class="mob\b/, '<div class="mob peek').replace(/<details class="spmore"/g, '<details class="spmore" open');
 }
 
+/** The level line of a card and of its stats sheet: a chip per grade worth a choice, or in a Songe the level field
+ * first; the level written when there is nothing to choose, and in the hover preview (`controls` off), which the
+ * pointer never reaches. */
+export function levelRow(m: Monster, at: CardLevel | undefined, songe: boolean, controls = true): string {
+  const grades = m.grades ?? [];
+  const now = cardStats(m, at);
+  // the grade shown (by its place: several grades often share a level), else the default one; among identical
+  // grades, the first of them (distinctGrades)
+  const stops = distinctGrades(grades);
+  const sameAs = (i: number) => stops.find((j) => gradeKey(grades[j]) === gradeKey(grades[i])) ?? i;
+  const index = sameAs(at?.kind === "grade" ? at.index : defaultGrade(grades));
+  const boss = m.boss ? `${t("monster.boss")} · ` : "";
+  // grades that share a level: the chips are numbered, the level written beside them (« Niv. 60 grade [1][2]… »)
+  const shared = new Set(stops.map((i) => grades[i].level)).size < stops.length;
+  const songeLevel = at?.kind === "songe" ? at.level : null;
+  const gradeShown = !!now && at?.kind !== "songe";
+  // a chip per grade worth a choice, the one shown lit (Fable's design, owner 2026-12-12: the player reads the level
+  // in the game and clicks it); none when the grades are all alike
+  const chips = controls && stops.length > 1
+    ? `<span class="lvlchips" role="radiogroup" aria-label="${esc(t("monster.levelSlider"))}">${stops.map((i, k) =>
+        `<label><input type="radio" name="lvl-${m.id}" value="${i}" data-monster="${m.id}"${gradeShown && i === index ? " checked" : ""} aria-label="${esc(shared ? t("monster.chipGrade", { n: k + 1 }) : t("monster.chipLevel", { n: grades[i].level }))}"><span>${shared ? k + 1 : grades[i].level}</span></label>`).join("")}</span>`
+    : "";
+  const levelText = now && at?.kind === "songe" ? t("monster.level", { level: now.level }) : now ? t("monster.level", { level: now.level }) : levelRange(m);
+  let row = "";
+  let level = "";
+  if (!controls) level = `<span>${boss}${levelText}</span>`; // the preview: the level written
+  else if (songe) {
+    // in a Songe the field comes first, lit when it is the level shown, marked when nothing was read; the grades
+    // after it, dimmed until hovered (the two never both lit)
+    const state = songeLevel !== null ? " on" : at?.kind === "songe" ? " unread" : "";
+    const field = `<label class="songelvl${state}">${boss}${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" placeholder="?" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label>`;
+    const now_ = gradeShown && (shared || !chips) ? t("monster.level", { level: now!.level }) : "";
+    row = `<span class="lvlrow in-songe">${field}${chips ? `<span class="lvlsep">·</span>${chips}` : ""}<span class="lvlnow">${now_}</span></span>`;
+  } else if (chips) {
+    row = shared
+      ? `<span class="lvlrow"><span>${boss}${levelText}</span><span class="lvlsep">${esc(t("monster.gradeWord"))}</span>${chips}</span>`
+      : `<span class="lvlrow"><span>${boss}${esc(t("monster.songeLevel"))}</span>${chips}</span>`;
+  } else level = `<span>${boss}${levelText}</span>`;
+  return row + level;
+}
+
 /** The card's stats at its level (the level line, HP, AP, MP, initiative) and its resistances, in one node that is
  * redrawn in place when the level changes. A monster with two grades or more has a slider over them; in a Songe a
  * field takes any level from 50 to 9,999 (levels.ts). With no sure level, today's ranges (owner, 2026-12-12). */
@@ -194,46 +235,13 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
   const phaseSpan = thresholds.length
     ? `<span class="phase">${img(icon, "badges/phase.webp")}${esc(t("monster.phases"))}</span>`
     : "";
-  const grades = m.grades ?? [];
   const now = cardStats(m, at);
   const parts: string[] = [];
   if (show.details) {
-    // the grade shown (by its place: several grades often share a level), else the default one; among identical
-    // grades, the first of them (distinctGrades)
-    const stops = distinctGrades(grades);
-    const sameAs = (i: number) => stops.find((j) => gradeKey(grades[j]) === gradeKey(grades[i])) ?? i;
-    const index = sameAs(at?.kind === "grade" ? at.index : defaultGrade(grades));
-    const boss = m.boss ? `${t("monster.boss")} · ` : "";
-    // grades that share a level: the chips are numbered, the level written beside them (« Niv. 60 grade [1][2]… »)
-    const shared = new Set(stops.map((i) => grades[i].level)).size < stops.length;
-    const songeLevel = at?.kind === "songe" ? at.level : null;
-    const gradeShown = !!now && at?.kind !== "songe";
-    // a chip per grade worth a choice, the one shown lit (Fable's design, owner 2026-12-12: the player reads the level
-    // in the game and clicks it); none when the grades are all alike
-    const chips = controls && stops.length > 1
-      ? `<span class="lvlchips" role="radiogroup" aria-label="${esc(t("monster.levelSlider"))}">${stops.map((i, k) =>
-          `<label><input type="radio" name="lvl-${m.id}" value="${i}" data-monster="${m.id}"${gradeShown && i === index ? " checked" : ""} aria-label="${esc(shared ? t("monster.chipGrade", { n: k + 1 }) : t("monster.chipLevel", { n: grades[i].level }))}"><span>${shared ? k + 1 : grades[i].level}</span></label>`).join("")}</span>`
-      : "";
-    const levelText = now && at?.kind === "songe" ? t("monster.level", { level: now.level }) : now ? t("monster.level", { level: now.level }) : levelRange(m);
-    let row = "";
-    let level = "";
-    if (!controls) level = `<span>${boss}${levelText}</span>`; // the preview: the level written
-    else if (songe) {
-      // in a Songe the field comes first, lit when it is the level shown, marked when nothing was read; the grades
-      // after it, dimmed until hovered (the two never both lit)
-      const state = songeLevel !== null ? " on" : at?.kind === "songe" ? " unread" : "";
-      const field = `<label class="songelvl${state}">${boss}${esc(t("monster.songeLevel"))} <input type="number" min="${SONGE_MIN}" max="${SONGE_MAX}" step="1" placeholder="?" value="${songeLevel ?? ""}" data-monster="${m.id}"${m.scale ? "" : " disabled"}></label>`;
-      const now_ = gradeShown && (shared || !chips) ? t("monster.level", { level: now!.level }) : "";
-      row = `<span class="lvlrow in-songe">${field}${chips ? `<span class="lvlsep">·</span>${chips}` : ""}<span class="lvlnow">${now_}</span></span>`;
-    } else if (chips) {
-      row = shared
-        ? `<span class="lvlrow"><span>${boss}${levelText}</span><span class="lvlsep">${esc(t("monster.gradeWord"))}</span>${chips}</span>`
-        : `<span class="lvlrow"><span>${boss}${esc(t("monster.songeLevel"))}</span>${chips}</span>`;
-    } else level = `<span>${boss}${levelText}</span>`;
     const hp = now ? range(now.hp, now.hp) : range(m.hpMin, m.hpMax);
     const init = now ? range(now.init, now.init) : range(m.initMin, m.initMax);
     parts.push(
-      `<div class="lvl stats">${row}${level}` +
+      `<div class="lvl stats">${levelRow(m, at, songe, controls)}` +
         `<span>${img(icon, "hud/health.webp") || `${t("monster.hp")} `}${hp}</span>${phaseSpan}` +
         `<span>${img(icon, "hud/ap.webp") || `${t("monster.ap")} `}${now?.ap ?? m.ap}</span><span>${img(icon, "hud/mp.webp") || `${t("monster.mp")} `}${now?.mp ?? m.mp}</span>` +
         // its initiative, after the MP, the game's icon (owner, 2026-12-12); its name for screen readers, no tooltip

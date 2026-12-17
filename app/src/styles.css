@@ -185,6 +185,19 @@ img.mark{width:16px;height:16px;vertical-align:-3px} /* an item named in a text,
 .stats .songelvl input::placeholder{color:var(--warn-fg);font-weight:400}
 .stats .songelvl input:focus{outline:2px solid var(--blue);outline-offset:1px}
 .stats .songelvl input:disabled{opacity:.6}
+/* a monster's stats sheet (F18, owner 2026-12-17): every characteristic of the grade shown, in the game's groups, two
+   columns, one when the sheet is narrower than 260 px; a zero dimmed, kept */
+.statsheet .sgroups{container-type:inline-size;display:grid;gap:6px;min-width:0}
+.statsheet .sgroup{display:grid;gap:2px;min-width:0}
+.statsheet .sgroup>h4{margin:0;font-size:11px;font-weight:600;color:var(--muted)}
+.statsheet .srows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:1px}
+@container (max-width:259px){.statsheet .srows{grid-template-columns:minmax(0,1fr)}}
+.statsheet .srow{display:flex;align-items:center;gap:4px;min-width:0;font-size:12px;font-variant-numeric:tabular-nums}
+.statsheet .srow img{width:16px;height:16px;flex:none}
+.statsheet .sn{flex:1;min-width:0;color:var(--muted);overflow-wrap:anywhere}
+.statsheet .sv{flex:none;font-weight:600;color:var(--fg)}
+.statsheet .srow.zero{opacity:.45}
+.statsheet .srefnote{margin:0;font-size:11px;color:var(--muted)}
 /* a critical hit on a spell's line: the game's critical icon before its numbers */
 .eff .crit,.eff .critonly{white-space:nowrap}
 .eff .crit img,.eff .critonly img{width:14px;height:14px;vertical-align:-2px;margin-right:2px}
