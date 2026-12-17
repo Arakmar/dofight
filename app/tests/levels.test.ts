@@ -18,6 +18,26 @@ describe("the Songes scaling", () => {
     expect(songeStats(bouftou, level)).toMatchObject({ level, hp, ap, mp, init, res: bouftou.res });
   });
 
+  // the Terristocrate (3747): reference grade level 212, 6,600 HP, 850 in each element, initiative 3,400. The game's
+  // bestiary in a Songe of level 200 shows that grade unchanged (owner's screenshot, 2026-12-17)
+  const terristocrate: Scale = {
+    level: 212, hp: 6600, initBonus: 0, ap: 12, mp: 4, res: { n: 15, e: 30, f: 10, w: -20, a: 25 },
+    ratios: { hp: 1.1, str: 0.929735, int: 0.929735, cha: 0.929735, agi: 0.929735, wis: 0.929735, power: 0.001162 },
+    combat: { str: 850, int: 850, cha: 850, agi: 850, power: 0, fixed: 0, heal: 0, crit: 0, flat: { n: 0, e: 0, f: 0, w: 0, a: 0 } },
+  };
+  it.each([200, 212, 60])("keeps the reference grade as it is at or below its level (%i)", (level) => {
+    const m = { scale: terristocrate };
+    expect(cardStats(m, { kind: "songe", level })).toMatchObject({ level, hp: 6600, init: 3400, ap: 12, mp: 4, res: terristocrate.res });
+    expect(cardCombat(m, { kind: "songe", level })).toEqual({ combat: terristocrate.combat, level, flatMult: 1, finalMult: 1 });
+    expect(sheetStats(m, { kind: "songe", level })!.value(14)).toBe(850);
+  });
+  it("scales only above the reference level", () => {
+    // the Tofu Royal (reference 120, 5,000 HP): 11,467 before rounding, 11,460 in the game at 200
+    expect(songeStats({ ...bouftou, level: 120, hp: 5000 }, 200).hp).toBe(11000);
+    // one level above: the ratios (4 × round(0.929735 × 213^1.26 + 7))
+    expect(cardStats({ scale: terristocrate }, { kind: "songe", level: 213 })!.init).toBe(3220);
+  });
+
   it("rounds to two significant figures, a half up", () => {
     expect([sigFig2(98), sigFig2(3149), sigFig2(3150), sigFig2(12345)]).toEqual([98, 3100, 3200, 12000]);
   });
@@ -111,11 +131,9 @@ describe("the combat characteristics at the card's level", () => {
     expect(c.finalMult).toBeCloseTo(1.43);
   });
 
-  it("starts from the level when the reference grade is higher (no negative Puissance)", () => {
+  it("is the reference grade's own when it is at or above the level (no negative Puissance)", () => {
     const high = { scale: { ...bouftou, level: 200, combat } };
-    const c = cardCombat(high, { kind: "songe", level: 60 })!;
-    expect(c.combat.power).toBe(0);
-    expect(c.combat.flat.f).toBe(0);
+    expect(cardCombat(high, { kind: "songe", level: 60 })).toEqual({ combat, level: 60, flatMult: 1, finalMult: 1 });
   });
 
   it("is nothing without a grade, without characteristics, or in the Songes without a scaling", () => {

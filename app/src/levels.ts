@@ -22,18 +22,26 @@ export function sigFig2(n: number): number {
   return (r % 1 >= 0.5 ? Math.ceil(r) : Math.floor(r)) * unit;
 }
 
-/** A monster scaled to a Songes level. */
+/** A monster scaled to a Songes level. At or below its reference grade's level, that grade as it is: the game's
+ * bestiary in a Songe of level 200 shows the Terristocrate, Poulpée and Frimar (reference 212) with their grade's
+ * 6,600 HP, 850 Agilité and 3,400 Initiative, where the ratios gave 744 and 1,576 (owner, 2026-12-17). */
 export function songeStats(scale: Scale, level: number): LevelStats {
-  const reference = Math.min(scale.level, level);
+  const stat = (ratio: number, at: number) => Math.round(ratio * at ** 1.26 + 7);
+  const { str, int, cha, agi } = scale.ratios;
+  if (level <= scale.level) {
+    const c = scale.combat;
+    const init = scale.initBonus + (c ? c.str + c.int + c.cha + c.agi
+      : stat(str, scale.level) + stat(int, scale.level) + stat(cha, scale.level) + stat(agi, scale.level));
+    return { level, hp: scale.hp, ap: scale.ap, mp: scale.mp, res: scale.res, init, ...(c ? { combat: c } : {}) };
+  }
+  const reference = scale.level;
   const base = Math.max(200, reference);
   const effective = base + 0.4 * (level - base);
   const hp = Math.max(1, sigFig2(Math.floor(scale.hp * (effective / reference) ** 1.625)));
   const bonus = reference < 200 ? Math.round((200 - reference) / 50) : 0;
-  const stat = (ratio: number) => Math.round(ratio * level ** 1.26 + 7);
-  const { str, int, cha, agi } = scale.ratios;
   return {
     level, hp, ap: scale.ap + bonus, mp: scale.mp + bonus, res: scale.res,
-    init: scale.initBonus + stat(str) + stat(int) + stat(cha) + stat(agi),
+    init: scale.initBonus + stat(str, level) + stat(int, level) + stat(cha, level) + stat(agi, level),
   };
 }
 
@@ -92,9 +100,9 @@ export function cardStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | 
 }
 
 /** What a card's damage is computed with at its level (damage.ts): a grade's characteristics, multipliers 1; at a
- * Songes level, the game data's scaling: the characteristics as songeStats, Puissance 2 per level past the reference,
- * fixed damage 1 per 5 levels in every element, and two multipliers (fixed damage, then the total). Null when no
- * level is sure or the monster has no characteristics. */
+ * Songes level, the reference grade's at or below its level, the game data's scaling above it: the characteristics
+ * as songeStats, Puissance 2 per level past the reference, fixed damage 1 per 5 levels in every element, and two
+ * multipliers (fixed damage, then the total). Null when no level is sure or the monster has no characteristics. */
 export interface CardCombat {
   combat: Combat;
   level: number;
@@ -111,7 +119,9 @@ export function cardCombat(m: Pick<Monster, "grades" | "scale">, at: CardLevel |
   const scale = m.scale;
   if (at.level === null || !scale?.combat) return null;
   const level = Math.min(SONGE_MAX, Math.max(SONGE_MIN, at.level));
-  const reference = Math.min(scale.level, level);
+  // at or below the reference grade's level, that grade as it is (songeStats)
+  if (level <= scale.level) return { combat: scale.combat, level, flatMult: 1, finalMult: 1 };
+  const reference = scale.level;
   const delta = level - reference;
   const stat = (ratio: number) => Math.round(ratio * level ** 1.26 + 7);
   const flat = Math.round(delta / 5);
