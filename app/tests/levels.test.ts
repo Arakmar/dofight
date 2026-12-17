@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardCombat, cardStats, clampSonge, distinctGrades, defaultGrade, gradeOfLevel, readLevel, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
+import { cardCombat, cardStats, clampSonge, distinctGrades, defaultGrade, gradeOfLevel, MORE_IDS, readLevel, sheetStats, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
 import type { Grade, Scale } from "../src/types";
 
 // the Bouftou (101): reference grade level 30, 280 HP, 5 AP, 4 MP, no initiative bonus
@@ -139,5 +139,67 @@ describe("the grades worth a choice (Fable's review, 2026-12-12)", () => {
     expect(distinctGrades(same)).toEqual([0]);
     expect(distinctGrades([g(5, 20, 0, 0), g(5, 20, 0, 0), g(6, 25, 0, 0)])).toEqual([0, 2]);
     expect(distinctGrades([])).toEqual([]);
+  });
+
+  it("tells apart grades that differ only by their other characteristics (owner, 2026-12-17: they change the stats)", () => {
+    // 36 monsters: same level, HP, AP, MP and resistances, another Esquive PA or Tacle
+    const base = g(60, 900, 600, 0);
+    expect(distinctGrades([base, { ...base, more: { 27: 10 } }, { ...base, more: { 27: 10 } }, { ...base, more: { 79: 5 } }])).toEqual([0, 1, 3]);
+    // the same values written in another order are the same grade, the whole grade compared, not its text
+    expect(distinctGrades([{ ...base, more: { 27: 10, 79: 5 } }, { more: { 79: 5, 27: 10 }, ...base }])).toEqual([0]);
+    expect(distinctGrades([{ ...base, more: {} }, base])).toEqual([0]); // no other characteristic: all 0
+  });
+});
+
+describe("the stats sheet's values (F18)", () => {
+  const combat = { str: 180, int: 150, cha: 0, agi: 300, power: 20, fixed: 3, heal: 10, crit: 7, flat: { n: 1, e: 2, f: 5, w: 4, a: 3 } };
+  const grade = (level: number, more?: Record<number, number>): Grade =>
+    ({ level, hp: 41000, init: 13200, ap: 25, mp: 2, res: { n: 15, e: 16, f: 17, w: 18, a: 19 }, combat, ...(more ? { more } : {}) });
+  const m = { grades: [grade(900, { 27: 51, 28: 1000, 83: 36, 79: 70, 78: 100, 12: 640, 26: 1 }), { ...grade(910), hp: 42000 }] };
+
+  it("reads a grade's every characteristic by the game's id, 0 for one it lacks", () => {
+    const s = sheetStats(m, { kind: "grade", index: 0 })!;
+    expect(s.level).toBe(900);
+    expect([0, 1, 23, 44].map(s.value)).toEqual([41000, 25, 2, 13200]);
+    expect([10, 15, 13, 14, 25, 16, 49, 86].map(s.value)).toEqual([180, 150, 0, 300, 20, 3, 10, 7]);
+    expect([92, 88, 89, 90, 91].map(s.value)).toEqual([1, 2, 5, 4, 3]);
+    expect([37, 33, 34, 35, 36].map(s.value)).toEqual([15, 16, 17, 18, 19]);
+    expect([27, 28, 83, 79, 78, 12, 26].map(s.value)).toEqual([51, 1000, 36, 70, 100, 640, 1]);
+    expect([18, 19, 82, 50, 58, 87].map(s.value)).toEqual([0, 0, 0, 0, 0, 0]);
+    expect(s.reference.size).toBe(0);
+    expect(sheetStats(m, { kind: "grade", index: 1 })!.value(27)).toBe(0);
+  });
+
+  it("is the default grade by default, like the card", () => {
+    expect(sheetStats(m, undefined)!.level).toBe(900);
+  });
+
+  it("gives ranges over the grades when no level is sure", () => {
+    const s = sheetStats({ ...m, scale: { ...bouftou, combat } }, { kind: "songe", level: null })!;
+    expect(s.level).toBeNull();
+    expect(s.value(0)).toEqual([41000, 42000]);
+    expect(s.value(27)).toEqual([0, 51]);
+    expect(s.value(1)).toBe(25); // the same in every grade: one number
+  });
+
+  it("scales in the Songes what the card scales, and keeps the reference grade's value for the others", () => {
+    const songe = { scale: { ...bouftou, combat, more: { 79: 70, 55: -5 } } };
+    const s = sheetStats(songe, { kind: "songe", level: 60 })!;
+    expect(s.level).toBe(60);
+    const card = cardStats(songe, { kind: "songe", level: 60 })!;
+    const c = cardCombat(songe, { kind: "songe", level: 60 })!.combat;
+    expect([0, 1, 23, 44].map(s.value)).toEqual([card.hp, card.ap, card.mp, card.init]);
+    expect([10, 25, 16, 89].map(s.value)).toEqual([c.str, c.power, c.fixed, c.flat.f]);
+    expect([79, 55, 27].map(s.value)).toEqual([70, -5, 0]);
+    // the ids the Songes do not scale: the reference grade's, the sheet marks them
+    expect([...s.reference].sort((a, b) => a - b)).toEqual([...MORE_IDS].sort((a, b) => a - b));
+    expect(MORE_IDS).toHaveLength(22);
+    expect(s.reference.has(0) || s.reference.has(10)).toBe(false);
+  });
+
+  it("is nothing without a grade, or in the Songes without a scaling", () => {
+    expect(sheetStats({}, undefined)).toBeNull();
+    expect(sheetStats({ grades: [] }, { kind: "songe", level: null })).toBeNull();
+    expect(sheetStats({ grades: m.grades }, { kind: "songe", level: 60 })).toBeNull();
   });
 });

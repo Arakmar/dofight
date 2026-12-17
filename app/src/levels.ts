@@ -48,13 +48,24 @@ export function defaultGrade(grades: Grade[]): number {
   return best;
 }
 
+/** What makes a grade: the whole of it, its other characteristics (`more`) and its spells included, the same
+ * whatever order its fields were written in; no `more` is the same as an empty one (all 0). */
+export function gradeKey(g: Grade): string {
+  const res = (r: Record<string, number>) => Object.keys(r).sort().map((k) => [k, r[k]]);
+  const c = g.combat;
+  return JSON.stringify([g.level, g.hp, g.init, g.ap, g.mp, res(g.res),
+    c ? [c.str, c.int, c.cha, c.agi, c.power, c.fixed, c.heal, c.crit, res(c.flat)] : null,
+    Object.entries(g.more ?? {}).filter(([, v]) => v !== 0).sort(([a], [b]) => Number(a) - Number(b)), g.spellIds ?? null]);
+}
+
 /** The grades worth a choice: one of each set of identical grades (the first), in order. 2,175 monsters have only
  * identical grades: nothing changes from one to the other, so their card offers no choice (Fable's review,
- * 2026-12-12). */
+ * 2026-12-12). The whole grade is compared, its other characteristics included (owner, 2026-12-17: « il faut
+ * conserver les grades différents puisque ça modifie les stats »): 36 monsters have grades that differ only there. */
 export function distinctGrades(grades: Grade[]): number[] {
   const seen = new Set<string>();
   return grades.flatMap((g, i) => {
-    const key = JSON.stringify(g);
+    const key = gradeKey(g);
     if (seen.has(key)) return [];
     seen.add(key);
     return [i];
@@ -112,6 +123,59 @@ export function cardCombat(m: Pick<Monster, "grades" | "scale">, at: CardLevel |
     level,
     flatMult: 1 + Math.round(delta / 20) / 100,
     finalMult: 1 + Math.max(0, Math.round((200 - reference) / 4)) / 100,
+  };
+}
+
+/** The ids of the characteristics only the stats sheet shows (`Grade.more`, private/tools/client_snapshot.py
+ * MORE_STATS): the Songes scaling does not reach them, so at a Songes level they are the reference grade's. */
+export const MORE_IDS = [19, 26, 11, 12, 18, 79, 78, 82, 27, 83, 28, 84, 50, 70, 69, 58, 54, 55, 56, 57, 87, 85];
+
+/** A grade's own characteristics by the game's id (data/snapshot/characteristics.json); combat ones apart. */
+const GRADE_IDS: Record<number, (g: Grade) => number> = {
+  0: (g) => g.hp, 1: (g) => g.ap, 23: (g) => g.mp, 44: (g) => g.init,
+  37: (g) => g.res.n, 33: (g) => g.res.e, 34: (g) => g.res.f, 35: (g) => g.res.w, 36: (g) => g.res.a,
+};
+const COMBAT_IDS: Record<number, (c: Combat) => number> = {
+  10: (c) => c.str, 15: (c) => c.int, 13: (c) => c.cha, 14: (c) => c.agi, 25: (c) => c.power, 16: (c) => c.fixed,
+  49: (c) => c.heal, 86: (c) => c.crit, 92: (c) => c.flat.n, 88: (c) => c.flat.e, 89: (c) => c.flat.f,
+  90: (c) => c.flat.w, 91: (c) => c.flat.a,
+};
+
+function valueOf(id: number, g: Grade, combat: Combat | undefined, more: Record<number, number> | undefined): number {
+  if (id in GRADE_IDS) return GRADE_IDS[id](g);
+  if (id in COMBAT_IDS) return combat ? COMBAT_IDS[id](combat) : 0;
+  return more?.[id] ?? 0;
+}
+
+/** What the stats sheet shows at the card's level: `value(id)`, a characteristic by the game's id (0 for one the
+ * grade lacks), one number, or [min, max] over the grades when no level is sure (the card's ranges); `reference`,
+ * the ids whose value is the reference grade's (at a Songes level: the scaling does not reach them); `level`, null
+ * when none is sure. Built on cardStats and cardCombat, so the sheet and the card always agree. Null when there is
+ * nothing to show (no grade; a Songes level without a scaling). */
+export interface SheetStats {
+  level: number | null;
+  value: (id: number) => number | [number, number];
+  reference: Set<number>;
+}
+
+export function sheetStats(m: Pick<Monster, "grades" | "scale">, at: CardLevel | undefined): SheetStats | null {
+  const stats = cardStats(m, at);
+  if (stats) {
+    const songe = at?.kind === "songe";
+    const combat = cardCombat(m, at)?.combat ?? stats.combat;
+    const more = songe ? m.scale?.more : stats.more;
+    return { level: stats.level, value: (id) => valueOf(id, stats, combat, more), reference: new Set(songe ? MORE_IDS : []) };
+  }
+  const grades = m.grades ?? [];
+  if (!grades.length || at?.kind !== "songe" || at.level !== null) return null;
+  return {
+    level: null,
+    value: (id) => {
+      const all = grades.map((g) => valueOf(id, g, g.combat, g.more));
+      const [lo, hi] = [Math.min(...all), Math.max(...all)];
+      return lo === hi ? lo : [lo, hi];
+    },
+    reference: new Set(),
   };
 }
 

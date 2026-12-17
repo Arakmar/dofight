@@ -1,6 +1,6 @@
 import { frenchSpaces, getLang, kindName, t, type Key } from "../i18n";
 import { levelRange } from "../search";
-import { cardStats, defaultGrade, distinctGrades, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
+import { cardStats, defaultGrade, distinctGrades, gradeKey, SONGE_MAX, SONGE_MIN, type CardLevel } from "../levels";
 import type { Aberration, Achievement, Display, Element, Mechanic, Monster, MonsterSummary, Spell, Tag, TagKind, TagSpec, Vocabulary } from "../types";
 import { renderMechanicChips, renderSongesBlock, songesChip } from "./mechanic";
 import { SHOW_DEDUCTIONS } from "../report";
@@ -201,7 +201,7 @@ export function renderStats(m: Monster, at: CardLevel | undefined, songe: boolea
     // the grade shown (by its place: several grades often share a level), else the default one; among identical
     // grades, the first of them (distinctGrades)
     const stops = distinctGrades(grades);
-    const sameAs = (i: number) => stops.find((j) => JSON.stringify(grades[j]) === JSON.stringify(grades[i])) ?? i;
+    const sameAs = (i: number) => stops.find((j) => gradeKey(grades[j]) === gradeKey(grades[i])) ?? i;
     const index = sameAs(at?.kind === "grade" ? at.index : defaultGrade(grades));
     const boss = m.boss ? `${t("monster.boss")} · ` : "";
     // grades that share a level: the chips are numbered, the level written beside them (« Niv. 60 grade [1][2]… »)
