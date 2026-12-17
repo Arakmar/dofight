@@ -12,14 +12,11 @@ export type LevelStats = Grade;
 export const SONGE_MIN = 50;
 export const SONGE_MAX = 9999;
 
-/** Two significant figures, a half up: 98 stays, 3149 → 3100, 3150 → 3200, 12345 → 12000. */
-export function sigFig2(n: number): number {
-  if (n === 0) return 0;
-  const digits = Math.ceil(Math.log10(Math.abs(n)));
-  if (digits <= 2) return n;
-  const unit = 10 ** (digits - 2);
-  const r = n / unit;
-  return (r % 1 >= 0.5 ? Math.ceil(r) : Math.floor(r)) * unit;
+/** HP as the game shows it in the Songes: floored to ten (the game's bestiary at level 200: the Chafer Rōnin's
+ * 13,671.8 shows 13,670, the Tofu Royal's 11,467.6 shows 11,460; owner's screenshots, 2026-12-17). It was rounded to
+ * two significant figures (14,000 and 11,000), as the code the formula was read from did. Under ten, floored. */
+export function songeHp(raw: number): number {
+  return Math.max(1, raw < 10 ? Math.floor(raw) : Math.floor(raw / 10) * 10);
 }
 
 /** A monster scaled to a Songes level. At or below its reference grade's level, that grade as it is: the game's
@@ -37,7 +34,7 @@ export function songeStats(scale: Scale, level: number): LevelStats {
   const reference = scale.level;
   const base = Math.max(200, reference);
   const effective = base + 0.4 * (level - base);
-  const hp = Math.max(1, sigFig2(Math.floor(scale.hp * (effective / reference) ** 1.625)));
+  const hp = songeHp(scale.hp * (effective / reference) ** 1.625);
   const bonus = reference < 200 ? Math.round((200 - reference) / 50) : 0;
   return {
     level, hp, ap: scale.ap + bonus, mp: scale.mp + bonus, res: scale.res,

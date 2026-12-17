@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { unpackGrades } from "../src/load";
-import { cardCombat, cardStats, clampSonge, distinctGrades, defaultGrade, gradeOfLevel, MORE_IDS, readLevel, sheetStats, SONGE_MAX, SONGE_MIN, sigFig2, songeStats } from "../src/levels";
+import { cardCombat, cardStats, clampSonge, distinctGrades, defaultGrade, gradeOfLevel, MORE_IDS, readLevel, sheetStats, SONGE_MAX, SONGE_MIN, songeHp, songeStats } from "../src/levels";
 import type { Grade, Monster, Scale } from "../src/types";
 
 // the Bouftou (101): reference grade level 30, 280 HP, 5 AP, 4 MP, no initiative bonus
@@ -15,7 +15,7 @@ const abraknyde = { grades: [g(38, 440, 600, 4), g(41, 500, 660, 8), g(44, 560, 
 
 describe("the Songes scaling", () => {
   it.each([
-    [60, 3600, 8, 7, 1076], [200, 6100, 8, 7, 4808], [1000, 29000, 8, 7, 36344], [5000, 280000, 8, 7, 275968],
+    [60, 3580, 8, 7, 1076], [200, 6100, 8, 7, 4808], [1000, 28860, 8, 7, 36344], [5000, 283220, 8, 7, 275968],
   ])("a Songes Bouftou at level %i", (level, hp, ap, mp, init) => {
     expect(songeStats(bouftou, level)).toMatchObject({ level, hp, ap, mp, init, res: bouftou.res });
   });
@@ -33,16 +33,18 @@ describe("the Songes scaling", () => {
     expect(cardCombat(m, { kind: "songe", level })).toEqual({ combat: terristocrate.combat, level, flatMult: 1, finalMult: 1 });
     expect(sheetStats(m, { kind: "songe", level })!.value(14)).toBe(850);
   });
+  it("gives the game's HP above the reference level, floored to ten", () => {
+    // the game's bestiary in a Songe of level 200 (owner's screenshot, 2026-12-17): the Chafer Rōnin (reference 40,
+    // 1,000 HP) 13,670, before rounding 13,671.8; the Tofu Royal (reference 120, 5,000 HP) 11,460, before 11,467.6
+    expect(songeStats({ ...bouftou, level: 40, hp: 1000 }, 200).hp).toBe(13670);
+    expect(songeStats({ ...bouftou, level: 120, hp: 5000 }, 200).hp).toBe(11460);
+    expect([songeHp(9.9), songeHp(0.4), songeHp(10), songeHp(283225.1)]).toEqual([9, 1, 10, 283220]);
+  });
   it("scales only above the reference level", () => {
-    // the Tofu Royal (reference 120, 5,000 HP): 11,467 before rounding, 11,460 in the game at 200
-    expect(songeStats({ ...bouftou, level: 120, hp: 5000 }, 200).hp).toBe(11000);
     // one level above: the ratios (4 × round(0.929735 × 213^1.26 + 7))
     expect(cardStats({ scale: terristocrate }, { kind: "songe", level: 213 })!.init).toBe(3220);
   });
 
-  it("rounds to two significant figures, a half up", () => {
-    expect([sigFig2(98), sigFig2(3149), sigFig2(3150), sigFig2(12345)]).toEqual([98, 3100, 3200, 12000]);
-  });
 });
 
 describe("a card's stats at its level", () => {
@@ -57,7 +59,7 @@ describe("a card's stats at its level", () => {
   });
   it("is the scaling in the Songes, within its bounds, and nothing without a level or a scaling", () => {
     const m = { ...abraknyde, scale: bouftou };
-    expect(cardStats(m, { kind: "songe", level: 60 })).toMatchObject({ level: 60, hp: 3600 });
+    expect(cardStats(m, { kind: "songe", level: 60 })).toMatchObject({ level: 60, hp: 3580 });
     expect(cardStats(m, { kind: "songe", level: 12 })?.level).toBe(SONGE_MIN);
     expect(cardStats(m, { kind: "songe", level: 20000 })?.level).toBe(SONGE_MAX);
     expect(cardStats(m, { kind: "songe", level: null })).toBeNull();

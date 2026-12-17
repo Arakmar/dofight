@@ -859,7 +859,7 @@ describe("the card at one level (owner, 2026-12-12)", () => {
     const field = c.querySelector(".songelvl input") as HTMLInputElement;
     expect(field.value).toBe("60");
     expect(norm(c.querySelector(".songelvl"))).toContain("Niv.");
-    expect(norm(c.querySelector(".stats"))).toContain("3 600");
+    expect(norm(c.querySelector(".stats"))).toContain("3 580");
     const unread = card({ ...abra, scale }, { kind: "songe", level: null }, true);
     expect((unread.querySelector(".songelvl input") as HTMLInputElement).value).toBe("");
     expect(norm(unread.querySelector(".stats"))).toContain("440 – 690");
@@ -972,7 +972,7 @@ describe("the hover preview at one level", () => {
     const songe = dom(renderPeek(abra, s.spells, { tags: [] }, ALL, everyIcon, VOCAB, { kind: "songe", level: 60 }, true));
     expect(songe.querySelector("input")).toBeNull();
     expect(norm(songe.querySelector(".stats"))).toContain("Niv. 60");
-    expect(norm(songe.querySelector(".stats"))).toContain("3 600");
+    expect(norm(songe.querySelector(".stats"))).toContain("3 580");
   });
 });
 
