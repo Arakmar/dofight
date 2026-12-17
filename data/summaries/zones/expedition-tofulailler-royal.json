@@ -10,6 +10,9 @@
    "param": "boost des monstres 1 tour sur 2"
   }
  ],
+ "mechanics": [
+  "gen-x-tofulailler-royal-room"
+ ],
  "status": "draft",
  "strategy": "Un coup au CaC subi par un monstre lui retire 1 PM pour le combat, 5 par tour au plus. S'il finit son tour sans utiliser de PM, il subit x200 % de dommages 1 tour et récupère ses PM ; le Tofu Royal perd Invulnérable.",
  "monsters": {
@@ -154,8 +157,5 @@
   "7852": [
    7858
   ]
- },
- "mechanics": [
-  "gen-x-tofulailler-royal-room"
- ]
+ }
 }
