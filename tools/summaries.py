@@ -2,6 +2,7 @@
 
 python -m tools.summaries validate            # every data/summaries/dungeons/*.json and zones/*.json
 python -m tools.summaries index               # data/summaries/index.json, zones.json and monsters.json for the app
+python -m tools.summaries prune-english       # after index: drop en.json « text » entries no summary shows any more
 
 A zone file (guild expeditions: « Expédition - Cour du Bouftou Royal ») has the same form as a dungeon file plus a
 "zone" key; its monsters are the creatures living in that sub-area.
@@ -303,6 +304,50 @@ def build_monsters(folder: Path, snapshot: dict, out: Path) -> int:
     return len(result)
 
 
+def shown_texts(folder: Path) -> set:
+    """Every French text the app can look up in en.json « text » (app/src/english.ts: translateText, translateParam):
+    the strategies, details and badge parameters (written or derived from spells) of the dungeon and zone summaries,
+    wanted.json, monsters-written.json and the built monsters.json, the mechanic sheets' title, gist and points; and
+    the deductions' texts (sentences of a detail, kept to be safe)."""
+    folder = Path(folder)
+    texts = set()
+
+    def of_room(room: dict) -> None:
+        texts.add(room.get("strategy"))
+        texts.update(t.get("param") for t in room.get("roomTags") or [])
+        for entry in (room.get("monsters") or {}).values():
+            of_monster(entry)
+
+    def of_monster(entry: dict) -> None:
+        texts.add(entry.get("detail"))
+        texts.update(t.get("param") for t in entry.get("tags") or [])
+        texts.update(d.get("text") for d in entry.get("deductions") or [])
+
+    for file in sorted((folder / "dungeons").glob("*.json")) + sorted((folder / "zones").glob("*.json")):
+        of_room(load_json(file))
+    for name in ("wanted.json", "monsters-written.json"):
+        if (folder / name).exists():
+            of_room(load_json(folder / name))
+    if (folder / "monsters.json").exists():
+        for entry in load_json(folder / "monsters.json").values():
+            of_monster(entry)
+    if (folder / "mechanics.json").exists():
+        for sheet in load_json(folder / "mechanics.json").values():
+            texts.update([sheet.get("title"), sheet.get("gist"), *(sheet.get("points") or [])])
+    texts.discard(None)
+    texts.discard("")
+    return texts
+
+
+def prune_english(english: dict, shown: set) -> list:
+    """Removes from en.json's « text » the entries whose French no summary shows any more (older wordings replaced
+    since); « token » is left alone. Returns the French keys removed."""
+    gone = [fr for fr in english.get("text") or {} if fr not in shown]
+    for fr in gone:
+        del english["text"][fr]
+    return gone
+
+
 def load_snapshot() -> dict:
     snap = ROOT / "data" / "snapshot"
     return {
@@ -354,6 +399,14 @@ def main(argv=None) -> int:
         print(f"{build_zones(SUMMARIES / 'zones', SUMMARIES / 'zones.json')} zones indexed")
         n = build_monsters(SUMMARIES / "dungeons", snapshot, SUMMARIES / "monsters.json")
         print(f"{n} monsters (dungeon summaries, wanted.json, monsters-written.json, else derived from spells)")
+        return 0
+    if command == "prune-english":
+        # after `index`: monsters.json holds the badges derived from spells, whose parameters en.json may translate whole
+        path = SUMMARIES / "en.json"
+        english = load_json(path)
+        gone = prune_english(english, shown_texts(SUMMARIES))
+        path.write_bytes((json.dumps(english, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
+        print(f"{len(gone)} English texts removed (no summary shows their French), {len(english['text'])} kept")
         return 0
     if command in ("check", "accept", "changes"):
         from tools import consistency

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from tools.summaries import (build_index, gendered_english, untranslated, untranslated_mechanics, validate,
-                             validate_mechanics)
+from tools.summaries import (build_index, gendered_english, prune_english, shown_texts, untranslated,
+                             untranslated_mechanics, validate, validate_mechanics)
 
 ROOT = Path(__file__).resolve().parents[2]
 VOCAB = json.loads((ROOT / "data" / "summaries" / "vocabulary.json").read_text(encoding="utf-8"))
@@ -384,3 +384,33 @@ def test_ordinary_words_are_not_developers_names(text):
     errors = validate(summary(monsters={"147": {"tags": [{"id": "big_damage", "param": "x"}], "detail": text},
                                         "101": {"tags": []}}), VOCAB, SNAPSHOT)
     assert not any("developers'" in e for e in errors), text
+
+
+def test_prune_english_drops_texts_no_summary_shows_and_keeps_the_rest(tmp_path):
+    """en.json « text » keeps the English of every text the app can look up (english.ts translateText and
+    translateParam) and drops an older wording no summary writes any more; « token » is left alone."""
+    (tmp_path / "dungeons").mkdir()
+    (tmp_path / "zones").mkdir()
+    room = {"dungeonId": 1, "status": "draft", "strategy": "Tuer le Bouftou Royal.",
+            "roomTags": [{"id": "state", "param": "Pesanteur"}],
+            "monsters": {"147": {"tags": [{"id": "big_damage", "param": "au CaC"}], "detail": "Frappe fort.",
+                                 "deductions": [{"text": "Frappe fort", "status": "validé"}]}}}
+    (tmp_path / "dungeons" / "1.json").write_text(json.dumps(room), encoding="utf-8")
+    (tmp_path / "zones" / "z.json").write_text(json.dumps({"zone": "Z", "monsters": {"9": {"detail": "De zone."}}}),
+                                               encoding="utf-8")
+    # monsters.json (built by index): a parameter derived from spells, which translateParam looks up whole first
+    (tmp_path / "monsters.json").write_text(json.dumps({"101": {"tags": [{"id": "heals", "param": "ses alliés"}]}}),
+                                            encoding="utf-8")
+    (tmp_path / "wanted.json").write_text(json.dumps({"monsters": {"5": {"detail": "Recherché."}}}), encoding="utf-8")
+    (tmp_path / "monsters-written.json").write_text(json.dumps({"monsters": {"6": {"tags": [{"id": "x", "param": "Écrit"}]}}}),
+                                                    encoding="utf-8")
+    (tmp_path / "mechanics.json").write_text(json.dumps({"m": {"title": "Cycle", "gist": "Un tour.", "points": ["Point."]}}),
+                                             encoding="utf-8")
+    used = ["Tuer le Bouftou Royal.", "Pesanteur", "au CaC", "Frappe fort.", "Frappe fort", "De zone.", "ses alliés",
+            "Recherché.", "Écrit", "Cycle", "Un tour.", "Point."]
+    english = {"text": {**{fr: "en" for fr in used}, "Tuer le Bouftou Royal en premier.": "old"},
+               "token": {"Pesanteur": "Gravity", "inutilisé": "unused"}}
+    gone = prune_english(english, shown_texts(tmp_path))
+    assert gone == ["Tuer le Bouftou Royal en premier."]
+    assert sorted(english["text"]) == sorted(used)
+    assert english["token"] == {"Pesanteur": "Gravity", "inutilisé": "unused"}
