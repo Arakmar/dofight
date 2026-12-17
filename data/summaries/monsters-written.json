@@ -3205,10 +3205,6 @@
     {
      "id": "summons",
      "param": "Invocations du rituel"
-    },
-    {
-     "id": "state",
-     "param": "Immunité jusqu'à son tour 31"
     }
    ],
    "detail": "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui s'y trouve. Chaque joueur invoque cinq Globes au début : si le dernier meurt, toute l'équipe meurt.",
@@ -4426,11 +4422,11 @@
   "4072": {
    "tags": [
     {
-     "id": "state",
-     "param": "Immunité"
+     "id": "area_damage",
+     "param": "à 2 cases, à la fin de son tour"
     }
    ],
-   "detail": "À la fin de son tour, elle inflige des dommages Neutre à elle-même et à tes personnages à 2 cases ou moins."
+   "detail": "En état Immunité : Frappe de Cyanog, Ralentissement de Goémus et les dommages d'Affaiblir et d'Explosion de Norie ne la touchent pas. À la fin de son tour, elle inflige des dommages Neutre à elle-même et à tes personnages jusqu'à 2 cases."
   },
   "4079": {
    "tags": [
