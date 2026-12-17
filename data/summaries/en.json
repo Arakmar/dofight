@@ -10720,7 +10720,19 @@
   "Il n'a pas de PM, ne peut être ni déplacé ni porté (états Enraciné et Lourd) et n'inflige aucun dommage. De n'importe où, sans ligne de vue, il retire des PA et des PM à sa cible au début du tour suivant de celle-ci.": "He has no MP and can be neither moved nor carried (Rooted and Heavy states), and deals no damage. From anywhere, without line of sight, he removes AP and MP from his target at the start of the target's next turn.",
   "Exécution des Esprits tue un personnage au contact, 2 fois par tour. Ses glyphes, sur 6 cases fixes, tuent qui s'y trouve. Ton personnage invoque cinq Globes au début ; s'ils meurent tous, ton personnage meurt.": "Spirit Execution kills a character in melee, 2 times per turn. Her glyphs, on 6 fixed cells, kill whoever is in them. Your character summons five Globes at the start; if they all die, your character dies.",
   "Ton personnage invoque les cinq Globes (Goémus, Norie, Kelpe, Cyanog, Verak) dans le camp des joueurs, sur des cases fixes ; ils meurent avec lui.": "Your character summons the five Globes (Wruckus, Norie, Kelp, Cyanoph, Verdekelp) on the players' side, on fixed cells; they die with your character.",
-  "Le laisser disparaître aide souvent : tout le monde revient à sa case de départ.": "Letting it disappear often helps: everyone goes back to their starting cell."
+  "Le laisser disparaître aide souvent : tout le monde revient à sa case de départ.": "Letting it disappear often helps: everyone goes back to their starting cell.",
+  "Premier croissant : dommages subis x80 %": "Waxing Crescent: x80% damage taken",
+  "Premier Quartier : 500 bouclier": "First Quarter: 500 shield",
+  "Gibbeuse montante : +2 PM": "Waxing Gibbous: +2 MP",
+  "Gibbeuse descendante : +2 PA": "Waning Gibbous: +2 AP",
+  "Dernier quartier : +50 dommages": "Last Quarter: +50 damage",
+  "Dernier croissant : +20 % dommages finaux": "Waning Crescent: +20% final damage",
+  "Mort en Nouvelle lune ou en Pleine lune : les autres monstres sont aussi soignés de tous leurs PV.": "Killed during New Moon or Full Moon: the other monsters are also healed of all their HP.",
+  "Pleine lune : 200 dommages renvoyés": "Full Moon: 200 damage reflected",
+  "Chaque phase de lune donne au monstre un bonus pour 1 tour, dans l'ordre ci-dessous.": "Each moon phase gives the monster a bonus for 1 turn, in the order below.",
+  "Quand un monstre meurt, tous les autres gagnent pour tout le combat un cumul du bonus de sa phase ; bouclier, PM, PA et dommages s'additionnent à chaque mort.": "When a monster dies, all the others gain for the whole fight a stack of its phase's bonus; shield, MP, AP and damage add up with each death.",
+  "Nouvelle lune : tes personnages à 1 ou 2 cases de celui qui le frappe subissent aussi 20 % des dommages": "New Moon: your characters 1 or 2 cells from whoever hits it also take 20% of the damage",
+  "À chaque tour, le cycle avance d'une phase pour tous les monstres à la fois ; après Dernier croissant, retour à Nouvelle lune.": "Each turn, the cycle moves forward one phase for all monsters at once; after Waning Crescent, back to New Moon."
  },
  "token": {
   "il les change en ennemis": "turns them into enemies",

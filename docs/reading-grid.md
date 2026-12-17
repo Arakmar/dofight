@@ -98,6 +98,12 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 - Form: `title`, `gist` (one sentence: what the mechanic is), `points` (1 to 12, one row each, at most 160
   characters, in the order the fight follows), `guide` (the guide's section, with its anchor), `status` (`draft` until
   the owner reviews it).
+- A sheet of steps (a cycle, phases, thresholds, tiers, seasons) reads in one glance: one point per step, in its
+  order, « Name : everything this step does » (what it gives on entering, what it passes on at death, its own
+  trigger), with numbers and effects, no sentence around them (« Premier croissant : dommages subis x80 % »). The
+  general rule (how one step leads to the next, what a death passes on) is said once, in the gist or one point
+  before the steps. No point that only lists the steps' names, and a step's effects are never split across several
+  points (owner, 2026-12-16, the Cycle lunaire against the guide's phase list).
 - One sheet for one mechanic, shared by every room that has it (Torkélonia and Crocuzko share `gen-114-room`).
 - A mechanic of one monster (most often the boss) goes on that monster, not the room: its entry lists the id in
   `"mechanics"` and the chip shows on its card. The room header keeps the sheets that concern every monster of the
