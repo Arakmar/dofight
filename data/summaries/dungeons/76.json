@@ -5,8 +5,8 @@
  "guideUpdated": "21/06/2026",
  "roomTags": [
   {
-   "id": "phase",
-   "param": "nouvelle vague tous les 5 tours"
+   "id": "waves",
+   "param": "tous les 5 tours"
   }
  ],
  "mechanics": [

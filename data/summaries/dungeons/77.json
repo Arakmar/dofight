@@ -5,8 +5,8 @@
  "guideWarning": "Cette page nécessite une révision qui sera faite dès que possible.",
  "roomTags": [
   {
-   "id": "phase",
-   "param": "nouvelle vague tous les 5 tours"
+   "id": "waves",
+   "param": "tous les 5 tours"
   }
  ],
  "mechanics": [

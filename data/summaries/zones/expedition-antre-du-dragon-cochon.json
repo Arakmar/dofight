@@ -6,8 +6,8 @@
  "guideUpdated": "?",
  "roomTags": [
   {
-   "id": "phase",
-   "param": "2 vagues, la 2e au tour 10 max"
+   "id": "waves",
+   "param": "la 2e au tour 10 au plus tard"
   }
  ],
  "mechanics": [

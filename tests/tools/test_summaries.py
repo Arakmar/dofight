@@ -30,6 +30,15 @@ def test_valid_file_has_no_error():
     assert validate(summary(), VOCAB, SNAPSHOT) == []
 
 
+def test_waves_are_not_phases():
+    # the dimension dungeons said « Change de phase · nouvelle vague tous les 5 tours » (owner, 2026-12-18): waves of
+    # monsters are not a phase, they have their own badge
+    errors = validate(summary(roomTags=[{"id": "phase", "param": "nouvelle vague tous les 5 tours"}]), VOCAB, SNAPSHOT)
+    assert any("waves" in e for e in errors)
+    assert validate(summary(roomTags=[{"id": "waves", "param": "tous les 5 tours"}]), VOCAB, SNAPSHOT) == []
+    assert validate(summary(roomTags=[{"id": "phase", "param": "plus forts au tour 4"}]), VOCAB, SNAPSHOT) == []
+
+
 def test_unknown_tag():
     errors = validate(summary(monsters={"147": {"tags": [{"id": "laser"}]}, "101": {"tags": []}}), VOCAB, SNAPSHOT)
     assert any("147" in e and "laser" in e for e in errors)

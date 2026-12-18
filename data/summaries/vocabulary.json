@@ -109,6 +109,13 @@
       "param": "when",
       "icon": "badges/phase.webp"
     },
+    "waves": {
+      "category": "mechanic",
+      "label": "Vagues",
+      "labelEn": "Waves",
+      "param": "when",
+      "icon": "badges/waves.webp"
+    },
     "summons": {
       "category": "mechanic",
       "label": "Invoque",

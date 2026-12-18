@@ -100,6 +100,9 @@ def validate(summary: dict, vocab: dict, snapshot: dict, mechanics: dict | None 
                 errors.append(f"{where}: {mid}: tag {tid} param longer than {limits['paramMaxChars']} characters")
             if AGREES.search(param):
                 errors.append(f"{where}: {mid}: tag {tid} param « {param} » agrees with the monster: use the indefinite form")
+            # waves of monsters are not a phase (owner, 2026-12-18: « Change de phase · nouvelle vague tous les 5 tours »)
+            if tid == "phase" and re.search(r"\bvagues?\b", param, re.IGNORECASE):
+                errors.append(f"{where}: {mid}: tag phase « {param} » is about waves: use the waves tag")
     # the card shows the states a monster keeps the whole fight, from the game data (owner, 2026-11-27): a « state »
     # badge saying just one of them is a double (Kharnozor's « Indéplaçable »); « Indéplaçable si déplacé » says more
     lasting = {str(m["id"]): {s["name"].lower() for s in m.get("states") or []} for m in snapshot["monsters"]}

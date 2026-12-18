@@ -420,9 +420,9 @@ describe("renderRoom", () => {
   });
 
   it("shows room-level tags under the room summary", () => {
-    const summary: RoomSummary = { dungeonId: 165, dungeon: "x", status: "reviewed", strategy: "x", roomTags: [{ id: "phase", param: "vagues aux tours 1, 6, 11" }], monsters: {} };
+    const summary: RoomSummary = { dungeonId: 165, dungeon: "x", status: "reviewed", strategy: "x", roomTags: [{ id: "phase", param: "plus forts au tour 4" }], monsters: {} };
     const room = dom(renderRoom(autel, monsters, summary, s, ALL, noIcon));
-    expect(badgeText(room.querySelector(".roomtags .tag.mechanic"))).toBe("Change de phase · vagues aux tours 1, 6, 11");
+    expect(badgeText(room.querySelector(".roomtags .tag.mechanic"))).toBe("Change de phase · plus forts au tour 4");
   });
 
   it("only links to https guide pages", () => {

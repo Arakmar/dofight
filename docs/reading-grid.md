@@ -50,7 +50,7 @@ well come from the owner in game or a player's report); a monster the guide says
    - `heals`, `removes`, `steals`, `revives`, `erodes`, `dispels_you`, `inflicts` and the resistance badges are
      **Mécanique**, written only when they change the fight: PM to 0, an effect that stacks, the whole team, a full
      heal.
-2. **Mécanique** (yellow): how the monster works when it matters to plan the fight: `phase`, `summons`,
+2. **Mécanique** (yellow): how the monster works when it matters to plan the fight: `phase`, `waves` (room only), `summons`,
    `buffs_allies`, `moves`, `glyphs`, `flees`, `state`, and four facts that go against a player's habit, said as
    facts: `hit_to_heal` « Soigne qui le frappe », `no_ap_mp_removal` « Retrait PA/PM » (what a removal does to it),
    `no_summon` « Invocations » (what it does to summons), `kill_condition` « Pour le tuer » (the Krobes: « 3 tours
@@ -159,6 +159,9 @@ vulnerable, a per-season table) gets a sheet, keyed by an English id, and the ro
 - 2026-11-07 (expedition review): for bosses, follow the guide's description of their spells even when the game data
   lacks an effect (Maître Corbac's Carapace d'Ailes: he stops playing for 2 turns and reflects damage). Exceptions the
   user confirmed: the Bworkette does not teleport. For other monsters, the game data still wins.
+- 2026-12-18 (owner): waves of monsters are not a phase. A wave room says its rhythm with `waves` « Vagues · tous les 5
+  tours », never `phase` « Change de phase · nouvelle vague… »; `tools.summaries validate` refuses a `phase` that
+  speaks of a wave.
 - 2026-11-08: no badge for what every wave room does (« invulnérable au 1er tour d'une nouvelle vague »): it is
   implicit. States that hinder a player (Pesanteur, Insoignable, Affaibli, Pacifiste…) get `inflicts`.
 
