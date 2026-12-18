@@ -1436,7 +1436,7 @@ mod tests {
 
     /// The OCR engines every fixture is read with. Windows: the French reader (required, it is the one the fixtures
     /// were tuned on) and the English one when this PC has it: since 1.24.2 a player may have only that one, and it
-    /// read every fixture right (2026-12-13). macOS: Vision.
+    /// read every fixture right (2026-12-13). macOS: Vision. Linux: Tesseract with its French data.
     fn engines() -> Vec<(String, OcrEngine)> {
         #[cfg(windows)]
         {
@@ -1444,8 +1444,15 @@ mod tests {
             out.extend(platform::ocr_engine_for("en-US").map(|e| ("en-US".to_string(), e)));
             out
         }
-        #[cfg(not(windows))]
-        vec![("vision".to_string(), platform::ocr_engine().expect("OCR"))]
+        #[cfg(target_os = "macos")]
+        {
+            vec![("vision".to_string(), platform::ocr_engine().expect("OCR"))]
+        }
+        #[cfg(target_os = "linux")]
+        {
+            let engine = platform::ocr_engine().expect("Tesseract with its French data");
+            vec![(platform::ocr_language(&engine), engine)]
+        }
     }
 
     /// Each engine's reading of a fixture, with the engine's name.
@@ -1475,7 +1482,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_map_header() {
         for (tag, t) in texts("header_brakmar.png") {
             assert!(t.iter().any(|l| l.contains("Haras de Br")), "{tag}: {t:?}");
@@ -1484,7 +1491,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_header_on_a_bright_map() {
         // full screen, a bright yellow-green map behind the header (owner, 2026-11-20): specks of grass next to
         // dark pixels used to cut the line at « (Champ•des »
@@ -1496,7 +1503,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_header_and_coordinates_on_snow() {
         // windowed, white snow behind the header (owner, 2026-11-20, Entrée du château de Harebourg)
         let (px, w, h) = load("header_snow_windowed.png");
@@ -1509,7 +1516,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_coordinates_in_the_alliance_temple() {
         // windowed, the corner piece alone (owner, 2026-11-20): « Baie de Sufokia (Temple des alliances) », « 13, 35 »;
         // the outline reading dropped the comma (« 13 35 10 ») and its title alone ended the search
@@ -1520,6 +1527,19 @@ mod tests {
             assert!(texts.iter().any(|t| t.contains("Temple des alliances)")), "{tag}: {texts:?}");
             assert!(texts.iter().any(|t| has_coordinates(t) && t.contains("13") && t.contains("35")), "{tag}: {texts:?}");
         }
+    }
+
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn reads_a_zero_coordinate_and_not_the_icon_bar() {
+        // « 0, -24 »: the game's zero is a plain circle, read as the letter O when it stands alone; and Tesseract
+        // makes a line of marks of the icon bar, which the page would take for the title when no coordinates are read
+        let (px, w, h) = load("header_zero_coordinate.png");
+        let (tag, engine) = engines().remove(0);
+        let lines = read_corner_piece(&engine, &px, w, h).unwrap();
+        let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
+        assert!(texts.first().is_some_and(|t| t.contains("d'Astrub)")), "{tag}: {texts:?}");
+        assert!(texts.iter().any(|t| has_coordinates(t) && t.starts_with("0,") && t.contains("-24")), "{tag}: {texts:?}");
     }
 
     /// The owner's Songe captures (2026-11-20): image, the group's level, monsters read.
@@ -1702,7 +1722,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "linux"))]
     fn reads_the_fight_buttons() {
         for (tag, t) in texts("button_fin_de_tour.png") {
             assert!(t.iter().any(|l| l == "FIN DE TOUR"), "{tag}: {t:?}");
