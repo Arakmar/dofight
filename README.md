@@ -69,7 +69,7 @@ glisse Dofight d'Applications à la Corbeille.
 
 - **Les monstres autour de toi** : ceux de ta sous-zone ou de ton donjon, affichés dès que tu y entres.
 - **Ce qui est dangereux** : des badges (danger, mécanique) et un court résumé rédigé à
-  partir des guides. La fiche du boss est dépliée ; pour les autres monstres, les dangers apparaissent directement
+  partir des données du jeu. La fiche du boss est dépliée ; pour les autres monstres, les dangers apparaissent directement
   sur leur ligne.
 - **Résistances et sorts** de chaque monstre, avec le détail de chaque sort.
 - **Les grosses mécaniques expliquées** (cycle lunaire, vagues de monstres, modificateurs de dimension…) : survole
@@ -103,8 +103,8 @@ mode Songes, hors combat, quand ta souris s'arrête, il cherche les infobulles d
 fenêtre du jeu. Il n'en retient que leur texte, et rien d'autre de l'écran n'est gardé ni envoyé : ni le tchat, ni
 les noms de joueurs, de guilde ou d'alliance, ni ton inventaire. Les captures de texte ne quittent jamais ton
 ordinateur. Tu peux couper cette lecture dans Paramètres → « Lecture de l'écran » : Dofight ne capture alors la
-fenêtre Dofus que lorsque tu cliques sur « Scanner ma sous-zone ». Ce qu'il affiche est public (données du jeu,
-guides). C'est un outil fait par des fans, sans lien avec Ankama, qui ne l'a ni validé ni approuvé : tu l'utilises
+fenêtre Dofus que lorsque tu cliques sur « Scanner ma sous-zone ». Ce qu'il affiche est public (données du
+jeu). C'est un outil fait par des fans, sans lien avec Ankama, qui ne l'a ni validé ni approuvé : tu l'utilises
 sous ta propre responsabilité. Les règles d'Ankama ([CGU](https://www.dofus.com/fr/cgu), art. 5.2.5, et
 [règlement de DOFUS](https://www.dofus.com/fr/mmorpg/communaute/reglement)) interdisent les programmes tiers non
 autorisés, sous peine de bannissement définitif, et ne nomment pas la lecture d'écran : les textes, cités, et notre
@@ -174,7 +174,7 @@ Applications to the Trash.
 ### What it does
 
 - **The monsters around you**: your subarea's or dungeon's monsters, shown as soon as you walk in.
-- **What is dangerous**: badges (danger, mechanic) and a short summary written from the guides.
+- **What is dangerous**: badges (danger, mechanic) and a short summary written from the game's data.
   The boss is expanded; the others show their dangers on their line.
 - **Resistances and spells** of each monster, with a detailed sheet for each spell.
 - **The big mechanics explained** (lunar cycle, monster waves, dimension modifiers…): hover over the “ⓘ” chip for a
@@ -198,7 +198,7 @@ Applications to the Trash.
 In the app as on the web version, "Share" copies a link to what is shown (a dungeon, a subarea, a monster, a group
 in the Dreams): it opens in the web version.
 
-Summaries are available in English; the linked guides are in French.
+Summaries are available in English.
 
 ### FAQ
 
@@ -209,7 +209,7 @@ Dofight mid-fight, it also reads your subarea name, until it finds it. In Dreams
 mouse stops, it looks for monster group tooltips anywhere in the game window. It keeps only their text, and nothing
 else on screen is kept or sent: not the chat, not player, guild or alliance names, not your inventory. The text
 captures never leave your computer. You can turn this off in Settings → “Screen reading”: Dofight then captures the Dofus window only
-when you click “Scan my subarea”. What it shows is public (game data, guides). It is a fan-made tool, not
+when you click “Scan my subarea”. What it shows is public (game data). It is a fan-made tool, not
 affiliated with, reviewed or approved by Ankama: you use it at your own risk. Ankama's rules (the
 [terms of use](https://www.dofus.com/fr/cgu), art. 5.2.5, and the
 [DOFUS rules](https://www.dofus.com/fr/mmorpg/communaute/reglement), in French) forbid unauthorised third-party
