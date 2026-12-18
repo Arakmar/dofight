@@ -73,14 +73,15 @@ export function renderRoom(
   share = false,
 ): string {
   const achv = achievements ? achievementsButton() : "";
-  // « Partager » beside « Succès », the way there kept on the right (styles.css .dj-acts .share)
+  // « Partager »: an icon at the end of the title line, adding no line above the way there and the summary; its word
+  // shows as a bubble once copied (« Copié ») and stays for screen readers (Fable's UX review, owner OK, 2026-12-17)
   const shareBtn = share ? `<button type="button" class="share" data-share title="${esc(t("room.shareHint"))}">${navIcon("link")}<span class="lbl">${esc(t("room.share"))}</span></button>` : "";
   // the name and its level on one line; « Succès » (left) and the way there (right) on the next, the way there on
   // the left when there is no « Succès » (owner, 2026-11-26: the level beside the name, as on a monster's card)
   const head = d
-    ? `<div class="dj"><b>${esc(d.name)}</b><small>${t("monster.level", { level: d.level })}</small></div>`
-    : `<div class="dj"><b>${esc(title ?? "")}</b></div>`;
-  const acts = achv || trip || shareBtn ? `<div class="dj-acts">${achv}${shareBtn}${trip}</div>` : "";
+    ? `<div class="dj"><b>${esc(d.name)}</b><small>${t("monster.level", { level: d.level })}</small>${shareBtn}</div>`
+    : `<div class="dj"><b>${esc(title ?? "")}</b>${shareBtn}</div>`;
+  const acts = achv || trip ? `<div class="dj-acts">${achv}${trip}</div>` : "";
   const written = summary?.strategy ?? "";
   const strategy = empty ? `<div class="strat">${esc(t("room.noMonsters"))}</div>` : !show.roomSummary ? "" : summary?.strategy !== undefined || d ? (written ? prose(frenchSpaces(written), "strat") : "") : zoneSummaryHtml(monsters, s);
   const roomTags = show.roomSummary ? renderTags(summary?.roomTags ?? [], s.vocabulary, show, icon, "tags roomtags") : "";

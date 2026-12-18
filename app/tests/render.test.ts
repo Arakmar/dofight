@@ -334,12 +334,16 @@ describe("renderRoom", () => {
   const autel = s.dungeons.get(165)!;
   const monsters = autel.monsterIds.map((id) => s.monsters.get(id)!).reverse(); // boss last on purpose
 
-  it("« Partager » sits after « Succès », the way there kept last, only when the list has a link (F20)", () => {
+  it("« Partager » ends the title line, the actions line untouched, only when the list has a link (F20)", () => {
     const trip = renderTrip(null, { special: true });
     const args = [undefined, undefined, undefined, undefined, trip, false, true, false, () => undefined, false] as const;
-    const acts = dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon, ...args, true)).querySelector(".roomhead .dj-acts")!;
-    expect([...acts.children].map((c) => c.className.split(" ")[0])).toEqual(["achv", "share", "trip"]);
-    const share = acts.querySelector<HTMLElement>("[data-share]")!;
+    const head = dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon, ...args, true)).querySelector(".roomhead")!;
+    expect(head.querySelector(".dj")!.lastElementChild!.matches("[data-share]")).toBe(true);
+    expect([...head.querySelector(".dj-acts")!.children].map((c) => c.className.split(" ")[0])).toEqual(["achv", "trip"]);
+    // a sub-area: its name alone, then the icon
+    const zone = dom(renderRoom(null, monsters, undefined, s, ALL, noIcon, "Champs d'Astrub", undefined, undefined, undefined, "", false, false, false, () => undefined, false, true));
+    expect([...zone.querySelector(".roomhead .dj")!.children].map((c) => c.tagName)).toEqual(["B", "BUTTON"]);
+    const share = head.querySelector<HTMLElement>("[data-share]")!;
     expect(share.querySelector(".lbl")?.textContent).toBe("Partager"); // travel.ts showCopied writes « Copié » there
     expect(share.title).toBe("Copier le lien vers la version web");
     expect(dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon, ...args)).querySelector("[data-share]")).toBeNull();

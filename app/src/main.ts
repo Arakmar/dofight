@@ -684,7 +684,9 @@ function showRoom(): void {
   if (away) $("backzone-name").textContent = shown(zoneRoom!).title;
   // in Songe mode, « Réinitialiser » clears the hovered group in its place
   reset.hidden = !(settings.songe && room !== null && room === songeRoom);
-  if (!reset.hidden) document.querySelector("#room .roomhead .dj")?.append(reset);
+  // before « Partager », which stays at the end of the line (F20)
+  const dj = document.querySelector("#room .roomhead .dj");
+  if (!reset.hidden) dj?.insertBefore(reset, dj.querySelector(".share"));
   refreshCards(); // the cards in their own windows follow what the list shows (F7)
   panelWatch?.again(); // the rows drawn anew under a still pointer: the next look tells what is under it
 }
