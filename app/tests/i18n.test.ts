@@ -35,7 +35,7 @@ describe("dictionaries", () => {
       setLang(lang);
       for (const key of Object.keys(DICTIONARIES.fr) as Key[]) {
         if (key.endsWith(".mac") || WINDOWS_ONLY.has(key)) continue;
-        expect(t(key), `${lang} ${key}`).not.toMatch(/Windows|PC/);
+        expect(t(key), `${lang} ${key}`).not.toMatch(/Windows|\bPC\b/);
       }
     }
   });
