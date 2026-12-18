@@ -334,6 +334,17 @@ describe("renderRoom", () => {
   const autel = s.dungeons.get(165)!;
   const monsters = autel.monsterIds.map((id) => s.monsters.get(id)!).reverse(); // boss last on purpose
 
+  it("« Partager » sits after « Succès », the way there kept last, only when the list has a link (F20)", () => {
+    const trip = renderTrip(null, { special: true });
+    const args = [undefined, undefined, undefined, undefined, trip, false, true, false, () => undefined, false] as const;
+    const acts = dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon, ...args, true)).querySelector(".roomhead .dj-acts")!;
+    expect([...acts.children].map((c) => c.className.split(" ")[0])).toEqual(["achv", "share", "trip"]);
+    const share = acts.querySelector<HTMLElement>("[data-share]")!;
+    expect(share.querySelector(".lbl")?.textContent).toBe("Partager"); // travel.ts showCopied writes « Copié » there
+    expect(share.title).toBe("Copier le lien vers la version web");
+    expect(dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon, ...args)).querySelector("[data-share]")).toBeNull();
+  });
+
   it("puts the level beside the name, « Succès » and the way there on a line of their own (owner, 2026-11-26)", () => {
     const trip = renderTrip(null, { special: true }); // « Comment y aller » alone
     const room = dom(renderRoom(autel, monsters, undefined, s, ALL, noIcon, undefined, undefined, undefined, undefined, trip, false, true));

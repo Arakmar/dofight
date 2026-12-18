@@ -12,6 +12,7 @@ import { SHIMS } from "./src/web/shims.ts";
 import { BUDGET, FRENCH_DATA, SITE_BUDGET, overBudget } from "./src/web/budget.ts";
 import { PART_NAMES, sitePage, type SiteParts } from "./src/web/sitePage.ts";
 import { presentationTarget } from "./src/site.ts";
+import { sharePages, type PreviewData } from "./src/web/sharePages.ts";
 
 const here = import.meta.dirname;
 const BASE = "/app/";
@@ -46,6 +47,7 @@ function pages(): Plugin {
 
 /** The presentation's files, by their path on the site: its two pages (web/sitePage.ts, from app/site/), its pictures
  * of its own (the pictures of the sections are the web page's, under /app/shots/), and what the site needs around them. */
+let previews: Map<string, string> | undefined;
 function siteFiles(): Map<string, string | Buffer> {
   const read = (path: string) => readFileSync(join(SITE_SRC, path), "utf8");
   const files = new Map<string, string | Buffer>();
@@ -55,6 +57,13 @@ function siteFiles(): Map<string, string | Buffer> {
     files.set(lang === "fr" ? "index.html" : "en/index.html", sitePage(lang, parts));
   }
   for (const name of readdirSync(join(SITE_SRC, "images"))) files.set(`images/${name}`, readFileSync(join(SITE_SRC, "images", name)));
+  // the preview pages of shared links (F20): a dungeon's or a boss's name in Discord, then on to the web version
+  const snapshot = (lang: string): PreviewData => {
+    const at = resolve(here, "../data/snapshot", lang === "fr" ? "" : lang);
+    return { dungeons: JSON.parse(readFileSync(join(at, "dungeons.json"), "utf8")), monsters: JSON.parse(readFileSync(join(at, "monsters.json"), "utf8")) };
+  };
+  previews ??= sharePages(snapshot("fr"), snapshot("en")); // once: `pnpm dev:web` asks at every request
+  for (const [path, html] of previews) files.set(path, html);
   files.set("robots.txt", read("robots.txt"));
   files.set("sitemap.xml", read("sitemap.xml"));
   files.set(".nojekyll", ""); // GitHub Pages serves the files as they are

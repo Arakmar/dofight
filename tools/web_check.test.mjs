@@ -96,7 +96,7 @@ function site({ fr = "", en = "", extra = [], skip = [] } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "dofight-site-"));
   const page = (lang, body) =>
     `<!doctype html><html lang="${lang}"><head><meta name="google-site-verification" content="x"></head><body><main id="top"><section id="features"></section><section id="faq"></section>${body}</main></body></html>`;
-  const files = { "index.html": page("fr", fr), "en/index.html": page("en", en), "robots.txt": "x", "sitemap.xml": "x", ".nojekyll": "", "images/og.jpg": "x", "images/favicon.png": "x" };
+  const files = { "index.html": page("fr", fr), "en/index.html": page("en", en), "robots.txt": "x", "sitemap.xml": "x", ".nojekyll": "", "images/og.jpg": "x", "images/favicon.png": "x", "d/1/index.html": "x", "en/d/1/index.html": "x", "m/147/index.html": "x", "en/m/147/index.html": "x" };
   for (const p of extra) files[p] = "x";
   for (const [p, body] of Object.entries(files)) {
     if (skip.includes(p)) continue;
@@ -150,6 +150,20 @@ test("the web page's code or data, something from another site, a stray file or 
     assert.ok(problems.includes("videos/1.mp4: not a kind of file the presentation uses"));
     assert.ok(problems.includes("build.py: not a kind of file the presentation uses"));
     assert.ok(problems.some((p) => p.startsWith("app/index.html: the web page's folder")));
+  } finally {
+    rmSync(dir, { recursive: true });
+    rmSync(pictures, { recursive: true });
+  }
+});
+
+test("a build without the preview pages of shared links stops it (F20)", () => {
+  const dir = site({ skip: ["en/d/1/index.html", "m/147/index.html"] });
+  const pictures = build([]);
+  try {
+    const problems = siteProblems(dir, pictures, ANCHORS);
+    assert.ok(problems.includes("en/d/: no preview pages of shared links"));
+    assert.ok(problems.includes("m/: no preview pages of shared links"));
+    assert.ok(!problems.some((p) => p.startsWith("d/:") || p.startsWith("en/m/:")));
   } finally {
     rmSync(dir, { recursive: true });
     rmSync(pictures, { recursive: true });

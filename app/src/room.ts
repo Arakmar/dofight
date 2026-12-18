@@ -1,3 +1,4 @@
+import type { GroupLink } from "./site";
 import type { Result } from "./search";
 import type { Dungeon, Monster, Snapshot } from "./types";
 import { dataUrl } from "./dataUrl";
@@ -15,6 +16,8 @@ export interface Room {
   /** A monster with no sub-zone and no dungeon (« Sans sous-zone »), alone: no header card, there is no place to
    * describe (owner, 2026-11-26: « Rien de spécial dans cette sous-zone » under the monster's own name). */
   placeless?: true;
+  /** Songe mode's hovered groups, as a shared link holds them (site.ts `groupParam`, F20). */
+  group?: GroupLink;
 }
 
 function inSubarea(s: Snapshot, area: string): Monster[] {

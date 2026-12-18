@@ -69,14 +69,18 @@ export function renderRoom(
   levelOf: (monsterId: number) => CardLevel | undefined = () => undefined,
   /** In a Songe: the Songes level field on the cards. */
   songe = false,
+  /** What the list shows has a link (site.ts `placeOfRoom`): « Partager » copies it (F20). */
+  share = false,
 ): string {
   const achv = achievements ? achievementsButton() : "";
+  // « Partager » beside « Succès », the way there kept on the right (styles.css .dj-acts .share)
+  const shareBtn = share ? `<button type="button" class="share" data-share title="${esc(t("room.shareHint"))}">${navIcon("link")}<span class="lbl">${esc(t("room.share"))}</span></button>` : "";
   // the name and its level on one line; « Succès » (left) and the way there (right) on the next, the way there on
   // the left when there is no « Succès » (owner, 2026-11-26: the level beside the name, as on a monster's card)
   const head = d
     ? `<div class="dj"><b>${esc(d.name)}</b><small>${t("monster.level", { level: d.level })}</small></div>`
     : `<div class="dj"><b>${esc(title ?? "")}</b></div>`;
-  const acts = achv || trip ? `<div class="dj-acts">${achv}${trip}</div>` : "";
+  const acts = achv || trip || shareBtn ? `<div class="dj-acts">${achv}${shareBtn}${trip}</div>` : "";
   const written = summary?.strategy ?? "";
   const strategy = empty ? `<div class="strat">${esc(t("room.noMonsters"))}</div>` : !show.roomSummary ? "" : summary?.strategy !== undefined || d ? (written ? prose(frenchSpaces(written), "strat") : "") : zoneSummaryHtml(monsters, s);
   const roomTags = show.roomSummary ? renderTags(summary?.roomTags ?? [], s.vocabulary, show, icon, "tags roomtags") : "";

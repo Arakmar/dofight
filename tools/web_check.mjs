@@ -53,6 +53,8 @@ export const SITE_BUDGET = { html: 40 * 1024, firstScreen: 300 * 1024 };
 export const SITE_ALLOWED = new Set([".html", ".png", ".jpg", ".webp", ".txt", ".xml"]);
 export const SITE_NEEDS = ["index.html", "en/index.html", "robots.txt", "sitemap.xml", ".nojekyll", "images/og.jpg", "images/favicon.png"];
 export const PAGES = { fr: "index.html", en: "en/index.html" };
+/** Where the preview pages of shared links are: a dungeon's (« d ») and a boss's (« m »), in each language. */
+export const PREVIEWS = ["d", "m", "en/d", "en/m"];
 const ANCHORS = JSON.parse(readFileSync(join(import.meta.dirname, "../app/site/anchors.json"), "utf8"));
 
 /** The files a page fetches by itself (pictures, style, scripts, frames), as written in it. */
@@ -68,6 +70,13 @@ export function siteProblems(dir, pictures, anchors = ANCHORS) {
   if (!existsSync(join(dir, "index.html"))) return [`${dir}: no index.html (run « pnpm build:web »)`];
   const problems = [];
   for (const need of SITE_NEEDS) if (!existsSync(join(dir, need))) problems.push(`${need}: missing`);
+  // the preview pages of shared links (app/src/web/sharePages.ts, F20): the app's « Partager » copies their addresses,
+  // so a build without them would publish a 404 for every dungeon and boss shared
+  for (const folder of PREVIEWS) {
+    const at = join(dir, folder);
+    const count = existsSync(at) ? readdirSync(at).filter((id) => existsSync(join(at, id, "index.html"))).length : 0;
+    if (!count) problems.push(`${folder}/: no preview pages of shared links`);
+  }
   for (const file of files(dir)) {
     const rel = relative(dir, file).split(sep).join("/");
     if (rel === ".nojekyll") continue;

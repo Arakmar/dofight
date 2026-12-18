@@ -56,7 +56,7 @@ import { DEFAULTS, loadSettings, TEXT_SIZES, updateSettings, type Settings } fro
 import { capturing as capturingGame, READING, readingPatch } from "./reading";
 import { applyHost, host, storage } from "./host";
 import { forHost, patchForHost, unusable } from "./hostSettings";
-import { addressOf, focusAtStart, keepPlace, keptPlace, pageLang, placeOfResult, placeOfSearch, resultOfPlace, type Place } from "./site";
+import { addressOf, focusAtStart, groupOfParam, withLevels, keepPlace, keptPlace, pageLang, placeOfResult, placeOfRoom, placeOfSearch, resultOfPlace, shareLink, type GroupLink, type Place } from "./site";
 import { exportSettings, importSettings } from "./settingsTransfer";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import type { Achievement, Monster, RoomSummary, Snapshot } from "./types";
@@ -184,6 +184,8 @@ async function refreshView(): Promise<void> {
 
 /** A room as the panel shows it: its dungeon, monsters and title in the interface language. */
 function shown(r: Room): Room {
+  // a group's title in the interface language, whatever it was when the group was read or opened (Fable, F20)
+  if (r.group) r = { ...r, title: groupTitle(r.group) };
   if (!view || view === snap) return r;
   const dungeon = r.dungeon ? view.dungeons.get(r.dungeon.id) ?? r.dungeon : null;
   const title = r.dungeon ? dungeon!.name : zoneName(english, r.title);
@@ -309,7 +311,8 @@ function roomHtml(r: Room): string {
     levels.clear();
     levelsRoom = r;
   }
-  return renderRoom(v.dungeon, v.monsters, summaryOf(r), view, show, iconResolver(view), v.title, isOpen, v.pinned, v.counts, trip, !!r.empty, achievements, !!r.placeless, (id) => levels.get(id), wasDreaming);
+  // a shared group (a link to the web version) says itself whether it was in a Songe (site.ts GroupLink)
+  return renderRoom(v.dungeon, v.monsters, summaryOf(r), view, show, iconResolver(view), v.title, isOpen, v.pinned, v.counts, trip, !!r.empty, achievements, !!r.placeless, (id) => levels.get(id), r.group?.dreaming ?? wasDreaming, placeOfRoom(r) !== null);
 }
 
 /* ---------- « Songe » mode: the monster groups hovered on the map ---------- */
@@ -397,8 +400,13 @@ function songeTick(lines: OcrLine[]): void {
   const signature = `${groups.map((g) => g.level ?? "?").join("+")} ${monsters.map((m) => `${m.id}x${counts.get(m.id)}@${read.get(m.id) ?? "?"}`).join(",")}`;
   if (signature === songeSignature && room === songeRoom) return;
   songeSignature = signature;
-  const title = groups.length > 1 ? t("songe.titleMany") : groups[0].level !== null ? t("songe.title", { level: groups[0].level }) : t("songe.titleNoLevel");
-  songeRoom = { dungeon: null, title, monsters, counts };
+  const group: GroupLink = {
+    dreaming: wasDreaming,
+    level: groups.length > 1 ? null : groups[0].level,
+    many: groups.length > 1,
+    monsters: monsters.map((m) => ({ id: m.id, count: counts.get(m.id) ?? 1, level: read.get(m.id) ?? null })),
+  };
+  songeRoom = { dungeon: null, title: groupTitle(group), monsters, counts, group };
   diag("songe", `${groups.map((g) => `level ${g.level ?? "?"}`).join(" + ")}: ${monsters.map((m) => `${m.name}×${counts.get(m.id)}`).join(", ")}`);
   if (unsure.length) diag("songe", `room level not exact: ${unsure.join(", ")}`);
   room = songeRoom;
@@ -412,6 +420,11 @@ function songeTick(lines: OcrLine[]): void {
     if (at) levels.set(id, at);
   }
   showRoom();
+}
+
+/** The title of Songe mode's hovered groups: « Groupe survolé · Niv. 180 », « Groupes survolés ». */
+function groupTitle(g: GroupLink): string {
+  return g.many ? t("songe.titleMany") : g.level !== null ? t("songe.title", { level: g.level }) : t("songe.titleNoLevel");
 }
 
 let wasDreaming = false;
@@ -2727,6 +2740,22 @@ document.addEventListener("click", async (e) => {
     showCopied(travel, ok);
     return;
   }
+  const share = target.closest<HTMLElement>("#room [data-share]");
+  if (share) {
+    // a link to the web version showing the same list (F20): copied, the player pastes it where he wants
+    // a group with the level each card shows now (a level the player set on a card included)
+    const levelOf = (id: number): number | null | undefined => {
+      const at = levelsRoom === room ? levels.get(id) : undefined;
+      if (!at) return undefined;
+      return at.kind === "songe" ? at.level : snap?.monsters.get(id)?.grades?.[at.index]?.level;
+    };
+    const place = room && placeOfRoom(room.group ? { ...room, group: withLevels(room.group, levelOf) } : room);
+    // a dungeon or a boss: its preview page, which names it in Discord (web/sharePages.ts, built from the same data)
+    const preview = !!place && ("d" in place || ("m" in place && !!snap?.monsters.get(place.m)?.boss));
+    const ok = !!place && (await writeText(shareLink(place, settings.lang, preview)).then(() => true, () => false));
+    showCopied(share, ok);
+    return;
+  }
   const unsure = target.closest<HTMLElement>("#room .unsure");
   if (unsure) {
     openDeduction(Number(unsure.closest<HTMLElement>(".mob")?.dataset.monster), unsure.dataset.deduction ?? "");
@@ -3195,12 +3224,42 @@ function leavePlace(): void {
   $("main-body").scrollTop = 0;
 }
 if (!host.bundled) void listen("web:leave", leavePlace);
+/** A shared group of Songe mode (« ?g=… », site.ts `groupParam`): its monsters with their counts, each card at the level
+ * the link holds, read as Songe mode reads it (levels.ts `readLevel`); a monster the data no longer has is left out. */
+function openGroup(place: { g: string }, linked: boolean): void {
+  if (!snap) return;
+  const read = groupOfParam(place.g);
+  const known = read ? { ...read, monsters: read.monsters.filter((m) => snap!.monsters.has(m.id)) } : null;
+  if (!known?.monsters.length) {
+    diag("data", `link to no known group: ${place.g}`);
+    if (linked) linkUnknown = true;
+    else keepPlace(storage, null);
+    showRoom();
+    return;
+  }
+  const monsters = known.monsters.map((m) => snap!.monsters.get(m.id)!);
+  room = { dungeon: null, title: groupTitle(known), monsters, counts: new Map(known.monsters.map((m) => [m.id, m.count])), group: known };
+  searching = true;
+  flipped.clear();
+  levels.clear();
+  levelsRoom = room;
+  for (const m of known.monsters) {
+    const at = readLevel(m.level, known.dreaming, snap.monsters.get(m.id)?.grades ?? []);
+    if (at) levels.set(m.id, at);
+  }
+  placeShown(place);
+  showRoom();
+}
 /** The place the link names (« ?d=1 »), else the one shown at the last visit; a link to no known place says so. */
 function openLinkedPlace(): void {
   if (!snap) return;
   const linked = placeOfSearch(location.search);
   const place = linked ?? keptPlace(storage);
   if (!place) return;
+  if ("g" in place) {
+    openGroup(place, !!linked);
+    return;
+  }
   const r = resultOfPlace(snap, place);
   if (!r) {
     diag("data", `link to no known place: ${JSON.stringify(place)}`);

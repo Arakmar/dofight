@@ -90,6 +90,8 @@ glisse Dofight d'Applications à la Corbeille.
 
 **Version web** : pour chercher un monstre, une sous-zone ou un donjon sans rien installer,
 [dofight.github.io/app](https://dofight.github.io/app/). Pas de lecture d'écran, recherche manuelle.
+Dans l'application comme sur la version web, « Partager » copie le lien de ce qui est affiché (un donjon, une
+sous-zone, un monstre, un groupe des Songes) : il s'ouvre dans la version web.
 
 ## Questions fréquentes
 
@@ -193,6 +195,8 @@ Applications to the Trash.
 
 **Web version**: to look up a monster, a subarea or a dungeon with nothing to install,
 [dofight.github.io/app](https://dofight.github.io/app/?lang=en). No screen reading, manual search.
+In the app as on the web version, "Share" copies a link to what is shown (a dungeon, a subarea, a monster, a group
+in the Dreams): it opens in the web version.
 
 Summaries are available in English; the linked guides are in French.
 
